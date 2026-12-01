@@ -13,7 +13,7 @@ Verified against the originals. Benchmarked honestly.
 [![Tests](https://github.com/adarshsoloman/pyromojo/actions/workflows/tests.yml/badge.svg)](https://github.com/adarshsoloman/pyromojo/actions/workflows/tests.yml)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%99%A5-ea4aaa.svg?style=flat-square)](https://github.com/sponsors/adarshsoloman)
 
-<sub>4 libraries shipped &nbsp;·&nbsp; 5 implemented &nbsp;·&nbsp; 2,168 golden vectors &nbsp;·&nbsp; 442 native + 771 Python tests &nbsp;·&nbsp; every number below is measured, not claimed</sub>
+<sub>4 source-tagged libraries &nbsp;·&nbsp; 5 implemented &nbsp;·&nbsp; 2,168 golden cases &nbsp;·&nbsp; 442 native test functions + 771 pytest cases &nbsp;·&nbsp; every number below is measured, not claimed</sub>
 
 </div>
 
@@ -21,7 +21,7 @@ Verified against the originals. Benchmarked honestly.
 
 ## Sponsors
 
-PyroMojo is built and benchmarked by one maintainer. Sponsors fund compute for benchmarking and CI, AI tooling credits, and time for the profiling and optimization work. **Five slots are open.**
+PyroMojo is built and benchmarked by one maintainer. Sponsors fund compute for benchmarking and CI, AI tooling credits, and time for the profiling and optimization work. **Five slots are open.** See [FUNDING.md](FUNDING.md) for the current funding scope and readiness.
 
 <div align="center">
 <table>
@@ -55,13 +55,13 @@ A Mojo port is **not assumed to be faster** than an optimized native implementat
 
 | | Library | Version | Status | What it is | Verification |
 |:-:|---|:-:|---|---|---|
-| 01 | [MessagePack](libraries/msgpack/) | `v0.1.0` | Released | Binary serialization codec | 162 vectors · 79 native + 129 Python tests |
-| 02 | [Levenshtein](libraries/levenshtein/) | `v0.1.0` | Released | String distance and similarity | 434 vectors · 40 native + 25 Python tests |
-| 03 | [Bitarray](libraries/bitarray/) | `v0.1.0` | Released | Packed-bit arrays | 266 vectors · 74 native + 391 Python tests |
-| 04 | [Audioop](libraries/audioop/) | `v0.1.0` | Released | CPython 3.12 `audioop`, 26/26 operations | 1,277 vectors · 105 native + 136 Python tests |
-| 05 | [Resampy](libraries/resampy/) | `v0.1.0` target | Technically complete — licensing blocked | Native 1-D Float64 audio resampling | 29 vectors · 144 native + 90 Python tests · 275/275 benchmark gates |
+| 01 | [MessagePack](libraries/msgpack/) | `v0.1.0` | Source tag | Binary serialization codec | 162 vectors · 79 native + 129 pytest cases |
+| 02 | [Levenshtein](libraries/levenshtein/) | `v0.1.0` | Source tag | String distance and similarity | 434 vectors · 40 native + 25 pytest cases |
+| 03 | [Bitarray](libraries/bitarray/) | `v0.1.0` | Source tag + GitHub Release | Packed-bit arrays | 266 vectors · 74 native + 391 pytest cases |
+| 04 | [Audioop](libraries/audioop/) | `v0.1.0` | Source tag + GitHub Release | CPython 3.12 `audioop`, 26/26 operations | 1,277 vectors · 105 native + 136 pytest cases |
+| 05 | [Resampy](libraries/resampy/) | `v0.1.0` target | Technically complete — licensing blocked | Native 1-D Float64 audio resampling | 29 vectors · 144 native + 90 pytest cases · 275/275 benchmark gates |
 
-<sub>01–04 are released at `v0.1.0`. Resampy (05) is technically complete and benchmarked, but its public release is blocked pending written clearance to redistribute the production coefficient table; see [release readiness](libraries/resampy/RELEASE_READINESS.md).</sub>
+<sub>01–04 have `v0.1.0` source tags; Bitarray and Audioop also have GitHub Releases. No package artifacts are published. Resampy (05) is technically complete and benchmarked, but its public release is blocked pending written clearance to redistribute the production coefficient table; see [release readiness](libraries/resampy/RELEASE_READINESS.md).</sub>
 
 ### Resampy (05) — technically complete, not released
 
@@ -149,11 +149,11 @@ uv sync --extra dev
 |---|---|---|
 | 1 | Repository foundation | ✅ Complete |
 | 2 | MessagePack, the first complete port | ✅ Complete |
-| 3 | First five verified ports | ✅ Complete |
+| 3 | First five verified ports | 🔶 4 source-tagged; Resampy technically complete, licensing blocked |
 | 4 | Expand toward 20 libraries | ⬜ Planned |
 | 5 | Performance analysis and upstream contributions | ⬜ Planned |
 
-<sub>Four of the first five ports are released (MessagePack, Levenshtein, Bitarray, Audioop). Resampy is implemented, numerically verified, and benchmarked, but its release is blocked on production coefficient licensing. The 20-library milestone (Phase 4) remains a future objective.</sub>
+<sub>Four of the first five ports have `v0.1.0` source tags (MessagePack, Levenshtein, Bitarray, Audioop); Bitarray and Audioop also have GitHub Releases. Resampy is implemented, numerically verified, and benchmarked, but its release is blocked on production coefficient licensing. The 20-library milestone (Phase 4) remains a future objective.</sub>
 
 Details and exit criteria: [docs/roadmap.md](docs/roadmap.md).
 
@@ -167,7 +167,7 @@ Details and exit criteria: [docs/roadmap.md](docs/roadmap.md).
 ```text
 pyromojo/
 ├── libraries/
-│   ├── msgpack/  levenshtein/  bitarray/  audioop/    # shipped, v0.1.0
+│   ├── msgpack/  levenshtein/  bitarray/  audioop/    # source-tagged, v0.1.0
 │   └── resampy/                                       # v0.1.0 target; licensing blocked
 │       └── (each) mojo/ · python_reference/ · tests/ · benchmarks/ · docs/
 ├── shared/

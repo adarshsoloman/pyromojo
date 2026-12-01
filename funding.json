@@ -1,5 +1,6 @@
 {
-  "version": "v1.0.0",
+  "$schema": "https://fundingjson.org/schema/v1.1.0.json",
+  "version": "v1.1.0",
   "entity": {
     "type": "individual",
     "role": "maintainer",
@@ -15,7 +16,7 @@
     {
       "guid": "pyromojo",
       "name": "PyroMojo",
-      "description": "Native Mojo ports of msgpack, Levenshtein, and bitarray, each validated against its Python reference implementation and its test vectors.",
+      "description": "Native Mojo ports of msgpack, Levenshtein, bitarray, audioop, and resampy, each validated against its Python reference implementation and test vectors. Msgpack, Levenshtein, bitarray, and audioop have v0.1.0 source tags; resampy is implemented but not released pending licensing.",
       "webpageUrl": {
         "url": "https://github.com/adarshsoloman/pyromojo"
       },
@@ -23,7 +24,7 @@
         "url": "https://github.com/adarshsoloman/pyromojo"
       },
       "licenses": ["spdx:Apache-2.0"],
-      "tags": ["mojo", "python", "serialization", "algorithms", "systems-programming"]
+      "tags": ["mojo", "python", "serialization", "algorithms", "audio", "testing"]
     }
   ],
   "funding": {
@@ -39,11 +40,21 @@
       {
         "guid": "support",
         "status": "active",
-        "name": "Sponsorship",
-        "description": "Any amount; supports ongoing Mojo ports, differential test suites, and benchmark runs.",
+        "name": "One-time sponsorship",
+        "description": "Any amount; supports CI, benchmark compute, documentation, and maintenance.",
         "amount": 0,
         "currency": "USD",
         "frequency": "one-time",
+        "channels": ["github-sponsors"]
+      },
+      {
+        "guid": "monthly-support",
+        "status": "active",
+        "name": "Monthly sponsorship",
+        "description": "Any monthly amount; supports ongoing Mojo ports, differential test suites, and benchmark runs.",
+        "amount": 0,
+        "currency": "USD",
+        "frequency": "monthly",
         "channels": ["github-sponsors"]
       }
     ]

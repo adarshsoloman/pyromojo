@@ -4,7 +4,7 @@ All notable changes to the `audioop` native Mojo port will be documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and
 [Semantic Versioning](https://semver.org/).
 
-## [audioop-v0.1.0] — 2026-11-16 (pre-release, pending tag)
+## [audioop-v0.1.0] — 2026-11-16 (released)
 
 Initial native Mojo implementation of CPython 3.12's `audioop` module — **26/26 public operations**, verified and benchmarked.
 

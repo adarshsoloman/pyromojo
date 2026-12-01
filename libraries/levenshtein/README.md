@@ -1,6 +1,6 @@
 # Levenshtein (Mojo port)
 
-## Status: v0.1.0 release candidate — implemented, optimized, and audited
+## Status: v0.1.0 source tag (`levenshtein-v0.1.0`) — implemented, optimized, and audited; no GitHub Release or package artifact yet
 
 Phase reports: [`PHASE0_RESULTS.md`](PHASE0_RESULTS.md) (reference
 audit) · [`PHASE1_RESULTS.md`](PHASE1_RESULTS.md) (core
@@ -114,6 +114,6 @@ Reproduce with
 ## Current status
 
 Phase 4 complete — full scope, safety, and compatibility audit passed;
-benchmarks verified on the final tree; release summary published.
-Awaiting review and release decision; no other library port starts
-until this report is reviewed.
+benchmarks verified on the final tree; release summary published. The
+`levenshtein-v0.1.0` source tag exists. No GitHub Release or package artifact
+is published; that is a separate packaging/release decision.

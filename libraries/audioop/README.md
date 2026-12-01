@@ -2,7 +2,7 @@
 
 **Native Mojo implementation of CPython's `audioop` — all 26 operations, verified and benchmarked.**
 
-- **Status:** `audioop-v0.1.0` — 26/26 operations implemented and benchmarked (pre-release, pending release review)
+- **Status:** `audioop-v0.1.0` — 26/26 operations implemented, benchmarked, and released (tag and GitHub Release)
 - **Reference:** CPython **3.12.3** `audioop` (C extension, PSF-2.0)
 - **License:** Apache-2.0 ([root LICENSE](../../LICENSE)) with Sun/MIT notices retained — see [Licensing](#14-licensing)
 
@@ -23,7 +23,7 @@ The module is small, self-contained, and widely depended-on in legacy audio and 
 
 The port is also a proving ground for the PyroMojo workflow: a well-specified, reference-audited C extension is an ideal candidate for native verification, golden-vector coverage, and honest benchmarking.
 
-## 3. Implementation status — 26/26 `audioop-v0.1.0` (pre-release)
+## 3. Implementation status — 26/26 `audioop-v0.1.0` (released)
 
 | Phase | Scope | Status |
 |---|---|---|
@@ -37,7 +37,7 @@ The port is also a proving ground for the PyroMojo workflow: a well-specified, r
 | 8 — ADPCM | `lin2adpcm`, `adpcm2lin` (stateful) | Complete — [`docs/adpcm.md`](docs/adpcm.md) · [`PHASE8_RESULTS.md`](PHASE8_RESULTS.md) |
 | 10 — Benchmarks | 250-workload, three-path measurement | Complete — [`benchmarks/reports/BENCHMARK_REPORT.md`](benchmarks/reports/BENCHMARK_REPORT.md) · [`PHASE10_RESULTS.md`](PHASE10_RESULTS.md) |
 
-**Remaining work:** release mechanics only (tag `audioop-v0.1.0`, GitHub release). No implementation work remains.
+**Remaining work:** none for v0.1.0. The tag and GitHub Release are published; no package artifact is published yet.
 
 ## 4. Complete 26-operation API
 

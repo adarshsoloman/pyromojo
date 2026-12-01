@@ -1,8 +1,8 @@
 # Roadmap
 
 Status: Msgpack, Levenshtein, Bitarray, and Audioop v0.1 are complete and
-released, with CLI/test runners and curated benchmark reports. Resampy's native
-implementation, parity evidence, and benchmarks are complete, but its release
+source-tagged, with CLI/test runners and curated benchmark reports. Resampy's
+native implementation, parity evidence, and benchmarks are complete, but its release
 is blocked on production coefficient-table licensing clarity. Dates are
 intentionally omitted; phases are completed when their exit criteria are met.
 
@@ -54,7 +54,7 @@ Candidates: `levenshtein`, `audioop`, `bitarray`, `resampy`.
 
 - [x] Establish a per-library checklist derived from the Msgpack work.
 - [x] Port four libraries to the same verification standard.
-- [x] Publish per-library compatibility and limitation notes for released ports.
+- [x] Publish per-library compatibility and limitation notes for source-tagged ports.
 - [x] Publish comparable benchmark reports using the shared methodology.
 - [ ] Clear production coefficient licensing and release Resampy.
 
