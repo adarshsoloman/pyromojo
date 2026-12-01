@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1550" viewBox="0 0 1100 1550">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,sans-serif;fill:#222} .grid{stroke:#ddd;stroke-width:1}</style>
+<text x="92" y="53" font-size="16" font-weight="bold">heapify (median across distributions; ms, log scale)</text>
+<line class="grid" x1="92" y1="225.0" x2="1075" y2="225.0"/>
+<text x="82" y="229.0" text-anchor="end" font-size="11">1e-05</text>
+<line class="grid" x1="92" y1="202.1" x2="1075" y2="202.1"/>
+<text x="82" y="206.1" text-anchor="end" font-size="11">0.0001</text>
+<line class="grid" x1="92" y1="179.3" x2="1075" y2="179.3"/>
+<text x="82" y="183.3" text-anchor="end" font-size="11">0.001</text>
+<line class="grid" x1="92" y1="156.4" x2="1075" y2="156.4"/>
+<text x="82" y="160.4" text-anchor="end" font-size="11">0.01</text>
+<line class="grid" x1="92" y1="133.6" x2="1075" y2="133.6"/>
+<text x="82" y="137.6" text-anchor="end" font-size="11">0.1</text>
+<line class="grid" x1="92" y1="110.7" x2="1075" y2="110.7"/>
+<text x="82" y="114.7" text-anchor="end" font-size="11">1</text>
+<line class="grid" x1="92" y1="87.9" x2="1075" y2="87.9"/>
+<text x="82" y="91.9" text-anchor="end" font-size="11">10</text>
+<line class="grid" x1="92" y1="65.0" x2="1075" y2="65.0"/>
+<text x="82" y="69.0" text-anchor="end" font-size="11">100</text>
+<text x="92.0" y="242" text-anchor="middle" font-size="10">10</text>
+<text x="288.6" y="242" text-anchor="middle" font-size="10">100</text>
+<text x="485.2" y="242" text-anchor="middle" font-size="10">1000</text>
+<text x="681.8" y="242" text-anchor="middle" font-size="10">10000</text>
+<text x="878.4" y="242" text-anchor="middle" font-size="10">100000</text>
+<text x="1075.0" y="242" text-anchor="middle" font-size="10">1e+06</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="92.0,207.2 288.6,188.6 485.2,165.3 681.8,142.1 878.4,114.3 1075.0,91.1"/>
+<circle cx="92.0" cy="207.2" r="3.5" fill="#2563eb"/>
+<circle cx="288.6" cy="188.6" r="3.5" fill="#2563eb"/>
+<circle cx="485.2" cy="165.3" r="3.5" fill="#2563eb"/>
+<circle cx="681.8" cy="142.1" r="3.5" fill="#2563eb"/>
+<circle cx="878.4" cy="114.3" r="3.5" fill="#2563eb"/>
+<circle cx="1075.0" cy="91.1" r="3.5" fill="#2563eb"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.5" points="92.0,197.1 288.6,177.1 485.2,154.2 681.8,129.5 878.4,106.2 1075.0,82.1"/>
+<circle cx="92.0" cy="197.1" r="3.5" fill="#dc2626"/>
+<circle cx="288.6" cy="177.1" r="3.5" fill="#dc2626"/>
+<circle cx="485.2" cy="154.2" r="3.5" fill="#dc2626"/>
+<circle cx="681.8" cy="129.5" r="3.5" fill="#dc2626"/>
+<circle cx="878.4" cy="106.2" r="3.5" fill="#dc2626"/>
+<circle cx="1075.0" cy="82.1" r="3.5" fill="#dc2626"/>
+<text x="92" y="259" font-size="11">N (log scale)</text>
+<line x1="925" y1="49" x2="950" y2="49" stroke="#2563eb" stroke-width="3"/><text x="957" y="53" font-size="11">Mojo</text>
+<line x1="1010" y1="49" x2="1035" y2="49" stroke="#dc2626" stroke-width="3"/><text x="1042" y="53" font-size="11">Python</text>
+<text x="92" y="298" font-size="16" font-weight="bold">heappush (median across distributions; ms, log scale)</text>
+<line class="grid" x1="92" y1="470.0" x2="1075" y2="470.0"/>
+<text x="82" y="474.0" text-anchor="end" font-size="11">0.0001</text>
+<line class="grid" x1="92" y1="447.1" x2="1075" y2="447.1"/>
+<text x="82" y="451.1" text-anchor="end" font-size="11">0.001</text>
+<line class="grid" x1="92" y1="424.3" x2="1075" y2="424.3"/>
+<text x="82" y="428.3" text-anchor="end" font-size="11">0.01</text>
+<line class="grid" x1="92" y1="401.4" x2="1075" y2="401.4"/>
+<text x="82" y="405.4" text-anchor="end" font-size="11">0.1</text>
+<line class="grid" x1="92" y1="378.6" x2="1075" y2="378.6"/>
+<text x="82" y="382.6" text-anchor="end" font-size="11">1</text>
+<line class="grid" x1="92" y1="355.7" x2="1075" y2="355.7"/>
+<text x="82" y="359.7" text-anchor="end" font-size="11">10</text>
+<line class="grid" x1="92" y1="332.9" x2="1075" y2="332.9"/>
+<text x="82" y="336.9" text-anchor="end" font-size="11">100</text>
+<line class="grid" x1="92" y1="310.0" x2="1075" y2="310.0"/>
+<text x="82" y="314.0" text-anchor="end" font-size="11">1000</text>
+<text x="92.0" y="487" text-anchor="middle" font-size="10">10</text>
+<text x="288.6" y="487" text-anchor="middle" font-size="10">100</text>
+<text x="485.2" y="487" text-anchor="middle" font-size="10">1000</text>
+<text x="681.8" y="487" text-anchor="middle" font-size="10">10000</text>
+<text x="878.4" y="487" text-anchor="middle" font-size="10">100000</text>
+<text x="1075.0" y="487" text-anchor="middle" font-size="10">1e+06</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="92.0,464.7 288.6,449.9 485.2,428.6 681.8,402.4 878.4,378.1 1075.0,354.7"/>
+<circle cx="92.0" cy="464.7" r="3.5" fill="#2563eb"/>
+<circle cx="288.6" cy="449.9" r="3.5" fill="#2563eb"/>
+<circle cx="485.2" cy="428.6" r="3.5" fill="#2563eb"/>
+<circle cx="681.8" cy="402.4" r="3.5" fill="#2563eb"/>
+<circle cx="878.4" cy="378.1" r="3.5" fill="#2563eb"/>
+<circle cx="1075.0" cy="354.7" r="3.5" fill="#2563eb"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.5" points="92.0,456.3 288.6,434.3 485.2,410.2 681.8,386.4 878.4,363.4 1075.0,338.6"/>
+<circle cx="92.0" cy="456.3" r="3.5" fill="#dc2626"/>
+<circle cx="288.6" cy="434.3" r="3.5" fill="#dc2626"/>
+<circle cx="485.2" cy="410.2" r="3.5" fill="#dc2626"/>
+<circle cx="681.8" cy="386.4" r="3.5" fill="#dc2626"/>
+<circle cx="878.4" cy="363.4" r="3.5" fill="#dc2626"/>
+<circle cx="1075.0" cy="338.6" r="3.5" fill="#dc2626"/>
+<text x="92" y="504" font-size="11">N (log scale)</text>
+<line x1="925" y1="294" x2="950" y2="294" stroke="#2563eb" stroke-width="3"/><text x="957" y="298" font-size="11">Mojo</text>
+<line x1="1010" y1="294" x2="1035" y2="294" stroke="#dc2626" stroke-width="3"/><text x="1042" y="298" font-size="11">Python</text>
+<text x="92" y="543" font-size="16" font-weight="bold">heappop (median across distributions; ms, log scale)</text>
+<line class="grid" x1="92" y1="715.0" x2="1075" y2="715.0"/>
+<text x="82" y="719.0" text-anchor="end" font-size="11">0.0001</text>
+<line class="grid" x1="92" y1="695.0" x2="1075" y2="695.0"/>
+<text x="82" y="699.0" text-anchor="end" font-size="11">0.001</text>
+<line class="grid" x1="92" y1="675.0" x2="1075" y2="675.0"/>
+<text x="82" y="679.0" text-anchor="end" font-size="11">0.01</text>
+<line class="grid" x1="92" y1="655.0" x2="1075" y2="655.0"/>
+<text x="82" y="659.0" text-anchor="end" font-size="11">0.1</text>
+<line class="grid" x1="92" y1="635.0" x2="1075" y2="635.0"/>
+<text x="82" y="639.0" text-anchor="end" font-size="11">1</text>
+<line class="grid" x1="92" y1="615.0" x2="1075" y2="615.0"/>
+<text x="82" y="619.0" text-anchor="end" font-size="11">10</text>
+<line class="grid" x1="92" y1="595.0" x2="1075" y2="595.0"/>
+<text x="82" y="599.0" text-anchor="end" font-size="11">100</text>
+<line class="grid" x1="92" y1="575.0" x2="1075" y2="575.0"/>
+<text x="82" y="579.0" text-anchor="end" font-size="11">1000</text>
+<line class="grid" x1="92" y1="555.0" x2="1075" y2="555.0"/>
+<text x="82" y="559.0" text-anchor="end" font-size="11">10000</text>
+<text x="92.0" y="732" text-anchor="middle" font-size="10">10</text>
+<text x="288.6" y="732" text-anchor="middle" font-size="10">100</text>
+<text x="485.2" y="732" text-anchor="middle" font-size="10">1000</text>
+<text x="681.8" y="732" text-anchor="middle" font-size="10">10000</text>
+<text x="878.4" y="732" text-anchor="middle" font-size="10">100000</text>
+<text x="1075.0" y="732" text-anchor="middle" font-size="10">1e+06</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="92.0,710.1 288.6,686.3 485.2,664.5 681.8,639.3 878.4,617.0 1075.0,594.3"/>
+<circle cx="92.0" cy="710.1" r="3.5" fill="#2563eb"/>
+<circle cx="288.6" cy="686.3" r="3.5" fill="#2563eb"/>
+<circle cx="485.2" cy="664.5" r="3.5" fill="#2563eb"/>
+<circle cx="681.8" cy="639.3" r="3.5" fill="#2563eb"/>
+<circle cx="878.4" cy="617.0" r="3.5" fill="#2563eb"/>
+<circle cx="1075.0" cy="594.3" r="3.5" fill="#2563eb"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.5" points="92.0,700.5 288.6,678.3 485.2,655.2 681.8,632.3 878.4,608.2 1075.0,578.5"/>
+<circle cx="92.0" cy="700.5" r="3.5" fill="#dc2626"/>
+<circle cx="288.6" cy="678.3" r="3.5" fill="#dc2626"/>
+<circle cx="485.2" cy="655.2" r="3.5" fill="#dc2626"/>
+<circle cx="681.8" cy="632.3" r="3.5" fill="#dc2626"/>
+<circle cx="878.4" cy="608.2" r="3.5" fill="#dc2626"/>
+<circle cx="1075.0" cy="578.5" r="3.5" fill="#dc2626"/>
+<text x="92" y="749" font-size="11">N (log scale)</text>
+<line x1="925" y1="539" x2="950" y2="539" stroke="#2563eb" stroke-width="3"/><text x="957" y="543" font-size="11">Mojo</text>
+<line x1="1010" y1="539" x2="1035" y2="539" stroke="#dc2626" stroke-width="3"/><text x="1042" y="543" font-size="11">Python</text>
+<text x="92" y="788" font-size="16" font-weight="bold">heappushpop (median across distributions; ms, log scale)</text>
+<line class="grid" x1="92" y1="960.0" x2="1075" y2="960.0"/>
+<text x="82" y="964.0" text-anchor="end" font-size="11">0.0001</text>
+<line class="grid" x1="92" y1="940.0" x2="1075" y2="940.0"/>
+<text x="82" y="944.0" text-anchor="end" font-size="11">0.001</text>
+<line class="grid" x1="92" y1="920.0" x2="1075" y2="920.0"/>
+<text x="82" y="924.0" text-anchor="end" font-size="11">0.01</text>
+<line class="grid" x1="92" y1="900.0" x2="1075" y2="900.0"/>
+<text x="82" y="904.0" text-anchor="end" font-size="11">0.1</text>
+<line class="grid" x1="92" y1="880.0" x2="1075" y2="880.0"/>
+<text x="82" y="884.0" text-anchor="end" font-size="11">1</text>
+<line class="grid" x1="92" y1="860.0" x2="1075" y2="860.0"/>
+<text x="82" y="864.0" text-anchor="end" font-size="11">10</text>
+<line class="grid" x1="92" y1="840.0" x2="1075" y2="840.0"/>
+<text x="82" y="844.0" text-anchor="end" font-size="11">100</text>
+<line class="grid" x1="92" y1="820.0" x2="1075" y2="820.0"/>
+<text x="82" y="824.0" text-anchor="end" font-size="11">1000</text>
+<line class="grid" x1="92" y1="800.0" x2="1075" y2="800.0"/>
+<text x="82" y="804.0" text-anchor="end" font-size="11">10000</text>
+<text x="92.0" y="977" text-anchor="middle" font-size="10">10</text>
+<text x="288.6" y="977" text-anchor="middle" font-size="10">100</text>
+<text x="485.2" y="977" text-anchor="middle" font-size="10">1000</text>
+<text x="681.8" y="977" text-anchor="middle" font-size="10">10000</text>
+<text x="878.4" y="977" text-anchor="middle" font-size="10">100000</text>
+<text x="1075.0" y="977" text-anchor="middle" font-size="10">1e+06</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="92.0,958.8 288.6,935.0 485.2,914.1 681.8,886.2 878.4,863.3 1075.0,840.6"/>
+<circle cx="92.0" cy="958.8" r="3.5" fill="#2563eb"/>
+<circle cx="288.6" cy="935.0" r="3.5" fill="#2563eb"/>
+<circle cx="485.2" cy="914.1" r="3.5" fill="#2563eb"/>
+<circle cx="681.8" cy="886.2" r="3.5" fill="#2563eb"/>
+<circle cx="878.4" cy="863.3" r="3.5" fill="#2563eb"/>
+<circle cx="1075.0" cy="840.6" r="3.5" fill="#2563eb"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.5" points="92.0,945.4 288.6,922.9 485.2,900.3 681.8,876.9 878.4,852.5 1075.0,823.7"/>
+<circle cx="92.0" cy="945.4" r="3.5" fill="#dc2626"/>
+<circle cx="288.6" cy="922.9" r="3.5" fill="#dc2626"/>
+<circle cx="485.2" cy="900.3" r="3.5" fill="#dc2626"/>
+<circle cx="681.8" cy="876.9" r="3.5" fill="#dc2626"/>
+<circle cx="878.4" cy="852.5" r="3.5" fill="#dc2626"/>
+<circle cx="1075.0" cy="823.7" r="3.5" fill="#dc2626"/>
+<text x="92" y="994" font-size="11">N (log scale)</text>
+<line x1="925" y1="784" x2="950" y2="784" stroke="#2563eb" stroke-width="3"/><text x="957" y="788" font-size="11">Mojo</text>
+<line x1="1010" y1="784" x2="1035" y2="784" stroke="#dc2626" stroke-width="3"/><text x="1042" y="788" font-size="11">Python</text>
+<text x="92" y="1033" font-size="16" font-weight="bold">heapreplace (median across distributions; ms, log scale)</text>
+<line class="grid" x1="92" y1="1205.0" x2="1075" y2="1205.0"/>
+<text x="82" y="1209.0" text-anchor="end" font-size="11">0.0001</text>
+<line class="grid" x1="92" y1="1185.0" x2="1075" y2="1185.0"/>
+<text x="82" y="1189.0" text-anchor="end" font-size="11">0.001</text>
+<line class="grid" x1="92" y1="1165.0" x2="1075" y2="1165.0"/>
+<text x="82" y="1169.0" text-anchor="end" font-size="11">0.01</text>
+<line class="grid" x1="92" y1="1145.0" x2="1075" y2="1145.0"/>
+<text x="82" y="1149.0" text-anchor="end" font-size="11">0.1</text>
+<line class="grid" x1="92" y1="1125.0" x2="1075" y2="1125.0"/>
+<text x="82" y="1129.0" text-anchor="end" font-size="11">1</text>
+<line class="grid" x1="92" y1="1105.0" x2="1075" y2="1105.0"/>
+<text x="82" y="1109.0" text-anchor="end" font-size="11">10</text>
+<line class="grid" x1="92" y1="1085.0" x2="1075" y2="1085.0"/>
+<text x="82" y="1089.0" text-anchor="end" font-size="11">100</text>
+<line class="grid" x1="92" y1="1065.0" x2="1075" y2="1065.0"/>
+<text x="82" y="1069.0" text-anchor="end" font-size="11">1000</text>
+<line class="grid" x1="92" y1="1045.0" x2="1075" y2="1045.0"/>
+<text x="82" y="1049.0" text-anchor="end" font-size="11">10000</text>
+<text x="92.0" y="1222" text-anchor="middle" font-size="10">10</text>
+<text x="288.6" y="1222" text-anchor="middle" font-size="10">100</text>
+<text x="485.2" y="1222" text-anchor="middle" font-size="10">1000</text>
+<text x="681.8" y="1222" text-anchor="middle" font-size="10">10000</text>
+<text x="878.4" y="1222" text-anchor="middle" font-size="10">100000</text>
+<text x="1075.0" y="1222" text-anchor="middle" font-size="10">1e+06</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="92.0,1198.7 288.6,1175.8 485.2,1156.1 681.8,1130.4 878.4,1107.7 1075.0,1084.5"/>
+<circle cx="92.0" cy="1198.7" r="3.5" fill="#2563eb"/>
+<circle cx="288.6" cy="1175.8" r="3.5" fill="#2563eb"/>
+<circle cx="485.2" cy="1156.1" r="3.5" fill="#2563eb"/>
+<circle cx="681.8" cy="1130.4" r="3.5" fill="#2563eb"/>
+<circle cx="878.4" cy="1107.7" r="3.5" fill="#2563eb"/>
+<circle cx="1075.0" cy="1084.5" r="3.5" fill="#2563eb"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.5" points="92.0,1188.7 288.6,1165.9 485.2,1142.9 681.8,1119.9 878.4,1096.4 1075.0,1067.7"/>
+<circle cx="92.0" cy="1188.7" r="3.5" fill="#dc2626"/>
+<circle cx="288.6" cy="1165.9" r="3.5" fill="#dc2626"/>
+<circle cx="485.2" cy="1142.9" r="3.5" fill="#dc2626"/>
+<circle cx="681.8" cy="1119.9" r="3.5" fill="#dc2626"/>
+<circle cx="878.4" cy="1096.4" r="3.5" fill="#dc2626"/>
+<circle cx="1075.0" cy="1067.7" r="3.5" fill="#dc2626"/>
+<text x="92" y="1239" font-size="11">N (log scale)</text>
+<line x1="925" y1="1029" x2="950" y2="1029" stroke="#2563eb" stroke-width="3"/><text x="957" y="1033" font-size="11">Mojo</text>
+<line x1="1010" y1="1029" x2="1035" y2="1029" stroke="#dc2626" stroke-width="3"/><text x="1042" y="1033" font-size="11">Python</text>
+<text x="92" y="1278" font-size="16" font-weight="bold">heappush_then_pop (median across distributions; ms, log scale)</text>
+<line class="grid" x1="92" y1="1450.0" x2="1075" y2="1450.0"/>
+<text x="82" y="1454.0" text-anchor="end" font-size="11">0.0001</text>
+<line class="grid" x1="92" y1="1430.0" x2="1075" y2="1430.0"/>
+<text x="82" y="1434.0" text-anchor="end" font-size="11">0.001</text>
+<line class="grid" x1="92" y1="1410.0" x2="1075" y2="1410.0"/>
+<text x="82" y="1414.0" text-anchor="end" font-size="11">0.01</text>
+<line class="grid" x1="92" y1="1390.0" x2="1075" y2="1390.0"/>
+<text x="82" y="1394.0" text-anchor="end" font-size="11">0.1</text>
+<line class="grid" x1="92" y1="1370.0" x2="1075" y2="1370.0"/>
+<text x="82" y="1374.0" text-anchor="end" font-size="11">1</text>
+<line class="grid" x1="92" y1="1350.0" x2="1075" y2="1350.0"/>
+<text x="82" y="1354.0" text-anchor="end" font-size="11">10</text>
+<line class="grid" x1="92" y1="1330.0" x2="1075" y2="1330.0"/>
+<text x="82" y="1334.0" text-anchor="end" font-size="11">100</text>
+<line class="grid" x1="92" y1="1310.0" x2="1075" y2="1310.0"/>
+<text x="82" y="1314.0" text-anchor="end" font-size="11">1000</text>
+<line class="grid" x1="92" y1="1290.0" x2="1075" y2="1290.0"/>
+<text x="82" y="1294.0" text-anchor="end" font-size="11">10000</text>
+<text x="92.0" y="1467" text-anchor="middle" font-size="10">10</text>
+<text x="288.6" y="1467" text-anchor="middle" font-size="10">100</text>
+<text x="485.2" y="1467" text-anchor="middle" font-size="10">1000</text>
+<text x="681.8" y="1467" text-anchor="middle" font-size="10">10000</text>
+<text x="878.4" y="1467" text-anchor="middle" font-size="10">100000</text>
+<text x="1075.0" y="1467" text-anchor="middle" font-size="10">1e+06</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="92.0,1437.7 288.6,1416.0 485.2,1394.1 681.8,1372.1 878.4,1349.6 1075.0,1327.2"/>
+<circle cx="92.0" cy="1437.7" r="3.5" fill="#2563eb"/>
+<circle cx="288.6" cy="1416.0" r="3.5" fill="#2563eb"/>
+<circle cx="485.2" cy="1394.1" r="3.5" fill="#2563eb"/>
+<circle cx="681.8" cy="1372.1" r="3.5" fill="#2563eb"/>
+<circle cx="878.4" cy="1349.6" r="3.5" fill="#2563eb"/>
+<circle cx="1075.0" cy="1327.2" r="3.5" fill="#2563eb"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.5" points="92.0,1425.2 288.6,1404.6 485.2,1382.7 681.8,1363.5 878.4,1337.9 1075.0,1312.3"/>
+<circle cx="92.0" cy="1425.2" r="3.5" fill="#dc2626"/>
+<circle cx="288.6" cy="1404.6" r="3.5" fill="#dc2626"/>
+<circle cx="485.2" cy="1382.7" r="3.5" fill="#dc2626"/>
+<circle cx="681.8" cy="1363.5" r="3.5" fill="#dc2626"/>
+<circle cx="878.4" cy="1337.9" r="3.5" fill="#dc2626"/>
+<circle cx="1075.0" cy="1312.3" r="3.5" fill="#dc2626"/>
+<text x="92" y="1484" font-size="11">N (log scale)</text>
+<line x1="925" y1="1274" x2="950" y2="1274" stroke="#2563eb" stroke-width="3"/><text x="957" y="1278" font-size="11">Mojo</text>
+<line x1="1010" y1="1274" x2="1035" y2="1274" stroke="#dc2626" stroke-width="3"/><text x="1042" y="1278" font-size="11">Python</text>
+</svg>

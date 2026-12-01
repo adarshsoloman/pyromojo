@@ -99,6 +99,15 @@ MOJO_SUITES = [
         ],
     },
     {
+        "tests_dir": "libraries/heapq/tests/mojo",
+        "includes": [
+            "libraries/heapq/mojo",
+            "libraries/heapq/tests/mojo",
+        ],
+        "prefix": "heapq_",
+        "tests": ["test_core"],
+    },
+    {
         "tests_dir": "libraries/resampy/tests/mojo",
         "includes": [
             "libraries/resampy/mojo",
@@ -123,6 +132,14 @@ MOJO_SUITES = [
 
 def _resolve_tool(name: str) -> list[str]:
     venv_tool = ROOT / ".venv" / "bin" / name
+    if name == "mojo":
+        venv_python = ROOT / ".venv" / "bin" / "python"
+        if venv_tool.exists() and venv_python.exists():
+            return [str(venv_python), str(venv_tool)]
+    if name == "pytest":
+        venv_python = ROOT / ".venv" / "bin" / "python"
+        if venv_python.exists():
+            return [str(venv_python), "-m", "pytest"]
     if venv_tool.exists():
         return [str(venv_tool)]
     if shutil.which("uv") is not None:

@@ -22,11 +22,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD_DIR = ROOT / "build"
-KNOWN_LIBRARIES = ("msgpack", "levenshtein")
+KNOWN_LIBRARIES = ("msgpack", "levenshtein", "heapq")
 
 
 def _resolve_tool(name: str) -> list[str]:
     venv_tool = ROOT / ".venv" / "bin" / name
+    if name == "mojo":
+        venv_python = ROOT / ".venv" / "bin" / "python"
+        if venv_tool.exists() and venv_python.exists():
+            return [str(venv_python), str(venv_tool)]
+    if name == "pytest":
+        venv_python = ROOT / ".venv" / "bin" / "python"
+        if venv_python.exists():
+            return [str(venv_python), "-m", "pytest"]
     if venv_tool.exists():
         return [str(venv_tool)]
     if shutil.which("uv") is not None:
@@ -107,6 +115,23 @@ def main(argv: list[str] | None = None) -> int:
             _run(
                 "levenshtein compatibility",
                 [*pytest, "-q", "libraries/levenshtein/tests/python_compat"],
+            )
+        elif library == "heapq":
+            _run(
+                "build heapq_cli",
+                [
+                    *mojo,
+                    "build",
+                    "libraries/heapq/mojo/cli.mojo",
+                    "-I",
+                    "libraries/heapq/mojo",
+                    "-o",
+                    str(BUILD_DIR / "heapq_cli"),
+                ],
+            )
+            _run(
+                "heapq compatibility",
+                [*pytest, "-q", "libraries/heapq/tests/python_compat"],
             )
 
     print("check_compatibility: all compatibility suites passed")

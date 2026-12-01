@@ -13,7 +13,7 @@ Verified against the originals. Benchmarked honestly.
 [![Tests](https://github.com/adarshsoloman/pyromojo/actions/workflows/tests.yml/badge.svg)](https://github.com/adarshsoloman/pyromojo/actions/workflows/tests.yml)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%99%A5-ea4aaa.svg?style=flat-square)](https://github.com/sponsors/adarshsoloman)
 
-<sub>4 source-tagged libraries &nbsp;·&nbsp; 5 implemented &nbsp;·&nbsp; 2,168 golden cases &nbsp;·&nbsp; 442 native test functions + 771 pytest cases &nbsp;·&nbsp; every number below is measured, not claimed</sub>
+<sub>4 source-tagged libraries &nbsp;·&nbsp; 6 implemented &nbsp;·&nbsp; 2,168 golden cases &nbsp;·&nbsp; 460 native test functions + 775 pytest cases &nbsp;·&nbsp; every number below is measured, not claimed</sub>
 
 </div>
 
@@ -60,8 +60,9 @@ A Mojo port is **not assumed to be faster** than an optimized native implementat
 | 03 | [Bitarray](libraries/bitarray/) | `v0.1.0` | Source tag + GitHub Release | Packed-bit arrays | 266 vectors · 74 native + 391 pytest cases |
 | 04 | [Audioop](libraries/audioop/) | `v0.1.0` | Source tag + GitHub Release | CPython 3.12 `audioop`, 26/26 operations | 1,277 vectors · 105 native + 136 pytest cases |
 | 05 | [Resampy](libraries/resampy/) | `v0.1.0` target | Technically complete — licensing blocked | Native 1-D Float64 audio resampling | 29 vectors · 144 native + 90 pytest cases · 275/275 benchmark gates |
+| 06 | [Heapq](libraries/heapq/) | `v0.1.0` target | Implemented — benchmarked, unreleased | Native Int64 min-heap operations | 18 native + 4 pytest cases |
 
-<sub>01–04 have `v0.1.0` source tags; Bitarray and Audioop also have GitHub Releases. No package artifacts are published. Resampy (05) is technically complete and benchmarked, but its public release is blocked pending written clearance to redistribute the production coefficient table; see [release readiness](libraries/resampy/RELEASE_READINESS.md).</sub>
+<sub>01–04 have `v0.1.0` source tags; Bitarray and Audioop also have GitHub Releases. No package artifacts are published. Resampy (05) is technically complete and benchmarked, but its public release is blocked pending written clearance to redistribute the production coefficient table; see [release readiness](libraries/resampy/RELEASE_READINESS.md). Heapq (06) implements the approved Int64 min-heap subset and has completed its benchmark phase; it is not released.</sub>
 
 ### Resampy (05) — technically complete, not released
 
@@ -87,11 +88,13 @@ Three-way comparisons on identical inputs: a **pure-Python** implementation (sam
 | MessagePack | n/a | up to ~4× faster on small-map encode; binary encode 7.4× slower |
 | Resampy (not released) | n/a (upstream is Numba-only) | ~0.13–0.25× vs upstream warm Numba; CLI 15–33× (1:1 ~4,300×) process/framing overhead |
 
+Heapq (06) is benchmarked separately against CPython 3.12's standard-library `heapq` (which may use its C accelerator), not as a three-way pure-Python/native-reference comparison. In its recorded single-host run, Mojo was faster in 356 of 360 native/Python workload cells. See the [Heapq report](libraries/heapq/benchmarks/results/report.md) and [raw data](libraries/heapq/benchmarks/results/raw_results.json); these results are not universal performance claims.
+
 Neither side is universally faster, and Mojo is **not assumed to be faster** than an optimized native implementation. Where it trails, the gaps have identified causes (per-call allocation, byte-serial loops, scalar arithmetic) and are the subject of the next phase: **profile first, then optimize.**
 
 Timings measure steady-state execution after warmup, over repeated samples reported as medians. Cold compilation and per-request process/CLI overhead are measured and reported separately, never folded into kernel numbers. Workloads are deterministic, each report records its environment and toolchain versions, and raw data is retained so results can be reproduced.
 
-<sub>Full tables and methodology: [Audioop](libraries/audioop/benchmarks/reports/BENCHMARK_REPORT.md) · [Bitarray](libraries/bitarray/benchmarks/README.md) · [Levenshtein](docs/benchmarks/releases/levenshtein-v0.1.md) · [MessagePack](docs/benchmarks/releases/msgpack-v0.1.md) · [Resampy](libraries/resampy/benchmarks/reports/BENCHMARK_REPORT.md)</sub>
+<sub>Full tables and methodology: [Audioop](libraries/audioop/benchmarks/reports/BENCHMARK_REPORT.md) · [Bitarray](libraries/bitarray/benchmarks/README.md) · [Levenshtein](docs/benchmarks/releases/levenshtein-v0.1.md) · [MessagePack](docs/benchmarks/releases/msgpack-v0.1.md) · [Resampy](libraries/resampy/benchmarks/reports/BENCHMARK_REPORT.md) · [Heapq](libraries/heapq/benchmarks/README.md)</sub>
 
 <br>
 
@@ -168,8 +171,9 @@ Details and exit criteria: [docs/roadmap.md](docs/roadmap.md).
 pyromojo/
 ├── libraries/
 │   ├── msgpack/  levenshtein/  bitarray/  audioop/    # source-tagged, v0.1.0
-│   └── resampy/                                       # v0.1.0 target; licensing blocked
-│       └── (each) mojo/ · python_reference/ · tests/ · benchmarks/ · docs/
+│   ├── heapq/                                          # Int64 min-heap; benchmarked, unreleased
+│   └── resampy/                                        # v0.1.0 target; licensing blocked
+│       └── (port-specific) mojo/ · python_reference/ · tests/ · benchmarks/ · docs/
 ├── shared/
 │   ├── benchmark_utils/      # timing harness, statistics, environment capture
 │   ├── test_vectors/         # versioned schema + deterministic generators
