@@ -3,7 +3,7 @@
 ## Release status
 
 - **Version:** v0.1.0
-- **Status:** Local monorepo source release; not pushed or publicly published
+- **Status:** Published monorepo source tag; no separate GitHub Release page or package artifacts
 
 This source release implements and benchmarks the five supported min-heap operations. It is a native Mojo library over `List[Int64]`, not a standalone package.
 

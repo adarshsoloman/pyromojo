@@ -1,6 +1,6 @@
 # PyroMojo Heapq v0.1.0
 
-This is the first source release of PyroMojo's native Mojo port of the supported Python `heapq` min-heap operations. It is released as part of the PyroMojo monorepo; it is not a standalone Python package or binary distribution. The source tag is local and has not been pushed or publicly published.
+This is the first source release of PyroMojo's native Mojo port of the supported Python `heapq` min-heap operations. It is released as part of the PyroMojo monorepo; it is not a standalone Python package or binary distribution. The annotated source tag is published on GitHub; no separate GitHub Release page or package artifacts were created.
 
 ## Added
 
