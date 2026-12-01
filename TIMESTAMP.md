@@ -44,4 +44,4 @@ Added shared sift-up and early-stop sift-down helpers, a private framed CLI for 
 
 - The full repository-wide test pipeline was not run; only the Heapq native and compatibility workflows were run.
 - Heapq benchmarks were completed in Phase 6; results and raw data are under `libraries/heapq/benchmarks/results/`.
-- Standalone packaging and release were not performed. No commit, push, or tag was created.
+- At the Phase 4 implementation checkpoint, standalone packaging and release had not been performed, and no release commit, push, or tag had been created.

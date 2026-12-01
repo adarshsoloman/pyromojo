@@ -1,8 +1,11 @@
 # Heapq (Mojo port)
 
-## Status
+## Release status
 
-The v0.1.0 target implements and benchmarks the five approved min-heap operations. It is a native Mojo library over `List[Int64]`; it has not been packaged or released.
+- **Version:** v0.1.0
+- **Status:** Local monorepo source release; not pushed or publicly published
+
+This source release implements and benchmarks the five supported min-heap operations. It is a native Mojo library over `List[Int64]`, not a standalone package.
 
 ## Library description
 

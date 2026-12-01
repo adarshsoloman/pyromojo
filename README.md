@@ -13,7 +13,7 @@ Verified against the originals. Benchmarked honestly.
 [![Tests](https://github.com/adarshsoloman/pyromojo/actions/workflows/tests.yml/badge.svg)](https://github.com/adarshsoloman/pyromojo/actions/workflows/tests.yml)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%99%A5-ea4aaa.svg?style=flat-square)](https://github.com/sponsors/adarshsoloman)
 
-<sub>4 source-tagged libraries &nbsp;·&nbsp; 6 implemented &nbsp;·&nbsp; 2,168 golden cases &nbsp;·&nbsp; 460 native test functions + 775 pytest cases &nbsp;·&nbsp; every number below is measured, not claimed</sub>
+<sub>4 published source tags + 1 local Heapq source tag &nbsp;·&nbsp; 6 implemented &nbsp;·&nbsp; 2,168 golden cases &nbsp;·&nbsp; 460 native test functions + 775 pytest cases &nbsp;·&nbsp; every number below is measured, not claimed</sub>
 
 </div>
 
@@ -60,9 +60,9 @@ A Mojo port is **not assumed to be faster** than an optimized native implementat
 | 03 | [Bitarray](libraries/bitarray/) | `v0.1.0` | Source tag + GitHub Release | Packed-bit arrays | 266 vectors · 74 native + 391 pytest cases |
 | 04 | [Audioop](libraries/audioop/) | `v0.1.0` | Source tag + GitHub Release | CPython 3.12 `audioop`, 26/26 operations | 1,277 vectors · 105 native + 136 pytest cases |
 | 05 | [Resampy](libraries/resampy/) | `v0.1.0` target | Technically complete — licensing blocked | Native 1-D Float64 audio resampling | 29 vectors · 144 native + 90 pytest cases · 275/275 benchmark gates |
-| 06 | [Heapq](libraries/heapq/) | `v0.1.0` target | Implemented — benchmarked, unreleased | Native Int64 min-heap operations | 18 native + 4 pytest cases |
+| 06 | [Heapq](libraries/heapq/) | `v0.1.0` | Local source tag — not pushed/published | Native Int64 min-heap operations | 18 native + 4 pytest cases |
 
-<sub>01–04 have `v0.1.0` source tags; Bitarray and Audioop also have GitHub Releases. No package artifacts are published. Resampy (05) is technically complete and benchmarked, but its public release is blocked pending written clearance to redistribute the production coefficient table; see [release readiness](libraries/resampy/RELEASE_READINESS.md). Heapq (06) implements the approved Int64 min-heap subset and has completed its benchmark phase; it is not released.</sub>
+<sub>01–04 have published `v0.1.0` source tags; Bitarray and Audioop also have GitHub Releases. Heapq (06) has a local `heapq-v0.1.0` source tag that has not been pushed or publicly published. No package artifacts are published. Resampy (05) is technically complete and benchmarked, but its public release is blocked pending written clearance to redistribute the production coefficient table; see [release readiness](libraries/resampy/RELEASE_READINESS.md).</sub>
 
 ### Resampy (05) — technically complete, not released
 
@@ -171,7 +171,7 @@ Details and exit criteria: [docs/roadmap.md](docs/roadmap.md).
 pyromojo/
 ├── libraries/
 │   ├── msgpack/  levenshtein/  bitarray/  audioop/    # source-tagged, v0.1.0
-│   ├── heapq/                                          # Int64 min-heap; benchmarked, unreleased
+│   ├── heapq/                                          # v0.1.0 local source tag; not published
 │   └── resampy/                                        # v0.1.0 target; licensing blocked
 │       └── (port-specific) mojo/ · python_reference/ · tests/ · benchmarks/ · docs/
 ├── shared/
