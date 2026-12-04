@@ -1,0 +1,20 @@
+[workspace]
+name = "pyromojo-bitarray"
+version = "0.1.0"
+description = "PyroMojo bitarray Mojo port (v0.1.0 source release)."
+channels = ["https://conda.modular.com/max/", "conda-forge"]
+platforms = ["linux-64", "linux-aarch64", "osx-arm64"]
+
+[dependencies]
+python = "3.12.*"
+pytest = ">=8,<10"
+mojo = { version = "==1.2.0", channel = "https://conda.modular.com/max/" }
+
+[pypi-dependencies]
+bitarray = "==3.12.3"
+
+[tasks]
+test = "python ../../scripts/run_library_tests.py bitarray"
+test-python = "python -m pytest -q tests/python_compat"
+build-cli = "mojo build mojo/cli.mojo -I mojo -o /tmp/pyromojo_bitarray_cli"
+benchmark = "python benchmarks/run_benchmarks.py"

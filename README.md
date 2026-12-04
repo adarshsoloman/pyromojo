@@ -144,6 +144,37 @@ uv sync --extra dev
 .venv/bin/python scripts/run_all_tests.py
 ```
 
+## Pixi workspaces
+
+Install Pixi using the [official installer](https://pixi.sh/latest/):
+
+```bash
+curl -fsSL https://pixi.sh/install.sh | sh
+export PATH="$HOME/.pixi/bin:$PATH"
+```
+
+From the repository root, install the shared development environment and check the pinned compiler:
+
+```bash
+pixi install
+pixi run mojo-version
+pixi run --manifest-path pixi.toml test-heapq
+```
+
+Each library is an independent Pixi workspace with its own `pixi.lock`. Install and test Heapq, for example:
+
+```bash
+pixi install --manifest-path libraries/heapq/pixi.toml
+pixi run --manifest-path libraries/heapq/pixi.toml test
+pixi run --manifest-path libraries/heapq/pixi.toml build-cli
+```
+
+The same manifest-path form addresses the other library projects. The root task `test-heapq` delegates to Heapq’s project task. Pixi’s stable manifest does not provide root membership for separately locked nested workspaces; the root task graph explicitly addresses all six projects instead. Pixi’s documented multi-package build flow requires the `pixi-build` preview feature; PyroMojo does not enable it or create Conda/`.mojopkg` release artifacts. Mojo is pinned to `1.2.0` from the official Modular channel; the lockfile records the selected packages for Linux x86-64, Linux ARM64, and macOS ARM64. Only Linux x86-64 has been installed and executed in this checkout.
+
+Audioop’s test task retains its existing isolated CPython 3.12 reference-environment requirement; see [its setup instructions](libraries/audioop/README.md) before running that project’s tests.
+
+The existing `uv` setup and `pyproject.toml` remain available and unchanged.
+
 <br>
 
 ## Roadmap
