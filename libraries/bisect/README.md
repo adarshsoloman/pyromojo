@@ -2,7 +2,7 @@
 
 ## Release status
 
-- **Status:** Unreleased development project; no tag or package artifact has been created.
+- **Status:** `bisect-v0.1.0` source release; no package artifact is provided.
 - **Toolchain:** Mojo 1.2.0 (`2016d0cd`), with the Bisect Pixi environment pinned to CPython 3.12.3 for differential testing.
 
 This library provides generic binary-search insertion points and sorted insertion over caller-owned `std.collections.List[T]` values.
@@ -32,18 +32,29 @@ insort_right(values, 3, lo=0, hi=5)             # after equals in [0, 5)
 
 Search functions do not mutate the list and return an `Int` insertion index. `insort_left` and `insort_right` mutate the caller's list and have no return value. Their item parameter is passed using Mojo's `var` convention and transferred into the list after a successful search.
 
-### Overload shapes
+### Overload signatures
 
-For each search function:
+Each search function has these Mojo overloads; `bisect_right` has the same shapes as `bisect_left`:
 
-```text
-(a: List[T], x: T) -> Int
-(a: List[T], x: T, lo: Int) -> Int
-(a: List[T], x: T, lo: Int, hi: Int) -> Int
-(a: List[T], x: T, lo: Int = 0, *, hi: Int) -> Int
+```mojo
+def bisect_left[T: Comparable](a: List[T], x: T) raises -> Int
+def bisect_left[T: Comparable](a: List[T], x: T, lo: Int) raises -> Int
+def bisect_left[T: Comparable](a: List[T], x: T, lo: Int, hi: Int, /) raises -> Int
+def bisect_left[T: Comparable](a: List[T], x: T, lo: Int = 0, *, hi: Int) raises -> Int
 ```
 
-For each insertion function, the same argument shapes apply, with `mut a: List[T]`, `var x: T`, and no return value. All overloads are `raises` because invalid bounds raise Mojo `Error`.
+The explicit four-argument overload is positional-only, including `a`, `x`, `lo`, and `hi`. The keyword-only-`hi` overload allows `hi` to be named and defaults `lo` to zero. The first two overloads resolve an omitted `hi` to `len(a)`; there is no `hi=None` or sentinel argument.
+
+Each insertion function has the corresponding overloads and no return value:
+
+```mojo
+def insort_left[T: Comparable & Movable & Deinitable](mut a: List[T], var x: T) raises
+def insort_left[T: Comparable & Movable & Deinitable](mut a: List[T], var x: T, lo: Int) raises
+def insort_left[T: Comparable & Movable & Deinitable](mut a: List[T], var x: T, lo: Int, hi: Int, /) raises
+def insort_left[T: Comparable & Movable & Deinitable](mut a: List[T], var x: T, lo: Int = 0, *, hi: Int) raises
+```
+
+`insort_right` has the same shapes as `insort_left`. All overloads are `raises` because invalid bounds raise Mojo `Error`.
 
 ### Duplicate behavior
 
@@ -68,6 +79,10 @@ If `hi` is omitted, it is set to `len(a)`. `hi=None` and sentinel values are not
 - `hi > len(a)`: `Error("hi must not exceed list length")`
 
 This is intentionally stricter than CPython's handling of some invalid bounds. Mojo does not provide Python `ValueError`/`IndexError` class parity; callers receive Mojo's generic `Error`.
+
+## Reference and licensing
+
+CPython 3.12.3's standard-library `bisect` module (PSF-2.0) is used only as a behavioral reference in tests and differential comparisons. No CPython source is vendored or copied into the implementation; the Mojo code is an independent implementation. See the [third-party notices](../../THIRD_PARTY_NOTICES.md#bisect-native-mojo-port).
 
 ## Generic types and limitations
 
@@ -99,6 +114,8 @@ The private CLI exists only as a differential-test boundary; it is not a public 
 ## Benchmarks
 
 The benchmark runner compares in-process Mojo operations with CPython 3.12.3's `_bisect`-accelerated functions. Search-only operations are separate from insertion. Single insertion starts from a prepared copy per sample; repeated insertion measures a sequence evolving within each sample. Setup and list copies are outside both timed regions. Every timing workload has an exact correctness gate outside the timed region.
+
+These are batch-workload timings, not isolated per-call or algorithm-only measurements. The CPython search loop uses a generator expression consumed by `sum`, while the Mojo harness uses a compiled loop and Int64 checksum; caller-loop and aggregation overhead therefore differ and are included in the timed batch. Interpret results as workload-level comparisons only, not per-call performance claims. The report records the CPU model and `platform.platform()` OS/platform string; it does not record a hostname.
 
 ```bash
 pixi run --manifest-path libraries/bisect/pixi.toml benchmark

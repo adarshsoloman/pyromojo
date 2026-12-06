@@ -224,6 +224,11 @@ def test_float64_search_and_insertion() raises:
     assert_equal(values[1], 2.25)
     assert_equal(values[2], 2.25)
 
+    insort_right(values, 2.25)
+    assert_equal(len(values), 4)
+    assert_equal(bisect_left(values, 2.25), 1)
+    assert_equal(bisect_right(values, 2.25), 4)
+
 
 def test_string_search_and_insertion() raises:
     var values = List[String]()
@@ -234,6 +239,12 @@ def test_string_search_and_insertion() raises:
     assert_equal(len(values), 3)
     assert_equal(values[1], String("beta"))
     assert_equal(values[2], String("gamma"))
+    assert_equal(bisect_right(values, String("beta")), 2)
+
+    insort_left(values, String("beta"))
+    assert_equal(len(values), 4)
+    assert_equal(bisect_left(values, String("beta")), 1)
+    assert_equal(bisect_right(values, String("beta")), 3)
 
 
 def test_custom_comparable_search_and_insertion() raises:

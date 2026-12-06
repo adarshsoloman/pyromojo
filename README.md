@@ -13,7 +13,7 @@ Verified against the originals. Benchmarked honestly.
 [![Tests](https://github.com/adarshsoloman/pyromojo/actions/workflows/tests.yml/badge.svg)](https://github.com/adarshsoloman/pyromojo/actions/workflows/tests.yml)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%99%A5-ea4aaa.svg?style=flat-square)](https://github.com/sponsors/adarshsoloman)
 
-<sub>5 published source tags &nbsp;·&nbsp; 7 implemented &nbsp;·&nbsp; 2,168 golden cases &nbsp;·&nbsp; 472 native test functions + 779 pytest cases &nbsp;·&nbsp; every number below is measured, not claimed</sub>
+<sub>6 published source tags &nbsp;·&nbsp; 7 implemented &nbsp;·&nbsp; 2,168 golden cases &nbsp;·&nbsp; 472 native test functions + 779 pytest cases &nbsp;·&nbsp; every number below is measured, not claimed</sub>
 
 </div>
 
@@ -61,9 +61,9 @@ A Mojo port is **not assumed to be faster** than an optimized native implementat
 | 04 | [Audioop](libraries/audioop/) | `v0.1.0` | Source tag + GitHub Release | CPython 3.12 `audioop`, 26/26 operations | 1,277 vectors · 105 native + 136 pytest cases |
 | 05 | [Resampy](libraries/resampy/) | `v0.1.0` target | Technically complete — licensing blocked | Native 1-D Float64 audio resampling | 29 vectors · 144 native + 90 pytest cases · 275/275 benchmark gates |
 | 06 | [Heapq](libraries/heapq/) | `v0.1.0` | Source tag | Native Int64 min-heap operations | 18 native + 4 pytest cases |
-| 07 | [Bisect](libraries/bisect/) | — | Unreleased | Generic binary search and sorted-list insertion | 12 native + 4 pytest cases |
+| 07 | [Bisect](libraries/bisect/) | `v0.1.0` | Source tag + GitHub Release | Generic binary search and sorted-list insertion | 12 native + 4 pytest cases |
 
-<sub>01–04 and Heapq (06) have published `v0.1.0` source tags; Bitarray and Audioop also have GitHub Releases. Heapq has no separate GitHub Release page or package artifacts. Resampy (05) is technically complete and benchmarked, but its public release is blocked pending written clearance to redistribute the production coefficient table; see [release readiness](libraries/resampy/RELEASE_READINESS.md).</sub>
+<sub>01–04, Heapq (06), and Bisect (07) have published `v0.1.0` source tags; Bitarray, Audioop, and Bisect also have GitHub Releases. Heapq has no separate GitHub Release page or package artifacts. Resampy (05) is technically complete and benchmarked, but its public release is blocked pending written clearance to redistribute the production coefficient table; see [release readiness](libraries/resampy/RELEASE_READINESS.md).</sub>
 
 ### Resampy (05) — technically complete, not released
 
@@ -125,6 +125,8 @@ reference audit → toolchain probes → native port → golden vectors
 | Levenshtein | [`rapidfuzz`](https://github.com/rapidfuzz/RapidFuzz) | MIT |
 | Bitarray | [`bitarray`](https://github.com/ilanschnell/bitarray) | PSF-2.0 |
 | Audioop | CPython 3.12 `audioop` | PSF-2.0 |
+| Heapq | CPython 3.12.3 standard-library `heapq` | PSF-2.0; behavioral reference only |
+| Bisect | CPython 3.12.3 standard-library `bisect` | PSF-2.0; behavioral reference only |
 | Resampy | `resampy==0.4.3` | ISC; production coefficient-table redistribution unresolved |
 
 The GPL-licensed `Levenshtein` wrapper package is used only for black-box observation and never enters the code, tests, or dependencies. Resampy ships only a synthetic coefficient resource; the production table is not redistributed. Third-party notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
@@ -170,7 +172,7 @@ pixi run --manifest-path libraries/heapq/pixi.toml test
 pixi run --manifest-path libraries/heapq/pixi.toml build-cli
 ```
 
-The same manifest-path form addresses the other library projects. The root task `test-heapq` delegates to Heapq’s project task. Pixi’s stable manifest does not provide root membership for separately locked nested workspaces; the root task graph explicitly addresses all six projects instead. Pixi’s documented multi-package build flow requires the `pixi-build` preview feature; PyroMojo does not enable it or create Conda/`.mojopkg` release artifacts. Mojo is pinned to `1.2.0` from the official Modular channel; the lockfile records the selected packages for Linux x86-64, Linux ARM64, and macOS ARM64. Only Linux x86-64 has been installed and executed in this checkout.
+The same manifest-path form addresses the other library projects. The root task `test-heapq` delegates to Heapq’s project task. Pixi’s stable manifest does not provide root membership for separately locked nested workspaces; the root task graph explicitly addresses all seven library projects. Pixi’s documented multi-package build flow requires the `pixi-build` preview feature; PyroMojo does not enable it or create Conda/`.mojopkg` release artifacts. Mojo is pinned to `1.2.0` from the official Modular channel; the lockfile records the selected packages for Linux x86-64, Linux ARM64, and macOS ARM64. Only Linux x86-64 has been installed and executed in this checkout.
 
 Audioop’s test task retains its existing isolated CPython 3.12 reference-environment requirement; see [its setup instructions](libraries/audioop/README.md) before running that project’s tests.
 
@@ -204,6 +206,7 @@ pyromojo/
 ├── libraries/
 │   ├── msgpack/  levenshtein/  bitarray/  audioop/    # source-tagged, v0.1.0
 │   ├── heapq/                                          # v0.1.0 source tag; no GitHub Release page
+│   ├── bisect/                                         # v0.1.0 source release
 │   └── resampy/                                        # v0.1.0 target; licensing blocked
 │       └── (port-specific) mojo/ · python_reference/ · tests/ · benchmarks/ · docs/
 ├── shared/

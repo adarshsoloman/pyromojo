@@ -46,6 +46,15 @@ Retain all required copyright and attribution notices for any third-party
 material that is included. When in doubt, keep the upstream notice and add an
 entry to this file.
 
+## bisect (native Mojo port)
+
+- Reference: CPython 3.12.3 standard-library `bisect`, licensed under PSF-2.0.
+  It is used only for tests and behavioral/differential comparisons; it is not
+  a runtime dependency.
+- No CPython source code was vendored or copied into the Mojo implementation.
+  The implementation is independent and follows the binary-search behavior
+  verified against the reference.
+
 ## audioop (native Mojo port)
 
 - Reference: CPython 3.12.3 `audioop` (stdlib module, PSF-2.0). The module was
