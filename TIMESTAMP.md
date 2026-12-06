@@ -45,3 +45,34 @@ Added shared sift-up and early-stop sift-down helpers, a private framed CLI for 
 - The full repository-wide test pipeline was not run; only the Heapq native and compatibility workflows were run.
 - Heapq benchmarks were completed in Phase 6; results and raw data are under `libraries/heapq/benchmarks/results/`.
 - At the Phase 4 implementation checkpoint, standalone packaging and release had not been performed, and no release commit, push, or tag had been created.
+
+# Work Log — 2026-12-04
+
+## PyroMojo — Pixi workspace migration and regression validation
+
+### Workspace
+
+- Added a root Pixi workspace manifest and lockfile, plus independent Pixi manifests and lockfiles for `msgpack`, `levenshtein`, `bitarray`, `audioop`, `heapq`, and `resampy`.
+- Added `scripts/run_library_tests.py` to orchestrate each library's available vector/golden checks, Python compatibility tests, and native Mojo tests.
+- Updated the root README with Pixi setup and per-library workflow guidance while preserving the existing `pyproject.toml` and `uv.lock` setup.
+- Kept library source implementations and CI configuration unchanged.
+
+### Validation
+
+- Verified Mojo **1.2.0 (`2016d0cd`)**.
+- All seven Pixi lockfiles (root and six library projects) passed `pixi lock --check` and were already up to date.
+- All six individual Pixi `test` tasks passed: **775 Python tests** and **460 native Mojo tests**, with **0 failures and 0 skips**.
+  - MessagePack: 129 Python, 79 Mojo; 162 vector cases.
+  - Levenshtein: 25 Python, 40 Mojo; 434 vector cases.
+  - Bitarray: 391 Python, 74 Mojo; generated vector files matched.
+  - Audioop: 136 Python, 105 Mojo; 1,277 reference cases matched using the CPython 3.12.3 reference environment.
+  - Heapq: 4 Python, 18 Mojo; no separate vector check.
+  - Resampy: 90 Python, 144 Mojo; golden vectors matched the generator.
+- All six `build-cli` tasks completed successfully. Resampy test task also built its CLI and native test binaries.
+- `uv lock --check` and `git diff --check` passed. The Pixi test run emitted some non-fatal compiler/runtime warnings.
+- Tests and builds were run on Linux x86-64 only. Cross-platform runtime checks were not performed. Benchmarks and the root aggregate test task were not run; individual library tasks covered the requested regression suites.
+
+### Commit and push
+
+- Committed and pushed the Pixi workspace changes to `main`: **`e547db1`** (`feat(pixi): add multi-project workspace and validate all libraries`).
+- Confirmed the branch was up to date with `origin/main` and the working tree was clean after the push.

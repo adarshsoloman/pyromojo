@@ -108,6 +108,15 @@ MOJO_SUITES = [
         "tests": ["test_core"],
     },
     {
+        "tests_dir": "libraries/bisect/tests/mojo",
+        "includes": [
+            "libraries/bisect/mojo",
+            "libraries/bisect/tests/mojo",
+        ],
+        "prefix": "bisect_",
+        "tests": ["test_core"],
+    },
+    {
         "tests_dir": "libraries/resampy/tests/mojo",
         "includes": [
             "libraries/resampy/mojo",

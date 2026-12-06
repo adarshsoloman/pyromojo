@@ -13,7 +13,7 @@ Verified against the originals. Benchmarked honestly.
 [![Tests](https://github.com/adarshsoloman/pyromojo/actions/workflows/tests.yml/badge.svg)](https://github.com/adarshsoloman/pyromojo/actions/workflows/tests.yml)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%99%A5-ea4aaa.svg?style=flat-square)](https://github.com/sponsors/adarshsoloman)
 
-<sub>5 published source tags &nbsp;·&nbsp; 6 implemented &nbsp;·&nbsp; 2,168 golden cases &nbsp;·&nbsp; 460 native test functions + 775 pytest cases &nbsp;·&nbsp; every number below is measured, not claimed</sub>
+<sub>5 published source tags &nbsp;·&nbsp; 7 implemented &nbsp;·&nbsp; 2,168 golden cases &nbsp;·&nbsp; 472 native test functions + 779 pytest cases &nbsp;·&nbsp; every number below is measured, not claimed</sub>
 
 </div>
 
@@ -61,6 +61,7 @@ A Mojo port is **not assumed to be faster** than an optimized native implementat
 | 04 | [Audioop](libraries/audioop/) | `v0.1.0` | Source tag + GitHub Release | CPython 3.12 `audioop`, 26/26 operations | 1,277 vectors · 105 native + 136 pytest cases |
 | 05 | [Resampy](libraries/resampy/) | `v0.1.0` target | Technically complete — licensing blocked | Native 1-D Float64 audio resampling | 29 vectors · 144 native + 90 pytest cases · 275/275 benchmark gates |
 | 06 | [Heapq](libraries/heapq/) | `v0.1.0` | Source tag | Native Int64 min-heap operations | 18 native + 4 pytest cases |
+| 07 | [Bisect](libraries/bisect/) | — | Unreleased | Generic binary search and sorted-list insertion | 12 native + 4 pytest cases |
 
 <sub>01–04 and Heapq (06) have published `v0.1.0` source tags; Bitarray and Audioop also have GitHub Releases. Heapq has no separate GitHub Release page or package artifacts. Resampy (05) is technically complete and benchmarked, but its public release is blocked pending written clearance to redistribute the production coefficient table; see [release readiness](libraries/resampy/RELEASE_READINESS.md).</sub>
 

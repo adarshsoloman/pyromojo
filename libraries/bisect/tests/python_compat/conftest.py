@@ -1,0 +1,46 @@
+"""Build the private Bisect CLI for Python differential tests."""
+
+from __future__ import annotations
+
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[4]
+CLI_SOURCE = ROOT / "libraries/bisect/mojo/cli.mojo"
+MOJO_INCLUDE = ROOT / "libraries/bisect/mojo"
+
+
+@pytest.fixture(scope="session")
+def bisect_cli(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    mojo = shutil.which("mojo")
+    if mojo is None:
+        pytest.fail("Mojo 1.2.0 compiler is not available in the active environment")
+
+    binary = tmp_path_factory.mktemp("bisect-bin") / "bisect_cli"
+    command = [
+        mojo,
+        "build",
+        str(CLI_SOURCE),
+        "-I",
+        str(MOJO_INCLUDE),
+        "-o",
+        str(binary),
+    ]
+    result = subprocess.run(
+        command,
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        timeout=600,
+    )
+    if result.returncode != 0:
+        pytest.fail(
+            "failed to build Bisect compatibility CLI\n"
+            f"command: {' '.join(command)}\n"
+            f"stdout:\n{result.stdout}\n"
+            f"stderr:\n{result.stderr}"
+        )
+    return binary
