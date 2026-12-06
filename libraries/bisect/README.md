@@ -111,15 +111,63 @@ pixi run --manifest-path libraries/bisect/pixi.toml build-cli
 
 The private CLI exists only as a differential-test boundary; it is not a public API. The Python compatibility suite asserts that CPython's `bisect` functions are the installed `_bisect` accelerator and compares search indices and mutated lists for valid Int64 cases. Strict invalid-bound behavior is tested natively.
 
-## Benchmarks
+## Performance Benchmarks
 
-The benchmark runner compares in-process Mojo operations with CPython 3.12.3's `_bisect`-accelerated functions. Search-only operations are separate from insertion. Single insertion starts from a prepared copy per sample; repeated insertion measures a sequence evolving within each sample. Setup and list copies are outside both timed regions. Every timing workload has an exact correctness gate outside the timed region.
+The full benchmark compares the in-process Mojo implementation with CPython 3.12.3's verified `_bisect` C accelerator. Search and insertion are measured separately. Results are batch-workload comparisons, not isolated per-call latency or algorithm-only timings.
 
-These are batch-workload timings, not isolated per-call or algorithm-only measurements. The CPython search loop uses a generator expression consumed by `sum`, while the Mojo harness uses a compiled loop and Int64 checksum; caller-loop and aggregation overhead therefore differ and are included in the timed batch. Interpret results as workload-level comparisons only, not per-call performance claims. The report records the CPU model and `platform.platform()` OS/platform string; it does not record a hostname.
+### Methodology and environment
+
+- Search sizes: 10, 1,000, and 100,000; insertion sizes: 10, 1,000, and 10,000.
+- Five query distributions: beginning, middle, end, random, and duplicate-heavy.
+- Three warm-up iterations and 15 measured samples per workload. Search batches contain 512 queries; repeated-insertion batches contain 128 insertions. Single-insertion samples time one insertion, selected from a 512-query pool.
+- Two full runs were performed. Each run generated 90 workload records; all 90 were marked as passing the benchmark's recorded correctness gates.
+- Environment: AMD Ryzen 7 6800H with Radeon Graphics (x86_64), 15,528,948 kB RAM (5,355,204 kB available at the initial pre-run snapshot), Ubuntu 24.04.5 LTS, Linux 7.0.0-28-generic, Mojo 1.2.0 (`2016d0cd`), CPython 3.12.3, and Pixi 0.86.0. The Python functions were verified to be the `_bisect` accelerator.
+
+### Run 1 results
+
+“Mojo faster” counts cases where the Python median divided by the Mojo median was greater than 1. These ratios compare complete batches under this harness only.
+
+| Operation | Mojo faster | Observed batch-speedup range |
+|---|---:|---:|
+| `bisect_left` | 15/15 | 4.98×–9.19× |
+| `bisect_right` | 15/15 | 2.58×–8.67× |
+| `insort_left` (single) | 15/15 | 1.23×–5.40× |
+| `insort_left` (repeated) | 15/15 | 2.51×–4.71× |
+| `insort_right` (single) | 12/15 | 0.21×–4.82× |
+| `insort_right` (repeated) | 15/15 | 1.94×–3.59× |
+
+### Run 2 observations
+
+Run 2 also had Mojo batches shorter in 15/15 cases for both search operations, `insort_left` single and repeated, and `insort_right` repeated. `insort_right` single was shorter in 13/15 cases. Across matching cases, the run 2 / run 1 Mojo median ratios ranged as follows:
+
+| Operation | Mojo faster in Run 2 | Run 2 / Run 1 Mojo median range |
+|---|---:|---:|
+| `bisect_left` | 15/15 | 0.99×–1.02× |
+| `bisect_right` | 15/15 | 0.94×–1.54× |
+| `insort_left` (single) | 15/15 | 0.92×–1.55× |
+| `insort_left` (repeated) | 15/15 | 1.00×–1.91× |
+| `insort_right` (single) | 13/15 | 0.85×–1.20× |
+| `insort_right` (repeated) | 15/15 | 0.73×–2.06× |
+
+CPython medians also varied between runs, reaching a 3.04× run-to-run ratio in a single-insertion case. The ranges above describe variation between run medians, not speedups against Python.
+
+### Interpretation and limitations
+
+Both search operations were faster in all 15 Run 1 workloads. `insort_left` was faster in all 15 single and repeated workloads; single `insort_right` was faster in 12/15, and repeated `insort_right` in all 15. Insertion results were notably variable: Mojo's single-insertion timing coefficient of variation (CV) reached 384.7% in Run 1. Some very short samples had large outliers, so those medians are not evidence of stable per-call performance.
+
+- CPython search timing uses a generator expression consumed by `sum`; Mojo uses a compiled loop and an Int64 checksum. Caller-loop and aggregation overhead differ and are included in the measured batches.
+- Results are batch-workload timings, not isolated per-call function latency.
+- Insertion includes list element movement, which is generally O(n); these results do not isolate binary-search cost from shifting elements.
+- The single-insertion harness records a 512-item query pool although each sample times one insertion. Its correctness gate checks the final selected sample's insertion result, not every selected query across all measured samples. Interpret those rows cautiously.
+- The measurements are from one host; other hardware, operating systems, and architectures were not tested. No universal performance guarantee is implied.
+
+The full report contains per-workload medians, minimums, maximums, CVs, and both-run analysis: [Bisect v0.1.0 performance benchmark report](benchmarks/performance-report.md). Raw JSON and console logs were retained locally for verification and are not included in the repository.
+
+To reproduce the full run or execute a smoke check:
 
 ```bash
 pixi run --manifest-path libraries/bisect/pixi.toml benchmark
 pixi run --manifest-path libraries/bisect/pixi.toml benchmark --smoke --output /tmp/bisect-smoke.json
 ```
 
-See [benchmark methodology](benchmarks/README.md). Running the benchmark writes results to `benchmarks/results/`; no benchmark results are committed by this implementation task.
+See [benchmark methodology](benchmarks/README.md). Full-run JSON defaults to `benchmarks/results/bisect_benchmarks.json`; use `--output` to choose another location.
