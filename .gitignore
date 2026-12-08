@@ -64,3 +64,6 @@ __mojocache__/
 __pycache__/
 *.egg-info/
 hello
+
+# Doc Files
+TIMESTAMP.md

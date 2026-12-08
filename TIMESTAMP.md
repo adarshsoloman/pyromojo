@@ -76,3 +76,22 @@ Added shared sift-up and early-stop sift-down helpers, a private framed CLI for 
 
 - Committed and pushed the Pixi workspace changes to `main`: **`e547db1`** (`feat(pixi): add multi-project workspace and validate all libraries`).
 - Confirmed the branch was up to date with `origin/main` and the working tree was clean after the push.
+
+# Work Log — 2026-12-09
+
+## PyroMojo Statistics v0.1.0 — Release
+
+### Release
+
+- Published the native Mojo Statistics v0.1.0 source release with the 15 implemented functions and documented numerical and compatibility limitations.
+- Release commit: **`29baaf339b1949b078a850f9ecf3ffc1fc695b5c`** (`feat(statistics): release native Mojo statistics library`).
+- Created and pushed annotated tag **`statistics-v0.1.0`**, pointing to the release commit.
+- Published the GitHub release: [Statistics v0.1.0 — Native Mojo Statistical Computing Library](https://github.com/adarshsoloman/pyromojo/releases/tag/statistics-v0.1.0).
+
+### Verification
+
+- Confirmed Mojo **1.2.0 (`2016d0cd`)** and CPython **3.12.3**.
+- Statistics tests passed: **12 native Mojo tests** and **4 Python compatibility tests**. The differential campaign included **57 hand-written cases** and **1,805 deterministic generated cases**; six documented subnormal standard-deviation differences were checked against a Decimal oracle.
+- Root `test-statistics` and full root test aggregation passed. Root and Statistics Pixi lock checks, Ruff lint, Ruff formatting, and `git diff --check` passed.
+- Published the two-run benchmark report at `libraries/statistics/benchmarks/performance-report.md`. It records 260 correctness-gated workloads per run and explicitly limits conclusions to the measured batch workloads and host.
+- Verified that remote `main` and the pushed tag resolve to the release commit, the GitHub release is visible, and the working tree is clean.
