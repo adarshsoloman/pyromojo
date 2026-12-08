@@ -45,7 +45,7 @@ def main() -> int:
     if len(sys.argv) != 2:
         raise SystemExit(
             "usage: run_library_tests.py "
-            "<msgpack|levenshtein|bitarray|audioop|heapq|bisect|resampy>"
+            "<msgpack|levenshtein|bitarray|audioop|heapq|bisect|statistics|resampy>"
         )
 
     library = sys.argv[1]

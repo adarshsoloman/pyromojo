@@ -117,6 +117,15 @@ MOJO_SUITES = [
         "tests": ["test_core"],
     },
     {
+        "tests_dir": "libraries/statistics/tests/mojo",
+        "includes": [
+            "libraries/statistics/mojo",
+            "libraries/statistics/tests/mojo",
+        ],
+        "prefix": "statistics_",
+        "tests": ["test_statistics"],
+    },
+    {
         "tests_dir": "libraries/resampy/tests/mojo",
         "includes": [
             "libraries/resampy/mojo",

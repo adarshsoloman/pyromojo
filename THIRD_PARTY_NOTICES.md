@@ -55,6 +55,13 @@ entry to this file.
   The implementation is independent and follows the binary-search behavior
   verified against the reference.
 
+## statistics (native Mojo port)
+
+- Reference: CPython 3.12.3 standard-library `statistics`, licensed under
+  PSF-2.0. It is used only for testing and behavioral comparison, not as a
+  runtime dependency.
+- No CPython source code was vendored or copied into the Mojo implementation.
+
 ## audioop (native Mojo port)
 
 - Reference: CPython 3.12.3 `audioop` (stdlib module, PSF-2.0). The module was
