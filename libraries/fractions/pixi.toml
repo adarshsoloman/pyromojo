@@ -1,0 +1,15 @@
+[workspace]
+name = "pyromojo-fractions"
+version = "0.1.0"
+description = "PyroMojo Fractions v0.1.0 — native Mojo exact rational arithmetic."
+channels = ["https://conda.modular.com/max/", "https://repo.prefix.dev/modular-community", "conda-forge"]
+platforms = ["linux-64", "linux-aarch64", "osx-arm64"]
+
+[dependencies]
+python = "==3.12.3"
+pytest = ">=8,<10"
+mojo = { version = "==1.2.0", channel = "https://conda.modular.com/max/" }
+decimo = "==0.16.0"
+
+[tasks]
+test = "python ../../scripts/run_library_tests.py fractions"

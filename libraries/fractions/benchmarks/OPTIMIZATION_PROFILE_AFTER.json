@@ -1,0 +1,2838 @@
+{
+  "cases": [
+    {
+      "bits": 32,
+      "case_id": "p000",
+      "cpython_over_mojo_ratio": 3.55398190299556,
+      "expected": 3084580855,
+      "input_sha256": "0a8f45c1627b37dd693e0f5bdce09353f597ea871a4bdd33a1c0ca161e3a4d66",
+      "iterations_per_sample": 2000,
+      "mojo": {
+        "mad_ns_per_op": 0.15549999999999997,
+        "mad_percent": 1.747878379137863,
+        "max_ns_per_op": 9.1615,
+        "median_ns_per_op": 8.8965,
+        "min_ns_per_op": 8.706
+      },
+      "mojo_samples_batch_ns": [
+        18323,
+        17853,
+        18093,
+        17793,
+        17482,
+        17412,
+        17442
+      ],
+      "operation": "bigint_copy",
+      "python": {
+        "mad_ns_per_op": 0.38049999999999784,
+        "mad_percent": 1.203428426845461,
+        "max_ns_per_op": 43.8555,
+        "median_ns_per_op": 31.618,
+        "min_ns_per_op": 31.2375
+      },
+      "python_samples_batch_ns": [
+        64879,
+        63066,
+        63236,
+        62475,
+        87711,
+        69137,
+        62795
+      ],
+      "size_name": "small"
+    },
+    {
+      "bits": 32,
+      "case_id": "p001",
+      "cpython_over_mojo_ratio": 1.2729112347744873,
+      "expected": 7644569488532863065,
+      "input_sha256": "2874213d549bf0f5b06026ed0c3c86ba373fb0fcb7783bd6506423727763bda1",
+      "iterations_per_sample": 1000,
+      "mojo": {
+        "mad_ns_per_op": 0.4399999999999977,
+        "mad_percent": 1.7122621317663453,
+        "max_ns_per_op": 26.558,
+        "median_ns_per_op": 25.697,
+        "min_ns_per_op": 24.755
+      },
+      "mojo_samples_batch_ns": [
+        25257,
+        25917,
+        25357,
+        26558,
+        26439,
+        24755,
+        25697
+      ],
+      "operation": "bigint_multiply",
+      "python": {
+        "mad_ns_per_op": 0.17999999999999972,
+        "mad_percent": 0.5502904310608367,
+        "max_ns_per_op": 33.1,
+        "median_ns_per_op": 32.71,
+        "min_ns_per_op": 32.47
+      },
+      "python_samples_batch_ns": [
+        33100,
+        32740,
+        32890,
+        32509,
+        32700,
+        32470,
+        32710
+      ],
+      "size_name": "small"
+    },
+    {
+      "bits": 32,
+      "case_id": "p002",
+      "cpython_over_mojo_ratio": 0.07456547149808355,
+      "expected": 1,
+      "input_sha256": "2874213d549bf0f5b06026ed0c3c86ba373fb0fcb7783bd6506423727763bda1",
+      "iterations_per_sample": 1000,
+      "mojo": {
+        "mad_ns_per_op": 47.51700000000005,
+        "mad_percent": 5.166716503112519,
+        "max_ns_per_op": 975.828,
+        "median_ns_per_op": 919.675,
+        "min_ns_per_op": 729.437
+      },
+      "mojo_samples_batch_ns": [
+        963605,
+        919675,
+        729437,
+        975828,
+        967192,
+        874022,
+        746197
+      ],
+      "operation": "gcd_coprime",
+      "python": {
+        "mad_ns_per_op": 0.7119999999999891,
+        "mad_percent": 1.0382641157256025,
+        "max_ns_per_op": 79.435,
+        "median_ns_per_op": 68.576,
+        "min_ns_per_op": 67.324
+      },
+      "python_samples_batch_ns": [
+        68576,
+        67324,
+        79435,
+        67634,
+        68886,
+        67864,
+        68866
+      ],
+      "size_name": "small"
+    },
+    {
+      "bits": 32,
+      "case_id": "p003",
+      "cpython_over_mojo_ratio": 0.39713264406441307,
+      "expected": [
+        3084580855,
+        2478317103
+      ],
+      "input_sha256": "2874213d549bf0f5b06026ed0c3c86ba373fb0fcb7783bd6506423727763bda1",
+      "iterations_per_sample": 1000,
+      "mojo": {
+        "mad_ns_per_op": 18.86500000000001,
+        "mad_percent": 1.9614428067607141,
+        "max_ns_per_op": 980.657,
+        "median_ns_per_op": 961.792,
+        "min_ns_per_op": 909.417
+      },
+      "mojo_samples_batch_ns": [
+        909417,
+        961792,
+        932548,
+        975417,
+        928922,
+        977270,
+        980657
+      ],
+      "operation": "normalize_coprime",
+      "python": {
+        "mad_ns_per_op": 1.54200000000003,
+        "mad_percent": 0.40370825140919053,
+        "max_ns_per_op": 396.997,
+        "median_ns_per_op": 381.959,
+        "min_ns_per_op": 380.417
+      },
+      "python_samples_batch_ns": [
+        389303,
+        381959,
+        380977,
+        396997,
+        380417,
+        394983,
+        381559
+      ],
+      "size_name": "small"
+    },
+    {
+      "bits": 32,
+      "case_id": "p004",
+      "cpython_over_mojo_ratio": 0.6411757988423299,
+      "expected": [
+        51719,
+        41229
+      ],
+      "input_sha256": "b683159691273af21b3cfd869f5f349f2568d5677eebe541d41d08e25291788b",
+      "iterations_per_sample": 1000,
+      "mojo": {
+        "mad_ns_per_op": 26.638000000000034,
+        "mad_percent": 4.753085098030825,
+        "max_ns_per_op": 601.162,
+        "median_ns_per_op": 560.436,
+        "min_ns_per_op": 523.75
+      },
+      "mojo_samples_batch_ns": [
+        560436,
+        601162,
+        575665,
+        561840,
+        533798,
+        523750,
+        529270
+      ],
+      "operation": "normalize_shared",
+      "python": {
+        "mad_ns_per_op": 1.7840000000000487,
+        "mad_percent": 0.4964685059748895,
+        "max_ns_per_op": 378.844,
+        "median_ns_per_op": 359.338,
+        "min_ns_per_op": 357.554
+      },
+      "python_samples_batch_ns": [
+        378844,
+        359338,
+        357605,
+        368995,
+        357554,
+        357865,
+        375218
+      ],
+      "size_name": "small"
+    },
+    {
+      "bits": 32,
+      "case_id": "p005",
+      "cpython_over_mojo_ratio": 0.38380364549327795,
+      "expected": [
+        5218898240074668448,
+        2548189831163165757
+      ],
+      "input_sha256": "02ccab20aa3cf88583b4d8de174ce9a10c97150946f2ae46f9a5c945a9f91e26",
+      "iterations_per_sample": 1000,
+      "mojo": {
+        "mad_ns_per_op": 11.901000000000067,
+        "mad_percent": 1.0183797826669267,
+        "max_ns_per_op": 1249.58,
+        "median_ns_per_op": 1168.621,
+        "min_ns_per_op": 1156.72
+      },
+      "mojo_samples_batch_ns": [
+        1165766,
+        1206020,
+        1249580,
+        1221098,
+        1158673,
+        1168621,
+        1156720
+      ],
+      "operation": "fraction_add",
+      "python": {
+        "mad_ns_per_op": 2.775000000000034,
+        "mad_percent": 0.6187001277532231,
+        "max_ns_per_op": 467.746,
+        "median_ns_per_op": 448.521,
+        "min_ns_per_op": 443.522
+      },
+      "python_samples_batch_ns": [
+        449373,
+        443522,
+        461936,
+        445746,
+        467746,
+        448220,
+        448521
+      ],
+      "size_name": "small"
+    },
+    {
+      "bits": 32,
+      "case_id": "p006",
+      "cpython_over_mojo_ratio": 0.40452668719223717,
+      "expected": [
+        1124194464726460042,
+        2548189831163165757
+      ],
+      "input_sha256": "02ccab20aa3cf88583b4d8de174ce9a10c97150946f2ae46f9a5c945a9f91e26",
+      "iterations_per_sample": 1000,
+      "mojo": {
+        "mad_ns_per_op": 7.383000000000038,
+        "mad_percent": 0.64816204841331,
+        "max_ns_per_op": 1198.356,
+        "median_ns_per_op": 1139.067,
+        "min_ns_per_op": 1089.817
+      },
+      "mojo_samples_batch_ns": [
+        1182526,
+        1139067,
+        1131684,
+        1134669,
+        1089817,
+        1143275,
+        1198356
+      ],
+      "operation": "fraction_sub",
+      "python": {
+        "mad_ns_per_op": 4.308999999999969,
+        "mad_percent": 0.9351473470158337,
+        "max_ns_per_op": 474.008,
+        "median_ns_per_op": 460.783,
+        "min_ns_per_op": 454.833
+      },
+      "python_samples_batch_ns": [
+        460783,
+        465092,
+        459302,
+        474008,
+        458089,
+        466986,
+        454833
+      ],
+      "size_name": "small"
+    },
+    {
+      "bits": 32,
+      "case_id": "p007",
+      "cpython_over_mojo_ratio": 0.9784309409105149,
+      "expected": [
+        3084580855,
+        3084580857
+      ],
+      "input_sha256": "02ccab20aa3cf88583b4d8de174ce9a10c97150946f2ae46f9a5c945a9f91e26",
+      "iterations_per_sample": 1000,
+      "mojo": {
+        "mad_ns_per_op": 6.051999999999964,
+        "mad_percent": 1.2810200746767741,
+        "max_ns_per_op": 486.021,
+        "median_ns_per_op": 472.436,
+        "min_ns_per_op": 437.272
+      },
+      "mojo_samples_batch_ns": [
+        437272,
+        486021,
+        474599,
+        466384,
+        477725,
+        472436,
+        459612
+      ],
+      "operation": "fraction_mul_coprime",
+      "python": {
+        "mad_ns_per_op": 3.6359999999999673,
+        "mad_percent": 0.7865941511662551,
+        "max_ns_per_op": 474.729,
+        "median_ns_per_op": 462.246,
+        "min_ns_per_op": 457.408
+      },
+      "python_samples_batch_ns": [
+        457408,
+        462316,
+        458610,
+        474729,
+        462246,
+        462096,
+        473447
+      ],
+      "size_name": "small"
+    },
+    {
+      "bits": 32,
+      "case_id": "p008",
+      "cpython_over_mojo_ratio": 0.4914133815447038,
+      "expected": [
+        1135762661,
+        860667663
+      ],
+      "input_sha256": "f718755441ee4bff782a684d248c6adbb6ba8fdae380465d45f0483df6ccf095",
+      "iterations_per_sample": 1000,
+      "mojo": {
+        "mad_ns_per_op": 31.88900000000001,
+        "mad_percent": 3.290694338672496,
+        "max_ns_per_op": 1042.15,
+        "median_ns_per_op": 969.066,
+        "min_ns_per_op": 909.336
+      },
+      "mojo_samples_batch_ns": [
+        962443,
+        1042150,
+        988481,
+        937177,
+        969066,
+        909336,
+        1006745
+      ],
+      "operation": "fraction_mul_cross_cancel",
+      "python": {
+        "mad_ns_per_op": 6.281000000000006,
+        "mad_percent": 1.3189503834426697,
+        "max_ns_per_op": 488.474,
+        "median_ns_per_op": 476.212,
+        "min_ns_per_op": 463.83
+      },
+      "python_samples_batch_ns": [
+        480400,
+        463830,
+        474609,
+        476212,
+        486982,
+        469931,
+        488474
+      ],
+      "size_name": "small"
+    },
+    {
+      "bits": 32,
+      "case_id": "p009",
+      "cpython_over_mojo_ratio": 0.2557454150051446,
+      "expected": [
+        3171546352400564245,
+        2047351887674104203
+      ],
+      "input_sha256": "02ccab20aa3cf88583b4d8de174ce9a10c97150946f2ae46f9a5c945a9f91e26",
+      "iterations_per_sample": 1000,
+      "mojo": {
+        "mad_ns_per_op": 49.21100000000001,
+        "mad_percent": 2.479610767973412,
+        "max_ns_per_op": 2132.748,
+        "median_ns_per_op": 1984.626,
+        "min_ns_per_op": 1933.592
+      },
+      "mojo_samples_batch_ns": [
+        1933592,
+        1953660,
+        2132748,
+        2033837,
+        1984626,
+        1968226,
+        2036421
+      ],
+      "operation": "fraction_div",
+      "python": {
+        "mad_ns_per_op": 6.963000000000022,
+        "mad_percent": 1.371860217235833,
+        "max_ns_per_op": 516.987,
+        "median_ns_per_op": 507.559,
+        "min_ns_per_op": 492.993
+      },
+      "python_samples_batch_ns": [
+        516987,
+        492993,
+        507559,
+        493734,
+        512008,
+        505176,
+        514522
+      ],
+      "size_name": "small"
+    },
+    {
+      "bits": 32,
+      "case_id": "p010",
+      "cpython_over_mojo_ratio": 1.2578318735069958,
+      "expected": [
+        9514639051032531025,
+        6142055663022312609
+      ],
+      "input_sha256": "3315d561bc9e0456248278e183a472cc19a0a2a11d94e09da82dcc3756adfc25",
+      "iterations_per_sample": 1000,
+      "mojo": {
+        "mad_ns_per_op": 6.843000000000018,
+        "mad_percent": 1.7297994160694694,
+        "max_ns_per_op": 426.381,
+        "median_ns_per_op": 395.595,
+        "min_ns_per_op": 376.67
+      },
+      "mojo_samples_batch_ns": [
+        426381,
+        376670,
+        397960,
+        388752,
+        386308,
+        396396,
+        395595
+      ],
+      "operation": "fraction_pow_2",
+      "python": {
+        "mad_ns_per_op": 6.632000000000005,
+        "mad_percent": 1.332818855608612,
+        "max_ns_per_op": 504.224,
+        "median_ns_per_op": 497.592,
+        "min_ns_per_op": 483.436
+      },
+      "python_samples_batch_ns": [
+        500046,
+        483436,
+        504224,
+        485770,
+        500196,
+        484157,
+        497592
+      ],
+      "size_name": "small"
+    },
+    {
+      "bits": 32,
+      "case_id": "p011",
+      "cpython_over_mojo_ratio": 0.593721934062108,
+      "expected": [
+        67164307257022244277725291628128102660064799268473654098884508003705207400693402284728371276277555101453873840866381291227154102792871399951324462890625,
+        2025396166801624043297235629246716246106159558016594637306036870869900823106157179139348181368844804958978057679548783667940516372176939893689708401921
+      ],
+      "input_sha256": "acfaa5db69f601910b57da68132ef3c82485ab71aee7605369202c5497929dd3",
+      "iterations_per_sample": 200,
+      "mojo": {
+        "mad_ns_per_op": 6.1099999999999,
+        "mad_percent": 0.48347596269875326,
+        "max_ns_per_op": 1393.205,
+        "median_ns_per_op": 1263.765,
+        "min_ns_per_op": 1254.245
+      },
+      "mojo_samples_batch_ns": [
+        278641,
+        252753,
+        251611,
+        258704,
+        253975,
+        252312,
+        250849
+      ],
+      "operation": "fraction_pow_phase5",
+      "python": {
+        "mad_ns_per_op": 3.7099999999999227,
+        "mad_percent": 0.4944524039582744,
+        "max_ns_per_op": 796.26,
+        "median_ns_per_op": 750.325,
+        "min_ns_per_op": 742.155
+      },
+      "python_samples_batch_ns": [
+        148431,
+        149674,
+        150045,
+        156938,
+        159252,
+        150807,
+        150065
+      ],
+      "size_name": "small"
+    },
+    {
+      "bits": 32,
+      "case_id": "p012",
+      "cpython_over_mojo_ratio": 0.8176281978770971,
+      "expected": [
+        3084580855,
+        2478317103
+      ],
+      "input_sha256": "bc91b4e842397f63f37ec7d4fd730a43d113a66ac7037c6c5bd16e463177735a",
+      "iterations_per_sample": 1000,
+      "mojo": {
+        "mad_ns_per_op": 7.993999999999971,
+        "mad_percent": 1.644108337566656,
+        "max_ns_per_op": 579.051,
+        "median_ns_per_op": 486.221,
+        "min_ns_per_op": 458.76
+      },
+      "mojo_samples_batch_ns": [
+        494215,
+        579051,
+        486221,
+        490348,
+        458760,
+        482023,
+        477224
+      ],
+      "operation": "rational_constructor",
+      "python": {
+        "mad_ns_per_op": 7.944000000000017,
+        "mad_percent": 1.9982492680129234,
+        "max_ns_per_op": 416.242,
+        "median_ns_per_op": 397.548,
+        "min_ns_per_op": 385.546
+      },
+      "python_samples_batch_ns": [
+        399793,
+        389163,
+        401856,
+        385546,
+        397548,
+        416242,
+        389604
+      ],
+      "size_name": "small"
+    },
+    {
+      "bits": 32,
+      "case_id": "p013",
+      "cpython_over_mojo_ratio": 17.438851519118778,
+      "expected": [
+        3084580855,
+        2478317103
+      ],
+      "input_sha256": "bc91b4e842397f63f37ec7d4fd730a43d113a66ac7037c6c5bd16e463177735a",
+      "iterations_per_sample": 1000,
+      "mojo": {
+        "mad_ns_per_op": 0.021000000000000796,
+        "mad_percent": 0.09480384632748316,
+        "max_ns_per_op": 22.261,
+        "median_ns_per_op": 22.151,
+        "min_ns_per_op": 22.13
+      },
+      "mojo_samples_batch_ns": [
+        22150,
+        22151,
+        22261,
+        22130,
+        22260,
+        22150,
+        22231
+      ],
+      "operation": "rational_constructor_raw",
+      "python": {
+        "mad_ns_per_op": 5.409999999999968,
+        "mad_percent": 1.4005094644410305,
+        "max_ns_per_op": 417.024,
+        "median_ns_per_op": 386.288,
+        "min_ns_per_op": 376.78
+      },
+      "python_samples_batch_ns": [
+        412515,
+        417024,
+        384765,
+        384875,
+        391698,
+        386288,
+        376780
+      ],
+      "size_name": "small"
+    },
+    {
+      "bits": 32,
+      "case_id": "p014",
+      "cpython_over_mojo_ratio": 0.5914873641234131,
+      "expected": 4608284121727496030,
+      "input_sha256": "d2e2b1718d09a8c4a00cd814135cbcce0767654bf0deb42a591efd3c2984f690",
+      "iterations_per_sample": 1000,
+      "mojo": {
+        "mad_ns_per_op": 0.3810000000000002,
+        "mad_percent": 0.16408551396234225,
+        "max_ns_per_op": 241.052,
+        "median_ns_per_op": 232.196,
+        "min_ns_per_op": 231.815
+      },
+      "mojo_samples_batch_ns": [
+        231815,
+        235873,
+        241052,
+        237214,
+        232196,
+        232125,
+        232165
+      ],
+      "operation": "rational_to_float_only",
+      "python": {
+        "mad_ns_per_op": 1.4020000000000152,
+        "mad_percent": 1.0208167990621992,
+        "max_ns_per_op": 144.866,
+        "median_ns_per_op": 137.341,
+        "min_ns_per_op": 135.658
+      },
+      "python_samples_batch_ns": [
+        144866,
+        142360,
+        135939,
+        137341,
+        135979,
+        137342,
+        135658
+      ],
+      "size_name": "small"
+    },
+    {
+      "bits": 32,
+      "case_id": "p015",
+      "cpython_over_mojo_ratio": 0.5109117516065406,
+      "expected": 4608284121727496030,
+      "input_sha256": "d2e2b1718d09a8c4a00cd814135cbcce0767654bf0deb42a591efd3c2984f690",
+      "iterations_per_sample": 1000,
+      "mojo": {
+        "mad_ns_per_op": 0.5310000000000059,
+        "mad_percent": 0.19873572639592418,
+        "max_ns_per_op": 326.197,
+        "median_ns_per_op": 267.189,
+        "min_ns_per_op": 266.438
+      },
+      "mojo_samples_batch_ns": [
+        266809,
+        266869,
+        267189,
+        267720,
+        266438,
+        269053,
+        326197
+      ],
+      "operation": "fraction_to_float",
+      "python": {
+        "mad_ns_per_op": 0.4609999999999843,
+        "mad_percent": 0.33770419749467756,
+        "max_ns_per_op": 142.301,
+        "median_ns_per_op": 136.51,
+        "min_ns_per_op": 136.049
+      },
+      "python_samples_batch_ns": [
+        136049,
+        136510,
+        136330,
+        137632,
+        136510,
+        137361,
+        142301
+      ],
+      "size_name": "small"
+    },
+    {
+      "bits": 128,
+      "case_id": "p016",
+      "cpython_over_mojo_ratio": 3.6431535269709543,
+      "expected": 329168041047905583174992662730227611409,
+      "input_sha256": "91286f1c4fadf4894fab4be01c82359032d54474d036d25714103cb7c53fa35f",
+      "iterations_per_sample": 1000,
+      "mojo": {
+        "mad_ns_per_op": 0.009999999999999787,
+        "mad_percent": 0.11526048870446964,
+        "max_ns_per_op": 9.638,
+        "median_ns_per_op": 8.676,
+        "min_ns_per_op": 8.656
+      },
+      "mojo_samples_batch_ns": [
+        9638,
+        8666,
+        8686,
+        8696,
+        8656,
+        8676,
+        8666
+      ],
+      "operation": "bigint_copy",
+      "python": {
+        "mad_ns_per_op": 0.23000000000000043,
+        "mad_percent": 0.7276638825613782,
+        "max_ns_per_op": 32.099,
+        "median_ns_per_op": 31.608,
+        "min_ns_per_op": 31.367
+      },
+      "python_samples_batch_ns": [
+        31608,
+        32099,
+        31378,
+        31939,
+        31367,
+        31808,
+        31387
+      ],
+      "size_name": "medium"
+    },
+    {
+      "bits": 128,
+      "case_id": "p017",
+      "cpython_over_mojo_ratio": 2.1630681818181814,
+      "expected": 92889894437825652647749103204859187410996670758501989173199624466453429866065,
+      "input_sha256": "074b6ff7b59cf5abd1ae26531041b6f5fd34a84d83106158189b8ab7fbf1f0c0",
+      "iterations_per_sample": 500,
+      "mojo": {
+        "mad_ns_per_op": 0.018000000000000682,
+        "mad_percent": 0.08522727272727595,
+        "max_ns_per_op": 21.218,
+        "median_ns_per_op": 21.12,
+        "min_ns_per_op": 21.098
+      },
+      "mojo_samples_batch_ns": [
+        10609,
+        10579,
+        10569,
+        10560,
+        10549,
+        10559,
+        10560
+      ],
+      "operation": "bigint_multiply",
+      "python": {
+        "mad_ns_per_op": 0.29999999999999716,
+        "mad_percent": 0.6566850538481682,
+        "max_ns_per_op": 46.144,
+        "median_ns_per_op": 45.684,
+        "min_ns_per_op": 45.344
+      },
+      "python_samples_batch_ns": [
+        22982,
+        23072,
+        22691,
+        22842,
+        22692,
+        22872,
+        22672
+      ],
+      "size_name": "medium"
+    },
+    {
+      "bits": 128,
+      "case_id": "p018",
+      "cpython_over_mojo_ratio": 0.0797574242056961,
+      "expected": 1,
+      "input_sha256": "074b6ff7b59cf5abd1ae26531041b6f5fd34a84d83106158189b8ab7fbf1f0c0",
+      "iterations_per_sample": 300,
+      "mojo": {
+        "mad_ns_per_op": 27.41666666666697,
+        "mad_percent": 0.6995743015952072,
+        "max_ns_per_op": 4039.036666666667,
+        "median_ns_per_op": 3919.05,
+        "min_ns_per_op": 3885.5866666666666
+      },
+      "mojo_samples_batch_ns": [
+        1184101,
+        1178290,
+        1175715,
+        1172309,
+        1211711,
+        1165676,
+        1167490
+      ],
+      "operation": "gcd_coprime",
+      "python": {
+        "mad_ns_per_op": 0.40333333333330756,
+        "mad_percent": 0.12903638612804705,
+        "max_ns_per_op": 343.52666666666664,
+        "median_ns_per_op": 312.5733333333333,
+        "min_ns_per_op": 312.17
+      },
+      "python_samples_batch_ns": [
+        93672,
+        93772,
+        93672,
+        93651,
+        103058,
+        94242,
+        94153
+      ],
+      "size_name": "medium"
+    },
+    {
+      "bits": 128,
+      "case_id": "p019",
+      "cpython_over_mojo_ratio": 0.16209433367147744,
+      "expected": [
+        329168041047905583174992662730227611409,
+        282195969396393771302307192685940990785
+      ],
+      "input_sha256": "074b6ff7b59cf5abd1ae26531041b6f5fd34a84d83106158189b8ab7fbf1f0c0",
+      "iterations_per_sample": 300,
+      "mojo": {
+        "mad_ns_per_op": 32.12666666666655,
+        "mad_percent": 0.8216048488154983,
+        "max_ns_per_op": 5586.07,
+        "median_ns_per_op": 3910.233333333333,
+        "min_ns_per_op": 3868.8233333333333
+      },
+      "mojo_samples_batch_ns": [
+        1163432,
+        1160647,
+        1167931,
+        1675821,
+        1173070,
+        1175184,
+        1191024
+      ],
+      "operation": "normalize_coprime",
+      "python": {
+        "mad_ns_per_op": 2.736666666666679,
+        "mad_percent": 0.43176893787996906,
+        "max_ns_per_op": 657.9033333333333,
+        "median_ns_per_op": 633.8266666666667,
+        "min_ns_per_op": 630.99
+      },
+      "python_samples_batch_ns": [
+        190148,
+        190318,
+        197371,
+        192433,
+        189327,
+        189297,
+        189728
+      ],
+      "size_name": "medium"
+    },
+    {
+      "bits": 128,
+      "case_id": "p020",
+      "cpython_over_mojo_ratio": 0.2881861445284777,
+      "expected": [
+        14433521236317656217,
+        14705042637348812561
+      ],
+      "input_sha256": "5404547b8dc6a5630acc91ab1a46d8876fca7d7870fd63eb4e19b4204f6656a2",
+      "iterations_per_sample": 300,
+      "mojo": {
+        "mad_ns_per_op": 30.95666666666648,
+        "mad_percent": 1.3478700692149412,
+        "max_ns_per_op": 2587.41,
+        "median_ns_per_op": 2296.71,
+        "min_ns_per_op": 2262.713333333333
+      },
+      "mojo_samples_batch_ns": [
+        689013,
+        700694,
+        678814,
+        684235,
+        776223,
+        689974,
+        679726
+      ],
+      "operation": "normalize_shared",
+      "python": {
+        "mad_ns_per_op": 4.509999999999991,
+        "mad_percent": 0.681392397413427,
+        "max_ns_per_op": 713.51,
+        "median_ns_per_op": 661.88,
+        "min_ns_per_op": 653.4633333333334
+      },
+      "python_samples_batch_ns": [
+        214053,
+        198714,
+        197512,
+        198564,
+        197211,
+        201268,
+        196039
+      ],
+      "size_name": "medium"
+    },
+    {
+      "bits": 128,
+      "case_id": "p021",
+      "cpython_over_mojo_ratio": 0.181514462488861,
+      "expected": [
+        187986164390886064889210697138525087204711644645141650310644805584661417104324,
+        92889894437825652647749103204859187411561062697294776715804238851825311847635
+      ],
+      "input_sha256": "9c37933345c7008c1ff6377cf9b2338bd34ff6ddb292d98be94e9f6a756dc25d",
+      "iterations_per_sample": 300,
+      "mojo": {
+        "mad_ns_per_op": 17.133333333333212,
+        "mad_percent": 0.4075057161794011,
+        "max_ns_per_op": 4233.493333333333,
+        "median_ns_per_op": 4204.44,
+        "min_ns_per_op": 4185.503333333333
+      },
+      "mojo_samples_batch_ns": [
+        1265650,
+        1267373,
+        1261332,
+        1260160,
+        1256192,
+        1270048,
+        1255651
+      ],
+      "operation": "fraction_add",
+      "python": {
+        "mad_ns_per_op": 2.0333333333334167,
+        "mad_percent": 0.26643371915266434,
+        "max_ns_per_op": 823.5733333333334,
+        "median_ns_per_op": 763.1666666666666,
+        "min_ns_per_op": 756.92
+      },
+      "python_samples_batch_ns": [
+        228618,
+        243666,
+        228950,
+        229560,
+        228759,
+        247072,
+        227076
+      ],
+      "size_name": "medium"
+    },
+    {
+      "bits": 128,
+      "case_id": "p022",
+      "cpython_over_mojo_ratio": 0.17733100313082836,
+      "expected": [
+        28717034103745244982078772581278130299544712402862741221969817026446507271874,
+        92889894437825652647749103204859187411561062697294776715804238851825311847635
+      ],
+      "input_sha256": "9c37933345c7008c1ff6377cf9b2338bd34ff6ddb292d98be94e9f6a756dc25d",
+      "iterations_per_sample": 300,
+      "mojo": {
+        "mad_ns_per_op": 9.183333333333394,
+        "mad_percent": 0.2100689758241504,
+        "max_ns_per_op": 4659.373333333333,
+        "median_ns_per_op": 4371.58,
+        "min_ns_per_op": 4332.01
+      },
+      "mojo_samples_batch_ns": [
+        1311474,
+        1311544,
+        1397812,
+        1311855,
+        1306695,
+        1308719,
+        1299603
+      ],
+      "operation": "fraction_sub",
+      "python": {
+        "mad_ns_per_op": 2.8700000000000045,
+        "mad_percent": 0.3702190785371837,
+        "max_ns_per_op": 817.6633333333333,
+        "median_ns_per_op": 775.2166666666667,
+        "min_ns_per_op": 770.28
+      },
+      "python_samples_batch_ns": [
+        232565,
+        232516,
+        243917,
+        232576,
+        231704,
+        231084,
+        245299
+      ],
+      "size_name": "medium"
+    },
+    {
+      "bits": 128,
+      "case_id": "p023",
+      "cpython_over_mojo_ratio": 1.6740542203796076,
+      "expected": [
+        329168041047905583174992662730227611409,
+        329168041047905583174992662730227611411
+      ],
+      "input_sha256": "9c37933345c7008c1ff6377cf9b2338bd34ff6ddb292d98be94e9f6a756dc25d",
+      "iterations_per_sample": 300,
+      "mojo": {
+        "mad_ns_per_op": 2.136666666666713,
+        "mad_percent": 0.5190451512599711,
+        "max_ns_per_op": 425.38,
+        "median_ns_per_op": 411.6533333333333,
+        "min_ns_per_op": 405.71
+      },
+      "mojo_samples_batch_ns": [
+        121713,
+        121914,
+        123497,
+        127614,
+        124137,
+        123496,
+        123327
+      ],
+      "operation": "fraction_mul_coprime",
+      "python": {
+        "mad_ns_per_op": 1.669999999999959,
+        "mad_percent": 0.24233453775049107,
+        "max_ns_per_op": 748.8066666666666,
+        "median_ns_per_op": 689.13,
+        "min_ns_per_op": 687.46
+      },
+      "python_samples_batch_ns": [
+        206238,
+        210426,
+        206538,
+        224642,
+        206739,
+        210225,
+        206589
+      ],
+      "size_name": "medium"
+    },
+    {
+      "bits": 128,
+      "case_id": "p024",
+      "cpython_over_mojo_ratio": 0.20467686308289681,
+      "expected": [
+        47736442806874871122760711149008498443,
+        176748194587074861800644476512892791505
+      ],
+      "input_sha256": "ac304fb7696fda8c44c9a2688649eae146d1b0650bca145aab16c19c3c190bd3",
+      "iterations_per_sample": 300,
+      "mojo": {
+        "mad_ns_per_op": 32.6266666666661,
+        "mad_percent": 0.6535856061592383,
+        "max_ns_per_op": 5176.086666666667,
+        "median_ns_per_op": 4991.95,
+        "min_ns_per_op": 4959.323333333334
+      },
+      "mojo_samples_batch_ns": [
+        1521679,
+        1497585,
+        1496583,
+        1533161,
+        1552826,
+        1494319,
+        1487797
+      ],
+      "operation": "fraction_mul_cross_cancel",
+      "python": {
+        "mad_ns_per_op": 1.5033333333333303,
+        "mad_percent": 0.14713510656692333,
+        "max_ns_per_op": 1066.5533333333333,
+        "median_ns_per_op": 1021.7366666666667,
+        "min_ns_per_op": 1017.6
+      },
+      "python_samples_batch_ns": [
+        306361,
+        306972,
+        319966,
+        306231,
+        305280,
+        306521,
+        314887
+      ],
+      "size_name": "medium"
+    },
+    {
+      "bits": 128,
+      "case_id": "p025",
+      "cpython_over_mojo_ratio": 0.12940848727018556,
+      "expected": [
+        108351599247315654935644734859901608752128178524002195766307311305553962188099,
+        79634565143570409953565962278623478452583466121139454544337494279107454916225
+      ],
+      "input_sha256": "9c37933345c7008c1ff6377cf9b2338bd34ff6ddb292d98be94e9f6a756dc25d",
+      "iterations_per_sample": 300,
+      "mojo": {
+        "mad_ns_per_op": 81.08333333333394,
+        "mad_percent": 1.0205584311132574,
+        "max_ns_per_op": 8361.793333333333,
+        "median_ns_per_op": 7944.996666666667,
+        "min_ns_per_op": 7859.94
+      },
+      "mojo_samples_batch_ns": [
+        2357982,
+        2383499,
+        2403065,
+        2359174,
+        2508538,
+        2427639,
+        2379822
+      ],
+      "operation": "fraction_div",
+      "python": {
+        "mad_ns_per_op": 2.5700000000001637,
+        "mad_percent": 0.24996352672277036,
+        "max_ns_per_op": 1062.9133333333334,
+        "median_ns_per_op": 1028.15,
+        "min_ns_per_op": 1025.01
+      },
+      "python_samples_batch_ns": [
+        307674,
+        318874,
+        308445,
+        309076,
+        317111,
+        307503,
+        308275
+      ],
+      "size_name": "medium"
+    },
+    {
+      "bits": 128,
+      "case_id": "p026",
+      "cpython_over_mojo_ratio": 1.2355247597050583,
+      "expected": [
+        108351599247315654935644734859901608751469842441906384599957325980093506965281,
+        79634565143570409953565962278623478452583466121139454544337494279107454916225
+      ],
+      "input_sha256": "e92c97deca00e1f0c057dbfe5239b006627784a8ebe5c00d15e513c5321d39fb",
+      "iterations_per_sample": 300,
+      "mojo": {
+        "mad_ns_per_op": 1.5699999999999932,
+        "mad_percent": 0.37383622639712194,
+        "max_ns_per_op": 421.70666666666665,
+        "median_ns_per_op": 419.97,
+        "min_ns_per_op": 410.68666666666667
+      },
+      "mojo_samples_batch_ns": [
+        123206,
+        126332,
+        125961,
+        125991,
+        126512,
+        125250,
+        126462
+      ],
+      "operation": "fraction_pow_2",
+      "python": {
+        "mad_ns_per_op": 2.2033333333333758,
+        "mad_percent": 0.4246298140237129,
+        "max_ns_per_op": 667.7233333333334,
+        "median_ns_per_op": 518.8833333333333,
+        "min_ns_per_op": 515.5466666666666
+      },
+      "python_samples_batch_ns": [
+        170382,
+        155355,
+        155665,
+        154664,
+        155665,
+        155004,
+        200317
+      ],
+      "size_name": "medium"
+    },
+    {
+      "bits": 128,
+      "case_id": "p027",
+      "cpython_over_mojo_ratio": 0.6770399985592594,
+      "expected": [
+        137829221520676208297630222015255967080258708917084809822330811751416404080326953514432107726484752188046975016994899892106344723107160062168999189141690894831138079706252315866415641302669442310566140227359416699954582956201598169902323117640774101573311443920168150234163521826274495789473835498022407099521,
+        40216701852660028505485462351468043693139300712017948381045895514812765709850667386220640855570555239377308925759571865743832354753990729136099893697288626587963737567286755284419664697034651777496419023371573214355046489598670544497600756716037852894213453006583294355388670414644238091102420360272812890625
+      ],
+      "input_sha256": "cf1688f0af15b42a78a46d5a6df6019d612422c8f1a2fdfe3ef2454347f52baf",
+      "iterations_per_sample": 80,
+      "mojo": {
+        "mad_ns_per_op": 14.662499999999909,
+        "mad_percent": 1.056242908855145,
+        "max_ns_per_op": 1529.175,
+        "median_ns_per_op": 1388.175,
+        "min_ns_per_op": 1373.5125
+      },
+      "mojo_samples_batch_ns": [
+        110473,
+        118658,
+        111054,
+        122334,
+        113428,
+        109881,
+        110613
+      ],
+      "operation": "fraction_pow_phase5",
+      "python": {
+        "mad_ns_per_op": 2.0,
+        "mad_percent": 0.21279991488003405,
+        "max_ns_per_op": 946.2375,
+        "median_ns_per_op": 939.85,
+        "min_ns_per_op": 935.8375
+      },
+      "python_samples_batch_ns": [
+        75518,
+        75188,
+        75699,
+        74867,
+        75078,
+        75348,
+        75108
+      ],
+      "size_name": "medium"
+    },
+    {
+      "bits": 128,
+      "case_id": "p028",
+      "cpython_over_mojo_ratio": 0.3580045320617857,
+      "expected": [
+        329168041047905583174992662730227611409,
+        282195969396393771302307192685940990785
+      ],
+      "input_sha256": "27ccb8e381365f7fdd4c73080f607d624791c7d24062a856ec79cf1d8f2e011f",
+      "iterations_per_sample": 300,
+      "mojo": {
+        "mad_ns_per_op": 19.73333333333335,
+        "mad_percent": 1.1188409412627414,
+        "max_ns_per_op": 1877.1733333333334,
+        "median_ns_per_op": 1763.73,
+        "min_ns_per_op": 1741.1233333333332
+      },
+      "mojo_samples_batch_ns": [
+        532016,
+        540060,
+        563152,
+        523199,
+        526545,
+        522337,
+        529119
+      ],
+      "operation": "rational_constructor",
+      "python": {
+        "mad_ns_per_op": 1.8033333333332848,
+        "mad_percent": 0.2855981459876287,
+        "max_ns_per_op": 680.48,
+        "median_ns_per_op": 631.4233333333333,
+        "min_ns_per_op": 628.8866666666667
+      },
+      "python_samples_batch_ns": [
+        204114,
+        189427,
+        189226,
+        188886,
+        188666,
+        204144,
+        189548
+      ],
+      "size_name": "medium"
+    },
+    {
+      "bits": 128,
+      "case_id": "p029",
+      "cpython_over_mojo_ratio": 25.821535123406566,
+      "expected": [
+        329168041047905583174992662730227611409,
+        282195969396393771302307192685940990785
+      ],
+      "input_sha256": "27ccb8e381365f7fdd4c73080f607d624791c7d24062a856ec79cf1d8f2e011f",
+      "iterations_per_sample": 300,
+      "mojo": {
+        "mad_ns_per_op": 0.030000000000001137,
+        "mad_percent": 0.1220504475183122,
+        "max_ns_per_op": 24.846666666666668,
+        "median_ns_per_op": 24.58,
+        "min_ns_per_op": 24.543333333333333
+      },
+      "mojo_samples_batch_ns": [
+        7383,
+        7373,
+        7454,
+        7374,
+        7374,
+        7364,
+        7363
+      ],
+      "operation": "rational_constructor_raw",
+      "python": {
+        "mad_ns_per_op": 1.8733333333333348,
+        "mad_percent": 0.29515566572833096,
+        "max_ns_per_op": 677.2066666666667,
+        "median_ns_per_op": 634.6933333333334,
+        "min_ns_per_op": 629.4866666666667
+      },
+      "python_samples_batch_ns": [
+        190408,
+        190970,
+        203162,
+        190870,
+        190088,
+        188846,
+        188997
+      ],
+      "size_name": "medium"
+    },
+    {
+      "bits": 128,
+      "case_id": "p030",
+      "cpython_over_mojo_ratio": 0.6758499222648647,
+      "expected": 4607932051776133445,
+      "input_sha256": "1ada5f4408dbde7ed872b2b2d940ec6fc0d48ce4859d49df25953a0bcb18565f",
+      "iterations_per_sample": 300,
+      "mojo": {
+        "mad_ns_per_op": 0.8333333333333144,
+        "mad_percent": 0.2718011720066475,
+        "max_ns_per_op": 600.3,
+        "median_ns_per_op": 306.5966666666667,
+        "min_ns_per_op": 304.62666666666667
+      },
+      "mojo_samples_batch_ns": [
+        91898,
+        91889,
+        91979,
+        180090,
+        92229,
+        91388,
+        96066
+      ],
+      "operation": "rational_to_float_only",
+      "python": {
+        "mad_ns_per_op": 1.4699999999999989,
+        "mad_percent": 0.7094138086352224,
+        "max_ns_per_op": 255.56666666666666,
+        "median_ns_per_op": 207.21333333333334,
+        "min_ns_per_op": 205.74333333333334
+      },
+      "python_samples_batch_ns": [
+        61883,
+        62885,
+        76670,
+        62886,
+        61833,
+        62164,
+        61723
+      ],
+      "size_name": "medium"
+    },
+    {
+      "bits": 128,
+      "case_id": "p031",
+      "cpython_over_mojo_ratio": 0.6316920810164395,
+      "expected": 4607932051776133445,
+      "input_sha256": "1ada5f4408dbde7ed872b2b2d940ec6fc0d48ce4859d49df25953a0bcb18565f",
+      "iterations_per_sample": 300,
+      "mojo": {
+        "mad_ns_per_op": 0.13333333333332575,
+        "mad_percent": 0.0403669354431762,
+        "max_ns_per_op": 330.43666666666667,
+        "median_ns_per_op": 330.30333333333334,
+        "min_ns_per_op": 327.1
+      },
+      "mojo_samples_batch_ns": [
+        99131,
+        98871,
+        99101,
+        99112,
+        98791,
+        99091,
+        98130
+      ],
+      "operation": "fraction_to_float",
+      "python": {
+        "mad_ns_per_op": 1.7033333333333474,
+        "mad_percent": 0.8163591341161501,
+        "max_ns_per_op": 210.65333333333334,
+        "median_ns_per_op": 208.65,
+        "min_ns_per_op": 205.81
+      },
+      "python_samples_batch_ns": [
+        62024,
+        63196,
+        61743,
+        62084,
+        62595,
+        62825,
+        62775
+      ],
+      "size_name": "medium"
+    },
+    {
+      "bits": 1024,
+      "case_id": "p032",
+      "cpython_over_mojo_ratio": 0.3434081425510319,
+      "expected": 96171219118806657997965318542393985913804757014795768098075217523227595757793318166519497314650665161733530227801502265725492373793157834292503059364134082955889457773630339793029785806126295327446928022642246063173875771697150359051684596629602879506711707146473241047204321493119524174260712809828025556131,
+      "input_sha256": "877f6ecce70bfc486015e387c85cb74af30755da9c99ce4afb0c892e5db19016",
+      "iterations_per_sample": 100,
+      "mojo": {
+        "mad_ns_per_op": 3.9099999999999966,
+        "mad_percent": 4.409608661328518,
+        "max_ns_per_op": 116.32,
+        "median_ns_per_op": 88.67,
+        "min_ns_per_op": 84.06
+      },
+      "mojo_samples_batch_ns": [
+        11061,
+        8867,
+        8826,
+        8967,
+        8476,
+        11632,
+        8406
+      ],
+      "operation": "bigint_copy",
+      "python": {
+        "mad_ns_per_op": 0.39000000000000057,
+        "mad_percent": 1.2807881773399035,
+        "max_ns_per_op": 32.66,
+        "median_ns_per_op": 30.45,
+        "min_ns_per_op": 29.76
+      },
+      "python_samples_batch_ns": [
+        3266,
+        3166,
+        3056,
+        3045,
+        3025,
+        3006,
+        2976
+      ],
+      "size_name": "large"
+    },
+    {
+      "bits": 1024,
+      "case_id": "p033",
+      "cpython_over_mojo_ratio": 1.8954990623046468,
+      "expected": 16573842465889322920193371529300827585617179158612178204571278421209428781557120326442594131867265763768471807987379076249569813015216120961450569675820067192103881760021246340766283902068628978365336350888463902209779846992976847779205596404132524419352491458233145359158456253383023758381597765548208449194802246486663461729640209718887283483766226037813013239635284069455411099586758461610865179677662074781463844118077423659780266206914830704848188483709525552629362123279924779613046651777290769388249186622869058282546395109233124874994097068883946103321682907162386559213717609281790065562232318807408348916901,
+      "input_sha256": "b1b948de0efdc40e2ce6beb3af1e5c5d12652037d069a4de0d2c065ab0d6e9a4",
+      "iterations_per_sample": 25,
+      "mojo": {
+        "mad_ns_per_op": 12.399999999999977,
+        "mad_percent": 3.2298395499062242,
+        "max_ns_per_op": 396.32,
+        "median_ns_per_op": 383.92,
+        "min_ns_per_op": 314.2
+      },
+      "mojo_samples_batch_ns": [
+        9868,
+        8095,
+        9908,
+        8055,
+        9748,
+        7855,
+        9598
+      ],
+      "operation": "bigint_multiply",
+      "python": {
+        "mad_ns_per_op": 2.3999999999999773,
+        "mad_percent": 0.3297971747375333,
+        "max_ns_per_op": 749.8,
+        "median_ns_per_op": 727.72,
+        "min_ns_per_op": 725.32
+      },
+      "python_samples_batch_ns": [
+        18334,
+        18273,
+        18193,
+        18133,
+        18143,
+        18163,
+        18745
+      ],
+      "size_name": "large"
+    },
+    {
+      "bits": 1024,
+      "case_id": "p034",
+      "cpython_over_mojo_ratio": 0.05154774605802197,
+      "expected": 1,
+      "input_sha256": "b1b948de0efdc40e2ce6beb3af1e5c5d12652037d069a4de0d2c065ab0d6e9a4",
+      "iterations_per_sample": 20,
+      "mojo": {
+        "mad_ns_per_op": 509.4499999999971,
+        "mad_percent": 0.7737021751593642,
+        "max_ns_per_op": 66848.55,
+        "median_ns_per_op": 65845.75,
+        "min_ns_per_op": 65317.25
+      },
+      "mojo_samples_batch_ns": [
+        1306345,
+        1312176,
+        1311715,
+        1336971,
+        1316915,
+        1333044,
+        1327104
+      ],
+      "operation": "gcd_coprime",
+      "python": {
+        "mad_ns_per_op": 1.5,
+        "mad_percent": 0.044193035177656007,
+        "max_ns_per_op": 3410.25,
+        "median_ns_per_op": 3394.2,
+        "min_ns_per_op": 3392.7
+      },
+      "python_samples_batch_ns": [
+        68145,
+        68205,
+        68074,
+        67864,
+        67884,
+        67874,
+        67854
+      ],
+      "size_name": "large"
+    },
+    {
+      "bits": 1024,
+      "case_id": "p035",
+      "cpython_over_mojo_ratio": 0.058683925999811565,
+      "expected": [
+        96171219118806657997965318542393985913804757014795768098075217523227595757793318166519497314650665161733530227801502265725492373793157834292503059364134082955889457773630339793029785806126295327446928022642246063173875771697150359051684596629602879506711707146473241047204321493119524174260712809828025556131,
+        172336824028554330868753836297651148093290820010344142283798869338497783039285764203870140199229042921277962180828061188175419221726729895754093083848457615021108853129555799475163649265271380214616104483506764734200923609318707830668857439920426991235504510495619139058176123037870543950880320175408329563671
+      ],
+      "input_sha256": "b1b948de0efdc40e2ce6beb3af1e5c5d12652037d069a4de0d2c065ab0d6e9a4",
+      "iterations_per_sample": 20,
+      "mojo": {
+        "mad_ns_per_op": 239.45000000001164,
+        "mad_percent": 0.35808231182548195,
+        "max_ns_per_op": 81385.7,
+        "median_ns_per_op": 66870.1,
+        "min_ns_per_op": 66630.65
+      },
+      "mojo_samples_batch_ns": [
+        1332873,
+        1333756,
+        1627714,
+        1361416,
+        1354263,
+        1332613,
+        1337402
+      ],
+      "operation": "normalize_coprime",
+      "python": {
+        "mad_ns_per_op": 11.049999999999727,
+        "mad_percent": 0.2815860557565804,
+        "max_ns_per_op": 4318.95,
+        "median_ns_per_op": 3924.2,
+        "min_ns_per_op": 3907.15
+      },
+      "python_samples_batch_ns": [
+        78484,
+        78323,
+        78263,
+        78143,
+        86379,
+        78764,
+        78674
+      ],
+      "size_name": "large"
+    },
+    {
+      "bits": 1024,
+      "case_id": "p036",
+      "cpython_over_mojo_ratio": 0.08261761211958617,
+      "expected": [
+        9664894658554625132807802756854724145672657521042027953703848775818095816760878056433265249538317032474871217534203261533016355440844644149186951306405597,
+        10485438909879231854396452421417033391220759804257754492352851244380666563894783212943388265596583020171850152783121468226135607983660647758522677604835075
+      ],
+      "input_sha256": "18116f4ffbf7ae3fc65b93e0c29ef5f1ffc9afd55c24de1e0a033c791beed4e4",
+      "iterations_per_sample": 20,
+      "mojo": {
+        "mad_ns_per_op": 89.65000000000146,
+        "mad_percent": 0.21668014119859638,
+        "max_ns_per_op": 41806.15,
+        "median_ns_per_op": 41374.35,
+        "min_ns_per_op": 41113.9
+      },
+      "mojo_samples_batch_ns": [
+        822278,
+        825814,
+        827487,
+        836123,
+        830002,
+        829280,
+        826055
+      ],
+      "operation": "normalize_shared",
+      "python": {
+        "mad_ns_per_op": 4.0,
+        "mad_percent": 0.11701894244130769,
+        "max_ns_per_op": 3429.8,
+        "median_ns_per_op": 3418.25,
+        "min_ns_per_op": 3413.75
+      },
+      "python_samples_batch_ns": [
+        68596,
+        68446,
+        68375,
+        68365,
+        68275,
+        68285,
+        68325
+      ],
+      "size_name": "large"
+    },
+    {
+      "bits": 1024,
+      "case_id": "p037",
+      "cpython_over_mojo_ratio": 0.08222038266511608,
+      "expected": [
+        38948884303046424651623614174604665459311763875125940790800510894839139649903651785489488214242617401218543844626909920772467900456299117598245963924195464406660402174213364716608143946244460978999466292133515328226206765039765337464448806764385967380883990688736593907465048659379607003209684385471678648024657206193849398887124857641336639333687969029432229980440487461184891803086866658172362793519221799297458847144315798851484410288670865553148562249831027161990104873840069988763597717070038063243416745543185802762116538278394432333709295202198950291918443213291130318551416484060369900911337868601457125797664,
+        16573842465889322920193371529300827585617179158612178204571278421209428781557120326442594131867265763768471807987379076249569813015216120961450569675820067192103881760021246340766283902068628978365336350888463902209779846992976847779205596404132524419352491458233145359158456253383023758381597765548208449195146920134720570391377717391482585779952807677833701524202881808132406665665329990018605460076120160624019768479733546036131104650368290496356374651406440782671579829539036378563373950307833529817481395589882587750948242327870540536331811948724800085792691928153624837330069855357531153463992959158225008044243
+      ],
+      "input_sha256": "d4a5e3a055561e864e2379e0d3fda4e92be763fb440a50e37a0591c307c9cfaa",
+      "iterations_per_sample": 20,
+      "mojo": {
+        "mad_ns_per_op": 284.5,
+        "mad_percent": 0.38139157654140177,
+        "max_ns_per_op": 74937.4,
+        "median_ns_per_op": 74595.25,
+        "min_ns_per_op": 74185.0
+      },
+      "mojo_samples_batch_ns": [
+        1485003,
+        1493469,
+        1491905,
+        1492256,
+        1486215,
+        1498748,
+        1483700
+      ],
+      "operation": "fraction_add",
+      "python": {
+        "mad_ns_per_op": 5.449999999999818,
+        "mad_percent": 0.08885990298780937,
+        "max_ns_per_op": 6616.1,
+        "median_ns_per_op": 6133.25,
+        "min_ns_per_op": 6125.75
+      },
+      "python_samples_batch_ns": [
+        123697,
+        132322,
+        122774,
+        122594,
+        122665,
+        122515,
+        122584
+      ],
+      "size_name": "large"
+    },
+    {
+      "bits": 1024,
+      "case_id": "p038",
+      "cpython_over_mojo_ratio": 0.08678434794281495,
+      "expected": [
+        -20451077529451378123471873389532341061196711234538372124753739413662221934983892205358741442702333442240810603118980771352235548890500083267669413388936084606631105609290665104690827753713480867886609098964477456294147357477521828492568924026570799400015843469839381999612646638971045467342434672129129784257446976471504119751451100985691415233352734258731661934968191254070161384764709409371362981377591524504569844486746622324727194894927358292831477603094295250358412967986989805926477598933526662492094427702918059519051870459112143617816220811331645037947326213037911013131636618749249723016241646234041360194818,
+        16573842465889322920193371529300827585617179158612178204571278421209428781557120326442594131867265763768471807987379076249569813015216120961450569675820067192103881760021246340766283902068628978365336350888463902209779846992976847779205596404132524419352491458233145359158456253383023758381597765548208449195146920134720570391377717391482585779952807677833701524202881808132406665665329990018605460076120160624019768479733546036131104650368290496356374651406440782671579829539036378563373950307833529817481395589882587750948242327870540536331811948724800085792691928153624837330069855357531153463992959158225008044243
+      ],
+      "input_sha256": "d4a5e3a055561e864e2379e0d3fda4e92be763fb440a50e37a0591c307c9cfaa",
+      "iterations_per_sample": 20,
+      "mojo": {
+        "mad_ns_per_op": 312.1000000000058,
+        "mad_percent": 0.4410045181414589,
+        "max_ns_per_op": 73250.8,
+        "median_ns_per_op": 70770.25,
+        "min_ns_per_op": 70458.15
+      },
+      "mojo_samples_batch_ns": [
+        1412039,
+        1411889,
+        1409163,
+        1423590,
+        1421697,
+        1415405,
+        1465016
+      ],
+      "operation": "fraction_sub",
+      "python": {
+        "mad_ns_per_op": 29.550000000000182,
+        "mad_percent": 0.48113322750030824,
+        "max_ns_per_op": 6729.8,
+        "median_ns_per_op": 6141.75,
+        "min_ns_per_op": 6108.2
+      },
+      "python_samples_batch_ns": [
+        123135,
+        134596,
+        122945,
+        122835,
+        122244,
+        122204,
+        122164
+      ],
+      "size_name": "large"
+    },
+    {
+      "bits": 1024,
+      "case_id": "p039",
+      "cpython_over_mojo_ratio": 0.9899376132018515,
+      "expected": [
+        96171219118806657997965318542393985913804757014795768098075217523227595757793318166519497314650665161733530227801502265725492373793157834292503059364134082955889457773630339793029785806126295327446928022642246063173875771697150359051684596629602879506711707146473241047204321493119524174260712809828025556131,
+        96171219118806657997965318542393985913804757014795768098075217523227595757793318166519497314650665161733530227801502265725492373793157834292503059364134082955889457773630339793029785806126295327446928022642246063173875771697150359051684596629602879506711707146473241047204321493119524174260712809828025556133
+      ],
+      "input_sha256": "d4a5e3a055561e864e2379e0d3fda4e92be763fb440a50e37a0591c307c9cfaa",
+      "iterations_per_sample": 20,
+      "mojo": {
+        "mad_ns_per_op": 46.09999999999991,
+        "mad_percent": 3.711008251157167,
+        "max_ns_per_op": 10412.6,
+        "median_ns_per_op": 1242.25,
+        "min_ns_per_op": 1190.7
+      },
+      "mojo_samples_batch_ns": [
+        24385,
+        24845,
+        25767,
+        25767,
+        24004,
+        208252,
+        23814
+      ],
+      "operation": "fraction_mul_coprime",
+      "python": {
+        "mad_ns_per_op": 12.549999999999955,
+        "mad_percent": 1.0205326285830416,
+        "max_ns_per_op": 1258.8,
+        "median_ns_per_op": 1229.75,
+        "min_ns_per_op": 1213.7
+      },
+      "python_samples_batch_ns": [
+        25076,
+        25176,
+        24384,
+        24595,
+        24344,
+        24676,
+        24274
+      ],
+      "size_name": "large"
+    },
+    {
+      "bits": 1024,
+      "case_id": "p040",
+      "cpython_over_mojo_ratio": 0.07896376760452345,
+      "expected": [
+        12970752754277592191382293716961912243359863582417934854167746971810353834573681074617404360707073740492272583103589118871727103687155621339930734914675275597996390120520278827182271655261948830603391842732282195105544342914319538174688572263845072696626294717543280655048615307096642460834365287993671314121,
+        68782366232478482551783194227580488934004368509266984444982122663177982226197308343005216625320387340567447595384285005363869061935085617520870310857499474772102030518944214968193291003554631725486582263151559185962422161444916717088829186031153029939772853156862884995907490170002475948719073553255249784845
+      ],
+      "input_sha256": "525a42fe69f34fe87ae673504e9f6afa11b123459728a8306f7dffbbd409d04d",
+      "iterations_per_sample": 20,
+      "mojo": {
+        "mad_ns_per_op": 275.5500000000029,
+        "mad_percent": 0.4137691812160397,
+        "max_ns_per_op": 67189.2,
+        "median_ns_per_op": 66595.1,
+        "min_ns_per_op": 66319.55
+      },
+      "mojo_samples_batch_ns": [
+        1329618,
+        1331241,
+        1337462,
+        1343784,
+        1342842,
+        1331902,
+        1326391
+      ],
+      "operation": "fraction_mul_cross_cancel",
+      "python": {
+        "mad_ns_per_op": 2.9500000000007276,
+        "mad_percent": 0.05609858137148152,
+        "max_ns_per_op": 5280.65,
+        "median_ns_per_op": 5258.6,
+        "min_ns_per_op": 5255.65
+      },
+      "python_samples_batch_ns": [
+        105613,
+        105573,
+        105172,
+        105363,
+        105132,
+        105163,
+        105113
+      ],
+      "size_name": "large"
+    },
+    {
+      "bits": 1024,
+      "case_id": "p041",
+      "cpython_over_mojo_ratio": 0.061087841691682555,
+      "expected": [
+        9248903386797523264075870392536162199057526320293784333023385740588458857459879790065373385770141979488866620753964574710116175782899517165288275267629689900014648282461349805958658096265490055556428596584518935966029703781121754485939941368907583990434073609448605953926201010204280767933624856671274431883605114861172639567836878327822612050167617385350284022736148103557365209161078624400499906070815137396444501328784588263378607696871753630158542323368365955815845952926540091418560059068255700375661158920133871621532333909641144357946537195433652626985558500126609652709889932655560088947548111183707882801423,
+        29699980916248901387547743782068503260254237554832156457777125154250680792443771995424114828472475421729677223872945346062351724673399600432957688656565774506645753891752014910649485849978970923443037695548996392260177061258643582978508865395478383390449917079287987953538847649175326235276059528800404216141052091332676759319287979313514027283520351644081945957704339357627526593925788033771862887448406661901014345815531210588105802591799111922990019926462661206174258920913529897345037658001782362867755586623051931140584204368753287975762758006765297664932884713164520665841526551404809811963789757417749242996241
+      ],
+      "input_sha256": "d4a5e3a055561e864e2379e0d3fda4e92be763fb440a50e37a0591c307c9cfaa",
+      "iterations_per_sample": 20,
+      "mojo": {
+        "mad_ns_per_op": 235.39999999999418,
+        "mad_percent": 0.1635382053453471,
+        "max_ns_per_op": 144528.95,
+        "median_ns_per_op": 143941.9,
+        "min_ns_per_op": 143604.3
+      },
+      "mojo_samples_batch_ns": [
+        2874130,
+        2890579,
+        2878838,
+        2879249,
+        2886853,
+        2875472,
+        2872086
+      ],
+      "operation": "fraction_div",
+      "python": {
+        "mad_ns_per_op": 16.0,
+        "mad_percent": 0.1819608556709238,
+        "max_ns_per_op": 9236.9,
+        "median_ns_per_op": 8793.1,
+        "min_ns_per_op": 8776.55
+      },
+      "python_samples_batch_ns": [
+        176182,
+        176323,
+        175862,
+        175692,
+        175672,
+        184738,
+        175531
+      ],
+      "size_name": "large"
+    },
+    {
+      "bits": 1024,
+      "case_id": "p042",
+      "cpython_over_mojo_ratio": 0.8821809201975566,
+      "expected": [
+        9248903386797523264075870392536162199057526320293784333023385740588458857459879790065373385770141979488866620753964574710116175782899517165288275267629689900014648282461349805958658096265490055556428596584518935966029703781121754485939941368907583990434073609448605953926201010204280767933624856671274431883412772422935026251840947690737824078340007871320692486539997668510910017645491988067460911441513807072977440873181583731927622949285437961573536204640097789904067037379279411832500487456003109720767302874849379495184582366246843639843168002174446867972135085833663170615481289669321040599026685564051831689161,
+        29699980916248901387547743782068503260254237554832156457777125154250680792443771995424114828472475421729677223872945346062351724673399600432957688656565774506645753891752014910649485849978970923443037695548996392260177061258643582978508865395478383390449917079287987953538847649175326235276059528800404216141052091332676759319287979313514027283520351644081945957704339357627526593925788033771862887448406661901014345815531210588105802591799111922990019926462661206174258920913529897345037658001782362867755586623051931140584204368753287975762758006765297664932884713164520665841526551404809811963789757417749242996241
+      ],
+      "input_sha256": "46a65982a3b51966de941a0f4482b4fde05d6e3a2d98afda20f759490cec9567",
+      "iterations_per_sample": 10,
+      "mojo": {
+        "mad_ns_per_op": 167.29999999999995,
+        "mad_percent": 10.872108136210032,
+        "max_ns_per_op": 1706.1,
+        "median_ns_per_op": 1538.8,
+        "min_ns_per_op": 1135.1
+      },
+      "mojo_samples_batch_ns": [
+        11561,
+        16440,
+        17061,
+        11481,
+        15388,
+        16631,
+        11351
+      ],
+      "operation": "fraction_pow_2",
+      "python": {
+        "mad_ns_per_op": 8.0,
+        "mad_percent": 0.5893186003683242,
+        "max_ns_per_op": 1392.5,
+        "median_ns_per_op": 1357.5,
+        "min_ns_per_op": 1344.4
+      },
+      "python_samples_batch_ns": [
+        13925,
+        13885,
+        13524,
+        13594,
+        13444,
+        13495,
+        13575
+      ],
+      "size_name": "large"
+    },
+    {
+      "bits": 1024,
+      "case_id": "p043",
+      "cpython_over_mojo_ratio": 1.1405475880052152,
+      "expected": [
+        85542213858314696231686223025591949882815281331613748431084327635635393109696459464628420362220942119073673182765591840975856064681049211862099819438464589273476616755460940752824026633083585668923188051379164418946750374502472179356048134088049174092588384039513784133813113410629864951346558933156229957468004492711177494716112165924232680387827078752303803486541760839956813218548380341415071588666197832381013134357941956903629541617168511924939401986823385761571212015026832471232813747966773380207428701143570060407600137032385056373791325348491942145416150777742159032448272362792458376923809023217624642142576146855031424456086079685429159404022549782569751183677749704782449448920975762378844861563939233319635680334687098803572419884404499300321970148650224627108082795693122564427875057418941662924649942971584394636280090291822859599515237722161382463828965439610399021431698400859497151331973588196287862064647937551849128035282734214591887657018507597930266454288297629154867522936944914173902759443050480812094262557273852085440657775735168441010597850677074653761613377842521733995755720198666868864913530444786901939551435368042834997116865196347755601523029269239383360253006435099817622906597354467609282524883921,
+        882088866425548931976329772633307611811924249005068412151970643730546873716209368688985734563073678477608513019011575902049942755379212784143837261849378760750411557514096811779231326080934520779995204716458927065427982456208815467468178340635630789758317616745452964950788418761534381316411671215536195730654202759268919951296286817749598627301845539299325125248330413934075033879449481556497757138727920827583859084825670019475544419553039101350296697355128634222521307023983631683538228307561687071797064369835402267009667398804570038564530733666205461738222327571094946290742262758572651944672739641969877210303345578133228108138602378153171751278599780546757175546355560898028937707804359022866745812115515383384325833692945102635331617871493104588934427343592331536564627143802639242662947378053823524568515163935339657814654074980352205056151171697661483376536386027701447625476689459884893466075987766047481578601112920526204129625824044383268677642715617281298350196070416736855920174560744762430991081866830447482884000843888965003185535421034555055418846235733189372922294105256603400630972248145575357963214595120754745278563936520176719993021711043355748009756714009571517940425724098348717803978560630806410191140130081
+      ],
+      "input_sha256": "440ce712b6d06de63997cfc808e1eb3829f46f2f9e878d826e0f874159ada944",
+      "iterations_per_sample": 5,
+      "mojo": {
+        "mad_ns_per_op": 308.60000000000036,
+        "mad_percent": 8.046936114732734,
+        "max_ns_per_op": 4185.6,
+        "median_ns_per_op": 3835.0,
+        "min_ns_per_op": 3099.6
+      },
+      "mojo_samples_batch_ns": [
+        20928,
+        20718,
+        15538,
+        19916,
+        15498,
+        19175,
+        18855
+      ],
+      "operation": "fraction_pow_phase5",
+      "python": {
+        "mad_ns_per_op": 10.199999999999818,
+        "mad_percent": 0.2331961591220809,
+        "max_ns_per_op": 4436.2,
+        "median_ns_per_op": 4374.0,
+        "min_ns_per_op": 4363.8
+      },
+      "python_samples_batch_ns": [
+        22181,
+        22111,
+        21990,
+        21819,
+        21840,
+        21870,
+        21860
+      ],
+      "size_name": "large"
+    },
+    {
+      "bits": 1024,
+      "case_id": "p044",
+      "cpython_over_mojo_ratio": 0.19038552958505744,
+      "expected": [
+        96171219118806657997965318542393985913804757014795768098075217523227595757793318166519497314650665161733530227801502265725492373793157834292503059364134082955889457773630339793029785806126295327446928022642246063173875771697150359051684596629602879506711707146473241047204321493119524174260712809828025556131,
+        172336824028554330868753836297651148093290820010344142283798869338497783039285764203870140199229042921277962180828061188175419221726729895754093083848457615021108853129555799475163649265271380214616104483506764734200923609318707830668857439920426991235504510495619139058176123037870543950880320175408329563671
+      ],
+      "input_sha256": "aec18d867034366c2c695934ad092fbfb3710c2d02f28e6d45b89f3551c588b6",
+      "iterations_per_sample": 20,
+      "mojo": {
+        "mad_ns_per_op": 256.4500000000007,
+        "mad_percent": 1.2011062635970462,
+        "max_ns_per_op": 22687.1,
+        "median_ns_per_op": 21351.15,
+        "min_ns_per_op": 21094.7
+      },
+      "mojo_samples_batch_ns": [
+        453742,
+        432442,
+        422956,
+        421894,
+        439786,
+        423436,
+        427023
+      ],
+      "operation": "rational_constructor",
+      "python": {
+        "mad_ns_per_op": 7.549999999999727,
+        "mad_percent": 0.18573414187135703,
+        "max_ns_per_op": 4511.75,
+        "median_ns_per_op": 4064.95,
+        "min_ns_per_op": 4057.4
+      },
+      "python_samples_batch_ns": [
+        81609,
+        83563,
+        81269,
+        90235,
+        81299,
+        81148,
+        81159
+      ],
+      "size_name": "large"
+    },
+    {
+      "bits": 1024,
+      "case_id": "p045",
+      "cpython_over_mojo_ratio": 23.31436233611442,
+      "expected": [
+        96171219118806657997965318542393985913804757014795768098075217523227595757793318166519497314650665161733530227801502265725492373793157834292503059364134082955889457773630339793029785806126295327446928022642246063173875771697150359051684596629602879506711707146473241047204321493119524174260712809828025556131,
+        172336824028554330868753836297651148093290820010344142283798869338497783039285764203870140199229042921277962180828061188175419221726729895754093083848457615021108853129555799475163649265271380214616104483506764734200923609318707830668857439920426991235504510495619139058176123037870543950880320175408329563671
+      ],
+      "input_sha256": "aec18d867034366c2c695934ad092fbfb3710c2d02f28e6d45b89f3551c588b6",
+      "iterations_per_sample": 20,
+      "mojo": {
+        "mad_ns_per_op": 12.0,
+        "mad_percent": 7.151370679380214,
+        "max_ns_per_op": 246.45,
+        "median_ns_per_op": 167.8,
+        "min_ns_per_op": 151.3
+      },
+      "mojo_samples_batch_ns": [
+        3116,
+        3537,
+        4929,
+        3165,
+        3356,
+        3026,
+        4849
+      ],
+      "operation": "rational_constructor_raw",
+      "python": {
+        "mad_ns_per_op": 4.450000000000273,
+        "mad_percent": 0.11374819472669179,
+        "max_ns_per_op": 3921.2,
+        "median_ns_per_op": 3912.15,
+        "min_ns_per_op": 3905.15
+      },
+      "python_samples_batch_ns": [
+        78424,
+        78284,
+        78243,
+        78133,
+        78154,
+        78103,
+        78323
+      ],
+      "size_name": "large"
+    },
+    {
+      "bits": 1024,
+      "case_id": "p046",
+      "cpython_over_mojo_ratio": 0.6692411662483105,
+      "expected": 4603201616765123769,
+      "input_sha256": "d0f8521d599273c4600bb18743ec3de69be37f2ee65f338620ec97aa98398e4f",
+      "iterations_per_sample": 10,
+      "mojo": {
+        "mad_ns_per_op": 0.10000000000002274,
+        "mad_percent": 0.019308746862333026,
+        "max_ns_per_op": 519.9,
+        "median_ns_per_op": 517.9,
+        "min_ns_per_op": 517.0
+      },
+      "mojo_samples_batch_ns": [
+        5179,
+        5190,
+        5179,
+        5199,
+        5170,
+        5180,
+        5179
+      ],
+      "operation": "rational_to_float_only",
+      "python": {
+        "mad_ns_per_op": 6.0,
+        "mad_percent": 1.7311021350259663,
+        "max_ns_per_op": 375.6,
+        "median_ns_per_op": 346.6,
+        "min_ns_per_op": 338.6
+      },
+      "python_samples_batch_ns": [
+        3756,
+        3626,
+        3526,
+        3436,
+        3386,
+        3466,
+        3406
+      ],
+      "size_name": "large"
+    },
+    {
+      "bits": 1024,
+      "case_id": "p047",
+      "cpython_over_mojo_ratio": 0.5458123425692695,
+      "expected": 4603201616765123769,
+      "input_sha256": "d0f8521d599273c4600bb18743ec3de69be37f2ee65f338620ec97aa98398e4f",
+      "iterations_per_sample": 10,
+      "mojo": {
+        "mad_ns_per_op": 9.0,
+        "mad_percent": 1.4168765743073046,
+        "max_ns_per_op": 671.3,
+        "median_ns_per_op": 635.2,
+        "min_ns_per_op": 620.1
+      },
+      "mojo_samples_batch_ns": [
+        6713,
+        6282,
+        6201,
+        6442,
+        6271,
+        6642,
+        6352
+      ],
+      "operation": "fraction_to_float",
+      "python": {
+        "mad_ns_per_op": 8.099999999999966,
+        "mad_percent": 2.336313815979223,
+        "max_ns_per_op": 363.6,
+        "median_ns_per_op": 346.7,
+        "min_ns_per_op": 336.6
+      },
+      "python_samples_batch_ns": [
+        3636,
+        3606,
+        3467,
+        3486,
+        3366,
+        3396,
+        3386
+      ],
+      "size_name": "large"
+    },
+    {
+      "bits": 8192,
+      "case_id": "p048",
+      "cpython_over_mojo_ratio": 0.07943396226415095,
+      "expected": 758738844789591641749479781089361942371553108438840522351088446660912879249551136670351492840642597025943413052680905584128752784828281308544985822690095701672687707671596446993708870239177581786895581687768266875577620040881331100893448723376525586918833150369108348197918515915606047044822456372708730059600561830066712188238127965877953294803860938428114748564058257583650780765152395514195962854242845935811317778286191693741138647132790037980521005574260992949172130591346969079562588826673456753356598421522026619629771408519787897064190438028290332476605081812270126367227412329911684095469383051365928900528284400699864716573102470639997827579007065786864901881088566765999698285060978243361646489190457180956458659332525962014927777914323277369257124751860082138915944536124070024249189550079082760661702636563332915130864572755166554756891689672216756203967474383280026779108118818719873573460049632338198794323488798428628569646924754591471531139723761886837366858149954570310380107245320631760765457397951398226758830143962715776843906635368647584766188696959619544851076044888037365778091048447414205033252666821206134958144137982833965824869567938615386604938028834793480073166035085425930768448675047512162654607696384701637172706558430556279620712570718715142546025738400495700056146143195026322984855759092764477132329896283671369555427664032971463285540592284909523274567162589211983469803000804033483736469070689834830427585895217737371324756236744753632099446137423803437050758495859137798923460974702421772128265916652764643988437483178513963996511011196974218660346191116127326163692259703814767154071095050922361935638013279216339044066056927135116221930600292254148228231994137542792938304447458819575378737833383443881371830276188711736085662530393971219832870795351336717390715740179026569066045066167524805130476856781651103195423202774368696548695769387855892820760691277960414245053581450099725000185890933155806890067520103549056168564526649813331089472534703496004858003899274640703166962229030314001220144969329492652663106859892866367671837982477161393554314138194435554802956546350541715722685929774346806044929124976745181897300119051458870592617041095388641683545112428580860680566114944250341931163820343001095566265324682251732504865135031910282902751481801179630921437845882329874268636995133897121815874370189326011931082707593097369784503645723125317860521109070822434752329109425404263089909366207230946861439773414267147675,
+      "input_sha256": "2897a9efdfc74853ec0dd62eec1d54ad2360bee9a50b7b5a03fa6d0b097e6eec",
+      "iterations_per_sample": 10,
+      "mojo": {
+        "mad_ns_per_op": 74.19999999999999,
+        "mad_percent": 13.999999999999998,
+        "max_ns_per_op": 1108.0,
+        "median_ns_per_op": 530.0,
+        "min_ns_per_op": 455.8
+      },
+      "mojo_samples_batch_ns": [
+        7464,
+        11080,
+        4558,
+        4729,
+        5119,
+        5300,
+        8585
+      ],
+      "operation": "bigint_copy",
+      "python": {
+        "mad_ns_per_op": 2.0,
+        "mad_percent": 4.750593824228028,
+        "max_ns_per_op": 60.1,
+        "median_ns_per_op": 42.1,
+        "min_ns_per_op": 40.1
+      },
+      "python_samples_batch_ns": [
+        601,
+        531,
+        431,
+        401,
+        401,
+        401,
+        421
+      ],
+      "size_name": "very_large"
+    },
+    {
+      "bits": 8192,
+      "case_id": "p049",
+      "cpython_over_mojo_ratio": 2.9073941529483016,
+      "expected": 745173850723008690900847215833093270653328193684815895689116157473153024780522167863384031457329510079364496222583018837046091311964029217798790850993012587255191007826007521138637596132224471369973918130866841775529506525484770034418426903116780006649165501076491964044271532478489855352527806702671877704938577073328098143903817157145332554256608216439901236930119449068281007793496149329703444049803999437973963354383717179146374342956746821221741866598085575130064810505156183474300352537440111618766522047210332914063124070430165521422007477989897707888716786096075879345556153949829641330279045656943401749841633554963761769846807543459615884319509870780569077558541562077554642094309982934555419937919847568578379603383429731863455313257276633888686357236948453245407146540681381654972280342387202061356123839051500569673551951113675136001090234188235160125278775935106506382144235343478960293130736980486782010781862751834905429822468409646249948876227233528869027627449597150103543776751992062059292509617596053056159976796634914946116206496738676892329031482058274741526988462953525307911067110342345257990284345669556794995614023126508844291393724591206234825498934587067121555865630560464517852655641957155508137775417801640024065109205891468696078377490041590211325352920346586755555445571050072951599745771606017061792884704135040108349220625773920574198800807032970855456022797843548152679013300683506440079018842551345271257005391964417972300582208165034247727871759017436375155272132169320562380759289985771465568403948020717503340839358803432467481494112076300064342303351284914002863988325439454104402885877200751412071609179477334985071866054818865927575732334326286745871835008110958225578354558396329725495983971500146507575198777312600846314372608640339814053948382054138877020762998938110941971838665316953371012553394210748794546989495499077430439051729041541190546587279288562699984946515361990400343233302920685764288077168369600047419230221603447003760908744722520889375167431953207675469897962440280662051131331525629879870018184842912473698050149376812635702502167652972588688597129472713499255981229131640363011603651807217965960427418254585754224942789467060933878900446251540275583938922911827133541183334306899099542391374066851924890609437739255279911800972519515451063533736318389449017076751584893056218956362347422893159138554836002830412764248819393103999464183795293074854261006960458494034407519416093084969008599325016542252126669386209055012157460087982302022484300529210596183629012324186635459726207194579902850826310458968112359175312215172720407770946058772020421121636021992712631078017743826499750048279396901203792865748051738401699504279983443370885527399506636779594912139583019213470381715260569378133871052027617172208748478020056296038727042946147441728767790091606368433821532934527624463146899187820939796897333126327644868134456704391363240844550428562127727779004771813078435835326413327418933402778402746959168452004567840676693821522899800107181148015082804083677866711054113577718273289911781997050100953609791881654732626085364402793420290974810107571840763622164145471946908716943303980284925500248455141214429213349382252839658581113973240779663479057049367505233693522307535547148154449644864247720204364083004418375539951874264557631359172901783493470522665685357967386130890616181878075323740811077442743463501735621562096024261351381367332864960134339687674807472729744549603509692474521165707876278319619113333989272785210559717066658109494286672737410331805340992574104796941117173953265487311607651236136800576064317360836049026357279717953490909114456606265577781994114021306165282784099541468054156431788041912976788859299420402966608828035486907873089726921357133457530283238561098265645215501858647266290815328539449696941894896605502356665557361100609854052292678514233478218104306368265951494698220808917169055518501904802660215384711377027740804280129127617915434505202782859682866809811464550561564861076702003972949534458943739785359609976266298252870051091352621671683875593034861936577493165497749069925988698990468392026544733626577345265032428228882670082658114949158782639325097062539076829945950966813608528185892775787611158948112067561254679336606089279865827498849207351549116048421307325418708662634873214669176418846352834132867566024182042407415595310278247031217153151330343663755208692783075800151809840247692352482523409274354478896545180610320970954562097823112128970932215226578618087749502191029789567437550710189389460076561430093528814904592610263402875519744755195668632953012061525979976471054729948607467762778431814964672674225457449961018272803645730958564182819184551918091471747772860111453448682942384372478657440754269671052926623061471705767719323908329195537032943277865514944802284674453985125087331528301505854280999101948453924848257183386689142035043524099416205350083096869376697720589114487258485088166146270456775,
+      "input_sha256": "df2b682fd857c54cb72ab96aa570118c78f994e9676b8c2de0e25caeabde417a",
+      "iterations_per_sample": 2,
+      "mojo": {
+        "mad_ns_per_op": 15.0,
+        "mad_percent": 0.165170951935253,
+        "max_ns_per_op": 11426.0,
+        "median_ns_per_op": 9081.5,
+        "min_ns_per_op": 8981.5
+      },
+      "mojo_samples_batch_ns": [
+        18163,
+        18063,
+        18183,
+        18163,
+        18133,
+        22852,
+        17963
+      ],
+      "operation": "bigint_multiply",
+      "python": {
+        "mad_ns_per_op": 135.5,
+        "mad_percent": 0.5131895392656277,
+        "max_ns_per_op": 31632.5,
+        "median_ns_per_op": 26403.5,
+        "min_ns_per_op": 26238.0
+      },
+      "python_samples_batch_ns": [
+        53078,
+        52807,
+        52546,
+        52476,
+        59349,
+        52636,
+        63265
+      ],
+      "size_name": "very_large"
+    },
+    {
+      "bits": 8192,
+      "case_id": "p050",
+      "cpython_over_mojo_ratio": 0.0380142002097295,
+      "expected": 1,
+      "input_sha256": "df2b682fd857c54cb72ab96aa570118c78f994e9676b8c2de0e25caeabde417a",
+      "iterations_per_sample": 1,
+      "mojo": {
+        "mad_ns_per_op": 7443.0,
+        "mad_percent": 0.309602674487916,
+        "max_ns_per_op": 2433934.0,
+        "median_ns_per_op": 2404049.0,
+        "min_ns_per_op": 2396606.0
+      },
+      "mojo_samples_batch_ns": [
+        2414318,
+        2400172,
+        2416051,
+        2400253,
+        2433934,
+        2396606,
+        2404049
+      ],
+      "operation": "gcd_coprime",
+      "python": {
+        "mad_ns_per_op": 1191.0,
+        "mad_percent": 1.3032345603361493,
+        "max_ns_per_op": 95315.0,
+        "median_ns_per_op": 91388.0,
+        "min_ns_per_op": 89674.0
+      },
+      "python_samples_batch_ns": [
+        92579,
+        90265,
+        89805,
+        89674,
+        95315,
+        92049,
+        91388
+      ],
+      "size_name": "very_large"
+    },
+    {
+      "bits": 8192,
+      "case_id": "p051",
+      "cpython_over_mojo_ratio": 0.03983410426809156,
+      "expected": [
+        758738844789591641749479781089361942371553108438840522351088446660912879249551136670351492840642597025943413052680905584128752784828281308544985822690095701672687707671596446993708870239177581786895581687768266875577620040881331100893448723376525586918833150369108348197918515915606047044822456372708730059600561830066712188238127965877953294803860938428114748564058257583650780765152395514195962854242845935811317778286191693741138647132790037980521005574260992949172130591346969079562588826673456753356598421522026619629771408519787897064190438028290332476605081812270126367227412329911684095469383051365928900528284400699864716573102470639997827579007065786864901881088566765999698285060978243361646489190457180956458659332525962014927777914323277369257124751860082138915944536124070024249189550079082760661702636563332915130864572755166554756891689672216756203967474383280026779108118818719873573460049632338198794323488798428628569646924754591471531139723761886837366858149954570310380107245320631760765457397951398226758830143962715776843906635368647584766188696959619544851076044888037365778091048447414205033252666821206134958144137982833965824869567938615386604938028834793480073166035085425930768448675047512162654607696384701637172706558430556279620712570718715142546025738400495700056146143195026322984855759092764477132329896283671369555427664032971463285540592284909523274567162589211983469803000804033483736469070689834830427585895217737371324756236744753632099446137423803437050758495859137798923460974702421772128265916652764643988437483178513963996511011196974218660346191116127326163692259703814767154071095050922361935638013279216339044066056927135116221930600292254148228231994137542792938304447458819575378737833383443881371830276188711736085662530393971219832870795351336717390715740179026569066045066167524805130476856781651103195423202774368696548695769387855892820760691277960414245053581450099725000185890933155806890067520103549056168564526649813331089472534703496004858003899274640703166962229030314001220144969329492652663106859892866367671837982477161393554314138194435554802956546350541715722685929774346806044929124976745181897300119051458870592617041095388641683545112428580860680566114944250341931163820343001095566265324682251732504865135031910282902751481801179630921437845882329874268636995133897121815874370189326011931082707593097369784503645723125317860521109070822434752329109425404263089909366207230946861439773414267147675,
+        982121656008867314739836673615400973890263574142372483195961671304167731527611744130277120488590003627193354032686873168170845589778731597448641174665676309146497879689703458684818713209404297292561878744568083179446888311405646250959896010872482885854856908494263342663369852928501930286244508960745209851256216267089232561884469606467047366368058459108041013076379324771459839297282620439196993580642865666100334383988229578851942203020431840511336909248169237115698679384380825793086814763996280775710424567911785767295485651000496940239564701420091850827471540873923755866725051375873521024789184332819870694346813992328489183889444168161842223891230692620041254451139172733883889204938996257266267025812891368103275647650700540589668711891841907479291001882846558897148819080908139994121078554585146105922633694744576206366796297277899588947527331667355171729248885854639532852626159728753825181188388152057588750208443033927505381531127338348304750859842033605583659802827652382572775442299514655985006367709509753123281602243005121583901727630853668465280257986478041333647843859136116989147446162545481877888303985417534406281181265353273644098943283863186127914350033970675952385487478375664013017288888923250447690991573658936020387305795599435188510207558210136463346355478801567371974046787382807613429797764873557182523251470208990496994066423947142425535764136823897323523115793553775244901675478657811540970857764857803653159855666410775129397994236527985141123049211967566190206518823354399816845667529568427864976565035946761828304230495920775816001807205590834792589154276121988500087966492805946334621244302035268591918873373247684704989900205756410453202117086805441563653833883077921352524150511024234982293216656480544644651286082028867143456400425806862501769607682552468550374972136178545050200538424233613190185335531383226189420391255317896780659946562391632008850566122560058935338850610473526605663947734939786332586081275299832803154685658912554574255105705107600144555000172576875098685995242153991262617879979063921243007746404289177221976111494953570296671317685820039085822866275525246236569386540230439613457085917904832638699356549824551915657114000087662308859113070491379697361642148550647552960224382900392560347358226939213113979453164929517116623460701031437948913700529031382108438152044585632545213004452656471254882441697412592338566744424446219105600610950313702858561545906926844497106772742763265807335084381466413603653
+      ],
+      "input_sha256": "df2b682fd857c54cb72ab96aa570118c78f994e9676b8c2de0e25caeabde417a",
+      "iterations_per_sample": 1,
+      "mojo": {
+        "mad_ns_per_op": 28993.0,
+        "mad_percent": 1.185033742786409,
+        "max_ns_per_op": 2825993.0,
+        "median_ns_per_op": 2446597.0,
+        "min_ns_per_op": 2410562.0
+      },
+      "mojo_samples_batch_ns": [
+        2447619,
+        2439895,
+        2410562,
+        2446597,
+        2825993,
+        2488815,
+        2417604
+      ],
+      "operation": "normalize_coprime",
+      "python": {
+        "mad_ns_per_op": 2665.0,
+        "mad_percent": 2.7345112766525066,
+        "max_ns_per_op": 100123.0,
+        "median_ns_per_op": 97458.0,
+        "min_ns_per_op": 91297.0
+      },
+      "python_samples_batch_ns": [
+        92058,
+        97458,
+        91297,
+        98561,
+        100123,
+        99642,
+        91718
+      ],
+      "size_name": "very_large"
+    },
+    {
+      "bits": 8192,
+      "case_id": "p052",
+      "cpython_over_mojo_ratio": 0.05418601200048014,
+      "expected": [
+        752499258622390509065085765305947996482074457058488724755164785164871723040673325359050901075814050597578973542498140651567454909393961582357978041380616865139515427954594835989033523384190394220403649746634299174065983684841310601583408676875321761906644971089149452745371707993088844253612268302484830735550552383343287243769799006608614469823191642936844353402554460621003230539808731548610959616307229217915223334848623390505867198082500035323502309773388252547575963856644716744407446881480531176764281585739258796412095552740637783933443398372070625351357663329975816602752103908879477699046250836827259909892662916251448375459817898410242921470649972518686763030794524596631979196084369006534977943175012351006118798115233667012365213643979843225992684353210590527394736809696309137560747258151623318277370367449264395280085080610502233257256145662531948417226494878420179940167785919952837732961107305157432296045305743823140531219011120848148435525753655345906319357570605292055198679983134962921039348297824251919521280870643898212943326617874502498437095167412413431538603382161392478364302570727744104320446639167763078134100248572075009475780754784094928204098592682531753748958376838205025600971581468200511849823691923,
+        1020813575542398919921270878092606027728426142854887226315289048505142390176201024418497093254461347690178480824806790912826443208988888262607144742932674901167288764723321826796693883594128898881419732420830684434456765573816792678261206015714154476275648070227863789300580884830770458828619656470680540922405130585109348940707038350335891967184807379923599256767244271817051127897225314968969723759362229201346322205377658493721877870064477671165356766479861962648152607796552483439979187977837301418439305128215050428018114646358661064960881117800588258649254159203886431959040321380085450951618656243677341242002991560699468044852079137235595673143933499634457326528826537811776308761986009388540441361263875975468170151535047837085523316089313741285101305336222233209174872648071421669595186197331276401161609513740991993850705263938080401965698386235387137639018642191102188998844185000566724958640577604325207066501459475883668409885601085587855723113402301188645785203649786359329875251033652574796405254612268343409150551328217425157403028590446718608034251164788675056121580939835928617152828436936213063405975677975876694314248416555092875327522920250580469909644008765211123873522739688871391439849031295015405556346783887
+      ],
+      "input_sha256": "ba66c899b4a9e574c3a117d7d2bbc40e96bc07eeb6aaeadf64e06547f8002f4e",
+      "iterations_per_sample": 1,
+      "mojo": {
+        "mad_ns_per_op": 5920.0,
+        "mad_percent": 0.299834736360685,
+        "max_ns_per_op": 1989158.0,
+        "median_ns_per_op": 1974421.0,
+        "min_ns_per_op": 1955837.0
+      },
+      "mojo_samples_batch_ns": [
+        1955837,
+        1974482,
+        1968501,
+        1974421,
+        1978418,
+        1963031,
+        1989158
+      ],
+      "operation": "normalize_shared",
+      "python": {
+        "mad_ns_per_op": 381.0,
+        "mad_percent": 0.35612136167349,
+        "max_ns_per_op": 107607.0,
+        "median_ns_per_op": 106986.0,
+        "min_ns_per_op": 106556.0
+      },
+      "python_samples_batch_ns": [
+        107607,
+        107046,
+        106986,
+        107386,
+        106616,
+        106605,
+        106556
+      ],
+      "size_name": "very_large"
+    },
+    {
+      "bits": 8192,
+      "case_id": "p053",
+      "cpython_over_mojo_ratio": 0.07218589102266904,
+      "expected": [
+        1540247581794243935282781649522943451657155420060401176270958929645857935016022136907896997089315289149097028783684345316247004150274829327651179947263376618750268209261780448917178001613437542376576586497513126308905029884027694228679213866844322676683732588256264290653457873078184473784014850658234658044364616773090750412654016645973488688178348575323081772586231573275739911528122909410996370847367937241292849848235102468177221066031563159279287494494006830121458690975516047177225512825997337170060366836003268493984497078240590165725452072595030708465799189468568734051258744431433919924954893638107109940976333550667368219190979469536914117235805950230256732119340820384104509609811834581969111781976082614862511704471390427069535101372916103718181787210731625409709638277531827219843213608285811262488103697344052639928571887785811477837415419177326312795001326345916262698755614714390217428425321820232099159961041326897074111166287460673927459659187520818056379539643153914942310021480112911809027866692965455161020857498987753442174173259020935629088652295147992699954940382340914866126978924078012163999237164624925598018131061667196018591225624448983408337039549470031606797267923494203563721712948279142618612756895143960865861208245345052474882083670134897630112557914711004762889369554357123778184095116441030949801361348330623290176073895080297360824064830184184443810646816473964165768696153429919522015889330131990417802210339818765608830416879288492843911634570371166485284475490789445900221034180686187609125720143193417153899360539674717468697251115400587204554033579343167872016078379006460155683519710980818948334320818077312770482842846940498595679238932591878008491710328593646823418117086803654162076962540628636502948791151567473517936667145420796575518860669939929460353955890611733477448501377931398252188375762342999644204615531678396986048675568619407054711071236253945940120506035995553644656447455562059233271296329237715249899429093032423482567246058185788413434640243178683960941752675261017012467028476869411716142098872110858979581520600682877066523989006860894726965318812337099950456200816636351397672189576258541718609585727624284292829565457430237516382157568241076551489036013613275787920354558420974851224543759642470236061949193233735921816481441642252417475246635918254892939887910562036832908014519486918008182374069076208051049348952714724915317537905820050808594521604813102253109352004495543071233889677540308061612738118752808308623004895407268717535596817621643642755078227722155151171080719845992102201666893001759025969367684434335879169997601606254244316927433185872415587707366309063766060309810036425348352662547580610406084786425803955904652359535437890824197977795558807329857085746517160217835285278327983577152744499796968953375935038058417962340488997027818907843574901779292298215783599953039990523832526695893198514239072338222290797044449178261642468335471224360409238583724095399767466042011362732296689428804472546435772357155987196434260378225571298261946311450059544754569864364343256473438971151432622856228483143506999831184367403532507079656636573007073757932059156170788254457811032258303654945776543084884350758785545201557012950219287432030547932391239275078173449237316864045026165259338446664954824748977829213333873311848771021889838137397430791198307306383840038764399177039859714681263580956406329274938906012579477426004499753047464907865093717309025555122028008783692259356487072475973065679182229009203133631949372545086266598886551157108958352580348822061731375160935974893590539859207691411189087825647370923925468802769724213385570430200479852635567406582530893343702381441895583466536196610285390305592001558165711787677669608716524782508973222771028327943574933790154201771301801410202174831139407656465790260228596532006262186987484187867027323970465607807005846136541741518920455266086755013406353777890431000070840483794599663197319494934453071094016940595913462809606341387329283399686810963243408686737721928999672585940212212183951242395109039686027672845151516736953334235595908058053838276696697739817040047977755587638569734125064553286263210222554316842666342153877037442030248079992063871002329080555538661957114627563579473643618539992171906206154391302846595877482377916455388905898159916055759139255637186080853496700912468565641961405027980022005001702581055860083972946530278577564953454314516610092288818277150252640716402034495612823899000823399398761852147858853971001786264529949301899881019689985920646053885175870180390240002549187729460932645247624002807823081823684011102998873075595267561286580039405962928824247353070651007591693249354182831878106104927133097685698228828850627214319266701281981069164271442606491811294183212096123670296376494377291590379119148174079280364113374089914571568168092180124774728982768754328687505459211590536122207253726515641593489869786659958452423652801961661973990441998186567145384,
+        745173850723008690900847215833093270653328193684815895689116157473153024780522167863384031457329510079364496222583018837046091311964029217798790850993012587255191007826007521138637596132224471369973918130866841775529506525484770034418426903116780006649165501076491964044271532478489855352527806702671877704938577073328098143903817157145332554256608216439901236930119449068281007793496149329703444049803999437973963354383717179146374342956746821221741866598085575130064810505156183474300352537440111618766522047210332914063124070430165521422007477989897707888716786096075879345556153949829641330279045656943401749841633554963761769846807543459615884319509870780569077558541562077554642094309982934555419937919847568578379603383429731863455313257276633888686357236948453245407146540681381654972280342387202061356123839051500569673551951113675136001090234188235160125278775935106506382144235343478960293130736980486782010781862751834905429822468409646249948876227233528869027627449597150103543776751992062059292509617596053056159976796634914946116206496738676892329031482058274741526988462953525307911067110342345257990284345669556794995614023126508844291393724591206234825498934587067121555865630560464517852655641957155508137775417801640024065109205891468696078377490041590211325352920346586755555445571050072951599745771606017061792884704135040108349220625773920574198800807032970855456022797843548152679013300683506440079018842551345271257005391964417972300582208165034247727871759017436375155272132169320562380759289985771465568403948020717503340839358803432467481494112076300064342303351284914002863988325439454104402885877200751412071609179477334985071866054818865927575732334326286745871835008110958225578354558396329725495983971500146507575198777312600846314372608640339814053948382054138877020762998938110941971838665316953371012553394210748794546989495499077430439051729041541190546587279288562699984946515361990400343233302920685764288077168369600047419230221603447003760908744722520889375167431953207675469897962440280662051131331525629879870018184842912473698050149376812635702502167652972588688597129472713499255981229131640363011603651807217965960427418254585754224942789467060933878900446251540275583938922911827133541183334306899099542391374066851924890609437739255279911800972519515451063533736318389449017076751584893056218956362347422893159138554836002830412764248819393103999464183795293074854261006960458494034407519416093084969008599325016542254090912698226789641637133435213103970264827677495341150020935666794970922781430682840457091803490466222499067240685961509062098950503521966917703470967374611005626837397150743869387474698205495788916623237187904760593280902794735872805319421251602551304625956571545898797121421117573238706360069949107591911260910554234761162495982159081536461503907009822450459974291584070544141741464428699333784058618857659845536902433163549067125250591292243150401597501110287309833194095174979005107032306395308510589301140391412211284792824900793987660277417922987785332809792801961089451723392663529039099679322275431623043426254070021381161199179311133792019623225007404227980849187062411071758694803492762987675266054996085588804134959982195152578203447162872007949508999386640101833185309970729633106404829374656294849685765029104286998150225914972079678548133857376028816465157840169681887130394781248461439819519767616913121978982092116362144429587541656743841407358874683897064155258814457620072050306905590289631848753008779031773764203076901277297741934444747262365856965530187464236804892225499465606499976327100556352672288195904861588719810424500779107001024332637833610694181962658070053759056292796080191009565888413872170842446738275007383439626685778250110142037777406384222994196164233009593309076624262493150410858286564061988397837023483350653690208994894705123820952162028125264335893475816441298049178124540250997234031620409966535096044198577999600268602183588197680603626717992063279847458173350195256196135838859702902664530837263441968070968107849884873665502534291256862184145278838936753426151109641739168477303061005575864291480121946755244832839741703576486892288560041909946992863218381781878246973015283573114619205736876900461520276125295541592137457703004869366714214312288649865992693664415519109739483340441049547089909119286511708348534817835968735488435061511048918285396450461534432909913730129011479705310127265017654685959874020085205916498435430119464773508038312418080932560380328815459739986499012314803197508838031875475569370008447972767127582517403996218155116395273840278685563112018453115244135190827834381934614241480242071387325106553792332500803821055576282408960167311312814756044874155217373897448743169493173373894632695899011832952920505939014640725971205093364434001340629731821106373845719075551096236841244015619164393927133131058337106075824900343256944151505133328441896950558370911266074641018873155256929079097664081
+      ],
+      "input_sha256": "96a0757aaf1405e8507bd4334cb9c5279c0267a0066b7a84db218273a3aedac5",
+      "iterations_per_sample": 1,
+      "mojo": {
+        "mad_ns_per_op": 5981.0,
+        "mad_percent": 0.24324280357564074,
+        "max_ns_per_op": 2482053.0,
+        "median_ns_per_op": 2458860.0,
+        "min_ns_per_op": 2445606.0
+      },
+      "mojo_samples_batch_ns": [
+        2452879,
+        2445606,
+        2455313,
+        2463548,
+        2482053,
+        2458860,
+        2471764
+      ],
+      "operation": "fraction_add",
+      "python": {
+        "mad_ns_per_op": 912.0,
+        "mad_percent": 0.513817290627905,
+        "max_ns_per_op": 189847.0,
+        "median_ns_per_op": 177495.0,
+        "min_ns_per_op": 176583.0
+      },
+      "python_samples_batch_ns": [
+        178937,
+        177495,
+        189847,
+        177324,
+        176583,
+        182755,
+        176964
+      ],
+      "size_name": "very_large"
+    },
+    {
+      "bits": 8192,
+      "case_id": "p054",
+      "cpython_over_mojo_ratio": 0.07146547929131788,
+      "expected": [
+        -388878312608955864063622021261203644136687984730507165301938653419579380205926955080866362016763074051277577493704140192724758186504432720774325483118268109188002468176088800009790567166028382558113911703436786937847804540902790457495005256049099861079865848246659536036462056938104066439651450629694419208413198267746564284083289382940393335442659981190890996203561011038896804669204712558922321926962749892319774093923686661308272084648237022068364623788627606942242102711716807094734896851406573502838281523879080486525818637317100699474414906799342220932666105390319704510992376274291362504054173921112792034294277499837573383748939358987607467979242773724658704775558247040959506479531223416783163129524958207977292058527305285926967400540333987210116480011645917802144490382465781419086384429360623845053386220899661057980157616805875582299607521911178342548950262776507556884554479050556041520299315426025202752699873468389935044490513360767531778021178228040426962330229169699381050562026559997847206872563982615188482052330902149446131968831591934491500928598645228045955831404537012071209846844928295598199020060207049925985798723786748974520366020200832327976255303726867387435069466780972638835386531209492067885456751063321374617365564149060385051928346910134343255678223366042487731400511926302902897240010741376658994074850820915308568267330666441972547903415457778542457782615601104320747337290231493736090808309906424757494236070870192272454458118570947350826527065160474422568259791542588089426182857935473601246277145699261156077183557636263848701715043410803508001227648411986476572221951782681448566884337506604424831847696569673288307100192566308604965128120521028511663080523534564730979270154076376779001473683263994087161532840650446317654281212421962023074483026569410205138988652680018052860973335148839361076351390372475442994524070934228781702727681832542561312084197445613906392275242529892192226487596984811647147947791749947871077182432482408445016120057570328684685814061972234878275145188966763361045984269596086361160245084942602330702986552526111104938799477684955599030335942508655028166650038834521820849725841377070615553581667464890147228278357265166602984434897031738605148262388193278884516376639205533132246973384791837327023358060666984459347714494968338243021422042557403195455540789591359382191486698284903958605593049287132811364094333187522821813664222255592169991518738843698918330474242520495887998267155675919340414984869431987926479699236372038350453125160229568220140760599061799873360633262918471421624697105503393573062424397482939808585127737564825218944894538224248349645921020847372223860955585502236022549957978884781971476207592919121298151585576600028259712167679159385506042318720014231656117670241017902839743454856792067949581797079978966055130145971285318211088482860849581667337788456719630310941533290463330654945518265934263943273051900913439236265003060155517129267109983596066572436133608313746335328313969514412850772051581962869722342522378818279625069169046204417972323033714025617773611304618528789962538527072531361480040853701315503939760217209095789350048819684917887242891477674536841194496019355333900869619460629347452479805653277940008180370004495809913890267680735181305553708892649177475160181851210192958024056393483554709580817067882032141188394120421722207898678991582903349407497830655921054401949850693347672989510995477480287006512718399922384300662809001439934927390100363812937511308820304341976244640520253975521159798737150833882834294256354401277856763623918190767928116176228285969743193602666035756162897417495917065754778234206755504631772235527021183102412999383772066786917768322495769594311733693962636300156955905608179791385515218843732161155426555066092435211051602598824384009272876853434730571346038001660269393180704581909412536143328517690308655652342615173492547419868135208276446249239251122218134816245933543033665692720397458741952781941543519746868938013173757559969451732742964675403254658134898661707473439616617917609452489301127252076257221633287398065862667653278336334762607095224782568539649261357051953759582755854491958168861142625836552603391784820188476820861564841624521696151890560907697050813015221396050881297417786885594110943157154774323146553251850415714407676952699022338332288345875477703214904829661507716651307033727217237856307275359655746173750309563037544604130068635991027171632557279364018555068203151814750037346233413599926942396059945601228920734572416329061741996713522457404254167368433252383689938434571292400193542919637768305441954724661535445131299932388498298395748447746359986772827724468019156013703374837493874770405707541831066683482100964969830516495345770419804045588495086089536627579236771634362854839125870087515074293359842955295969426130019408298186084676023903584183076059451893855284752093732475229066187134899671074338308156778740899629059437087025272232518968982743434,
+        745173850723008690900847215833093270653328193684815895689116157473153024780522167863384031457329510079364496222583018837046091311964029217798790850993012587255191007826007521138637596132224471369973918130866841775529506525484770034418426903116780006649165501076491964044271532478489855352527806702671877704938577073328098143903817157145332554256608216439901236930119449068281007793496149329703444049803999437973963354383717179146374342956746821221741866598085575130064810505156183474300352537440111618766522047210332914063124070430165521422007477989897707888716786096075879345556153949829641330279045656943401749841633554963761769846807543459615884319509870780569077558541562077554642094309982934555419937919847568578379603383429731863455313257276633888686357236948453245407146540681381654972280342387202061356123839051500569673551951113675136001090234188235160125278775935106506382144235343478960293130736980486782010781862751834905429822468409646249948876227233528869027627449597150103543776751992062059292509617596053056159976796634914946116206496738676892329031482058274741526988462953525307911067110342345257990284345669556794995614023126508844291393724591206234825498934587067121555865630560464517852655641957155508137775417801640024065109205891468696078377490041590211325352920346586755555445571050072951599745771606017061792884704135040108349220625773920574198800807032970855456022797843548152679013300683506440079018842551345271257005391964417972300582208165034247727871759017436375155272132169320562380759289985771465568403948020717503340839358803432467481494112076300064342303351284914002863988325439454104402885877200751412071609179477334985071866054818865927575732334326286745871835008110958225578354558396329725495983971500146507575198777312600846314372608640339814053948382054138877020762998938110941971838665316953371012553394210748794546989495499077430439051729041541190546587279288562699984946515361990400343233302920685764288077168369600047419230221603447003760908744722520889375167431953207675469897962440280662051131331525629879870018184842912473698050149376812635702502167652972588688597129472713499255981229131640363011603651807217965960427418254585754224942789467060933878900446251540275583938922911827133541183334306899099542391374066851924890609437739255279911800972519515451063533736318389449017076751584893056218956362347422893159138554836002830412764248819393103999464183795293074854261006960458494034407519416093084969008599325016542254090912698226789641637133435213103970264827677495341150020935666794970922781430682840457091803490466222499067240685961509062098950503521966917703470967374611005626837397150743869387474698205495788916623237187904760593280902794735872805319421251602551304625956571545898797121421117573238706360069949107591911260910554234761162495982159081536461503907009822450459974291584070544141741464428699333784058618857659845536902433163549067125250591292243150401597501110287309833194095174979005107032306395308510589301140391412211284792824900793987660277417922987785332809792801961089451723392663529039099679322275431623043426254070021381161199179311133792019623225007404227980849187062411071758694803492762987675266054996085588804134959982195152578203447162872007949508999386640101833185309970729633106404829374656294849685765029104286998150225914972079678548133857376028816465157840169681887130394781248461439819519767616913121978982092116362144429587541656743841407358874683897064155258814457620072050306905590289631848753008779031773764203076901277297741934444747262365856965530187464236804892225499465606499976327100556352672288195904861588719810424500779107001024332637833610694181962658070053759056292796080191009565888413872170842446738275007383439626685778250110142037777406384222994196164233009593309076624262493150410858286564061988397837023483350653690208994894705123820952162028125264335893475816441298049178124540250997234031620409966535096044198577999600268602183588197680603626717992063279847458173350195256196135838859702902664530837263441968070968107849884873665502534291256862184145278838936753426151109641739168477303061005575864291480121946755244832839741703576486892288560041909946992863218381781878246973015283573114619205736876900461520276125295541592137457703004869366714214312288649865992693664415519109739483340441049547089909119286511708348534817835968735488435061511048918285396450461534432909913730129011479705310127265017654685959874020085205916498435430119464773508038312418080932560380328815459739986499012314803197508838031875475569370008447972767127582517403996218155116395273840278685563112018453115244135190827834381934614241480242071387325106553792332500803821055576282408960167311312814756044874155217373897448743169493173373894632695899011832952920505939014640725971205093364434001340629731821106373845719075551096236841244015619164393927133131058337106075824900343256944151505133328441896950558370911266074641018873155256929079097664081
+      ],
+      "input_sha256": "96a0757aaf1405e8507bd4334cb9c5279c0267a0066b7a84db218273a3aedac5",
+      "iterations_per_sample": 1,
+      "mojo": {
+        "mad_ns_per_op": 14606.0,
+        "mad_percent": 0.5942572760509354,
+        "max_ns_per_op": 2479388.0,
+        "median_ns_per_op": 2457858.0,
+        "min_ns_per_op": 2439534.0
+      },
+      "mojo_samples_batch_ns": [
+        2448962,
+        2479388,
+        2457858,
+        2458991,
+        2439534,
+        2443252,
+        2478015
+      ],
+      "operation": "fraction_sub",
+      "python": {
+        "mad_ns_per_op": 361.0,
+        "mad_percent": 0.20552000546535196,
+        "max_ns_per_op": 183326.0,
+        "median_ns_per_op": 175652.0,
+        "min_ns_per_op": 175291.0
+      },
+      "python_samples_batch_ns": [
+        176123,
+        175913,
+        175652,
+        183326,
+        175511,
+        175291,
+        175291
+      ],
+      "size_name": "very_large"
+    },
+    {
+      "bits": 8192,
+      "case_id": "p055",
+      "cpython_over_mojo_ratio": 1.1411428571428572,
+      "expected": [
+        758738844789591641749479781089361942371553108438840522351088446660912879249551136670351492840642597025943413052680905584128752784828281308544985822690095701672687707671596446993708870239177581786895581687768266875577620040881331100893448723376525586918833150369108348197918515915606047044822456372708730059600561830066712188238127965877953294803860938428114748564058257583650780765152395514195962854242845935811317778286191693741138647132790037980521005574260992949172130591346969079562588826673456753356598421522026619629771408519787897064190438028290332476605081812270126367227412329911684095469383051365928900528284400699864716573102470639997827579007065786864901881088566765999698285060978243361646489190457180956458659332525962014927777914323277369257124751860082138915944536124070024249189550079082760661702636563332915130864572755166554756891689672216756203967474383280026779108118818719873573460049632338198794323488798428628569646924754591471531139723761886837366858149954570310380107245320631760765457397951398226758830143962715776843906635368647584766188696959619544851076044888037365778091048447414205033252666821206134958144137982833965824869567938615386604938028834793480073166035085425930768448675047512162654607696384701637172706558430556279620712570718715142546025738400495700056146143195026322984855759092764477132329896283671369555427664032971463285540592284909523274567162589211983469803000804033483736469070689834830427585895217737371324756236744753632099446137423803437050758495859137798923460974702421772128265916652764643988437483178513963996511011196974218660346191116127326163692259703814767154071095050922361935638013279216339044066056927135116221930600292254148228231994137542792938304447458819575378737833383443881371830276188711736085662530393971219832870795351336717390715740179026569066045066167524805130476856781651103195423202774368696548695769387855892820760691277960414245053581450099725000185890933155806890067520103549056168564526649813331089472534703496004858003899274640703166962229030314001220144969329492652663106859892866367671837982477161393554314138194435554802956546350541715722685929774346806044929124976745181897300119051458870592617041095388641683545112428580860680566114944250341931163820343001095566265324682251732504865135031910282902751481801179630921437845882329874268636995133897121815874370189326011931082707593097369784503645723125317860521109070822434752329109425404263089909366207230946861439773414267147675,
+        758738844789591641749479781089361942371553108438840522351088446660912879249551136670351492840642597025943413052680905584128752784828281308544985822690095701672687707671596446993708870239177581786895581687768266875577620040881331100893448723376525586918833150369108348197918515915606047044822456372708730059600561830066712188238127965877953294803860938428114748564058257583650780765152395514195962854242845935811317778286191693741138647132790037980521005574260992949172130591346969079562588826673456753356598421522026619629771408519787897064190438028290332476605081812270126367227412329911684095469383051365928900528284400699864716573102470639997827579007065786864901881088566765999698285060978243361646489190457180956458659332525962014927777914323277369257124751860082138915944536124070024249189550079082760661702636563332915130864572755166554756891689672216756203967474383280026779108118818719873573460049632338198794323488798428628569646924754591471531139723761886837366858149954570310380107245320631760765457397951398226758830143962715776843906635368647584766188696959619544851076044888037365778091048447414205033252666821206134958144137982833965824869567938615386604938028834793480073166035085425930768448675047512162654607696384701637172706558430556279620712570718715142546025738400495700056146143195026322984855759092764477132329896283671369555427664032971463285540592284909523274567162589211983469803000804033483736469070689834830427585895217737371324756236744753632099446137423803437050758495859137798923460974702421772128265916652764643988437483178513963996511011196974218660346191116127326163692259703814767154071095050922361935638013279216339044066056927135116221930600292254148228231994137542792938304447458819575378737833383443881371830276188711736085662530393971219832870795351336717390715740179026569066045066167524805130476856781651103195423202774368696548695769387855892820760691277960414245053581450099725000185890933155806890067520103549056168564526649813331089472534703496004858003899274640703166962229030314001220144969329492652663106859892866367671837982477161393554314138194435554802956546350541715722685929774346806044929124976745181897300119051458870592617041095388641683545112428580860680566114944250341931163820343001095566265324682251732504865135031910282902751481801179630921437845882329874268636995133897121815874370189326011931082707593097369784503645723125317860521109070822434752329109425404263089909366207230946861439773414267147677
+      ],
+      "input_sha256": "96a0757aaf1405e8507bd4334cb9c5279c0267a0066b7a84db218273a3aedac5",
+      "iterations_per_sample": 1,
+      "mojo": {
+        "mad_ns_per_op": 20.0,
+        "mad_percent": 0.38095238095238093,
+        "max_ns_per_op": 15298.0,
+        "median_ns_per_op": 5250.0,
+        "min_ns_per_op": 5199.0
+      },
+      "mojo_samples_batch_ns": [
+        5370,
+        5240,
+        5250,
+        15298,
+        5230,
+        5199,
+        5250
+      ],
+      "operation": "fraction_mul_coprime",
+      "python": {
+        "mad_ns_per_op": 80.0,
+        "mad_percent": 1.3353363378400935,
+        "max_ns_per_op": 6431.0,
+        "median_ns_per_op": 5991.0,
+        "min_ns_per_op": 5911.0
+      },
+      "python_samples_batch_ns": [
+        6431,
+        6341,
+        6142,
+        5911,
+        5991,
+        5931,
+        5921
+      ],
+      "size_name": "very_large"
+    },
+    {
+      "bits": 8192,
+      "case_id": "p056",
+      "cpython_over_mojo_ratio": 0.06096284741859779,
+      "expected": [
+        73812207694350626621588910245378165578369292047174657172419517166332322376681189174753341630355838450317079779615847470729546874919841684835135080793394664872247954172698191914551030015109997511084346382653274677716258374908037512530320431782955018906013004973714223185152827877468407571034910201628456879308353420779025739445164696684314152363314994693474004729060954559867408520830771684652536596094577351922951890427779980423543010176884397506783809675926868308476327929136762694025733401650250471624395706694349004090021942605861636065240404141388622073564526941963629981769783769674945887849880694253056532159828078528889482537464340882164053728274756781840183675713586856640381088405252373603054078385984024975588167138987471707212234265562889800452017521887885274615485123945271111989500466196108928082384992237451854488235802443833429812659245521395142951565988334567190361164247993045733560698634940607753215940386421605326787228188332091471943148304594189600251093316446051904511282896131547650831237065755681639404027418119483760734266985571208672677617971903619337225268830737188515754347582008838549519592451275983538576450098365848339314171738455917812172068434809208652303234913368514584958580911435535362017338594828362795802522878188737201504391760431649155753680346696356634836442047382536799258214191776324147673947546390293614119309880775934946493678892467006171478042360972175265919833185807369044556599421051155720491813233446328341619117181733182391895160204933980356602840573099973902153244271448901422174709079715283856454359961430547408221241652677309394342446838020447894277804449318310327457707396895154962150133436700208390840207492998676259332485981610081123328069317622618082993088985229936947907000335540637518779586652064643417065559374692313383552919248589462421831847989284576053924382915939173453658763650654797401998063641287189392648019894982345711822648512440965621519822641146497643562909132516789769063916141152663417631740766560881509705307987487279081607589485074732210992346226218045571808713993321995771266171329893423526956308760180719817183423664943852402694169617716940005474930023261935849930567881622233385503272743332064019104513215071532420777220472217028581302934035816581958843476094294063465588391620501780241876829374172229742430169302765197831632299841845893878951022640646553027388820427759514609236437397591713168339717140843278928506712377020382063579897962389926049189973603837594702165385819253300359625,
+        91742254639991858479271198139329676928903579757011061696783268920599119760287733259539324753767217963906232465554600374366190023051574466609448577676304888272106616798969653254960652675749001825044728085589887242763235414421980983524138437427354623324594787533673575690801212354893353471759408103547445395814623335884126703720420358186944667418370236028463419846952974538482889801494831165411333557378100351559109033533032508080249079808436734061816325621062908698228698711104245791316815445122957823476949342688981231221329720134026613894716061441962890048339274615397233559110617789360416355813899632302074351789588773399283270457738718227891879881111502362210483277610946824561986155746763826923035259356613103629031229108502101909916340867408210836402673228624667708996087337520832452657668823853639528568680328742682861402165395468259745313984535343604840864852665980058787675140819759720633259005988442194944281558375642705838701051368774873641154416129869049736344243673544570163495422376395170290253334718547636741738088753800793958543957276009068667727738041336264661912991121822865116789002190137908354205444017890890611582369708219451952201155087221138836822362722399578642038648666234074821692977264363022877556067552272626146077314865904424482173355617120211554738631403591163619709990269735768635432204922849027477608463744417159018886699020904120973973415550494247650327146148820128305855693773353852969795387895063497614218574666925868916048403694117685834025695140689363566129357741990237109566511646184511181242404668377654454838754543977009604272849656416083639932501927145224782181796212497758971858357766756666682873893009996865504408520090367582481652531172721191428554950397490508145946118984553144822040360780381476559768534917664306378964435158390593396900374687456826741214426063503331921766980016986062511651057877077167894278472474038550621982014370639514704780559630151052663918269118780537790051354804368112058461914630502970940117986669014985154911052852313106605267083727911374488319987395366972391432068024276063989757434151772177029150827013705535743831954791725766742733476166290678257492623011012280678786871049923090150820585532088844654931640005519174226258539854758553001179547173174852216590746331926339664865044118164537668756011344551195237453281555639832733532556353687144390101720317867122466664708198488804801562131033008839672117097645226498218617471754678505111578559389926710191653883333900258556455209125931606847683
+      ],
+      "input_sha256": "ba863278b301e35b72007f40b0a194e94fa1d39c2a69516ab62553b113cc99cb",
+      "iterations_per_sample": 1,
+      "mojo": {
+        "mad_ns_per_op": 7093.0,
+        "mad_percent": 0.28715308745234525,
+        "max_ns_per_op": 2494706.0,
+        "median_ns_per_op": 2470111.0,
+        "min_ns_per_op": 2456826.0
+      },
+      "mojo_samples_batch_ns": [
+        2464039,
+        2470111,
+        2470541,
+        2494706,
+        2456826,
+        2463018,
+        2484547
+      ],
+      "operation": "fraction_mul_cross_cancel",
+      "python": {
+        "mad_ns_per_op": 2876.0,
+        "mad_percent": 1.9098847826808778,
+        "max_ns_per_op": 153461.0,
+        "median_ns_per_op": 150585.0,
+        "min_ns_per_op": 146919.0
+      },
+      "python_samples_batch_ns": [
+        153461,
+        151277,
+        147290,
+        150786,
+        146919,
+        150585,
+        146950
+      ],
+      "size_name": "very_large"
+    },
+    {
+      "bits": 8192,
+      "case_id": "p057",
+      "cpython_over_mojo_ratio": 0.05180545160059459,
+      "expected": [
+        575684634592644035609579814130869903760233717664947005484510138113139277405047590913515317536276107548909725644990102561761122981885198303438427232072554254781132870542845824453693717223704579909231337397038169685528612671562451885592104305397611407801933370004802377308497908070040203672181700014270119417975709252672093064285363631516547676367844297066095388191335281118421553429459098426037024460202593674486537877155707903434474490691663068605461435352689611589608294131899620041245307987295381833611042656062094003729339220461744733125518582897844243766566542039124514770133184078571278710450359858497158953341028025414897417721020055274653324628281588252799013671891286671572501565140305582592974326225562203442609822972042570571283850416291058254032653599542853803782573947533022900378414589462593708717358738222195790974207135489967947768903948633073985123025531784704352907100567831917087954063003197103448203630583929253569533337887049953197840819004646388814708604706992107780629729726776456980910497064491419986269402584042801998021102213714500568793861848251382326999554488901951397458566039574858282900108552208937836016166168940223522035429802124075540180392122871582109681099228356615462443163208534825275363650072040319745621921340597996044915077661612381643428439845672481137578984521215410437643427552849827145403643248754853990803903282206927694138080707363202950676432100436429922510679431599212892962540510112782830153987134474286668187979380358772746542553752605346031358107849623428905397425661375357003939721498747077998911088491019226809997768035994891848276402965465590697721928213611889353558317686737107261751236560753819741087871327187094995357055406035424748414314902529541046219423466363638691537744428682321207893629155458513600141192966499417276222188821685259627607483618965857712293764021391279445556012185985262100605045730372084102172973943393432246699493519404166016864115396732830726214979929288623793061674268743883689411123330275007518775563000307729864374413090603224541333303743147126825710522103636662677490926893584128324439267024078382980792594764587969563967491434914222461144775388900914788411231867440735551528002030079697072800643550082535456698861335604668973170386812709998451701988959607720859488785187425316454519295566283375731234383473336957087226912296680425848742173560485338725358263910601007024788390509894537619842627309763601046751936841782229319301501432984701667389438880987523591617811260932194360598876624660410191071652829517615183541235828696037711307158814330177638905223728463760340288484893749182726453471643475698035292434932020714512686016447480812032970893172730845771099677112267094662901352284347914217304289416442417303250386979418931282242905058199710911907383513251464280858807518655040368704644821502450501897068979039725953605171512871250348377546020464855315438997571616704839791149618116281271784360403201979173761996274132411203101666205534421639985736870249666597514954201524492980680557417479066792500152787012163355958927923376509318438571201927563391123415325158819349913833266451916446844978035487819175571756851108501569948209681955642203941619735626450505783166678860731230224878593875491740569662457927052266572283004746011183781193371732582141590778290841369736228183344634594897321448883818127654908459182608156154510534757699325004956592981058915432860092728478182636882875150242637436494527659615902218246752137783588950676187658693320627229609503671878665983193354331517777185180962333613444495714559284782553400074700161613062029161997210391937305768508892062831211841489702720722947111490667583881285692636903573815396097996862174001897585527754855120644691029061758339809214143894810355640133932101537743760356851554172495561729001963648083394074189362030883280125099405688895410933265401515529844441279265172996396903389802978807393913568545058348595242099563172713953923109309902564953764325589938926352833774333060081826901107027806176032079327184971531368701687077762919858679615250222005667233635432386962116369386283666662392828275192450210384447147551832968084866620202387750970967045322296128739719053163140758890182740898715885626026846587108414894775242626310920885629565249514688903692201824050524708788375282126123783829347377059660280140179844720551579615681601769245091876119551530058458652448867489009498848781867990226844188336494138892232362374292362158600178264134000957954855193270728148895552758847680676191739713704836042125393026582674126110458228955528092517804607364741775978973994603561798240460851405978493809429624647444820122527040541585027388190864643220731713972147667586394140821828757591232130290121463269786268617825403997192115667260712777927315772673374831122244375102968105324680112927055702860878777816429676017966760827625710751432022427407118162534071973979947581634991003752050435572399846347438396825087229748401823489093769690370961207765739251589855762011871262287474359104739608792200975,
+        964562947201599899673201835392073547896921702395454170786448791532718657610974545994381679553039181600187303138694242754485881168389631024212752715190822363969135338718934624463484284389732962467345249100474956623376417212465242343087109561446711268881799218251461913344959965008144270111833150643964538626388907520418657348368653014456941011810504278256986384394896292157318358098663810984959346387165343566806311971079394564742746575339900090673826059141317218531850396843616427135980204838701955336449324179941174490255157857778845432599933489697186464699232647429444219281125560352862641214504533779609950987635305525252470801469959414262260792607524361977457718447449533712532008044671528999376137455750520411419901881499347856498251250956625045464149133611188771605927064329998804319464799018823217553770744959121856848954364752295843530068511470544252327671975794561211909791655046882473129474362318623128650956330457397643504577828400410720729618840182874429241670934936161807161680291753336454828117369628474035174751454914944951444153071045306435060294790446896610372955385893438963468668412884503153881099128612415987762001964892726972496555795822324907868156647426598449497116168695137588101278549739744317343249106823103641120239286904747056429967006008522515986684118069038523625310385033141713340540667563591203804397718099575769299372170612873369666685984122820981493134214716037534243258016721830706629053348820019207587648223205344478940642437498929720097369080817765820453926367641166016994823608519310830605185998644446339154988272048655490658699483079405695356277630613877577174294150165394570802125202024243711686583084257323493029394971519753403600322183526556453260077395426064105777198693620440015470539218111946315295055161996108959917795474178921379299296671848254669832746472271645875765154737356540118806632363576357737543599569801306312883875701625225974808011577716849779923256390639262722918441467526273435440209622060493831560488305762757415963791683057878058549060227152575459419608448932113890186756506373232749038651171978526730655142253576604494085731394242272925162997827377422877489311425427735436609260957708817806167081583697544587220028921907347702059683296232636407578318649200903277336218365598813253991735758572217153781542653626950360190582097968305295330248334339237829044197714350076698107549750608885910983393983559181670431206721642951123868565601064037821489293020171828400585719913123508019479616078416608113701013861494092398117551352065889653533994360988925605931447919413391977512265856991382231761913181999252576299515896040958637843877562669585539731630910985705060382616814193578217994960632697769330685451310263232696188780497009361538601401972556018959541955072737359096417949702233265695936976477759672943208448099678294518451478866059018692008735317484156568559466028881314436982776786028336335150732682908579611926729878669136243117035048175045850439366669265689938769252846853845733169951087809838239316008871386993479643272204368975033078301450302194788943507740248131981363446449039184437123525137884980706409383505108019180655612610552424005509708426891051431553990439420544337748674644353397572424720897949209392610189123087274504746377936282686019364151197867542496031858459026022675289937075993812070057503300094011085678964852666162865735327602639731466193350713402781123331539084311381532044380705806163691838444378352963575207757747615263875957188906058615704927892418505111813593373293718144455288494001266675589689136234813260303713198811850995495896323418351611669794069392427082830759328017717988690466140714156703340044183110132820639570174332203617678633669821054776038223057690412833825126726982466390579949951867626064174043917312757162352286947244220807380244549500744428123318491176702004513279420206142254950260415787317266833265790084094384888219930056897062748657250894442178346206501342977445110841400013564841061144487650020266603115492593827425264917984861268728491278237639700251520479828131347993186681070488293567285623823842825900284580002280764493577462460704369185120366150729287855666087305729652417520911308258702424497810843942323654570377584195707729734251447378634411131109362450426814356313425388353714611432405839188297347519834710644794846545874251123001875325902762234853619660806283796504229080796984737213364487202063686697651734560839643527866109470218681567721814346352014443563995499459323339364139922724391404960040210294781907987856875430372816087726037400625015473693746725341937158105040715991317084255644715018774411746193119563082016112522720583461222795693632819367882267159103447599974892439217577205337592117062949187737805424631528778834685990437666420319758382456155475796092074891598313875744484158515550788950415405395666447652329615666751580838947096720766961117830041400109966989933177088428074339156582922406890290680371981842134298718159956825270632282104047408368596661640930699374499631337258577774944409
+      ],
+      "input_sha256": "96a0757aaf1405e8507bd4334cb9c5279c0267a0066b7a84db218273a3aedac5",
+      "iterations_per_sample": 1,
+      "mojo": {
+        "mad_ns_per_op": 18073.0,
+        "mad_percent": 0.3784891345367304,
+        "max_ns_per_op": 8459456.0,
+        "median_ns_per_op": 4775038.0,
+        "min_ns_per_op": 4756965.0
+      },
+      "mojo_samples_batch_ns": [
+        4858972,
+        8459456,
+        4765601,
+        4756965,
+        4775038,
+        4875713,
+        4773405
+      ],
+      "operation": "fraction_div",
+      "python": {
+        "mad_ns_per_op": 842.0,
+        "mad_percent": 0.34037667813383027,
+        "max_ns_per_op": 254085.0,
+        "median_ns_per_op": 247373.0,
+        "min_ns_per_op": 245169.0
+      },
+      "python_samples_batch_ns": [
+        248215,
+        247373,
+        246682,
+        254085,
+        248165,
+        246181,
+        245169
+      ],
+      "size_name": "very_large"
+    },
+    {
+      "bits": 8192,
+      "case_id": "p058",
+      "cpython_over_mojo_ratio": 1.8362877460579203,
+      "expected": [
+        575684634592644035609579814130869903760233717664947005484510138113139277405047590913515317536276107548909725644990102561761122981885198303438427232072554254781132870542845824453693717223704579909231337397038169685528612671562451885592104305397611407801933370004802377308497908070040203672181700014270119417975709252672093064285363631516547676367844297066095388191335281118421553429459098426037024460202593674486537877155707903434474490691663068605461435352689611589608294131899620041245307987295381833611042656062094003729339220461744733125518582897844243766566542039124514770133184078571278710450359858497158953341028025414897417721020055274653324628281588252799013671891286671572501565140305582592974326225562203442609822972042570571283850416291058254032653599542853803782573947533022900378414589462593708717358738222195790974207135489967947768903948633073985123025531784704352907100567831917087954063003197103448203630583929253569533337887049953197840819004646388814708604706992107780629729726776456980910497064491419986269402584042801998021102213714500568793861848251382326999554488901951397458566039574858282900108552208937836016166168940223522035429802124075540180392122871582109681099228356615462443163208534825275363650072040319745621921340597996044915077661612381643428439845672481137578984521215410437643427552849827145403643248754853990803903282206927694138080707363202950676432100436429922510679431599212892962540510112782830153987134474286668187979380358772746542553752605346031358107849623428905397425661375357003939721498747077998911088491019226809997768035994891848276402965465590697721928213611889353558317686737107261751236560753819741087871327187094995357055406035424748414314902529541046219423466363638691537744428682321207893629155458513600141192966499417276222188821685259627607483618965857712293764021391279445556012185985262100605045730372084102172973943393432246699493519404166016864115396732830726214979929288623793061674268743883689411123330275007518775563000307729864374413090603224541333303743147126825710522103636662677490926893584128324439267024078382980792594764587969563967491434914222461144775388900914788411231867440735551528002030079697072800643550082535456698861335604668973170386812709998451701988959607720859488785187425316454519295566283375731234383473336957087226912296680425848742173560485338725358263910601007024788390509894537619842627309763601046751936841782229319301501432984701667389438880987523591617811260932194360597359146970831007788153869955436459656492722479160030262456637436855813146724626190419637302803608555130839627366281664529777786865275458097422714371067289408687595477829537951783681936633911931089110188908811380466149049334679755101463489532665880108405238757461494215511546481420252186769162605909622908585443697842317077520592723107970047015563790994394118880417903949688013877467266825676447865441132424409649148803830818591691484702008552335242059655057012435741641475687555728438389776548177579473967360574435013553240609969972587561830547047319928653485361038303023138388960500498995981722894500349184589043921466686419446138610646167221574293051667824068474137857558492918506386596556904244506931900212961129827652343792875128236716727176099456445266943868012417863758889218593229687729804244476429375998043610691461824646730037097823044996751378354891492548658032292355379301876490840742889735955050977961038905880682019044961107458288274406007613908211169546952495893203762738045222978863690254255654266166430816990978054271359350999712261429424317892496784603291152847603616419115988099655659392807892312880606157025171611369404360937905883746358860984943228687709470085268160498358958890906478272316793799786030330918539332134469414943734693059936320303860526217798302022712561039483167832813015636249441221747215986575579781486697830257286048061737035880822832383975239302046107774384748747014317107701835597480826184210269265497661983897585339177388633538298911833187052337364657267184695359487322011757665845378461410701802126857674139494419926638734399806252798501773063754765319578315757482100794758216662824855220451404868443026604708080802050627044445653182165646002600118438311254351225335009020670331875538146216535057162761965127822904702651612504286589117220614398589142047116798184201243716106959785987216480448197698735304186803108002376319252833746796797718427106590840991736441330110071101233801507954483411404416535115417718640582563854610660405209379946447957175682116394450430406246686183880149304113773538684055944576492914247131620245758465753659693122033013898764152713917782277771942137300268600288118892782050963578804100868335689883360352045083383743213219908748577035855616205954640443486330438382047462282103133547582277691199395869047546365855452161257864023351489589146735642458413996797983712153338003242263373398411710234431161243657256079938302151187768051551548726091703107520400781329582193138847825580636225192780257905625,
+        964562947201599899673201835392073547896921702395454170786448791532718657610974545994381679553039181600187303138694242754485881168389631024212752715190822363969135338718934624463484284389732962467345249100474956623376417212465242343087109561446711268881799218251461913344959965008144270111833150643964538626388907520418657348368653014456941011810504278256986384394896292157318358098663810984959346387165343566806311971079394564742746575339900090673826059141317218531850396843616427135980204838701955336449324179941174490255157857778845432599933489697186464699232647429444219281125560352862641214504533779609950987635305525252470801469959414262260792607524361977457718447449533712532008044671528999376137455750520411419901881499347856498251250956625045464149133611188771605927064329998804319464799018823217553770744959121856848954364752295843530068511470544252327671975794561211909791655046882473129474362318623128650956330457397643504577828400410720729618840182874429241670934936161807161680291753336454828117369628474035174751454914944951444153071045306435060294790446896610372955385893438963468668412884503153881099128612415987762001964892726972496555795822324907868156647426598449497116168695137588101278549739744317343249106823103641120239286904747056429967006008522515986684118069038523625310385033141713340540667563591203804397718099575769299372170612873369666685984122820981493134214716037534243258016721830706629053348820019207587648223205344478940642437498929720097369080817765820453926367641166016994823608519310830605185998644446339154988272048655490658699483079405695356277630613877577174294150165394570802125202024243711686583084257323493029394971519753403600322183526556453260077395426064105777198693620440015470539218111946315295055161996108959917795474178921379299296671848254669832746472271645875765154737356540118806632363576357737543599569801306312883875701625225974808011577716849779923256390639262722918441467526273435440209622060493831560488305762757415963791683057878058549060227152575459419608448932113890186756506373232749038651171978526730655142253576604494085731394242272925162997827377422877489311425427735436609260957708817806167081583697544587220028921907347702059683296232636407578318649200903277336218365598813253991735758572217153781542653626950360190582097968305295330248334339237829044197714350076698107549750608885910983393983559181670431206721642951123868565601064037821489293020171828400585719913123508019479616078416608113701013861494092398117551352065889653533994360988925605931447919413391977512265856991382231761913181999252576299515896040958637843877562669585539731630910985705060382616814193578217994960632697769330685451310263232696188780497009361538601401972556018959541955072737359096417949702233265695936976477759672943208448099678294518451478866059018692008735317484156568559466028881314436982776786028336335150732682908579611926729878669136243117035048175045850439366669265689938769252846853845733169951087809838239316008871386993479643272204368975033078301450302194788943507740248131981363446449039184437123525137884980706409383505108019180655612610552424005509708426891051431553990439420544337748674644353397572424720897949209392610189123087274504746377936282686019364151197867542496031858459026022675289937075993812070057503300094011085678964852666162865735327602639731466193350713402781123331539084311381532044380705806163691838444378352963575207757747615263875957188906058615704927892418505111813593373293718144455288494001266675589689136234813260303713198811850995495896323418351611669794069392427082830759328017717988690466140714156703340044183110132820639570174332203617678633669821054776038223057690412833825126726982466390579949951867626064174043917312757162352286947244220807380244549500744428123318491176702004513279420206142254950260415787317266833265790084094384888219930056897062748657250894442178346206501342977445110841400013564841061144487650020266603115492593827425264917984861268728491278237639700251520479828131347993186681070488293567285623823842825900284580002280764493577462460704369185120366150729287855666087305729652417520911308258702424497810843942323654570377584195707729734251447378634411131109362450426814356313425388353714611432405839188297347519834710644794846545874251123001875325902762234853619660806283796504229080796984737213364487202063686697651734560839643527866109470218681567721814346352014443563995499459323339364139922724391404960040210294781907987856875430372816087726037400625015473693746725341937158105040715991317084255644715018774411746193119563082016112522720583461222795693632819367882267159103447599974892439217577205337592117062949187737805424631528778834685990437666420319758382456155475796092074891598313875744484158515550788950415405395666447652329615666751580838947096720766961117830041400109966989933177088428074339156582922406890290680371981842134298718159956825270632282104047408368596661640930699374499631337258577774944409
+      ],
+      "input_sha256": "81527a9eca745d952a4805f435d68e3570f23eee5dd39754e87a26c801562970",
+      "iterations_per_sample": 1,
+      "mojo": {
+        "mad_ns_per_op": 30.0,
+        "mad_percent": 0.15459136349582603,
+        "max_ns_per_op": 25737.0,
+        "median_ns_per_op": 19406.0,
+        "min_ns_per_op": 19326.0
+      },
+      "mojo_samples_batch_ns": [
+        19376,
+        19326,
+        19406,
+        25737,
+        19415,
+        19435,
+        19346
+      ],
+      "operation": "fraction_pow_2",
+      "python": {
+        "mad_ns_per_op": 230.0,
+        "mad_percent": 0.6454328609513119,
+        "max_ns_per_op": 50503.0,
+        "median_ns_per_op": 35635.0,
+        "min_ns_per_op": 35405.0
+      },
+      "python_samples_batch_ns": [
+        50503,
+        37880,
+        36056,
+        35635,
+        35405,
+        35455,
+        35535
+      ],
+      "size_name": "very_large"
+    },
+    {
+      "bits": 8192,
+      "case_id": "p059",
+      "cpython_over_mojo_ratio": 1.8351779064956557,
+      "expected": [
+        575684634592644035609579814130869903760233717664947005484510138113139277405047590913515317536276107548909725644990102561761122981885198303438427232072554254781132870542845824453693717223704579909231337397038169685528612671562451885592104305397611407801933370004802377308497908070040203672181700014270119417975709252672093064285363631516547676367844297066095388191335281118421553429459098426037024460202593674486537877155707903434474490691663068605461435352689611589608294131899620041245307987295381833611042656062094003729339220461744733125518582897844243766566542039124514770133184078571278710450359858497158953341028025414897417721020055274653324628281588252799013671891286671572501565140305582592974326225562203442609822972042570571283850416291058254032653599542853803782573947533022900378414589462593708717358738222195790974207135489967947768903948633073985123025531784704352907100567831917087954063003197103448203630583929253569533337887049953197840819004646388814708604706992107780629729726776456980910497064491419986269402584042801998021102213714500568793861848251382326999554488901951397458566039574858282900108552208937836016166168940223522035429802124075540180392122871582109681099228356615462443163208534825275363650072040319745621921340597996044915077661612381643428439845672481137578984521215410437643427552849827145403643248754853990803903282206927694138080707363202950676432100436429922510679431599212892962540510112782830153987134474286668187979380358772746542553752605346031358107849623428905397425661375357003939721498747077998911088491019226809997768035994891848276402965465590697721928213611889353558317686737107261751236560753819741087871327187094995357055406035424748414314902529541046219423466363638691537744428682321207893629155458513600141192966499417276222188821685259627607483618965857712293764021391279445556012185985262100605045730372084102172973943393432246699493519404166016864115396732830726214979929288623793061674268743883689411123330275007518775563000307729864374413090603224541333303743147126825710522103636662677490926893584128324439267024078382980792594764587969563967491434914222461144775388900914788411231867440735551528002030079697072800643550082535456698861335604668973170386812709998451701988959607720859488785187425316454519295566283375731234383473336957087226912296680425848742173560485338725358263910601007024788390509894537619842627309763601046751936841782229319301501432984701667389438880987523591617811260932194360597359146970831007788153869955436459656492722479160030262456637436855813146724626190419637302803608555130839627366281664529777786865275458097422714371067289408687595477829537951783681936633911931089110188908811380466149049334679755101463489532665880108405238757461494215511546481420252186769162605909622908585443697842317077520592723107970047015563790994394118880417903949688013877467266825676447865441132424409649148803830818591691484702008552335242059655057012435741641475687555728438389776548177579473967360574435013553240609969972587561830547047319928653485361038303023138388960500498995981722894500349184589043921466686419446138610646167221574293051667824068474137857558492918506386596556904244506931900212961129827652343792875128236716727176099456445266943868012417863758889218593229687729804244476429375998043610691461824646730037097823044996751378354891492548658032292355379301876490840742889735955050977961038905880682019044961107458288274406007613908211169546952495893203762738045222978863690254255654266166430816990978054271359350999712261429424317892496784603291152847603616419115988099655659392807892312880606157025171611369404360937905883746358860984943228687709470085268160498358958890906478272316793799786030330918539332134469414943734693059936320303860526217798302022712561039483167832813015636249441221747215986575579781486697830257286048061737035880822832383975239302046107774384748747014317107701835597480826184210269265497661983897585339177388633538298911833187052337364657267184695359487322011757665845378461410701802126857674139494419926638734399806252798501773063754765319578315757482100794758216662824855220451404868443026604708080802050627044445653182165646002600118438311254351225335009020670331875538146216535057162761965127822904702651612504286589117220614398589142047116798184201243716106959785987216480448197698735304186803108002376319252833746796797718427106590840991736441330110071101233801507954483411404416535115417718640582563854610660405209379946447957175682116394450430406246686183880149304113773538684055944576492914247131620245758465753659693122033013898764152713917782277771942137300268600288118892782050963578804100868335689883360352045083383743213219908748577035855616205954640443486330438382047462282103133547582277691199395869047546365855452161257864023351489589146735642458413996797983712153338003242263373398411710234431161243657256079938302151187768051551548726091703107520400781329582193138847825580636225192780257905625,
+        964562947201599899673201835392073547896921702395454170786448791532718657610974545994381679553039181600187303138694242754485881168389631024212752715190822363969135338718934624463484284389732962467345249100474956623376417212465242343087109561446711268881799218251461913344959965008144270111833150643964538626388907520418657348368653014456941011810504278256986384394896292157318358098663810984959346387165343566806311971079394564742746575339900090673826059141317218531850396843616427135980204838701955336449324179941174490255157857778845432599933489697186464699232647429444219281125560352862641214504533779609950987635305525252470801469959414262260792607524361977457718447449533712532008044671528999376137455750520411419901881499347856498251250956625045464149133611188771605927064329998804319464799018823217553770744959121856848954364752295843530068511470544252327671975794561211909791655046882473129474362318623128650956330457397643504577828400410720729618840182874429241670934936161807161680291753336454828117369628474035174751454914944951444153071045306435060294790446896610372955385893438963468668412884503153881099128612415987762001964892726972496555795822324907868156647426598449497116168695137588101278549739744317343249106823103641120239286904747056429967006008522515986684118069038523625310385033141713340540667563591203804397718099575769299372170612873369666685984122820981493134214716037534243258016721830706629053348820019207587648223205344478940642437498929720097369080817765820453926367641166016994823608519310830605185998644446339154988272048655490658699483079405695356277630613877577174294150165394570802125202024243711686583084257323493029394971519753403600322183526556453260077395426064105777198693620440015470539218111946315295055161996108959917795474178921379299296671848254669832746472271645875765154737356540118806632363576357737543599569801306312883875701625225974808011577716849779923256390639262722918441467526273435440209622060493831560488305762757415963791683057878058549060227152575459419608448932113890186756506373232749038651171978526730655142253576604494085731394242272925162997827377422877489311425427735436609260957708817806167081583697544587220028921907347702059683296232636407578318649200903277336218365598813253991735758572217153781542653626950360190582097968305295330248334339237829044197714350076698107549750608885910983393983559181670431206721642951123868565601064037821489293020171828400585719913123508019479616078416608113701013861494092398117551352065889653533994360988925605931447919413391977512265856991382231761913181999252576299515896040958637843877562669585539731630910985705060382616814193578217994960632697769330685451310263232696188780497009361538601401972556018959541955072737359096417949702233265695936976477759672943208448099678294518451478866059018692008735317484156568559466028881314436982776786028336335150732682908579611926729878669136243117035048175045850439366669265689938769252846853845733169951087809838239316008871386993479643272204368975033078301450302194788943507740248131981363446449039184437123525137884980706409383505108019180655612610552424005509708426891051431553990439420544337748674644353397572424720897949209392610189123087274504746377936282686019364151197867542496031858459026022675289937075993812070057503300094011085678964852666162865735327602639731466193350713402781123331539084311381532044380705806163691838444378352963575207757747615263875957188906058615704927892418505111813593373293718144455288494001266675589689136234813260303713198811850995495896323418351611669794069392427082830759328017717988690466140714156703340044183110132820639570174332203617678633669821054776038223057690412833825126726982466390579949951867626064174043917312757162352286947244220807380244549500744428123318491176702004513279420206142254950260415787317266833265790084094384888219930056897062748657250894442178346206501342977445110841400013564841061144487650020266603115492593827425264917984861268728491278237639700251520479828131347993186681070488293567285623823842825900284580002280764493577462460704369185120366150729287855666087305729652417520911308258702424497810843942323654570377584195707729734251447378634411131109362450426814356313425388353714611432405839188297347519834710644794846545874251123001875325902762234853619660806283796504229080796984737213364487202063686697651734560839643527866109470218681567721814346352014443563995499459323339364139922724391404960040210294781907987856875430372816087726037400625015473693746725341937158105040715991317084255644715018774411746193119563082016112522720583461222795693632819367882267159103447599974892439217577205337592117062949187737805424631528778834685990437666420319758382456155475796092074891598313875744484158515550788950415405395666447652329615666751580838947096720766961117830041400109966989933177088428074339156582922406890290680371981842134298718159956825270632282104047408368596661640930699374499631337258577774944409
+      ],
+      "input_sha256": "81527a9eca745d952a4805f435d68e3570f23eee5dd39754e87a26c801562970",
+      "iterations_per_sample": 1,
+      "mojo": {
+        "mad_ns_per_op": 61.0,
+        "mad_percent": 0.315473727761688,
+        "max_ns_per_op": 32149.0,
+        "median_ns_per_op": 19336.0,
+        "min_ns_per_op": 19215.0
+      },
+      "mojo_samples_batch_ns": [
+        19215,
+        19275,
+        19276,
+        19356,
+        32149,
+        19336,
+        23373
+      ],
+      "operation": "fraction_pow_phase5",
+      "python": {
+        "mad_ns_per_op": 100.0,
+        "mad_percent": 0.2818092151613358,
+        "max_ns_per_op": 36036.0,
+        "median_ns_per_op": 35485.0,
+        "min_ns_per_op": 33892.0
+      },
+      "python_samples_batch_ns": [
+        36036,
+        35626,
+        33892,
+        35485,
+        35495,
+        35455,
+        35385
+      ],
+      "size_name": "very_large"
+    },
+    {
+      "bits": 8192,
+      "case_id": "p060",
+      "cpython_over_mojo_ratio": 0.14042834218542471,
+      "expected": [
+        758738844789591641749479781089361942371553108438840522351088446660912879249551136670351492840642597025943413052680905584128752784828281308544985822690095701672687707671596446993708870239177581786895581687768266875577620040881331100893448723376525586918833150369108348197918515915606047044822456372708730059600561830066712188238127965877953294803860938428114748564058257583650780765152395514195962854242845935811317778286191693741138647132790037980521005574260992949172130591346969079562588826673456753356598421522026619629771408519787897064190438028290332476605081812270126367227412329911684095469383051365928900528284400699864716573102470639997827579007065786864901881088566765999698285060978243361646489190457180956458659332525962014927777914323277369257124751860082138915944536124070024249189550079082760661702636563332915130864572755166554756891689672216756203967474383280026779108118818719873573460049632338198794323488798428628569646924754591471531139723761886837366858149954570310380107245320631760765457397951398226758830143962715776843906635368647584766188696959619544851076044888037365778091048447414205033252666821206134958144137982833965824869567938615386604938028834793480073166035085425930768448675047512162654607696384701637172706558430556279620712570718715142546025738400495700056146143195026322984855759092764477132329896283671369555427664032971463285540592284909523274567162589211983469803000804033483736469070689834830427585895217737371324756236744753632099446137423803437050758495859137798923460974702421772128265916652764643988437483178513963996511011196974218660346191116127326163692259703814767154071095050922361935638013279216339044066056927135116221930600292254148228231994137542792938304447458819575378737833383443881371830276188711736085662530393971219832870795351336717390715740179026569066045066167524805130476856781651103195423202774368696548695769387855892820760691277960414245053581450099725000185890933155806890067520103549056168564526649813331089472534703496004858003899274640703166962229030314001220144969329492652663106859892866367671837982477161393554314138194435554802956546350541715722685929774346806044929124976745181897300119051458870592617041095388641683545112428580860680566114944250341931163820343001095566265324682251732504865135031910282902751481801179630921437845882329874268636995133897121815874370189326011931082707593097369784503645723125317860521109070822434752329109425404263089909366207230946861439773414267147675,
+        982121656008867314739836673615400973890263574142372483195961671304167731527611744130277120488590003627193354032686873168170845589778731597448641174665676309146497879689703458684818713209404297292561878744568083179446888311405646250959896010872482885854856908494263342663369852928501930286244508960745209851256216267089232561884469606467047366368058459108041013076379324771459839297282620439196993580642865666100334383988229578851942203020431840511336909248169237115698679384380825793086814763996280775710424567911785767295485651000496940239564701420091850827471540873923755866725051375873521024789184332819870694346813992328489183889444168161842223891230692620041254451139172733883889204938996257266267025812891368103275647650700540589668711891841907479291001882846558897148819080908139994121078554585146105922633694744576206366796297277899588947527331667355171729248885854639532852626159728753825181188388152057588750208443033927505381531127338348304750859842033605583659802827652382572775442299514655985006367709509753123281602243005121583901727630853668465280257986478041333647843859136116989147446162545481877888303985417534406281181265353273644098943283863186127914350033970675952385487478375664013017288888923250447690991573658936020387305795599435188510207558210136463346355478801567371974046787382807613429797764873557182523251470208990496994066423947142425535764136823897323523115793553775244901675478657811540970857764857803653159855666410775129397994236527985141123049211967566190206518823354399816845667529568427864976565035946761828304230495920775816001807205590834792589154276121988500087966492805946334621244302035268591918873373247684704989900205756410453202117086805441563653833883077921352524150511024234982293216656480544644651286082028867143456400425806862501769607682552468550374972136178545050200538424233613190185335531383226189420391255317896780659946562391632008850566122560058935338850610473526605663947734939786332586081275299832803154685658912554574255105705107600144555000172576875098685995242153991262617879979063921243007746404289177221976111494953570296671317685820039085822866275525246236569386540230439613457085917904832638699356549824551915657114000087662308859113070491379697361642148550647552960224382900392560347358226939213113979453164929517116623460701031437948913700529031382108438152044585632545213004452656471254882441697412592338566744424446219105600610950313702858561545906926844497106772742763265807335084381466413603653
+      ],
+      "input_sha256": "33bd8f9212f0f94fd061686f4ec9c0c3b6531d7b4cfc1375ca1f5af8ee6f60ae",
+      "iterations_per_sample": 1,
+      "mojo": {
+        "mad_ns_per_op": 1523.0,
+        "mad_percent": 0.2240111078915745,
+        "max_ns_per_op": 719349.0,
+        "median_ns_per_op": 679877.0,
+        "min_ns_per_op": 674488.0
+      },
+      "mojo_samples_batch_ns": [
+        682722,
+        681400,
+        674488,
+        678385,
+        679877,
+        719349,
+        678955
+      ],
+      "operation": "rational_constructor",
+      "python": {
+        "mad_ns_per_op": 350.0,
+        "mad_percent": 0.36659195173555104,
+        "max_ns_per_op": 104812.0,
+        "median_ns_per_op": 95474.0,
+        "min_ns_per_op": 95124.0
+      },
+      "python_samples_batch_ns": [
+        95474,
+        97318,
+        95225,
+        104812,
+        95365,
+        97599,
+        95124
+      ],
+      "size_name": "very_large"
+    },
+    {
+      "bits": 8192,
+      "case_id": "p061",
+      "cpython_over_mojo_ratio": 337.30689655172415,
+      "expected": [
+        758738844789591641749479781089361942371553108438840522351088446660912879249551136670351492840642597025943413052680905584128752784828281308544985822690095701672687707671596446993708870239177581786895581687768266875577620040881331100893448723376525586918833150369108348197918515915606047044822456372708730059600561830066712188238127965877953294803860938428114748564058257583650780765152395514195962854242845935811317778286191693741138647132790037980521005574260992949172130591346969079562588826673456753356598421522026619629771408519787897064190438028290332476605081812270126367227412329911684095469383051365928900528284400699864716573102470639997827579007065786864901881088566765999698285060978243361646489190457180956458659332525962014927777914323277369257124751860082138915944536124070024249189550079082760661702636563332915130864572755166554756891689672216756203967474383280026779108118818719873573460049632338198794323488798428628569646924754591471531139723761886837366858149954570310380107245320631760765457397951398226758830143962715776843906635368647584766188696959619544851076044888037365778091048447414205033252666821206134958144137982833965824869567938615386604938028834793480073166035085425930768448675047512162654607696384701637172706558430556279620712570718715142546025738400495700056146143195026322984855759092764477132329896283671369555427664032971463285540592284909523274567162589211983469803000804033483736469070689834830427585895217737371324756236744753632099446137423803437050758495859137798923460974702421772128265916652764643988437483178513963996511011196974218660346191116127326163692259703814767154071095050922361935638013279216339044066056927135116221930600292254148228231994137542792938304447458819575378737833383443881371830276188711736085662530393971219832870795351336717390715740179026569066045066167524805130476856781651103195423202774368696548695769387855892820760691277960414245053581450099725000185890933155806890067520103549056168564526649813331089472534703496004858003899274640703166962229030314001220144969329492652663106859892866367671837982477161393554314138194435554802956546350541715722685929774346806044929124976745181897300119051458870592617041095388641683545112428580860680566114944250341931163820343001095566265324682251732504865135031910282902751481801179630921437845882329874268636995133897121815874370189326011931082707593097369784503645723125317860521109070822434752329109425404263089909366207230946861439773414267147675,
+        982121656008867314739836673615400973890263574142372483195961671304167731527611744130277120488590003627193354032686873168170845589778731597448641174665676309146497879689703458684818713209404297292561878744568083179446888311405646250959896010872482885854856908494263342663369852928501930286244508960745209851256216267089232561884469606467047366368058459108041013076379324771459839297282620439196993580642865666100334383988229578851942203020431840511336909248169237115698679384380825793086814763996280775710424567911785767295485651000496940239564701420091850827471540873923755866725051375873521024789184332819870694346813992328489183889444168161842223891230692620041254451139172733883889204938996257266267025812891368103275647650700540589668711891841907479291001882846558897148819080908139994121078554585146105922633694744576206366796297277899588947527331667355171729248885854639532852626159728753825181188388152057588750208443033927505381531127338348304750859842033605583659802827652382572775442299514655985006367709509753123281602243005121583901727630853668465280257986478041333647843859136116989147446162545481877888303985417534406281181265353273644098943283863186127914350033970675952385487478375664013017288888923250447690991573658936020387305795599435188510207558210136463346355478801567371974046787382807613429797764873557182523251470208990496994066423947142425535764136823897323523115793553775244901675478657811540970857764857803653159855666410775129397994236527985141123049211967566190206518823354399816845667529568427864976565035946761828304230495920775816001807205590834792589154276121988500087966492805946334621244302035268591918873373247684704989900205756410453202117086805441563653833883077921352524150511024234982293216656480544644651286082028867143456400425806862501769607682552468550374972136178545050200538424233613190185335531383226189420391255317896780659946562391632008850566122560058935338850610473526605663947734939786332586081275299832803154685658912554574255105705107600144555000172576875098685995242153991262617879979063921243007746404289177221976111494953570296671317685820039085822866275525246236569386540230439613457085917904832638699356549824551915657114000087662308859113070491379697361642148550647552960224382900392560347358226939213113979453164929517116623460701031437948913700529031382108438152044585632545213004452656471254882441697412592338566744424446219105600610950313702858561545906926844497106772742763265807335084381466413603653
+      ],
+      "input_sha256": "33bd8f9212f0f94fd061686f4ec9c0c3b6531d7b4cfc1375ca1f5af8ee6f60ae",
+      "iterations_per_sample": 1,
+      "mojo": {
+        "mad_ns_per_op": 39.0,
+        "mad_percent": 13.448275862068966,
+        "max_ns_per_op": 5199.0,
+        "median_ns_per_op": 290.0,
+        "min_ns_per_op": 251.0
+      },
+      "mojo_samples_batch_ns": [
+        371,
+        280,
+        251,
+        5199,
+        331,
+        290,
+        281
+      ],
+      "operation": "rational_constructor_raw",
+      "python": {
+        "mad_ns_per_op": 2545.0,
+        "mad_percent": 2.601744037456936,
+        "max_ns_per_op": 100364.0,
+        "median_ns_per_op": 97819.0,
+        "min_ns_per_op": 91758.0
+      },
+      "python_samples_batch_ns": [
+        91878,
+        97819,
+        91758,
+        99152,
+        92299,
+        99392,
+        100364
+      ],
+      "size_name": "very_large"
+    },
+    {
+      "bits": 8192,
+      "case_id": "p062",
+      "cpython_over_mojo_ratio": 0.7174479166666666,
+      "expected": 4605133738294475189,
+      "input_sha256": "e95c56d61e489a4071565fbb0b44cf14c16fa33384ddb786f69a5990745b3fa0",
+      "iterations_per_sample": 1,
+      "mojo": {
+        "mad_ns_per_op": 20.0,
+        "mad_percent": 0.8680555555555556,
+        "max_ns_per_op": 3036.0,
+        "median_ns_per_op": 2304.0,
+        "min_ns_per_op": 2284.0
+      },
+      "mojo_samples_batch_ns": [
+        2545,
+        2365,
+        2284,
+        2295,
+        2304,
+        3036,
+        2294
+      ],
+      "operation": "rational_to_float_only",
+      "python": {
+        "mad_ns_per_op": 90.0,
+        "mad_percent": 5.44464609800363,
+        "max_ns_per_op": 1963.0,
+        "median_ns_per_op": 1653.0,
+        "min_ns_per_op": 1533.0
+      },
+      "python_samples_batch_ns": [
+        1823,
+        1963,
+        1653,
+        1653,
+        1563,
+        1533,
+        1583
+      ],
+      "size_name": "very_large"
+    },
+    {
+      "bits": 8192,
+      "case_id": "p063",
+      "cpython_over_mojo_ratio": 0.6214711729622266,
+      "expected": 4605133738294475189,
+      "input_sha256": "e95c56d61e489a4071565fbb0b44cf14c16fa33384ddb786f69a5990745b3fa0",
+      "iterations_per_sample": 1,
+      "mojo": {
+        "mad_ns_per_op": 20.0,
+        "mad_percent": 0.7952286282306164,
+        "max_ns_per_op": 5790.0,
+        "median_ns_per_op": 2515.0,
+        "min_ns_per_op": 2495.0
+      },
+      "mojo_samples_batch_ns": [
+        5790,
+        2555,
+        2504,
+        2554,
+        2495,
+        2515,
+        2495
+      ],
+      "operation": "fraction_to_float",
+      "python": {
+        "mad_ns_per_op": 30.0,
+        "mad_percent": 1.9193857965451055,
+        "max_ns_per_op": 1773.0,
+        "median_ns_per_op": 1563.0,
+        "min_ns_per_op": 1523.0
+      },
+      "python_samples_batch_ns": [
+        1653,
+        1773,
+        1593,
+        1563,
+        1562,
+        1543,
+        1523
+      ],
+      "size_name": "very_large"
+    }
+  ],
+  "compile_wall_ns_by_bits": {
+    "1024": 6189222075,
+    "128": 6802011277,
+    "32": 6840780531,
+    "8192": 6646504639
+  },
+  "compiler": "Mojo -O3; black_box on each input; grouped by bit size",
+  "cpython": "3.12.3",
+  "decimo": "0.16.0 (workspace lock)",
+  "label": "after",
+  "mojo": "Mojo 1.2.0 (2016d0cd)",
+  "samples": 7,
+  "seed": 1077145378854,
+  "warmup_batches": 1
+}

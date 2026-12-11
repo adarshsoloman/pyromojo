@@ -13,7 +13,7 @@ Verified against the originals. Benchmarked honestly.
 [![Tests](https://github.com/adarshsoloman/pyromojo/actions/workflows/tests.yml/badge.svg)](https://github.com/adarshsoloman/pyromojo/actions/workflows/tests.yml)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%99%A5-ea4aaa.svg?style=flat-square)](https://github.com/sponsors/adarshsoloman)
 
-<sub>7 published source tags &nbsp;·&nbsp; 8 implemented &nbsp;·&nbsp; 2,168 golden cases &nbsp;·&nbsp; 496 native test functions + 783 pytest cases &nbsp;·&nbsp; every number below is measured, not claimed</sub>
+<sub>8 published source tags &nbsp;·&nbsp; 9 implemented &nbsp;·&nbsp; 2,168 golden cases &nbsp;·&nbsp; 505 native test functions + 783 pytest cases &nbsp;·&nbsp; every number below is measured, not claimed</sub>
 
 </div>
 
@@ -63,8 +63,9 @@ A Mojo port is **not assumed to be faster** than an optimized native implementat
 | 06 | [Heapq](libraries/heapq/) | `v0.1.0` | Source tag | Native Int64 min-heap operations | 18 native + 4 pytest cases |
 | 07 | [Bisect](libraries/bisect/) | `v0.1.0` | Source tag + GitHub Release | Generic binary search and sorted-list insertion | 12 native + 4 pytest cases |
 | 08 | [Statistics](libraries/statistics/) | `v0.1.0` | Source tag + GitHub Release | Native univariate descriptive statistics | 12 native + 4 pytest cases |
+| 09 | [Fractions](libraries/fractions/) | `v0.1.0` | Source tag + GitHub Release | Exact arbitrary-precision rational arithmetic | 9 native tests · 815 differential comparisons · 161 benchmark workloads |
 
-<sub>01–04, Heapq (06), Bisect (07), and Statistics (08) have published `v0.1.0` source tags; Bitarray, Audioop, Bisect, and Statistics also have GitHub Releases. Heapq has no separate GitHub Release page or package artifacts. Resampy (05) is technically complete and benchmarked, but its public release is blocked pending written clearance to redistribute the production coefficient table; see [release readiness](libraries/resampy/RELEASE_READINESS.md).</sub>
+<sub>01–04, Heapq (06), Bisect (07), Statistics (08), and Fractions (09) have published `v0.1.0` source tags; Bitarray, Audioop, Bisect, Statistics, and Fractions also have GitHub Releases. Heapq has no separate GitHub Release page or package artifacts. Resampy (05) is technically complete and benchmarked, but its public release is blocked pending written clearance to redistribute the production coefficient table; see [release readiness](libraries/resampy/RELEASE_READINESS.md).</sub>
 
 ### Resampy (05) — technically complete, not released
 
@@ -145,7 +146,8 @@ Requires [uv](https://docs.astral.sh/uv/) and Python 3.11+. Run from the reposit
 uv sync --extra dev
 .venv/bin/pytest -q
 
-# full pipeline: lint, vector drift check, pytest, every native Mojo suite
+# full pipeline: lint, vector drift check, pytest, native Mojo suites,
+# and Fractions in its isolated Pixi workspace (Pixi is required)
 .venv/bin/python scripts/run_all_tests.py
 ```
 
@@ -174,7 +176,7 @@ pixi run --manifest-path libraries/heapq/pixi.toml test
 pixi run --manifest-path libraries/heapq/pixi.toml build-cli
 ```
 
-The same manifest-path form addresses the other library projects. The root task `test-heapq` delegates to Heapq’s project task. Pixi’s stable manifest does not provide root membership for separately locked nested workspaces; the root task graph explicitly addresses all eight library projects. Pixi’s documented multi-package build flow requires the `pixi-build` preview feature; PyroMojo does not enable it or create Conda/`.mojopkg` release artifacts. Mojo is pinned to `1.2.0` from the official Modular channel; the lockfile records the selected packages for Linux x86-64, Linux ARM64, and macOS ARM64. Only Linux x86-64 has been installed and executed in this checkout.
+The same manifest-path form addresses the other library projects. The root task `test-heapq` delegates to Heapq’s project task. Pixi’s stable manifest does not provide root membership for separately locked nested workspaces; the root task graph explicitly addresses all nine library projects, including Fractions' isolated Decimo workspace. Pixi’s documented multi-package build flow requires the `pixi-build` preview feature; PyroMojo does not enable it or create Conda/`.mojopkg` release artifacts. Mojo is pinned to `1.2.0` from the official Modular channel; the lockfile records the selected packages for Linux x86-64, Linux ARM64, and macOS ARM64. Only Linux x86-64 has been installed and executed in this checkout.
 
 Audioop’s test task retains its existing isolated CPython 3.12 reference-environment requirement; see [its setup instructions](libraries/audioop/README.md) before running that project’s tests.
 

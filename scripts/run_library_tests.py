@@ -45,10 +45,18 @@ def main() -> int:
     if len(sys.argv) != 2:
         raise SystemExit(
             "usage: run_library_tests.py "
-            "<msgpack|levenshtein|bitarray|audioop|heapq|bisect|statistics|resampy>"
+            "<msgpack|levenshtein|bitarray|audioop|heapq|bisect|statistics|resampy|fractions>"
         )
 
     library = sys.argv[1]
+    if library == "fractions":
+        run(
+            "fractions native and differential tests",
+            [sys.executable, "libraries/fractions/tests/run_native_tests.py"],
+        )
+        print("fractions: all tests passed", flush=True)
+        return 0
+
     suite = next(
         (item for item in MOJO_SUITES if item["tests_dir"].split("/")[1] == library),
         None,

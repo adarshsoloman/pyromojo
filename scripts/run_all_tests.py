@@ -204,6 +204,9 @@ def main() -> int:
     ruff = _resolve_tool("ruff")
     pytest = _resolve_tool("pytest")
     _check_mojo(mojo)
+    pixi = shutil.which("pixi")
+    if pixi is None:
+        sys.exit("run_all_tests: Fractions tests require Pixi and its isolated workspace")
 
     _run("ruff check", [*ruff, "check", "libraries", "shared", "scripts"])
     _run("ruff format check", [*ruff, "format", "--check", "libraries", "shared", "scripts"])
@@ -262,6 +265,11 @@ def main() -> int:
             command += ["-o", binary]
             _run(f"build {name}", command)
             _run(f"run {name}", [binary], env=test_env)
+
+    _run(
+        "fractions isolated workspace",
+        [pixi, "run", "--manifest-path", "libraries/fractions/pixi.toml", "test"],
+    )
 
     print("run_all_tests: all suites passed")
     return 0

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1240" viewBox="0 0 1600 1240" role="img" aria-labelledby="title desc">
+  <title id="title">PyroMojo repository structure</title>
+  <desc id="desc">Flowchart showing the independent library ports, shared infrastructure, repository tooling, experiments, documentation, and support files in the PyroMojo repository.</desc>
+  <defs>
+
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#172b35" flood-opacity=".08"/></filter>
+    <style>
+      text{font-family:"DejaVu Sans",Arial,sans-serif;font-style:normal;fill:#18313a}
+      .muted{fill:#60747a}.tiny{font-size:15px}.label{font-size:18px;font-weight:650}.body{font-size:17px}.panel{fill:#fff;stroke:#d9e3df;stroke-width:1.5}.node{fill:#f4f8f6;stroke:#cfddd7;stroke-width:1.3}.line{fill:none;stroke:#89a99f;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect width="1600" height="1240" fill="#f2f5f3"/>
+  <text x="800" y="42" text-anchor="middle" class="tiny muted" letter-spacing="3">CODEBASE MAP</text>
+  <g filter="url(#shadow)">
+    <rect x="575" y="64" width="450" height="105" rx="22" fill="#183b43"/>
+  </g>
+  <text x="800" y="110" text-anchor="middle" font-size="30" font-weight="750" fill="#fff">PyroMojo</text>
+  <text x="800" y="141" text-anchor="middle" font-size="16" fill="#c4ded5">Native Mojo ports of Python libraries</text>
+
+  <path class="line" d="M800 169V203M371 203H1340M371 203V230M914 203V230M1340 203V230"/>
+
+  <!-- Library ports -->
+  <g filter="url(#shadow)"><rect class="panel" x="40" y="230" width="660" height="430" rx="20"/></g>
+  <rect x="40" y="230" width="660" height="62" rx="20" fill="#dff1eb"/>
+  <path d="M40 272V292H700V272" fill="#dff1eb"/>
+  <text x="68" y="270" class="label">Independent library ports</text>
+  <text x="670" y="270" text-anchor="end" class="tiny muted">libraries/</text>
+  <text x="68" y="322" class="tiny muted">Each port owns its implementation, reference, tests, vectors, benchmarks, and docs.</text>
+  <g>
+    <rect class="node" x="68" y="347" width="278" height="52" rx="12"/><text x="88" y="380" class="body">msgpack</text>
+    <rect class="node" x="376" y="347" width="296" height="52" rx="12"/><text x="396" y="380" class="body">levenshtein</text>
+    <rect class="node" x="68" y="414" width="278" height="52" rx="12"/><text x="88" y="447" class="body">bitarray</text>
+    <rect class="node" x="376" y="414" width="296" height="52" rx="12"/><text x="396" y="447" class="body">audioop</text>
+    <rect class="node" x="68" y="481" width="278" height="52" rx="12"/><text x="88" y="514" class="body">resampy</text>
+    <rect class="node" x="376" y="481" width="296" height="52" rx="12"/><text x="396" y="514" class="body">heapq</text>
+    <rect class="node" x="68" y="548" width="278" height="52" rx="12"/><text x="88" y="581" class="body">bisect</text>
+    <rect class="node" x="376" y="548" width="296" height="52" rx="12"/><text x="396" y="581" class="body">statistics</text>
+  </g>
+  <text x="68" y="632" class="tiny muted">Isolated projects · may use shared/ · never depend on another port</text>
+
+  <!-- Shared -->
+  <g filter="url(#shadow)"><rect class="panel" x="725" y="230" width="380" height="430" rx="20"/></g>
+  <rect x="725" y="230" width="380" height="62" rx="20" fill="#e4edf8"/>
+  <path d="M725 272V292H1105V272" fill="#e4edf8"/>
+  <text x="751" y="270" class="label">Shared infrastructure</text>
+  <text x="1075" y="270" text-anchor="end" class="tiny muted">shared/</text>
+  <text x="751" y="322" class="tiny muted">Reusable quality and measurement tools</text>
+  <rect class="node" x="751" y="350" width="328" height="56" rx="12"/><text x="773" y="385" class="body">benchmark_utils</text>
+  <rect class="node" x="751" y="422" width="328" height="56" rx="12"/><text x="773" y="457" class="body">test_vectors</text>
+  <rect class="node" x="751" y="494" width="328" height="56" rx="12"/><text x="773" y="529" class="body">validation</text>
+  <rect class="node" x="751" y="566" width="328" height="56" rx="12"/><text x="773" y="601" class="body">reporting</text>
+
+  <!-- Tooling -->
+  <g filter="url(#shadow)"><rect class="panel" x="1130" y="230" width="430" height="430" rx="20"/></g>
+  <rect x="1130" y="230" width="430" height="62" rx="20" fill="#fff0df"/>
+  <path d="M1130 272V292H1560V272" fill="#fff0df"/>
+  <text x="1156" y="270" class="label">Repository tooling</text>
+  <text x="1530" y="270" text-anchor="end" class="tiny muted">scripts/</text>
+  <text x="1156" y="322" class="tiny muted">Top-level orchestration and benchmark setup</text>
+  <rect class="node" x="1156" y="345" width="378" height="212" rx="14"/>
+  <text x="1178" y="376" class="label">Automation scripts</text>
+  <text x="1178" y="408" class="body">run_all_tests.py</text>
+  <text x="1178" y="437" class="body">run_library_tests.py</text>
+  <text x="1178" y="466" class="body">run_all_benchmarks.py</text>
+  <text x="1178" y="495" class="body">check_compatibility.py</text>
+  <text x="1178" y="524" class="body">generate_reports.py</text>
+  <rect class="node" x="1156" y="573" width="378" height="56" rx="12"/>
+  <text x="1178" y="608" class="body">benchmarks/configs/</text>
+
+  <!-- Supporting areas -->
+  <text x="48" y="719" class="tiny muted" letter-spacing="2">SUPPORTING ROOT-LEVEL AREAS</text>
+  <g filter="url(#shadow)"><rect class="panel" x="40" y="744" width="470" height="276" rx="20"/></g>
+  <rect x="40" y="744" width="470" height="58" rx="20" fill="#f3e9f8"/>
+  <path d="M40 780V802H510V780" fill="#f3e9f8"/>
+  <text x="66" y="782" class="label">Experiments</text><text x="480" y="782" text-anchor="end" class="tiny muted">experiments/</text>
+  <text x="68" y="841" class="body">audioop_toolchain</text>
+  <text x="68" y="879" class="body">interop_benchmark</text>
+  <text x="68" y="917" class="body">toolchain_validation</text>
+  <text x="68" y="978" class="tiny muted">Toolchain probes and interoperability studies</text>
+
+  <g filter="url(#shadow)"><rect class="panel" x="530" y="744" width="470" height="276" rx="20"/></g>
+  <rect x="530" y="744" width="470" height="58" rx="20" fill="#e5f1e9"/>
+  <path d="M530 780V802H1000V780" fill="#e5f1e9"/>
+  <text x="556" y="782" class="label">Documentation</text><text x="970" y="782" text-anchor="end" class="tiny muted">docs/</text>
+  <text x="558" y="841" class="body">architecture.md</text>
+  <text x="558" y="879" class="body">roadmap.md</text>
+  <text x="558" y="917" class="body">benchmarks/</text>
+  <text x="558" y="978" class="tiny muted">Design, direction, and benchmark releases</text>
+
+  <g filter="url(#shadow)"><rect class="panel" x="1020" y="744" width="540" height="276" rx="20"/></g>
+  <rect x="1020" y="744" width="540" height="58" rx="20" fill="#fce8e5"/>
+  <path d="M1020 780V802H1560V780" fill="#fce8e5"/>
+  <text x="1046" y="782" class="label">Project support</text>
+  <text x="1048" y="841" class="body">reports/generated/</text>
+  <text x="1048" y="879" class="body">funding/</text>
+  <text x="1048" y="917" class="body">.github/workflows/</text>
+  <text x="1048" y="978" class="tiny muted">Generated results, sponsorship, and CI</text>
+
+  <!-- Root metadata -->
+  <rect x="40" y="1050" width="1520" height="116" rx="18" fill="#183b43"/>
+  <text x="68" y="1087" class="tiny" fill="#c4ded5" letter-spacing="2">ROOT FILES &amp; PROJECT CONFIG</text>
+  <text x="68" y="1127" font-size="17" fill="#fff">README.md  ·  CONTRIBUTING.md  ·  pyproject.toml  ·  pixi.toml  ·  pixi.lock  ·  uv.lock  ·  LICENSE  ·  THIRD_PARTY_NOTICES.md</text>
+  <text x="1532" y="1130" text-anchor="end" font-size="14" fill="#c4ded5">Flowchart based on the repository layout</text>
+</svg>

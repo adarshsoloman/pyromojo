@@ -62,6 +62,15 @@ entry to this file.
   runtime dependency.
 - No CPython source code was vendored or copied into the Mojo implementation.
 
+## fractions (native Mojo port)
+
+- Reference: CPython 3.12.3 standard-library `fractions`, under the PSF-2.0
+  license. It is used only as a behavioral/differential reference; no CPython
+  source is vendored in the Fractions implementation.
+- Runtime dependency: Decimo 0.16.0. Its installed conda package metadata and
+  the Fractions lockfile identify the package license as Apache-2.0. The
+  dependency is resolved by Pixi and is not copied into this repository.
+
 ## audioop (native Mojo port)
 
 - Reference: CPython 3.12.3 `audioop` (stdlib module, PSF-2.0). The module was
