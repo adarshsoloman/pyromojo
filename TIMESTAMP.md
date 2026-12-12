@@ -95,3 +95,54 @@ Added shared sift-up and early-stop sift-down helpers, a private framed CLI for 
 - Root `test-statistics` and full root test aggregation passed. Root and Statistics Pixi lock checks, Ruff lint, Ruff formatting, and `git diff --check` passed.
 - Published the two-run benchmark report at `libraries/statistics/benchmarks/performance-report.md`. It records 260 correctness-gated workloads per run and explicitly limits conclusions to the measured batch workloads and host.
 - Verified that remote `main` and the pushed tag resolve to the release commit, the GitHub release is visible, and the working tree is clean.
+
+# Work Log — 2026-12-12
+
+## PyroMojo Difflib v0.1.0 — Release
+
+### Release
+
+- Published the native Mojo Difflib v0.1.0 source release covering `Match`,
+  `Opcode`, `SequenceMatcher` (`find_longest_match`, matching blocks, opcodes,
+  grouped opcodes, and ratios), `get_close_matches`, and eager
+  `unified_diff`/`context_diff`.
+- Release commit: **`a414dfc29796a6b41d4a8b661f471d37e1ded232`**
+  (`feat(difflib): release native Mojo implementation v0.1.0`).
+- Created and pushed annotated tag **`difflib-v0.1.0`** (object
+  `eca6296acfaa45fd1db40bf897dee6c9df3f633a`), pointing to the release commit.
+- Published the GitHub release:
+  [Difflib v0.1.0](https://github.com/adarshsoloman/pyromojo/releases/tag/difflib-v0.1.0)
+  (published, not draft/prerelease; 0 binary assets).
+
+### Verification
+
+- Confirmed Mojo **1.2.0 (`2016d0cd`)** and CPython **3.12.3**.
+- Native Mojo suite: **19 tests passed** (10 SequenceMatcher, 5 text diff,
+  4 close matches).
+- CPython 3.12.3 differential suite: **9 pytest tests passed**, covering
+  **43 golden vectors**, **620 seeded randomized requests**, and
+  **5 native error-contract cases**; golden drift check up to date.
+- Benchmark correctness: **81/81 primary and 7/7 reuse workloads exact** before
+  timing; the Phase 5 `results/baseline.json` was preserved unchanged.
+- README/release example compiled and ran; Ruff check and format check passed
+  repository-wide; `git diff --check` was clean.
+- Verified remote `main` and the pushed tag resolve to the release commit, the
+  GitHub release is visible, and the working tree is clean. Pixi was
+  unavailable, so no solve/install or lockfile validation is claimed.
+
+### Files changed
+
+- Added `libraries/difflib/RELEASE_NOTES.md`.
+- Updated `libraries/difflib/README.md` (release status and performance
+  section) and `libraries/difflib/pixi.toml` (source-release description).
+- Updated root `README.md` (library catalog, counts, benchmark summary,
+  reference-license table, repository structure tree).
+- Implementation, tests, vectors, benchmark suite, and performance report were
+  included in the preceding **`94f7861`** commit.
+
+### Notes
+
+- The release documents the high-entropy linear keyed-index limitation and does
+  not claim universal performance superiority over CPython.
+- Deferred APIs (`Differ`, `ndiff`, `restore`, `HtmlDiff`, `diff_bytes`) remain
+  unimplemented and are not advertised.
