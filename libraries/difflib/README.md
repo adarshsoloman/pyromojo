@@ -2,7 +2,8 @@
 
 ## Release status
 
-- **Version:** v0.1.0 (differential-validated against CPython 3.12.3; Phase 4 reviewed)
+- **Version:** v0.1.0
+- **Status:** `difflib-v0.1.0` source release; no package artifact is provided.
 - **Target:** Mojo 1.2.0 (`2016d0cd`)
 - **Reference:** CPython 3.12.3 `difflib`
 
@@ -117,6 +118,23 @@ A lambda that references local variables captures their state, and the matcher r
 - `HtmlDiff` (HTML output, escaping rules, and a larger security surface).
 - `diff_bytes` (arbitrary-byte/surrogateescape round trips).
 - Python generator laziness, arbitrary Python iterables, dynamic mixed-type sequences, named-tuple protocol behavior, and Python exception-class parity.
+
+## Performance
+
+v0.1.0 accepts a measured performance limitation rather than an unvalidated
+optimization. On the Phase 5 matrix (81 deterministic workloads), the native
+implementation is substantially faster when the number of distinct values in
+`b` is small — for example `ratio` 19–48×, `get_close_matches` 4.4–6.5×, and
+near-identical or repetitive matcher operations 14–48× — and substantially
+slower when it is large — for example 10,000-element all-distinct construction
+0.03×, `find_longest_match` 0.05×, and matching blocks 0.09×. The controlling
+factor is the documented linear keyed index; the high-entropy path grows
+roughly quadratically while CPython's dictionary index stays near-linear.
+
+These figures are scoped to the recorded host, toolchains, and workloads; they
+are not universal speedup claims and do not imply superiority on all inputs.
+Methodology, environment, per-workload tables, scaling analysis, and memory
+measurements: [`benchmarks/PERFORMANCE_REPORT.md`](benchmarks/PERFORMANCE_REPORT.md).
 
 ## Development and tests
 

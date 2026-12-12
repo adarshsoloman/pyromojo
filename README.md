@@ -13,7 +13,7 @@ Verified against the originals. Benchmarked honestly.
 [![Tests](https://github.com/adarshsoloman/pyromojo/actions/workflows/tests.yml/badge.svg)](https://github.com/adarshsoloman/pyromojo/actions/workflows/tests.yml)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%99%A5-ea4aaa.svg?style=flat-square)](https://github.com/sponsors/adarshsoloman)
 
-<sub>8 published source tags &nbsp;·&nbsp; 9 implemented &nbsp;·&nbsp; 2,168 golden cases &nbsp;·&nbsp; 505 native test functions + 783 pytest cases &nbsp;·&nbsp; every number below is measured, not claimed</sub>
+<sub>9 published source tags &nbsp;·&nbsp; 10 implemented &nbsp;·&nbsp; 2,211 golden cases &nbsp;·&nbsp; 524 native test functions + 792 pytest cases &nbsp;·&nbsp; every number below is measured, not claimed</sub>
 
 </div>
 
@@ -64,8 +64,9 @@ A Mojo port is **not assumed to be faster** than an optimized native implementat
 | 07 | [Bisect](libraries/bisect/) | `v0.1.0` | Source tag + GitHub Release | Generic binary search and sorted-list insertion | 12 native + 4 pytest cases |
 | 08 | [Statistics](libraries/statistics/) | `v0.1.0` | Source tag + GitHub Release | Native univariate descriptive statistics | 12 native + 4 pytest cases |
 | 09 | [Fractions](libraries/fractions/) | `v0.1.0` | Source tag + GitHub Release | Exact arbitrary-precision rational arithmetic | 9 native tests · 815 differential comparisons · 161 benchmark workloads |
+| 10 | [Difflib](libraries/difflib/) | `v0.1.0` | Source tag + GitHub Release | Native `SequenceMatcher`, close matching, and unified/context diffs | 19 native tests · 9 pytest tests · 43 golden vectors · 620 seeded differential cases · 81 benchmark workloads |
 
-<sub>01–04, Heapq (06), Bisect (07), Statistics (08), and Fractions (09) have published `v0.1.0` source tags; Bitarray, Audioop, Bisect, Statistics, and Fractions also have GitHub Releases. Heapq has no separate GitHub Release page or package artifacts. Resampy (05) is technically complete and benchmarked, but its public release is blocked pending written clearance to redistribute the production coefficient table; see [release readiness](libraries/resampy/RELEASE_READINESS.md).</sub>
+<sub>01–04, Heapq (06), Bisect (07), Statistics (08), Fractions (09), and Difflib (10) have published `v0.1.0` source tags; Bitarray, Audioop, Bisect, Statistics, Fractions, and Difflib also have GitHub Releases. Heapq has no separate GitHub Release page or package artifacts. Resampy (05) is technically complete and benchmarked, but its public release is blocked pending written clearance to redistribute the production coefficient table; see [release readiness](libraries/resampy/RELEASE_READINESS.md).</sub>
 
 ### Resampy (05) — technically complete, not released
 
@@ -89,6 +90,7 @@ Three-way comparisons on identical inputs: a **pure-Python** implementation (sam
 | Bitarray | ~2–205× faster | matches or beats at 64-bit sizes; trails ~2–75× at 1 Mibit |
 | Levenshtein | up to ~45× faster than the untrimmed baseline (ratio) | slower, ~2–9× on distance |
 | MessagePack | n/a | up to ~4× faster on small-map encode; binary encode 7.4× slower |
+| Difflib | 4–48× faster on low-distinct matcher/ratio/close workloads; 0.02–0.47× on high-distinct inputs (linear index) | n/a (reference is pure Python) |
 | Resampy (not released) | n/a (upstream is Numba-only) | ~0.13–0.25× vs upstream warm Numba; CLI 15–33× (1:1 ~4,300×) process/framing overhead |
 
 Heapq (06) is benchmarked separately against CPython 3.12's standard-library `heapq` (which may use its C accelerator), not as a three-way pure-Python/native-reference comparison. In its recorded single-host run, Mojo was faster in 356 of 360 native/Python workload cells. See the [Heapq report](libraries/heapq/benchmarks/results/report.md) and [raw data](libraries/heapq/benchmarks/results/raw_results.json); these results are not universal performance claims.
@@ -97,7 +99,7 @@ Neither side is universally faster, and Mojo is **not assumed to be faster** tha
 
 Timings measure steady-state execution after warmup, over repeated samples reported as medians. Cold compilation and per-request process/CLI overhead are measured and reported separately, never folded into kernel numbers. Workloads are deterministic, each report records its environment and toolchain versions, and raw data is retained so results can be reproduced.
 
-<sub>Full tables and methodology: [Audioop](libraries/audioop/benchmarks/reports/BENCHMARK_REPORT.md) · [Bitarray](libraries/bitarray/benchmarks/README.md) · [Levenshtein](docs/benchmarks/releases/levenshtein-v0.1.md) · [MessagePack](docs/benchmarks/releases/msgpack-v0.1.md) · [Resampy](libraries/resampy/benchmarks/reports/BENCHMARK_REPORT.md) · [Heapq](libraries/heapq/benchmarks/README.md)</sub>
+<sub>Full tables and methodology: [Audioop](libraries/audioop/benchmarks/reports/BENCHMARK_REPORT.md) · [Bitarray](libraries/bitarray/benchmarks/README.md) · [Levenshtein](docs/benchmarks/releases/levenshtein-v0.1.md) · [MessagePack](docs/benchmarks/releases/msgpack-v0.1.md) · [Resampy](libraries/resampy/benchmarks/reports/BENCHMARK_REPORT.md) · [Heapq](libraries/heapq/benchmarks/README.md) · [Difflib](libraries/difflib/benchmarks/PERFORMANCE_REPORT.md)</sub>
 
 <br>
 
@@ -130,6 +132,7 @@ reference audit → toolchain probes → native port → golden vectors
 | Heapq | CPython 3.12.3 standard-library `heapq` | PSF-2.0; behavioral reference only |
 | Bisect | CPython 3.12.3 standard-library `bisect` | PSF-2.0; behavioral reference only |
 | Statistics | CPython 3.12.3 standard-library `statistics` | PSF-2.0; behavioral reference only |
+| Difflib | CPython 3.12.3 standard-library `difflib` | PSF-2.0; behavioral reference only |
 | Resampy | `resampy==0.4.3` | ISC; production coefficient-table redistribution unresolved |
 
 The GPL-licensed `Levenshtein` wrapper package is used only for black-box observation and never enters the code, tests, or dependencies. Resampy ships only a synthetic coefficient resource; the production table is not redistributed. Third-party notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
@@ -147,7 +150,7 @@ uv sync --extra dev
 .venv/bin/pytest -q
 
 # full pipeline: lint, vector drift check, pytest, native Mojo suites,
-# and Fractions in its isolated Pixi workspace (Pixi is required)
+# and the isolated library workspaces (Pixi is required)
 .venv/bin/python scripts/run_all_tests.py
 ```
 
@@ -176,7 +179,7 @@ pixi run --manifest-path libraries/heapq/pixi.toml test
 pixi run --manifest-path libraries/heapq/pixi.toml build-cli
 ```
 
-The same manifest-path form addresses the other library projects. The root task `test-heapq` delegates to Heapq’s project task. Pixi’s stable manifest does not provide root membership for separately locked nested workspaces; the root task graph explicitly addresses all nine library projects, including Fractions' isolated Decimo workspace. Pixi’s documented multi-package build flow requires the `pixi-build` preview feature; PyroMojo does not enable it or create Conda/`.mojopkg` release artifacts. Mojo is pinned to `1.2.0` from the official Modular channel; the lockfile records the selected packages for Linux x86-64, Linux ARM64, and macOS ARM64. Only Linux x86-64 has been installed and executed in this checkout.
+The same manifest-path form addresses the other library projects. The root task `test-heapq` delegates to Heapq’s project task. Pixi’s stable manifest does not provide root membership for separately locked nested workspaces; the root task graph explicitly addresses all ten library projects, including Fractions' isolated Decimo workspace and Difflib's exact-CPython-3.12.3 differential workspace. Pixi’s documented multi-package build flow requires the `pixi-build` preview feature; PyroMojo does not enable it or create Conda/`.mojopkg` release artifacts. Mojo is pinned to `1.2.0` from the official Modular channel; the lockfile records the selected packages for Linux x86-64, Linux ARM64, and macOS ARM64. Only Linux x86-64 has been installed and executed in this checkout.
 
 Audioop’s test task retains its existing isolated CPython 3.12 reference-environment requirement; see [its setup instructions](libraries/audioop/README.md) before running that project’s tests.
 
@@ -210,8 +213,7 @@ pyromojo/
 ├── libraries/
 │   ├── msgpack/  levenshtein/  bitarray/  audioop/    # source-tagged, v0.1.0
 │   ├── heapq/                                          # v0.1.0 source tag; no GitHub Release page
-│   ├── bisect/                                         # v0.1.0 source release
-│   ├── statistics/                                     # v0.1.0 source release
+│   ├── bisect/  statistics/  fractions/  difflib/      # v0.1.0 source releases
 │   └── resampy/                                        # v0.1.0 target; licensing blocked
 │       └── (port-specific) mojo/ · python_reference/ · tests/ · benchmarks/ · docs/
 ├── shared/
