@@ -126,6 +126,19 @@ MOJO_SUITES = [
         "tests": ["test_statistics"],
     },
     {
+        "tests_dir": "libraries/difflib/tests/mojo",
+        "includes": [
+            "libraries/difflib/mojo",
+            "libraries/difflib/tests/mojo",
+        ],
+        "prefix": "difflib_",
+        "tests": [
+            "test_sequence_matcher",
+            "test_text_diff",
+            "test_close_matches",
+        ],
+    },
+    {
         "tests_dir": "libraries/resampy/tests/mojo",
         "includes": [
             "libraries/resampy/mojo",

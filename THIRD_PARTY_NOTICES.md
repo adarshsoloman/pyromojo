@@ -71,6 +71,15 @@ entry to this file.
   the Fractions lockfile identify the package license as Apache-2.0. The
   dependency is resolved by Pixi and is not copied into this repository.
 
+## difflib (native Mojo port)
+
+- Reference: CPython 3.12.3 standard-library `difflib`, under the PSF-2.0
+  license. It is used only as a behavioral reference for tests and fixed
+  expected values; it is not a runtime dependency.
+- No CPython source is vendored or copied into the Mojo implementation. The
+  matcher and text formatters are independently implemented from the reference
+  behavior and documentation.
+
 ## audioop (native Mojo port)
 
 - Reference: CPython 3.12.3 `audioop` (stdlib module, PSF-2.0). The module was

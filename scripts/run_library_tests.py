@@ -28,7 +28,32 @@ VECTOR_COMMANDS = {
         "--check",
     ],
     "resampy": ["libraries/resampy/tests/vectors/generate_resample_vectors.py", "--check"],
+    "difflib": ["libraries/difflib/tests/vectors/generate_vectors.py", "--check"],
 }
+
+
+def _difflib_reference_python() -> list[str]:
+    """Require an exact CPython 3.12.3 interpreter for Difflib vectors."""
+    candidates = [
+        os.environ.get("PYROMOJO_DIFFLIB_ORACLE"),
+        "/usr/bin/python3.12",
+        sys.executable,
+    ]
+    for candidate in candidates:
+        if not candidate:
+            continue
+        check = subprocess.run(
+            [candidate, "-c", "import sys; print('.'.join(map(str, sys.version_info[:3])))"],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        if check.returncode == 0 and check.stdout.strip() == "3.12.3":
+            return [candidate]
+    raise SystemExit(
+        "difflib differential vectors need CPython 3.12.3; "
+        "set PYROMOJO_DIFFLIB_ORACLE to an exact interpreter"
+    )
 
 
 def run(label: str, command: list[str], env: dict[str, str] | None = None) -> None:
@@ -45,7 +70,7 @@ def main() -> int:
     if len(sys.argv) != 2:
         raise SystemExit(
             "usage: run_library_tests.py "
-            "<msgpack|levenshtein|bitarray|audioop|heapq|bisect|statistics|resampy|fractions>"
+            "<msgpack|levenshtein|bitarray|audioop|heapq|bisect|statistics|resampy|fractions|difflib>"
         )
 
     library = sys.argv[1]
@@ -74,7 +99,12 @@ def main() -> int:
         raise SystemExit("need Mojo 1.2.0 (2016d0cd) from the active Pixi environment")
 
     if library in VECTOR_COMMANDS:
-        vector_python = _audioop_reference_python() if library == "audioop" else [sys.executable]
+        if library == "audioop":
+            vector_python = _audioop_reference_python()
+        elif library == "difflib":
+            vector_python = _difflib_reference_python()
+        else:
+            vector_python = [sys.executable]
         run(
             f"{library} vector drift check",
             [*vector_python, *VECTOR_COMMANDS[library]],
