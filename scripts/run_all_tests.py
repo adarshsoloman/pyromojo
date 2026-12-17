@@ -139,6 +139,20 @@ MOJO_SUITES = [
         ],
     },
     {
+        "tests_dir": "libraries/struct/tests/mojo",
+        "includes": [
+            "libraries/struct/mojo",
+            "libraries/struct/tests/mojo",
+        ],
+        "prefix": "struct_",
+        "tests": [
+            "test_codec",
+            "test_io",
+            "test_value",
+            "test_format",
+        ],
+    },
+    {
         "tests_dir": "libraries/resampy/tests/mojo",
         "includes": [
             "libraries/resampy/mojo",

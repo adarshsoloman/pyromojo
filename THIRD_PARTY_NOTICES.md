@@ -147,3 +147,14 @@ entry to this file.
   `libraries/resampy/RELEASE_READINESS.md` §8.
 - Resampy golden vectors are generated from the independent local reference
   with synthetic coefficients, not from upstream output.
+
+## struct (native Mojo port)
+
+- Reference: CPython 3.12.3 standard-library `struct`, licensed under PSF-2.0.
+  It is used only for testing and behavioral/differential comparison, not as a
+  runtime dependency.
+- No CPython source code was vendored or copied into the Mojo implementation.
+  The scalar codec, format parser, and binary reader/writer are independently
+  implemented from the documented behavior and local reference probes.
+- No third-party Mojo implementation (including `amarbaro/mojo-struct` / the
+  `pystruct` package) is copied, imported, or used as a dependency.
