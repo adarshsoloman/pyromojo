@@ -66,7 +66,9 @@ def build_document() -> dict[str, Any]:
         "reference": {
             "version": environment["version"],
             "executable": environment["executable"],
-            "struct_file": environment["struct_file"],
+            # Store only the module file name: the absolute stdlib path is
+            # host-specific and would make the drift check machine-dependent.
+            "struct_file": Path(environment["struct_file"]).name,
         },
         "case_count": len(records),
         "cases": records,

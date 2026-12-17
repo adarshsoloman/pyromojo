@@ -77,7 +77,8 @@ def test_value_errors_and_argument_contract(struct_cli: Path) -> None:
         Case(op="pack", format=">b", values=[int_value(128)]),
         Case(op="pack", format=">b", values=[int_value(-129)]),
         Case(op="pack", format=">B", values=[uint_value(256)]),
-        Case(op="pack", format=">B", values=[uint_value(-1)]),
+        Case(op="pack", format=">B", values=[int_value(-1)]),
+        Case(op="pack", format=">Q", values=[int_value(-1)]),
         Case(op="pack", format=">h", values=[int_value(32768)]),
         Case(op="pack", format=">H", values=[uint_value(65536)]),
         Case(op="pack", format=">i", values=[int_value(2**31)]),
@@ -251,16 +252,59 @@ def test_native_allocation_guard(struct_cli: Path) -> None:
 
 
 def test_zero_pascal_unpack_deviation(struct_cli: Path) -> None:
-    case = Case(
-        op="unpack",
-        format=">0p",
-        deviation="zero_pascal_unpack",
-    )
-    _, expected = run_reference([case])
-    actual = run_native(struct_cli, [case])
-    compare_case(case, expected[0], actual[0])
-    assert actual[0]["ok"] is True
-    assert actual[0]["value"] == [{"kind": "bytes", "hex": ""}]
+    unpack_cases = [
+        Case(
+            op="unpack",
+            format=">0p",
+            deviation="zero_pascal_unpack",
+        ),
+        Case(
+            op="unpack_from",
+            format=">0p",
+            buffer=_filler(3, 0x11),
+            offset=1,
+            deviation="zero_pascal_unpack",
+        ),
+        Case(
+            op="format_unpack_from",
+            format=">0p",
+            buffer=b"",
+            offset=0,
+            deviation="zero_pascal_unpack",
+        ),
+    ]
+    _, expected = run_reference(unpack_cases)
+    actual = run_native(struct_cli, unpack_cases)
+    for case, expected_result, actual_result in zip(unpack_cases, expected, actual, strict=True):
+        compare_case(case, expected_result, actual_result)
+        assert actual_result["ok"] is True
+        assert actual_result["value"] == [{"kind": "bytes", "hex": ""}]
+
+    pack_cases = [
+        Case(
+            op="pack_into",
+            format=">0p",
+            buffer=_filler(4, 0xAA),
+            offset=0,
+            values=[bytes_value(b"")],
+            deviation="zero_pascal_pack_into",
+        ),
+        Case(
+            op="format_pack_into",
+            format=">0p",
+            buffer=_filler(4, 0xBB),
+            offset=1,
+            values=[bytes_value(b"")],
+            deviation="zero_pascal_pack_into",
+        ),
+    ]
+    _, expected = run_reference(pack_cases)
+    actual = run_native(struct_cli, pack_cases)
+    for case, expected_result, actual_result in zip(pack_cases, expected, actual, strict=True):
+        compare_case(case, expected_result, actual_result)
+        assert actual_result["ok"] is True
+        assert actual_result["value"]["error"] is None
+        assert actual_result["value"]["buffer"] == case.buffer.hex()
 
 
 def test_negative_offset_deviation(struct_cli: Path) -> None:

@@ -9,11 +9,13 @@ interpreter at `/usr/bin/python3.12`.
 - `generate_vectors.py` — builds `golden_cases.json` in generation mode, or
   verifies the checked-in corpus in `--check` mode. It never imports the Mojo
   implementation. It calls the independent reference runner under the exact
-  oracle and records the oracle version, executable, and `struct.py` path.
-- `golden_cases.json` — 208 CPython-generated cases with schema version 1,
+  oracle and records the oracle version, executable, and `struct.py` module
+  filename (not a host-specific absolute stdlib path).
+- `golden_cases.json` — 213 CPython-generated cases with schema version 1,
   generator seed (`20261230`), per-case identity/category/op/format/values,
   buffer hex, offset, deviation marker, notes, raw oracle expected result, and
-  normalized error category when the oracle rejects the input.
+  normalized error category when the oracle rejects the input. Phase 3 supplied
+  208 cases; Phase 4 added five review/zero-length Pascal cases.
 
 ## Schema
 

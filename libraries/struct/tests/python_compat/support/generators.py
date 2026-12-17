@@ -838,6 +838,8 @@ def golden_cases() -> list[Case]:
         )
     )
     add(_case("error iter zero size", "errors", "iter_unpack", ">0p"))
+    add(_case("error B negative signed kind", "errors", "pack", ">B", [int_value(-1)]))
+    add(_case("error Q negative signed kind", "errors", "pack", ">Q", [int_value(-1)]))
 
     # 12. Intentional deviations
     add(
@@ -906,6 +908,44 @@ def golden_cases() -> list[Case]:
             ">0p",
             deviation="zero_pascal_unpack",
             notes="CPython 3.12.3 raises SystemError; native returns empty bytes",
+        )
+    )
+    add(
+        _case(
+            "deviation zero pascal unpack_from",
+            "deviations",
+            "unpack_from",
+            ">0p",
+            buffer=bytes.fromhex("112233"),
+            offset=1,
+            deviation="zero_pascal_unpack",
+            notes="CPython 3.12.3 raises SystemError; native returns empty bytes",
+        )
+    )
+    add(
+        _case(
+            "deviation zero pascal pack_into",
+            "deviations",
+            "pack_into",
+            ">0p",
+            buffer=bytes.fromhex("aaaaaaaa"),
+            offset=0,
+            values=[bytes_value(b"")],
+            deviation="zero_pascal_pack_into",
+            notes="CPython writes a stray 0xff length byte despite size 0; native writes nothing",
+        )
+    )
+    add(
+        _case(
+            "deviation zero pascal format_pack_into",
+            "deviations",
+            "format_pack_into",
+            ">0p",
+            buffer=bytes.fromhex("bbbbbbbb"),
+            offset=1,
+            values=[bytes_value(b"")],
+            deviation="zero_pascal_pack_into",
+            notes="CPython writes a stray 0xff length byte despite size 0; native writes nothing",
         )
     )
     add(

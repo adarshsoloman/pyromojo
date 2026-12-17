@@ -1,11 +1,11 @@
 # Proposed architecture
 
-**Phase 2 implementation status:** the native package, native tests, workspace
-manifest, and minimal compatibility environment check are implemented. The
-layout below matches the implementation with the Phase 2 refinements recorded
-in [§10](#10-phase-2-implementation-status). Phase 3 differential validation
-and Phase 5 benchmarks are not started; `pixi.lock` is absent because the Pixi
-CLI was unavailable and no lockfile was fabricated.
+**Implementation status:** the native package, native tests, differential
+harness, golden vectors, and compatibility documentation are implemented and
+reviewed through Phase 4. The layout below matches the implementation with the
+refinements recorded in [§10](#10-phase-2-implementation-status). Phase 5
+benchmarks and Phase 6 release preparation are not started; `pixi.lock` is
+absent because the Pixi CLI was unavailable and no lockfile was fabricated.
 
 ## 1. Proposed directory layout
 
@@ -209,8 +209,8 @@ lifetime parameterization is verified.
   - `BinaryReader`: failed read leaves `position` unchanged.
   - `pack_into`: validate value count, every value's kind/range, and buffer
     extent before writing the first byte, so a failed call does not leave a
-    partially rewritten caller buffer. (If a two-pass validate-then-write is
-    implemented, document it; the tests will assert no partial writes.)
+    partially rewritten caller buffer. The implementation uses this two-pass
+    validate-then-write order, and the tests assert no partial writes.
   - `unpack`/`unpack_from`: validate extent before decoding so no partial
     `StructValue` allocations escape on failure (local allocations are
     destroyed by normal scope exit).
@@ -248,12 +248,13 @@ The parser is a small single-pass scanner over ASCII bytes of a `String`:
      layout.
 2. **Item loop**
    - Skip whitespace characters.
-   - Read an optional decimal repeat count with checked overflow; if digits are
-     present immediately followed by end-of-string or whitespace without a
-     format character, raise `format: repeat count given without format specifier`.
-   - Require a supported format character. `@`, `n`, `N`, `P` get dedicated
-     deferred/unsupported errors; unknown characters get `format: bad char ...`.
-   - Reject non-ASCII format bytes as bad characters.
+   - Read an optional decimal repeat count with checked overflow. A count at
+     end of input raises `format: repeat count given without format specifier`.
+     A count followed immediately by whitespace raises `format: bad char in
+     struct format at index ...` (matching CPython's `">2 i"` rejection).
+   - Require a supported format character. `n`, `N`, `P` get dedicated deferred
+     errors; an item-position `@` or unknown/non-ASCII characters get
+     `format: bad char ...`.
    - Compute field size from standard size rules:
      - `s`/`p`: `count` bytes, one bytes value; default count 1.
      - `c`: 1 byte per repetition, `count` one-byte values.
@@ -337,14 +338,17 @@ for native `l`/`L`/`n`/`N`/`P`. Keeping the parser structured around
   value; NaN payload bits differ because CPython canonicalizes, so payload
   equality is not claimed). See `toolchain-feasibility.md` §7 and
   `IMPLEMENTATION_NOTES.md` §5.
-- **Tests/integration:** native suites live under `tests/mojo/`; Phase 2
-  registers the suite in `scripts/run_all_tests.py`, adds `pixi.toml` with
-  `test`/`test-python` tasks, adds the root `test-struct` task, records the
-  CPython reference in `THIRD_PARTY_NOTICES.md`, and adds only a minimal
-  `test_environment.py` (no Phase 3 differential harness or golden vectors).
-  `pixi.lock` is intentionally absent because Pixi was unavailable and no
-  lockfile was fabricated. No CLI exists yet; the framed test transport remains
-  Phase 3 work.
+- **Tests/integration (updated through Phase 4):** native suites live under
+  `tests/mojo/` (28 tests), the CPython 3.12.3 differential harness lives under
+  `tests/python_compat/` (36 pytest tests, private framed Mojo CLI, 4,000 seeded
+  randomized cases), and `tests/vectors/generate_vectors.py` generates/drift
+  checks 213 golden cases. The suite is registered in `scripts/run_all_tests.py`
+  and `scripts/run_library_tests.py`; `pixi.toml` defines `test` and
+  `test-python` tasks. `pixi.lock` is absent because Pixi was unavailable and no
+  lockfile was fabricated. Phase 3 found and fixed one Pascal-content clamping
+  defect; Phase 4 documented the zero-length Pascal `unpack_from`/`pack_into`
+  deviation and hardened harness input checking. See
+  [`PHASE3_REPORT.md`](PHASE3_REPORT.md) and [`PHASE4_REVIEW.md`](PHASE4_REVIEW.md).
 - **Compiler quirk recorded:** direct compilation of a top-level file with
   explicit `__copyinit__`/`__moveinit__` and `out self` triggered
   `'None' has no attributes` in Mojo 1.2.0 probes, while package imports compile

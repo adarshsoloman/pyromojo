@@ -394,6 +394,30 @@ def test_pack_into_and_unpack_from() raises:
         _ = unpack(">h", Span(bytes_from_hex("000000")))
 
 
+def test_zero_pascal_pack_into_and_unpack_from() raises:
+    var buffer = List[UInt8](capacity=4)
+    buffer.resize(4, 0xAA)
+    var span = Span[mut=True](buffer)
+    var empty_payload = _empty_bytes()
+    var values = List[StructValue]()
+    values.append(StructValue.from_bytes(Span(empty_payload)))
+
+    # 0p has total size 0: pack_into writes no bytes and unpack_from returns
+    # one empty bytes value without writing or reading a length byte.
+    pack_into(">0p", span, 1, Span(values))
+    assert_hex(Span(buffer), "aaaaaaaa")
+    var decoded = unpack_from(">0p", Span(buffer), 2)
+    assert_equal(len(decoded), 1)
+    assert_equal(len(decoded[0].bytes_value), 0)
+
+    var compiled = StructFormat(">0p")
+    compiled.pack_into(span, 0, Span(values))
+    assert_hex(Span(buffer), "aaaaaaaa")
+    var decoded_compiled = compiled.unpack_from(Span(buffer), 4)
+    assert_equal(len(decoded_compiled), 1)
+    assert_equal(len(decoded_compiled[0].bytes_value), 0)
+
+
 def test_empty_and_zero_size_formats() raises:
     var empty_bytes = List[UInt8]()
     var empty = Span(empty_bytes)

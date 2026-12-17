@@ -3,7 +3,7 @@
 This matrix compares the native Mojo `mojo_struct` implementation with the
 behavioral reference, CPython 3.12.3 `struct` at `/usr/bin/python3.12`. It
 records both the intentionally supported subset and every intentional
-deviation established by the Phase 3 differential campaign.
+deviation established by the Phase 3 differential campaign and Phase 4 review.
 
 The target is compatibility for the explicitly supported subset, not a claim of
 universal CPython parity.
@@ -28,7 +28,7 @@ universal CPython parity.
 | 1 | Error model | Raises Python exception classes (`struct.error`, `TypeError`, `OverflowError`, etc.) with CPython messages | Raises Mojo `Error` with deterministic category prefixes `format:`, `value:`, `buffer:`, `offset:`, `size:` | Native library has no Python runtime/FFI dependency | Yes | Yes |
 | 2 | `iter_unpack` | Returns a lazy iterator; errors surface when iterated | Returns an eager `List[List[StructValue]]`; validates and materializes immediately | Mojo has no Python generator protocol; eager list matches other PyroMojo ports | Yes | Yes |
 | 3 | Negative offsets | `unpack_from`/`pack_into` accept a narrow negative-offset rule relative to buffer end (for example offset `-4` with byte size 4) | Rejects every negative offset with `offset:` before access | Simpler, safer explicit offset contract | Yes | Yes |
-| 4 | Zero-length Pascal unpack | `struct.unpack(">0p", b"")` raises `SystemError: Negative size passed to PyBytes_FromStringAndSize` | Returns one empty bytes value (`[{"kind": "bytes", "hex": ""}]`) | CPython 3.12.3 behavior is a runtime `SystemError` artifact, not useful semantics | Yes | Yes |
+| 4 | Zero-length Pascal strings (`0p`) | `unpack`/`unpack_from` of `0p` raise `SystemError: Negative size passed to PyBytes_FromStringAndSize`; `pack_into` writes a stray `0xff` length byte at the offset despite declaring size 0 (when the destination has room) | `unpack`/`unpack_from` return one empty bytes value; `pack_into` writes no bytes and leaves the destination unchanged | CPython 3.12.3's zero-size Pascal behavior is a runtime `SystemError`/stray-write artifact, not useful semantics; native follows the declared size 0 and preserves `pack_into` atomicity | Yes | Yes |
 | 5 | Pack allocation guard | Attempts to allocate the declared packed size | `pack` rejects output above 1 GiB (`MAX_PACK_BYTES`) with `size:` before allocation | Native denial-of-service guard requested by the Phase 2 scope; `calcsize` and `pack_into` are unaffected | Yes | Yes |
 | 6 | Format input type | Accepts `str` and bytes-like format strings (CPython encodes `str` as ASCII; bytes are accepted directly) | Accepts `String` only; raw-byte format strings are deferred; non-ASCII input reports `format:` | `String` is the idiomatic Mojo text type; bytes formats add an unnecessary overload for v0.1.0 | Yes | Yes |
 | 7 | Writable buffers | `pack_into` accepts any writable buffer-protocol object | Requires a mutable `Span[mut=True, UInt8, _]` over caller-owned bytes | Mojo has no Python buffer protocol; explicit mutable span is the safe native contract | Yes | Yes |
@@ -40,20 +40,26 @@ universal CPython parity.
 | 13 | Native `@` layout | `@` and unprefixed formats use native byte order, native sizes, and native alignment/padding | `@` and unprefixed non-empty formats raise `format: native '@' alignment is deferred; use <, >, =, or !` | Native alignment is platform-dependent and not implemented in v0.1.0 | Yes | Yes |
 | 14 | `n`, `N`, `P` | `n`/`N` are platform `ssize_t`/`size_t`; `P` is `void *`; behavior depends on native mode | Rejected with `format: native format code '...' is deferred` | Pointer- and platform-sized fields are outside the standard-mode subset | Yes | Yes |
 | 15 | Non-ASCII format strings | CPython raises `UnicodeEncodeError` while encoding the format as ASCII | Raises `format: bad char in struct format ...` | Native parser rejects the invalid UTF-8/ASCII byte as a format error; both implementations reject the input | Yes | Yes |
-| 16 | `q`/`Q` out-of-64-bit inputs | Python `int` can be arbitrarily large; `pack` rejects values outside the full signed/unsigned 64-bit range | `StructValue` stores `Int64`/`UInt64`; values inside the full 64-bit range agree, while Python integers outside 64 bits cannot be represented in the native value model or differential protocol | Native fixed-width value model | Yes | Yes |
+| 16 | `q`/`Q` out-of-64-bit and negative unsigned inputs | Python `int` can be arbitrarily large and negative; `pack` rejects values outside each format's signed/unsigned range | `StructValue` stores `Int64`/`UInt64`; values inside the full 64-bit ranges agree. Python integers outside 64 bits are not representable, and unsigned fields require `SV_UINT` (non-negative), so negative inputs are rejected with `value:` | Native fixed-width value model | Yes | Yes |
 | 17 | NaN payloads | CPython canonicalizes some NaN payloads when widening binary16/binary32 to Python `float` | Native conversion may preserve payload bits for binary16 widening; pack of canonical NaN inputs agrees | Mojo float conversion preserves payload bits; NaN classification and sign are preserved | Yes | Yes |
 
 ## Deviations verified by the differential harness
 
 - Deviations 1, 3, 4, 5, 6, 13, 14, 15, and 16 have dedicated golden,
   randomized, or error-contract checks in `tests/python_compat/`.
+- The zero-length Pascal deviation was extended in Phase 4 after targeted
+  probes confirmed the `unpack_from` `SystemError` and `pack_into` stray-write
+  behavior; golden cases and native tests cover both module and `StructFormat`
+  paths.
 - Deviation 2 is a type-level contract; the CLI compares materialized records
   and error behavior, while the API documentation states the eager return type.
 - Deviation 17 is handled in `support/serialization.py` by comparing NaN
   classification and sign rather than arbitrary payload bits. Canonical NaN
   pack outputs are still compared byte-for-byte.
 
-## Behavioral defects found and fixed in Phase 3
+## Behavioral defects found and fixed
+
+### Phase 3
 
 - **Pascal-string packing clamp:** for counts above 256, the packed content
   must retain `min(len(value), count - 1)` bytes while only the length byte is
@@ -62,3 +68,12 @@ universal CPython parity.
   assertion and golden case `p pack count 300 content clamp` cover it.
 - No other native library mismatches were found across the 208 golden cases,
   4,000 seeded randomized cases, and explicit error-contract cases.
+
+### Phase 4
+
+- No new native library defects were found. Targeted edge-case probes expanded
+  the documented zero-length Pascal deviation to `unpack_from` and `pack_into`
+  (see row 4 above); native behavior was retained as safe and coherent.
+- The differential harness was hardened to reject out-of-range signed/unsigned
+  integers instead of masking them into the binary protocol; see
+  [`PHASE4_REVIEW.md`](PHASE4_REVIEW.md).

@@ -1,6 +1,6 @@
 # Struct implementation notes
 
-Status: **Phase 3 differential validation complete; Phase 4 code review not started.**
+Status: **Phase 4 code review complete; Phase 5 benchmarks not started.**
 This document records what is implemented, how it is built, and the decisions and
 evidence behind the implementation.
 
@@ -38,7 +38,9 @@ and compile-time format parsing.
 `BinaryWriter` exposes public `data` and `endian` fields. `BinaryReader` exposes
 public `data`, `position`, and `endian` fields. `StructFormat` exposes methods
 `format()`, `size()`, `fields()` (returning an independent copy), and the
-pack/unpack operations.
+pack/unpack operations. Its implementation fields (`original_format`,
+`byte_order`, `parsed_fields`, `total_size`) are accessible in Mojo 1.2 and
+treated as read-only; mutating them can violate parser invariants (Phase 4).
 
 ## 3. Scalar codec and safety
 
@@ -72,7 +74,10 @@ All raised errors use one of the deterministic category prefixes:
   float binary16/binary32 overflow, negative capacity/padding count.
 - `buffer:` — buffer extent too short/invalid, negative length count, eager
   `iter_unpack` length-zero or non-multiple conditions.
-- `offset:` — negative or out-of-range explicit offset/seek position.
+- `offset:` — negative explicit offsets for format operations (and negative
+  start offsets in `check_buffer_range`) and invalid `BinaryReader.seek`
+  positions. Out-of-range `unpack_from`/`pack_into` extents are reported as
+  `buffer:`.
 - `size:` — repeat count/digit overflow, total struct size overflow, value-count
   overflow, allocation-limit overflow, writer length overflow.
 
@@ -126,12 +131,13 @@ with CPython 3.12.3 at the tested boundaries:
   widened to double on every non-NaN pattern; NaN payload bits differ because
   CPython canonicalizes half-NaN conversion to `0x7ff8000000000000` while
   Mojo preserves payload bits. NaN payload preservation is therefore not
-  claimed and Phase 3 should compare NaN-ness (plus documented canonical pack
-  bytes), not arbitrary payload equality.
+  claimed; the differential harness compares NaN-ness and sign, plus canonical
+  pack bytes.
 - Binary64 `pack`/`unpack` writes/reads bits directly; NaN payload comparison
   remains subject to the same documented caveat.
 
-These are Phase 2 targeted probes, not the Phase 3 full differential campaign.
+These Phase 2 targeted probes were complemented by the Phase 3 differential
+campaign (45 golden float cases and 1,000 seeded randomized float cases).
 
 ## 6. Format parser and layout
 
@@ -183,10 +189,12 @@ These are Phase 2 targeted probes, not the Phase 3 full differential campaign.
 - `p`: for count > 0, the length byte is
   `min(len(bytes), min(255, count - 1))`; content is copied for
   `min(len(bytes), count - 1)` bytes, remaining bytes are zero. For count 0,
-  pack writes nothing while still consuming one bytes value. Unpack returns
-  bytes at offset+1 with length clamped to `min(length_byte, count - 1)`.
-  `unpack(">0p", b"")` returns an empty bytes value (clean deviation from
-  CPython's `SystemError: Negative size ...` in 3.12.3).
+  `pack` and `pack_into` write nothing while still consuming one bytes value;
+  `unpack`/`unpack_from` return one empty bytes value (deviation from CPython's
+  `SystemError`). CPython's `pack_into` for `0p` instead writes a stray `0xff`
+  length byte at the offset despite size 0; native does not. For count > 0,
+  unpack returns bytes at offset+1 with length clamped to
+  `min(length_byte, count - 1)`.
 - `c`: each repetition consumes/returns a one-byte bytes value; pack rejects
   other lengths.
 - `?`: pack writes 0/1; unpack interprets any nonzero byte as `True`.
@@ -248,32 +256,40 @@ Python compatibility and differential commands (Phase 3):
 # Golden drift check against exact CPython 3.12.3
 /usr/bin/python3.12 libraries/struct/tests/vectors/generate_vectors.py --check
 
-# Differential suite (33 pytest tests)
+# Differential suite (36 pytest tests)
 env PATH="$PWD/.pixi/envs/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" \
   MODULAR_HOME="$PWD/.pixi/envs/default/share/max" \
   .venv/bin/python -m pytest -q libraries/struct/tests/python_compat
 
-# Combined library validation (vector drift + pytest + 27 native tests)
+# Combined library validation (vector drift + pytest + 28 native tests)
 env PATH="$PWD/.pixi/envs/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" \
   MODULAR_HOME="$PWD/.pixi/envs/default/share/max" \
   .venv/bin/python scripts/run_library_tests.py struct
 ```
 
-The Phase 3 campaign validated 208 golden cases, 4,000 seeded randomized cases,
-explicit API/format coverage, and error-contract tests against the exact
-`/usr/bin/python3.12` oracle. It found and fixed one native defect: Pascal pack
-content was clamped to 255 bytes when the length byte clamped; content must use
-`min(len(value), count - 1)` while only the length byte clamps to 255.
-`tests/mojo/test_format.mojo` and golden case `p pack count 300 content clamp`
-cover the regression. Compatibility details and deviations are in
-[`docs/compatibility-matrix.md`](docs/compatibility-matrix.md) and
-[`docs/PHASE3_REPORT.md`](docs/PHASE3_REPORT.md). `benchmarks/` still carries a
-placeholder README for Phase 5.
+The Phase 3 campaign validated the original 208 golden cases, 4,000 seeded
+randomized cases, explicit API/format coverage, and error-contract tests against
+the exact `/usr/bin/python3.12` oracle. It found and fixed one native defect:
+Pascal pack content was clamped to 255 bytes when the length byte clamped;
+content must use `min(len(value), count - 1)` while only the length byte clamps
+to 255. `tests/mojo/test_format.mojo` and golden case `p pack count 300 content
+clamp` cover the regression.
+
+Phase 4 added five golden cases (213 total) covering negative signed values for
+unsigned formats and the expanded `0p` deviation, a native regression test for
+zero-length Pascal `pack_into`/`unpack_from` (28 native tests total), and three
+harness tests (36 pytest tests total). The golden corpus stores only the
+`struct.py` module filename rather than a host-specific absolute path so drift
+checks remain reproducible across hosts with the same exact CPython 3.12.3.
+Compatibility details and deviations are in
+[`docs/compatibility-matrix.md`](docs/compatibility-matrix.md); the Phase 4
+review is in [`docs/PHASE4_REVIEW.md`](docs/PHASE4_REVIEW.md). `benchmarks/`
+still carries a placeholder README for Phase 5.
 
 Pixi CLI was unavailable in this environment, so no `pixi.lock`, Pixi solve,
 install, or Pixi task execution was validated or fabricated.
 
-## 10. Phase 3 validation outcome and remaining risks
+## 10. Phase 3/4 validation outcome and remaining risks
 
 - Phase 3 completed differential validation of all public APIs, format/value
   combinations, error categories, offsets, randomized cases, and golden vectors.
@@ -281,8 +297,9 @@ install, or Pixi task execution was validated or fabricated.
 - NaN payload behavior differs on binary16 widening (see §5); differential tests
   compare NaN-ness/sign and canonical pack bytes rather than arbitrary payload
   equality.
-- `pack` allocation guard (1 GiB) and `unpack(">0p", b"")` clean behavior are
-  intentional deviations encoded explicitly in golden and error-contract tests.
+- `pack` allocation guard (1 GiB) and zero-length Pascal (`0p` `unpack`/
+  `unpack_from`/`pack_into`) clean behavior are intentional deviations encoded
+  explicitly in golden and error-contract tests.
 - Error messages are category-stable but not Python message/class parity; tests
   check categories/behavior rather than exact Python exception text.
 - Binary16/binary32 conversion matched CPython across the targeted probe,
@@ -292,4 +309,15 @@ install, or Pixi task execution was validated or fabricated.
   helper, `StructFormat.fields()` metadata, explicit typed APIs) is not part of
   the Python compatibility claim; the Python-compatible surface is tested and
   deviations are documented in [`docs/compatibility-matrix.md`](docs/compatibility-matrix.md).
+- Phase 4 reviewed all implementation modules, ownership/lifecycle behavior,
+  bounds/overflow arithmetic, parser/string/float semantics, public API, and
+  the differential harness. No new native implementation defects were found.
+  One new compatibility nuance (`0p` `unpack_from`/`pack_into`) was documented
+  and tested; harness input masking was hardened. Details are in
+  [`docs/PHASE4_REVIEW.md`](docs/PHASE4_REVIEW.md).
+- `StructFormat` exposes mutable implementation fields because Mojo 1.2 fields
+  are publicly accessible; callers must use `format()`, `size()`, and
+  `fields()` and treat exposed state as read-only. Direct mutation is
+  unsupported and can break parser invariants. This is recorded as a Phase 4
+  API-hardening finding rather than changed with a breaking rename.
 - Native benchmarks (Phase 5) and release packaging (Phase 6) remain future work.

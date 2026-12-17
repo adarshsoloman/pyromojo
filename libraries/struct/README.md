@@ -1,14 +1,15 @@
 # Struct (Mojo port)
 
-## Status: Phase 3 differential validation complete — Phase 4 code review pending
+## Status: Phase 4 code review complete — Phase 5 benchmarks pending
 
 This directory contains the native Mojo implementation of a practical subset
 of CPython 3.12.3's `struct` module. It is an independent implementation of a
 hybrid typed binary API and a CPython-compatible explicit-standard format API.
 Phase 3 validated the supported subset against the exact CPython 3.12.3 oracle
-with 208 golden cases, 4,000 seeded randomized cases, explicit API/format tests,
-and error-contract tests. It is **not** a released package, and full CPython
-parity is not claimed for deferred features.
+with seeded randomized cases, explicit API/format tests, and error-contract
+tests; Phase 4 reviewed the implementation and expanded the golden corpus to
+213 cases and the pytest suite to 36 tests. It is **not** a released package,
+and full CPython parity is not claimed for deferred features.
 
 - **Target:** Mojo 1.2.0 (`2016d0cd`)
 - **Reference:** CPython 3.12.3 `struct` (behavioral reference only; PSF-2.0)
@@ -34,8 +35,8 @@ parity is not claimed for deferred features.
 | API | Behavior |
 |---|---|
 | `StructValue` | Flat tagged value model with tags `SV_INT`, `SV_UINT`, `SV_FLOAT`, `SV_BOOL`, `SV_BYTES`; constructors `from_int`, `from_uint`, `from_float`, `from_bool`, `from_bytes`; checked `as_*` accessors; explicit deep copy/move/deinit. |
-| `FieldSpec` | Parsed field metadata: `symbol`, `kind`, `count`, `offset`, `size`, `alignment` (always 1 in v0.1.0 standard modes). |
-| `StructFormat(format)` | Parses once and owns field metadata; exposes `format()`, `size()`, `fields()`, `pack`, `pack_into`, `unpack`, `unpack_from`, eager `iter_unpack`. Copyable and movable. |
+| `FieldSpec` | Parsed field metadata: `symbol` (ASCII byte), `kind` (internal numeric classification), `count`, `offset`, `size`, `alignment` (always 1 in v0.1.0 standard modes). |
+| `StructFormat(format)` | Parses once and owns field metadata; exposes `format()`, `size()`, `fields()`, `pack`, `pack_into`, `unpack`, `unpack_from`, eager `iter_unpack`. Copyable and movable. Its internal state fields (`original_format`, `byte_order`, `parsed_fields`, `total_size`) are accessible in Mojo 1.2 and must be treated as read-only; use `format()`, `size()`, and `fields()` instead. |
 | `calcsize(format)`, `pack(format, values)`, `unpack(format, buffer)`, `unpack_from(format, buffer, offset=0)`, `pack_into(format, buffer, offset, values)`, `iter_unpack(format, buffer)` | Module-level convenience functions. Formats are parsed per call; reuse `StructFormat` for repeated work. |
 
 ### Supported format grammar
@@ -61,8 +62,9 @@ parity is not claimed for deferred features.
 - **Strings/Pascal:** `s` truncates/zero-pads and unpacks the full field; `p`
   uses a length byte clamped to `min(255, count - 1)`, preserves content up to
   `min(len(value), count - 1)` bytes on pack, and clamps on unpack.
-  `unpack(">0p", b"")` returns an empty bytes value instead of reproducing
-  CPython 3.12.3's `SystemError`.
+  `unpack`/`unpack_from` of `">0p"` return an empty bytes value instead of
+  reproducing CPython 3.12.3's `SystemError`, and `pack_into` of `">0p"` writes
+  no bytes (CPython writes a stray `0xff` length byte despite size 0).
 - **Floats:** `e`/`f` convert through integer bit patterns and reject finite
   values that overflow binary16/binary32 (`value: ... format`), matching
   CPython's observed overflow boundaries. Signed zero, infinities, and NaNs are
@@ -91,8 +93,8 @@ ranges, and size arithmetic are validated before access.
   lazy Python-style generators, Python exception classes/messages, `Struct`
   identity/cache semantics, global format cache, and compile-time format
   parsing.
-- The full CPython differential harness, golden vectors, benchmarks (Phase 5),
-  and release packaging remain future work; benchmarks have not been run.
+- Benchmarks (Phase 5), release packaging (Phase 6), and other items listed
+  above remain future work; benchmarks have not been run.
 
 ## Quick example
 
@@ -135,11 +137,12 @@ def main() raises:
 
 Native tests live in `tests/mojo/` and cover the codec, typed I/O, value model,
 parser/layout, pack/unpack, offsets, errors, ownership, and overflow protection
-(27 tests). The Phase 3 CPython 3.12.3 differential suite lives in
+(28 tests). The CPython 3.12.3 differential suite lives in
 `tests/python_compat/` and compares the native CLI against the exact
 `/usr/bin/python3.12` oracle using golden vectors, seeded randomized cases, and
-error-contract tests. Golden vectors are generated and drift-checked by
-`tests/vectors/generate_vectors.py` against exact CPython 3.12.3.
+error-contract tests (36 pytest tests). Golden vectors are generated and
+drift-checked by `tests/vectors/generate_vectors.py` against exact CPython
+3.12.3 (213 cases).
 
 With an active Mojo 1.2.0 environment (or the repository's `.pixi/envs/default`
 toolchain), the library test task is:
@@ -150,8 +153,8 @@ env PATH="$PWD/.pixi/envs/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/
   .venv/bin/python scripts/run_library_tests.py struct
 ```
 
-This runs the golden drift check (208 cases), the Python compatibility suite
-(33 pytest tests), and the 27 native Mojo tests. Direct focused commands:
+This runs the golden drift check (213 cases), the Python compatibility suite
+(36 pytest tests), and the 28 native Mojo tests. Direct focused commands:
 
 ```bash
 # Golden drift check against exact CPython 3.12.3
@@ -179,11 +182,12 @@ claimed.
 | [`IMPLEMENTATION_NOTES.md`](IMPLEMENTATION_NOTES.md) | Implementation details, ownership/codec decisions, float verification, and known limitations |
 | [`docs/compatibility-matrix.md`](docs/compatibility-matrix.md) | Supported subset and every intentional deviation from CPython 3.12.3 |
 | [`docs/PHASE3_REPORT.md`](docs/PHASE3_REPORT.md) | Differential harness architecture, coverage, toolchain versions, results, defects, and remaining risks |
+| [`docs/PHASE4_REVIEW.md`](docs/PHASE4_REVIEW.md) | Phase 4 review findings, ownership/safety audit, test-quality review, documentation changes, and final validation |
 | [`docs/reference-audit.md`](docs/reference-audit.md) | CPython 3.12.3 `struct` API, format characters, byte order, alignment, edge cases, and probe evidence |
 | [`docs/mojo-capability-audit.md`](docs/mojo-capability-audit.md) | Verified Mojo 1.2.0 byte, integer, float, buffer, and ownership capabilities |
 | [`docs/ecosystem-audit.md`](docs/ecosystem-audit.md) | Standard-library and community overlap, including existing PyroMojo codecs |
-| [`docs/api-scope.md`](docs/api-scope.md) | Native API, feature tiers, compatibility matrix, explicit v0.1.0 scope, and Phase 2 status |
-| [`docs/architecture.md`](docs/architecture.md) | Directory layout, component boundaries, ownership, error strategy, and Phase 2 implementation status |
+| [`docs/api-scope.md`](docs/api-scope.md) | Native API, feature tiers, compatibility matrix, explicit v0.1.0 scope, and implementation status |
+| [`docs/architecture.md`](docs/architecture.md) | Directory layout, component boundaries, ownership, error strategy, and implementation status |
 | [`docs/testing-strategy.md`](docs/testing-strategy.md) | Native tests, CPython differential validation, golden vectors, randomized and adversarial testing |
 | [`docs/benchmark-design.md`](docs/benchmark-design.md) | Planned workloads, timing methodology, and comparison rules |
 | [`docs/toolchain-feasibility.md`](docs/toolchain-feasibility.md) | Exact toolchain versions, compiler probes, and verified versus unverified capabilities |
@@ -198,11 +202,15 @@ unprefixed native formats, `n`/`N`/`P`, and the other explicitly deferred items
 remain unimplemented.
 
 Phase 3 completed CPython 3.12.3 differential validation for the supported
-subset: 208 golden vectors, 4,000 seeded randomized cases, explicit API/format
-coverage, error-contract tests, and 27 native tests all pass. One native defect
-(Pascal-string content clamping for counts above 256) was found and fixed.
-Documented deviations are listed in [`docs/compatibility-matrix.md`](docs/compatibility-matrix.md).
-Phase 4 (code review), Phase 5 (benchmarks), and Phase 6 (release) have not been
-started. See [`docs/PHASE3_REPORT.md`](docs/PHASE3_REPORT.md) for the current
-validation evidence and [`docs/PHASE1_REPORT.md`](docs/PHASE1_REPORT.md) for the
-historical Phase 1 blueprint.
+subset. Phase 4 reviewed architecture, ownership, bounds/overflow safety, float
+and integer semantics, parser behavior, public API, and the test harness; it
+documented one additional zero-length Pascal deviation (`unpack_from` and
+`pack_into`), hardened harness integer input checking, and expanded the golden
+corpus to 213 cases and the pytest suite to 36 tests. No new native library
+defects were found in Phase 4. Documented deviations are listed in
+[`docs/compatibility-matrix.md`](docs/compatibility-matrix.md). Phase 5
+(benchmarks) and Phase 6 (release) have not been started. See
+[`docs/PHASE4_REVIEW.md`](docs/PHASE4_REVIEW.md),
+[`docs/PHASE3_REPORT.md`](docs/PHASE3_REPORT.md), and
+[`docs/PHASE1_REPORT.md`](docs/PHASE1_REPORT.md) for the review evidence and
+historical blueprint.

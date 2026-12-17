@@ -6,10 +6,10 @@ import json
 from pathlib import Path
 
 import pytest
-from support.checks import run_and_compare
 from support.generators import GOLDEN_SEED, golden_cases
+from support.mojo_runner import run_native
 from support.oracle import run_reference
-from support.serialization import Case
+from support.serialization import Case, compare_case
 
 ROOT = Path(__file__).resolve().parents[4]
 VECTORS = ROOT / "libraries/struct/tests/vectors/golden_cases.json"
@@ -30,6 +30,7 @@ def _case_from_record(record: dict) -> Case:
         label=record["label"],
         category=record["category"],
         seed=record["seed"],
+        index=record["index"],
         notes=record["notes"],
         deviation=record["deviation"],
     )
@@ -41,7 +42,7 @@ def test_golden_corpus_metadata(golden_document: dict) -> None:
     assert document["seed"] == GOLDEN_SEED
     assert document["reference"]["version"] == "3.12.3"
     assert document["reference"]["executable"] == "/usr/bin/python3.12"
-    assert document["reference"]["struct_file"].endswith("struct.py")
+    assert document["reference"]["struct_file"] == "struct.py"
     assert document["case_count"] == len(document["cases"])
     assert document["case_count"] == len(golden_cases())
 
@@ -97,4 +98,11 @@ def test_golden_vectors_match_exact_oracle(golden_document: dict) -> None:
 def test_golden_vectors_match_native(struct_cli: Path, golden_document: dict) -> None:
     records = golden_document["cases"]
     cases = [_case_from_record(record) for record in records]
-    run_and_compare(struct_cli, cases)
+    actual = run_native(struct_cli, cases)
+    failures: list[str] = []
+    for case, record, result in zip(cases, records, actual, strict=True):
+        try:
+            compare_case(case, record["expected"], result)
+        except AssertionError as exc:
+            failures.append(str(exc))
+    assert not failures, "\n\n".join(failures)

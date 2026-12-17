@@ -229,7 +229,9 @@ were preserved and verified:
 1. Mojo `Error` categories instead of Python exception classes/messages.
 2. Eager `iter_unpack` list instead of a lazy generator.
 3. Negative offsets rejected instead of CPython's narrow negative-offset rule.
-4. `unpack(">0p", b"")` returns empty bytes instead of `SystemError`.
+4. Zero-length Pascal strings: `unpack`/`unpack_from` return empty bytes
+   instead of CPython's `SystemError`; `pack_into` writes nothing instead of
+   CPython's stray `0xff` length byte (expanded in Phase 4).
 5. Native 1 GiB `pack` allocation guard.
 6. String-only format input; raw-byte format strings deferred.
 7. Mutable `Span[mut=True, UInt8, _]` for writable buffers.
@@ -364,3 +366,27 @@ claimed.
   compatibility matrix.
 - Phase 3 intentionally did not implement Phase 5 benchmarks or Phase 6 release
   tasks, and did not commit, push, tag, or publish anything.
+
+## 14. Phase 4 addendum
+
+Phase 4 reviewed the implementation and harness and reran all validation on the
+updated working tree:
+
+- Golden corpus expanded from 208 to **213 cases** (negative signed values for
+  unsigned formats, `0p` `unpack_from`, and `0p` module/`StructFormat`
+  `pack_into` deviation cases); all 213 pass and drift-check against exact
+  CPython 3.12.3.
+- The zero-length Pascal deviation now explicitly covers `unpack_from` and
+  `pack_into` as well as `unpack`; native behavior remains safe (no bytes
+  written, empty bytes returned) while CPython 3.12.3 raises `SystemError` or
+  writes a stray `0xff` length byte at the offset despite size 0.
+- Pytest suite expanded from 33 to **36 tests** with harness input-range and
+  comparison-policy checks; native tests expanded from 27 to **28** with a
+  zero-length Pascal `pack_into`/`unpack_from` regression.
+- Harness integer serialization was hardened to reject out-of-range signed and
+  unsigned inputs instead of masking them into the binary protocol; golden
+  reference metadata now stores only the `struct.py` module filename for
+  cross-host drift-check stability.
+- No new native implementation defects were found in Phase 4. See
+  [`PHASE4_REVIEW.md`](PHASE4_REVIEW.md) for the full findings, validation
+  commands, and remaining risks.

@@ -12,7 +12,7 @@
 | CPU | AMD Ryzen 7 6800H with Radeon Graphics; 16 logical CPUs (`nproc`) |
 | RAM | `MemTotal: 15528948 kB` (~14.8 GiB) |
 | Endianness | little-endian x86-64 |
-| Pixi CLI | `which pixi` found nothing; no Pixi solve/install/lock validation performed. `.pixi/envs/default` pre-existed in the checkout and was used directly. |
+| Pixi CLI | `which pixi` found nothing (confirmed again in Phase 4); no Pixi solve/install/lock validation performed. `.pixi/envs/default` pre-existed in the checkout and was used directly. |
 | Probe location | `/tmp/mojo_probe*.mojo` (temporary, not committed) |
 
 Python reference probes were executed with `/usr/bin/python3.12` and outputs
@@ -361,8 +361,10 @@ facts:
 
 - Exact Float16/Float32 rounding (ties, subnormals, overflow threshold) vs
   CPython binary16/32 conversion. *Phase 2 targeted probes established
-  conversion parity on the tested values and a NaN payload caveat; full
-  randomized Phase 3 coverage remains pending (see §7).*
+  conversion parity on the tested values and a NaN payload caveat; Phase 3
+  added 45 golden float cases and 1,000 seeded randomized float cases with no
+  mismatches; Phase 4 reviewed the conversion and overflow gates without
+  finding new defects.*
 - NaN payload behavior through Mojo float bit conversions and narrowing.
   *Phase 2 binary16 decode sweep confirmed non-NaN parity and documented NaN
   payload differences (see §7).*
@@ -386,8 +388,9 @@ and was implemented in Phase 2 (see §7 for implementation verification):
   unverified ABI assumption is required for the v0.1.0 standard modes.
 - The main correctness gate is floating-point parity (especially `e`).
   Phase 2 completed targeted conversion/decode probes and included `e` with
-  documented NaN-payload boundaries; full Phase 3 differential validation is
-  still pending before release claims.
+  documented NaN-payload boundaries; Phase 3 completed differential validation
+  with golden and seeded randomized float cases and no mismatches outside the
+  documented NaN payload caveat.
 
 ## 7. Phase 2 implementation verification
 
@@ -436,5 +439,8 @@ Implementation-time toolchain observations (also recorded in
 - `List` values are not implicitly copyable; `.copy()` and `^` moves are
   needed explicitly in tests and constructors.
 
-These are Phase 2 targeted probes and native tests, not the Phase 3 full
-differential campaign.
+These were Phase 2 targeted probes and native tests; Phase 3 later completed
+the full differential campaign (213 golden cases including Phase 4 additions,
+4,000 seeded randomized cases, 36 pytest tests) and Phase 4 reviewed the
+implementation and harness. See [`PHASE3_REPORT.md`](PHASE3_REPORT.md) and
+[`PHASE4_REVIEW.md`](PHASE4_REVIEW.md).

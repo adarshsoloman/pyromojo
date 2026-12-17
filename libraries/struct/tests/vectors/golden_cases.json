@@ -5,9 +5,9 @@
   "reference": {
     "version": "3.12.3",
     "executable": "/usr/bin/python3.12",
-    "struct_file": "/usr/lib/python3.12/struct.py"
+    "struct_file": "struct.py"
   },
-  "case_count": 208,
+  "case_count": 213,
   "cases": [
     {
       "id": "000-int b min",
@@ -4912,8 +4912,58 @@
       "expected_category": "buffer"
     },
     {
-      "id": "198-deviation unprefixed calcsize",
+      "id": "198-error B negative signed kind",
       "index": 198,
+      "label": "error B negative signed kind",
+      "category": "errors",
+      "op": "pack",
+      "format": ">B",
+      "values": [
+        {
+          "kind": "int",
+          "value": -1
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "'B' format requires 0 <= number <= 255"
+      },
+      "expected_category": "value"
+    },
+    {
+      "id": "199-error Q negative signed kind",
+      "index": 199,
+      "label": "error Q negative signed kind",
+      "category": "errors",
+      "op": "pack",
+      "format": ">Q",
+      "values": [
+        {
+          "kind": "int",
+          "value": -1
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "'Q' format requires 0 <= number <= 18446744073709551615"
+      },
+      "expected_category": "value"
+    },
+    {
+      "id": "200-deviation unprefixed calcsize",
+      "index": 200,
       "label": "deviation unprefixed calcsize",
       "category": "deviations",
       "op": "calcsize",
@@ -4931,8 +4981,8 @@
       "expected_category": null
     },
     {
-      "id": "199-deviation native @ calcsize",
-      "index": 199,
+      "id": "201-deviation native @ calcsize",
+      "index": 201,
       "label": "deviation native @ calcsize",
       "category": "deviations",
       "op": "calcsize",
@@ -4950,8 +5000,8 @@
       "expected_category": null
     },
     {
-      "id": "200-deviation native n calcsize",
-      "index": 200,
+      "id": "202-deviation native n calcsize",
+      "index": 202,
       "label": "deviation native n calcsize",
       "category": "deviations",
       "op": "calcsize",
@@ -4969,8 +5019,8 @@
       "expected_category": null
     },
     {
-      "id": "201-deviation standard n rejected",
-      "index": 201,
+      "id": "203-deviation standard n rejected",
+      "index": 203,
       "label": "deviation standard n rejected",
       "category": "deviations",
       "op": "calcsize",
@@ -4989,8 +5039,8 @@
       "expected_category": "format"
     },
     {
-      "id": "202-deviation standard N rejected",
-      "index": 202,
+      "id": "204-deviation standard N rejected",
+      "index": 204,
       "label": "deviation standard N rejected",
       "category": "deviations",
       "op": "calcsize",
@@ -5009,8 +5059,8 @@
       "expected_category": "format"
     },
     {
-      "id": "203-deviation standard P rejected",
-      "index": 203,
+      "id": "205-deviation standard P rejected",
+      "index": 205,
       "label": "deviation standard P rejected",
       "category": "deviations",
       "op": "calcsize",
@@ -5029,8 +5079,8 @@
       "expected_category": "format"
     },
     {
-      "id": "204-deviation zero pascal unpack",
-      "index": 204,
+      "id": "206-deviation zero pascal unpack",
+      "index": 206,
       "label": "deviation zero pascal unpack",
       "category": "deviations",
       "op": "unpack",
@@ -5049,8 +5099,82 @@
       "expected_category": "systemerror-0p"
     },
     {
-      "id": "205-deviation negative unpack_from",
-      "index": 205,
+      "id": "207-deviation zero pascal unpack_from",
+      "index": 207,
+      "label": "deviation zero pascal unpack_from",
+      "category": "deviations",
+      "op": "unpack_from",
+      "format": ">0p",
+      "values": [],
+      "buffer_hex": "112233",
+      "offset": 1,
+      "seed": 20261230,
+      "deviation": "zero_pascal_unpack",
+      "notes": "CPython 3.12.3 raises SystemError; native returns empty bytes",
+      "expected": {
+        "ok": false,
+        "error_type": "SystemError",
+        "error_message": "Negative size passed to PyBytes_FromStringAndSize"
+      },
+      "expected_category": "systemerror-0p"
+    },
+    {
+      "id": "208-deviation zero pascal pack_into",
+      "index": 208,
+      "label": "deviation zero pascal pack_into",
+      "category": "deviations",
+      "op": "pack_into",
+      "format": ">0p",
+      "values": [
+        {
+          "kind": "bytes",
+          "hex": ""
+        }
+      ],
+      "buffer_hex": "aaaaaaaa",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "zero_pascal_pack_into",
+      "notes": "CPython writes a stray 0xff length byte despite size 0; native writes nothing",
+      "expected": {
+        "ok": true,
+        "value": {
+          "error": null,
+          "buffer": "ffaaaaaa"
+        }
+      },
+      "expected_category": null
+    },
+    {
+      "id": "209-deviation zero pascal format_pack_into",
+      "index": 209,
+      "label": "deviation zero pascal format_pack_into",
+      "category": "deviations",
+      "op": "format_pack_into",
+      "format": ">0p",
+      "values": [
+        {
+          "kind": "bytes",
+          "hex": ""
+        }
+      ],
+      "buffer_hex": "bbbbbbbb",
+      "offset": 1,
+      "seed": 20261230,
+      "deviation": "zero_pascal_pack_into",
+      "notes": "CPython writes a stray 0xff length byte despite size 0; native writes nothing",
+      "expected": {
+        "ok": true,
+        "value": {
+          "error": null,
+          "buffer": "bbffbbbb"
+        }
+      },
+      "expected_category": null
+    },
+    {
+      "id": "210-deviation negative unpack_from",
+      "index": 210,
       "label": "deviation negative unpack_from",
       "category": "deviations",
       "op": "unpack_from",
@@ -5073,8 +5197,8 @@
       "expected_category": null
     },
     {
-      "id": "206-deviation negative pack_into",
-      "index": 206,
+      "id": "211-deviation negative pack_into",
+      "index": 211,
       "label": "deviation negative pack_into",
       "category": "deviations",
       "op": "pack_into",
@@ -5100,8 +5224,8 @@
       "expected_category": null
     },
     {
-      "id": "207-deviation allocation guard calcsize",
-      "index": 207,
+      "id": "212-deviation allocation guard calcsize",
+      "index": 212,
       "label": "deviation allocation guard calcsize",
       "category": "deviations",
       "op": "calcsize",

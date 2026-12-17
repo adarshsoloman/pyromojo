@@ -53,6 +53,8 @@ TAG_BOOL = 3
 TAG_BYTES = 4
 
 UINT64_MASK = (1 << 64) - 1
+INT64_MIN = -(1 << 63)
+INT64_MAX = (1 << 63) - 1
 
 
 @dataclass
@@ -95,11 +97,17 @@ class Case:
 
 
 def int_value(value: int) -> dict[str, Any]:
-    return {"kind": "int", "value": int(value)}
+    number = int(value)
+    if number < INT64_MIN or number > INT64_MAX:
+        raise ValueError(f"signed value out of Int64 range for the binary protocol: {number}")
+    return {"kind": "int", "value": number}
 
 
 def uint_value(value: int) -> dict[str, Any]:
-    return {"kind": "uint", "value": int(value)}
+    number = int(value)
+    if number < 0 or number > UINT64_MASK:
+        raise ValueError(f"unsigned value out of UInt64 range for the binary protocol: {number}")
+    return {"kind": "uint", "value": number}
 
 
 def float_value(value: float) -> dict[str, Any]:
@@ -136,9 +144,17 @@ def _encode_bytes(data: bytes) -> bytes:
 def _encode_value(value: dict[str, Any]) -> bytes:
     kind = value["kind"]
     if kind == "int":
-        return bytes([TAG_INT]) + struct.pack(">Q", int(value["value"]) & UINT64_MASK)
+        number = int(value["value"])
+        if number < INT64_MIN or number > INT64_MAX:
+            raise ValueError(f"signed value out of Int64 range for the binary protocol: {number}")
+        return bytes([TAG_INT]) + struct.pack(">Q", number & UINT64_MASK)
     if kind == "uint":
-        return bytes([TAG_UINT]) + struct.pack(">Q", int(value["value"]) & UINT64_MASK)
+        number = int(value["value"])
+        if number < 0 or number > UINT64_MASK:
+            raise ValueError(
+                f"unsigned value out of UInt64 range for the binary protocol: {number}"
+            )
+        return bytes([TAG_UINT]) + struct.pack(">Q", number)
     if kind == "float":
         return bytes([TAG_FLOAT]) + struct.pack(">Q", int(value["bits"], 16))
     if kind == "bool":
@@ -473,6 +489,24 @@ def _compare_deviation(case: Case, expected: dict[str, Any], actual: dict[str, A
         if _normalized_error("cpython", expected) != "systemerror-0p":
             raise AssertionError(mismatch_message(case, expected, actual))
         if actual.get("value") != [{"kind": "bytes", "hex": ""}]:
+            raise AssertionError(mismatch_message(case, expected, actual))
+        return
+    if case.deviation == "zero_pascal_pack_into":
+        if not expected.get("ok") or not actual.get("ok"):
+            raise AssertionError(mismatch_message(case, expected, actual))
+        if expected["value"]["error"] is not None:
+            raise AssertionError(mismatch_message(case, expected, actual))
+        if actual["value"]["error"] is not None:
+            raise AssertionError(mismatch_message(case, expected, actual))
+        if actual["value"]["buffer"] != case.buffer.hex():
+            raise AssertionError(
+                "native pack_into wrote bytes for a zero-size 0p field\n"
+                + mismatch_message(case, expected, actual)
+            )
+        expected_buffer = bytearray(case.buffer)
+        if len(expected_buffer) > case.offset:
+            expected_buffer[case.offset] = 0xFF
+        if expected["value"]["buffer"] != bytes(expected_buffer).hex():
             raise AssertionError(mismatch_message(case, expected, actual))
         return
     if case.deviation == "negative_offset":

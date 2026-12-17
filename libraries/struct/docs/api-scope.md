@@ -1,11 +1,13 @@
 # Proposed native Mojo API and v0.1.0 scope
 
-This is the Phase 1 design. The native Phase 2 implementation now realizes the
+This is the Phase 1 design. The native Phase 2 implementation realizes the
 in-scope API described here; implementation deltas and verified evidence are
 recorded in [§9](#9-phase-2-implementation-status) and in
-[`../IMPLEMENTATION_NOTES.md`](../IMPLEMENTATION_NOTES.md). Phase 3 full
-differential validation has not started, so the compatibility matrix below is
-the design target rather than a completed differential campaign.
+[`../IMPLEMENTATION_NOTES.md`](../IMPLEMENTATION_NOTES.md). Phase 3 completed
+full differential validation against exact CPython 3.12.3, and Phase 4 reviewed
+the implementation, harness, and documentation; see
+[`PHASE3_REPORT.md`](PHASE3_REPORT.md), [`PHASE4_REVIEW.md`](PHASE4_REVIEW.md),
+and [`compatibility-matrix.md`](compatibility-matrix.md).
 
 ## 1. Design principles
 
@@ -70,15 +72,19 @@ users a statically typed path and CPython users a format-driven path.
   - `format: ...` — invalid format string, unsupported prefix/character,
     repeat-count syntax, deferred native mode.
   - `value: ...` — wrong value count/kind, integer range, invalid bytes length
-    for `c`, truncated/oversized string value, float overflow for `e`/`f` if
-    selected.
-  - `buffer: ...` — buffer too short for `unpack`/`unpack_from`/`pack_into`,
-    read/write past buffer, `iter_unpack` non-multiple length or zero struct
-    size.
-  - `offset: ...` — negative or out-of-range explicit offsets.
-  - `size: ...` — size arithmetic overflow (`total struct size too long`).
+    for `c`, float overflow for `e`/`f`. (`s`/`p` accept any bytes length and
+    truncate or pad according to the field count.)
+  - `buffer: ...` — buffer too short or wrong length for
+    `unpack`/`unpack_from`/`pack_into`, read/write past buffer, `iter_unpack`
+    non-multiple length or zero struct size.
+  - `offset: ...` — negative explicit offsets for format operations and invalid
+    `BinaryReader.seek` positions. Out-of-range `unpack_from`/`pack_into`
+    extents are reported as `buffer:`.
+  - `size: ...` — size arithmetic overflow (`total struct size too long`),
+    repeat/digit overflow, and the native 1 GiB `pack` allocation guard.
 - Messages are documented and tested by category and behavior, not as Python
-  message parity. CPython's `SystemError` quirk for `unpack("0p", b"")` is not
+  message parity. CPython's zero-length Pascal quirks (`unpack`/`unpack_from`
+  `SystemError` and `pack_into` stray `0xff` write for `0p`) are not
   reproduced.
 
 ## 4. Tier 1 — Core typed API
@@ -446,9 +452,10 @@ Phase 2 implementation decisions and deltas from this design:
   (`MAX_PACK_BYTES = 1073741824`) with a `size:` error; this is a Phase 2 DoS
   protection and is not CPython behavior. `calcsize` still reports valid large
   sizes and `pack_into` writes to a caller-owned buffer without this guard.
-- `unpack(">0p", b"")` returns an empty bytes value; `pack(">0p", ...)` writes
-  no bytes while consuming its bytes value. CPython's `SystemError` is not
-  reproduced.
+- `unpack`/`unpack_from` of `">0p"` return an empty bytes value and
+  `pack_into` writes nothing; `pack(">0p", ...)` writes no bytes while
+  consuming its bytes value. CPython's `SystemError` and stray `0xff`
+  `pack_into` write are not reproduced.
 - Negative offsets are rejected with `offset:`; CPython's narrow negative
   offset rule is not reproduced.
 - `FieldSpec.alignment` is 1 for all supported standard-mode fields because no
@@ -463,7 +470,10 @@ Phase 2 implementation decisions and deltas from this design:
 - `pack_into` validates offset, extent, and all values before any write, so
   failed calls do not partially mutate the destination.
 
-The compatibility matrix in §7 remains the design target. Phase 2 native tests
-and targeted probes are evidence only; the systematic Phase 3 differential
-campaign against exact `/usr/bin/python3.12` has not been started. Deferred
-items in §8 remain unimplemented.
+The compatibility matrix in §7 remains the design target. Phase 3 completed
+systematic differential validation against exact `/usr/bin/python3.12`, and
+Phase 4 reviewed the implementation, documentation, and harness; current
+evidence is in [`PHASE3_REPORT.md`](PHASE3_REPORT.md),
+[`PHASE4_REVIEW.md`](PHASE4_REVIEW.md), and
+[`compatibility-matrix.md`](compatibility-matrix.md). Deferred items in §8 remain
+unimplemented.
