@@ -1,8 +1,8 @@
 # Struct compatibility matrix (v0.1.0)
 
-**Release status:** final compatibility matrix for the `v0.1.0` release
-candidate. Phase 5 benchmarking and Phase 6 release preparation introduced no
-new behavior or compatibility deviations.
+**Release status:** final compatibility matrix for `v0.1.0`, published as
+`struct-v0.1.0`. Phase 5 benchmarking and Phase 6 release preparation introduced
+no new behavior or compatibility deviations.
 
 This matrix compares the native Mojo `mojo_struct` implementation with the
 behavioral reference, CPython 3.12.3 `struct` at `/usr/bin/python3.12`. It

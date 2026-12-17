@@ -1,8 +1,8 @@
 # Struct v0.1.0 — Release Candidate Checklist
 
-**Status:** Release candidate prepared; **uncommitted, untagged, and
-unpublished**. Publication actions require explicit, per-action approval as
-described in §10.
+**Status:** Published as source tag `struct-v0.1.0` plus GitHub Release. The
+release-candidate audit, approval gate, and pre-publication snapshot below are
+retained as the historical review record.
 
 **Prepared:** 2026-12-17 (UTC) · **Library:** `struct` · **Version:** `0.1.0` ·
 **Target tag:** `struct-v0.1.0` · **Repository:**
@@ -15,7 +15,7 @@ commit, tag, or publish anything.
 
 ## 1. Release readiness verdict
 
-**Ready for release with documented limitations — pending explicit approval.**
+**Release-ready with documented limitations — approved and published as `struct-v0.1.0`.**
 
 - The supported v0.1.0 API, error contract, compatibility matrix, and all
   tested behavior are implemented and independently validated against exact
@@ -148,9 +148,9 @@ Finalized/updated documentation:
   format grammar, error handling, compatibility limitations, testing,
   benchmarking, version/license, documentation index, and phase status.
 - `libraries/struct/CHANGELOG.md` — Keep a Changelog/SemVer entry for
-  `struct-v0.1.0` (release candidate; pending publication).
-- `libraries/struct/docs/RELEASE_NOTES_v0.1.0.md` — copy-ready GitHub release
-  description; explicitly marked candidate/unpublished.
+  `struct-v0.1.0` (released).
+- `libraries/struct/docs/RELEASE_NOTES_v0.1.0.md` — GitHub release description
+  published with the release.
 - `libraries/struct/RELEASE_CHECKLIST.md` — this document.
 - `libraries/struct/IMPLEMENTATION_NOTES.md` — status advanced to Phase 6
   release candidate; stale Phase 5 placeholder note removed; Phase 5/6 links
@@ -160,12 +160,11 @@ Finalized/updated documentation:
 - `libraries/struct/docs/api-scope.md`, `docs/testing-strategy.md`,
   `docs/toolchain-feasibility.md`, `docs/compatibility-matrix.md` — status
   context updated for Phase 5/6 without changing design evidence.
-- `libraries/struct/pixi.toml` — version remains `0.1.0`; description now
-  identifies the v0.1.0 release candidate.
-- Root `README.md` — added Struct row (`Release candidate — pending
-  publication`), updated hero counts, benchmark summary note, reference-license
-  row, Pixi workspace note, and repository structure. No publication is claimed;
-  published source-tag count remains 9.
+- `libraries/struct/pixi.toml` — version remains `0.1.0`; description
+  identifies the v0.1.0 source release.
+- Root `README.md` — added Struct row (`Source tag + GitHub Release`), updated
+  hero counts, benchmark summary note, reference-license row, Pixi workspace
+  note, and repository structure; published source-tag count is 10.
 - `THIRD_PARTY_NOTICES.md` — inspected; existing `struct` entry is accurate
   (CPython 3.12.3 PSF-2.0 behavioral reference only; no CPython or third-party
   Mojo source copied). No changes required.
@@ -258,17 +257,15 @@ New (untracked):
 Required root modification: `README.md` only. No root scripts, Pixi manifests/locks,
 or unrelated library files were modified. Nothing is staged.
 
-## 10. Proposed release metadata (not executed)
+## 10. Release metadata
 
 - **Library:** `struct`
 - **Version:** `0.1.0`
 - **Git tag:** `struct-v0.1.0` (annotated, matching existing per-library tag
   convention; tagger uses the repository's configured Git identity)
-- **Proposed tag target:** the release commit that contains this checklist and
-  the finalized documentation (current base HEAD is
-  `12b175bdb5e019d2c824ab8dfb3636415d571569`; the release commit is not yet
-  created)
-- **Proposed annotated tag message:**
+- **Tag target:** the release commit containing this checklist and finalized
+  documentation
+- **Annotated tag message:**
 
   ```text
   PyroMojo Struct v0.1.0
@@ -276,20 +273,14 @@ or unrelated library files were modified. Nothing is staged.
   Native Mojo struct release validated against CPython 3.12.3. See libraries/struct/docs/RELEASE_NOTES_v0.1.0.md for scope, validation, performance, and known limitations.
   ```
 
-- **Proposed release commit message:** `feat(struct): release native Mojo implementation v0.1.0`
-- **Proposed GitHub release title:** `PyroMojo struct v0.1.0`
-- **Proposed GitHub release body:** contents of
+- **Release commit message:** `feat(struct): release native Mojo implementation v0.1.0`
+- **GitHub release title:** `PyroMojo struct v0.1.0`
+- **GitHub release body:** published from
   [`docs/RELEASE_NOTES_v0.1.0.md`](docs/RELEASE_NOTES_v0.1.0.md)
-- **Proposed release contents:** source-only monorepo release; no standalone
+- **Release contents:** source-only monorepo release; no standalone
   package/binary assets; `CHANGELOG.md`, `docs/RELEASE_NOTES_v0.1.0.md`,
   finalized README/checklist, implementation/tests/vectors/benchmarks, and root
   documentation integrated in the release commit.
-- **Post-publication follow-up:** after the tag and GitHub release exist, a
-  subsequent approved commit may update the root catalog status from
-  "Release candidate — pending publication" to the actual tag/release status;
-  do not claim publication before it happens.
-- No release URL is invented here; do not create or claim a GitHub release
-  until explicitly authorized.
 
 ## 11. Approval gate and current Git state
 
@@ -314,5 +305,5 @@ Required separate approvals (each action is independently blocked):
 4. **"Approve GitHub release"** — authorizes publishing the GitHub release
    with the specified title/body from `docs/RELEASE_NOTES_v0.1.0.md`.
 
-No approval has been given in this phase. Await explicit authorization for the
-next action.
+Publication was subsequently explicitly authorized by the maintainer; this
+section is retained as the historical pre-publication approval record.

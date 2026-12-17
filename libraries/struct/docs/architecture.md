@@ -1,11 +1,11 @@
 # Proposed architecture
 
 **Implementation status:** the native package, native tests, differential
-harness, golden vectors, benchmark suite, and release-candidate documentation
-are implemented through Phase 6. The layout below matches the implementation
-with the refinements recorded in [§10](#10-phase-2-implementation-status).
-Phase 5 benchmarks are complete (137 validated workloads); Phase 6 release
-candidate documentation is prepared but publication is pending approval.
+harness, golden vectors, benchmark suite, and release documentation are
+complete through Phase 6. The layout below matches the implementation with the
+refinements recorded in [§10](#10-phase-2-implementation-status). Phase 5
+benchmarks are complete (137 validated workloads); Phase 6 released the
+library as `struct-v0.1.0`.
 `pixi.lock` is absent because the Pixi CLI was unavailable and no lockfile was
 fabricated.
 
@@ -353,8 +353,8 @@ for native `l`/`L`/`n`/`N`/`P`. Keeping the parser structured around
   defect; Phase 4 documented the zero-length Pascal `unpack_from`/`pack_into`
   deviation and hardened harness input checking. Phase 5 added the 137-workload
   benchmark suite (137/137 validation checks before timing) and report; Phase 6
-  prepared the v0.1.0 release candidate, changelog, release notes, and checklist
-  without modifying the implementation. See
+  finalized and published the v0.1.0 release documentation, changelog, release
+  notes, and checklist without modifying the implementation. See
   [`PHASE3_REPORT.md`](PHASE3_REPORT.md), [`PHASE4_REVIEW.md`](PHASE4_REVIEW.md),
   and [`../benchmarks/PERFORMANCE_REPORT.md`](../benchmarks/PERFORMANCE_REPORT.md).
 - **Compiler quirk recorded:** direct compilation of a top-level file with

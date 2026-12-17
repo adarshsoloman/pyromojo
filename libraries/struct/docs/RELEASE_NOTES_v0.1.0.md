@@ -1,6 +1,6 @@
 # PyroMojo Struct v0.1.0
 
-**Release candidate — prepared for publication as `struct-v0.1.0`; not yet tagged or published.**
+**Release status:** Published as `struct-v0.1.0` (source release in the PyroMojo monorepo).
 
 PyroMojo Struct is a predominantly native Mojo implementation of a documented
 subset of CPython 3.12.3's `struct` binary packing and unpacking functionality.

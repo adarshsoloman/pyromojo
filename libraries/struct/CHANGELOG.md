@@ -4,7 +4,7 @@ All notable changes to the `struct` native Mojo port will be documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and
 [Semantic Versioning](https://semver.org/).
 
-## [struct-v0.1.0] — 2026-12-18 (release candidate; pending publication)
+## [struct-v0.1.0] — 2026-12-18 (released)
 
 Initial native Mojo implementation of a documented subset of CPython 3.12.3's
 `struct` binary packing and unpacking functionality, verified against the exact

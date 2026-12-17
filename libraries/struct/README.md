@@ -1,6 +1,6 @@
 # Struct (Mojo port)
 
-**Version:** `0.1.0` — release candidate prepared; publication pending.
+**Version:** `0.1.0` — published source release (`struct-v0.1.0`).
 This is a native Mojo implementation of a documented subset of CPython 3.12.3's
 `struct` binary data packing and unpacking functionality. It is an independent
 implementation of a hybrid typed binary API and an explicit-standard
@@ -349,9 +349,9 @@ Ryzen 7 6800H, 3 runs × 7 samples, 21 pooled samples/workload):
 
 ## Version, release information, and license
 
-- **Version:** `0.1.0` (release candidate; not yet tagged or published).
-- **Proposed tag:** `struct-v0.1.0` — see [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md)
-  for proposed tag metadata and the approval gate.
+- **Version:** `0.1.0` (published source release).
+- **Tag:** `struct-v0.1.0` — see [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md)
+  for the release audit, validation evidence, and publication record.
 - **Changelog:** [`CHANGELOG.md`](CHANGELOG.md)
 - **Release notes:** [`docs/RELEASE_NOTES_v0.1.0.md`](docs/RELEASE_NOTES_v0.1.0.md)
 - **Attribution:** CPython 3.12.3 `struct` (PSF-2.0) is a behavioral reference
@@ -388,8 +388,7 @@ Ryzen 7 6800H, 3 runs × 7 samples, 21 pooled samples/workload):
 Phases 1–4 produced the design, native implementation, CPython 3.12.3
 differential validation, and code review. Phase 5 added the reproducible
 137-workload benchmark suite and measured the implementation against CPython
-3.12.3; no native library optimization was applied. Phase 6 has prepared this
-release candidate, changelog, release notes, validation evidence, and release
-checklist; **no commit, push, tag, or GitHub release has been performed for
-Phase 6**. Publication awaits explicit approval as described in
-[`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md).
+3.12.3; no native library optimization was applied. Phase 6 finalized the
+release documentation and published `struct` v0.1.0 as the `struct-v0.1.0`
+source tag plus GitHub Release. See [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md)
+for the audit and validation evidence.
