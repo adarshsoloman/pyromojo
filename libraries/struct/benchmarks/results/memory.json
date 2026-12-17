@@ -1,0 +1,16 @@
+{
+  "method": "resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss in one fresh parent process per implementation; full timing-driver dataset; KiB units",
+  "dataset": "libraries/struct/benchmarks/datasets/workloads.bin",
+  "runs": [
+    {
+      "impl": "mojo",
+      "peak_rss_kib": 69200
+    },
+    {
+      "impl": "python",
+      "peak_rss_kib": 70312
+    }
+  ],
+  "notes": "Process-level peak RSS for a complete timing-driver run (all 137 workloads). It is a whole-process high-water mark, not per-workload allocation and not directly comparable between allocators; each implementation was launched as the only child of a fresh measure_memory.py process.",
+  "timestamp_utc": "2026-12-17T18:36:40.919268+00:00"
+}

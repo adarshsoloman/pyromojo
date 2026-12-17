@@ -1,6 +1,6 @@
 # Struct (Mojo port)
 
-## Status: Phase 4 code review complete — Phase 5 benchmarks pending
+## Status: Phase 5 performance benchmarking complete — Phase 6 release pending
 
 This directory contains the native Mojo implementation of a practical subset
 of CPython 3.12.3's `struct` module. It is an independent implementation of a
@@ -8,8 +8,10 @@ hybrid typed binary API and a CPython-compatible explicit-standard format API.
 Phase 3 validated the supported subset against the exact CPython 3.12.3 oracle
 with seeded randomized cases, explicit API/format tests, and error-contract
 tests; Phase 4 reviewed the implementation and expanded the golden corpus to
-213 cases and the pytest suite to 36 tests. It is **not** a released package,
-and full CPython parity is not claimed for deferred features.
+213 cases and the pytest suite to 36 tests; Phase 5 added a reproducible
+benchmark suite (137 validated workloads) and measured the implementation
+against CPython 3.12.3. It is **not** a released package, and full CPython
+parity is not claimed for deferred features.
 
 - **Target:** Mojo 1.2.0 (`2016d0cd`)
 - **Reference:** CPython 3.12.3 `struct` (behavioral reference only; PSF-2.0)
@@ -93,8 +95,10 @@ ranges, and size arithmetic are validated before access.
   lazy Python-style generators, Python exception classes/messages, `Struct`
   identity/cache semantics, global format cache, and compile-time format
   parsing.
-- Benchmarks (Phase 5), release packaging (Phase 6), and other items listed
-  above remain future work; benchmarks have not been run.
+- Release packaging and publication (Phase 6) remain future work. Performance
+  measurements are reported scope-by-scope in
+  [`benchmarks/PERFORMANCE_REPORT.md`](benchmarks/PERFORMANCE_REPORT.md) and are
+  not a claim of universal speedup.
 
 ## Quick example
 
@@ -175,6 +179,38 @@ MODULAR_HOME="$PWD/.pixi/envs/default/share/max" \
 Pixi is unavailable here, so no `pixi.lock` or Pixi solve/install validation is
 claimed.
 
+## Performance snapshot
+
+Phase 5 measured 137 validated workloads on the pinned Mojo 1.2.0 build and
+`/usr/bin/python3.12` (CPython 3.12.3), using 5 warm-ups, 7 samples per run, and
+3 runs (21 pooled samples per workload). Full methodology, tables, and
+limitations are in [`benchmarks/PERFORMANCE_REPORT.md`](benchmarks/PERFORMANCE_REPORT.md)
+and [`benchmarks/results/baseline_tables.md`](benchmarks/results/baseline_tables.md).
+Measured highlights, scoped to these workloads:
+
+- Typed/stateless scalar APIs: scalar writes 8.8–83.0× faster (median 18.98×);
+  scalar reads 10.5–58.6× faster (median 22.95×); `BinaryReader` 11.3–26.0×
+  faster; `BinaryWriter` scalar/record workloads 3.2–93.1× faster.
+- Format API: reusable `StructFormat.pack` median 0.98× (0.03–3.08×), reusable
+  `unpack` median 0.69× (0.03–1.52×), reusable `pack_into` 1.40–1.93× faster;
+  module-level `pack`/`unpack` median 0.52×/0.37× because formats are parsed per
+  call.
+- Known measured regressions: byte-at-a-time bulk `write_bytes` (1.37–1.75 GB/s
+  vs CPython 4.54–21.55 GB/s) and large `s` fields (`>4096s`, ~0.03× CPython)
+  due to per-byte copy loops; format `unpack` is slower on numeric records
+  (0.53–0.79×).
+- Overall: Mojo was faster on 90 of 137 workloads and CPython on 47. No native
+  library optimization was applied in Phase 5; the report lists evidence-backed
+  future candidates and measurement limitations.
+
+Run the benchmark suite with the pinned environment:
+
+```bash
+env PATH="$PWD/.pixi/envs/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" \
+  MODULAR_HOME="$PWD/.pixi/envs/default/share/max" \
+  .venv/bin/python libraries/struct/benchmarks/scripts/run_benchmarks.py --runs 3
+```
+
 ## Documentation
 
 | Document | Contents |
@@ -183,6 +219,8 @@ claimed.
 | [`docs/compatibility-matrix.md`](docs/compatibility-matrix.md) | Supported subset and every intentional deviation from CPython 3.12.3 |
 | [`docs/PHASE3_REPORT.md`](docs/PHASE3_REPORT.md) | Differential harness architecture, coverage, toolchain versions, results, defects, and remaining risks |
 | [`docs/PHASE4_REVIEW.md`](docs/PHASE4_REVIEW.md) | Phase 4 review findings, ownership/safety audit, test-quality review, documentation changes, and final validation |
+| [`benchmarks/README.md`](benchmarks/README.md) | Benchmark architecture, workload matrix, commands, methodology, and limitations |
+| [`benchmarks/PERFORMANCE_REPORT.md`](benchmarks/PERFORMANCE_REPORT.md) | Phase 5 measured performance report, scaling and memory analysis, bottlenecks, and recommendations |
 | [`docs/reference-audit.md`](docs/reference-audit.md) | CPython 3.12.3 `struct` API, format characters, byte order, alignment, edge cases, and probe evidence |
 | [`docs/mojo-capability-audit.md`](docs/mojo-capability-audit.md) | Verified Mojo 1.2.0 byte, integer, float, buffer, and ownership capabilities |
 | [`docs/ecosystem-audit.md`](docs/ecosystem-audit.md) | Standard-library and community overlap, including existing PyroMojo codecs |
@@ -208,9 +246,13 @@ documented one additional zero-length Pascal deviation (`unpack_from` and
 `pack_into`), hardened harness integer input checking, and expanded the golden
 corpus to 213 cases and the pytest suite to 36 tests. No new native library
 defects were found in Phase 4. Documented deviations are listed in
-[`docs/compatibility-matrix.md`](docs/compatibility-matrix.md). Phase 5
-(benchmarks) and Phase 6 (release) have not been started. See
-[`docs/PHASE4_REVIEW.md`](docs/PHASE4_REVIEW.md),
+[`docs/compatibility-matrix.md`](docs/compatibility-matrix.md). Phase 5 built
+the reproducible 137-workload benchmark suite, validated all workloads against
+CPython 3.12.3 before timing, and produced
+[`benchmarks/PERFORMANCE_REPORT.md`](benchmarks/PERFORMANCE_REPORT.md) with
+machine-readable results in [`benchmarks/results/baseline.json`](benchmarks/results/baseline.json);
+no native library optimization was applied. Phase 6 (release preparation) has
+not been started. See [`docs/PHASE4_REVIEW.md`](docs/PHASE4_REVIEW.md),
 [`docs/PHASE3_REPORT.md`](docs/PHASE3_REPORT.md), and
 [`docs/PHASE1_REPORT.md`](docs/PHASE1_REPORT.md) for the review evidence and
 historical blueprint.

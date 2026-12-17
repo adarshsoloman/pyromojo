@@ -1,6 +1,8 @@
 # Benchmark design
 
-Phase 1 design only. No benchmarks exist yet for `struct`.
+This file records the Phase 1 benchmark design. The implemented Phase 5 suite
+and its measured results are documented in [`../benchmarks/README.md`](../benchmarks/README.md)
+and [`../benchmarks/PERFORMANCE_REPORT.md`](../benchmarks/PERFORMANCE_REPORT.md).
 
 ## 1. Objectives and fairness principles
 
