@@ -1,7 +1,7 @@
 # PyroMojo Base64 v0.1.0
 
-**Release status:** Release candidate prepared — **not yet tagged or published**
-(proposed tag `base64-v0.1.0`; publication awaits explicit approval).
+**Release status:** Published as `base64-v0.1.0` (source release in the PyroMojo monorepo).
+GitHub Release: <https://github.com/adarshsoloman/pyromojo/releases/tag/base64-v0.1.0>
 
 ## Overview
 
@@ -167,8 +167,8 @@ speedup claims.
 
 ## Installation and usage
 
-There is no published package artifact (wheel/Conda/`.mojopkg`) for v0.1.0;
-this is a source release candidate inside the PyroMojo monorepo. From the
+There is no standalone package artifact (wheel/Conda/`.mojopkg`) for v0.1.0;
+this is a source release inside the PyroMojo monorepo. From the
 repository root with the pinned Mojo 1.2.0 compiler:
 
 ```mojo
@@ -227,8 +227,9 @@ env PATH="$PWD/.pixi/envs/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/
   buffer/`str` input types.
 - No Pixi lockfile/Pixi validation; no full-repository runner validation in
   this environment.
-- No published distribution artifact, tag, or release exists yet; publication
-  awaits explicit approval.
+- No standalone packaged distribution artifact (wheel/Conda/`.mojopkg`) exists;
+  v0.1.0 is a source release (`base64-v0.1.0` tag plus GitHub Release) inside
+  the PyroMojo monorepo.
 
 ## License and attribution
 
@@ -245,5 +246,5 @@ env PATH="$PWD/.pixi/envs/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/
 - Full notices: root [`THIRD_PARTY_NOTICES.md`](../../../THIRD_PARTY_NOTICES.md)
   and [`IMPLEMENTATION_NOTES.md`](../IMPLEMENTATION_NOTES.md).
 
-*Release candidate prepared 2026-12-18. No commit, push, tag, GitHub Release,
-or publication action has been performed.*
+*Published 2026-12-18 as source tag `base64-v0.1.0` plus GitHub Release
+<https://github.com/adarshsoloman/pyromojo/releases/tag/base64-v0.1.0>.*

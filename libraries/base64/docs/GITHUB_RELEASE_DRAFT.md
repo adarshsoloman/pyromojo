@@ -1,8 +1,9 @@
 # PyroMojo Base64 v0.1.0
 
-**Draft status:** Prepared GitHub Release description — **not published**.
-Proposed tag: `base64-v0.1.0`. No tag has been created, no GitHub Release URL
-exists yet, and no assets are uploaded. Publication awaits explicit approval.
+**Published status:** GitHub Release description for tag `base64-v0.1.0`,
+published 2026-12-18 as
+<https://github.com/adarshsoloman/pyromojo/releases/tag/base64-v0.1.0>
+(source-only release; no assets uploaded).
 
 ## Overview
 
@@ -13,7 +14,7 @@ differentially against exact CPython 3.12.3. It does not import Python, wrap
 `std.base64`, copy CPython/third-party code, or depend on another PyroMojo
 library.
 
-This is a source release candidate inside the PyroMojo monorepo; there is no
+This is a source release inside the PyroMojo monorepo; there is no
 standalone package artifact (wheel/Conda/`.mojopkg`) published for v0.1.0.
 
 ## Supported codecs
@@ -205,5 +206,5 @@ claimed.
 - Performance report: [`libraries/base64/docs/PERFORMANCE_REPORT.md`](https://github.com/adarshsoloman/pyromojo/blob/main/libraries/base64/docs/PERFORMANCE_REPORT.md)
 - Benchmark results: [`libraries/base64/benchmarks/results/`](https://github.com/adarshsoloman/pyromojo/blob/main/libraries/base64/benchmarks/results/README.md)
 
-*Draft prepared 2026-12-18. Not published; tag `base64-v0.1.0` and GitHub
-Release creation await explicit approval.*
+*Published 2026-12-18 as tag `base64-v0.1.0` plus GitHub Release
+<https://github.com/adarshsoloman/pyromojo/releases/tag/base64-v0.1.0>.*

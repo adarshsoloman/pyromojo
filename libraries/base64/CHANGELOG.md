@@ -4,13 +4,13 @@ All notable changes to the `base64` native Mojo port will be documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and
 [Semantic Versioning](https://semver.org/).
 
-## [base64-v0.1.0] — 2026-12-18 (release candidate; not yet tagged or published)
+## [base64-v0.1.0] — 2026-12-18 (released)
 
 Initial native Mojo implementation of the byte-oriented surface of CPython
 3.12.3's `base64` module, verified against the exact CPython 3.12.3 oracle and
-benchmarked on 200 workloads. This entry describes the prepared release
-candidate; publication awaits explicit approval and no tag or GitHub Release
-has been created.
+benchmarked on 200 workloads. Released as the `base64-v0.1.0` source tag plus
+GitHub Release
+(<https://github.com/adarshsoloman/pyromojo/releases/tag/base64-v0.1.0>).
 
 ### Added
 
@@ -159,6 +159,7 @@ has been created.
   Python buffer/str input types are deferred or excluded as documented in
   `docs/API_SCOPE.md` and `docs/COMPATIBILITY_MATRIX.md`.
 - No standalone packaged distribution artifact (wheel/Conda/`.mojopkg`) exists;
-  this is a source release candidate inside the PyroMojo monorepo.
-- Root README catalog/license integration was completed in Stage 6; no
-  publication action (commit, push, tag, GitHub Release) has been performed.
+  this is a source release inside the PyroMojo monorepo.
+- Root README catalog/license integration was completed in Stage 6; v0.1.0 was
+  published as the `base64-v0.1.0` source tag plus GitHub Release on
+  2026-12-18.

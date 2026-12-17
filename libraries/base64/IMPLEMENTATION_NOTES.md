@@ -435,12 +435,11 @@ allocation/buffer hypotheses) are documented in `PERFORMANCE_REPORT.md`.
 
 ## 13. Stage 6 release preparation
 
-Stage 6 prepared the v0.1.0 release candidate without publishing it:
+Stage 6 prepared and published the v0.1.0 release:
 
 - Completed root `README.md` catalog and reference-license-table integration
-  for Base64 (row 12, v0.1.0 release candidate status, PSF-2.0 behavioral
-  reference-only entry, benchmark note, repository tree, and Pixi lockfile
-  notes).
+  for Base64 (row 12, v0.1.0 status, PSF-2.0 behavioral reference-only entry,
+  benchmark note, repository tree, and Pixi lockfile notes).
 - Added `CHANGELOG.md`, `docs/RELEASE_NOTES_v0.1.0.md`,
   `docs/RELEASE_CHECKLIST.md`, and `docs/GITHUB_RELEASE_DRAFT.md`; updated the
   library README status, installation/usage note, and document index.
@@ -452,6 +451,9 @@ Stage 6 prepared the v0.1.0 release candidate without publishing it:
 - No production codec behavior, public API, dependency, or benchmark result
   file was changed in Stage 6 (production source and golden vectors unchanged;
   baseline/optimized JSON were not overwritten).
-- **No commit, push, tag, GitHub Release, or publication action was performed.**
-  The prepared tag `base64-v0.1.0` and GitHub Release await explicit approval;
-  current details and evidence are in `docs/RELEASE_CHECKLIST.md`.
+- **Published with explicit maintainer approval:** release commit
+  `c4f0a48 feat(base64): release native Mojo implementation v0.1.0`, source tag
+  `base64-v0.1.0`, and GitHub Release
+  <https://github.com/adarshsoloman/pyromojo/releases/tag/base64-v0.1.0>
+  (2026-12-18), followed by a documentation commit recording publication
+  status. Details and evidence are in `docs/RELEASE_CHECKLIST.md`.

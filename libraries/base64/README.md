@@ -1,9 +1,9 @@
 # Base64 (Mojo port)
 
-**Status:** Stage 6 release preparation complete — `v0.1.0` release candidate
-prepared, **not yet tagged or published**; awaiting explicit publication
-approval. This directory contains a native, scalar Mojo implementation of the
-byte-oriented surface of CPython 3.12.3's `base64` module, with verified
+**Status:** Published source release — tag `base64-v0.1.0` plus
+[GitHub Release](https://github.com/adarshsoloman/pyromojo/releases/tag/base64-v0.1.0)
+(published 2026-12-18). This directory contains a native, scalar Mojo
+implementation of the byte-oriented surface of CPython 3.12.3's `base64` module, with verified
 differential compatibility, native tests, golden vectors, a reproducible
 CPython 3.12.3 oracle harness, and a reproducible benchmark suite.
 
@@ -181,14 +181,15 @@ Stages 1–3 are complete and locally validated with the pinned toolchain:
   pytest tests, 24 native tests, exact CPython 3.12.3 vectors, benchmark
   baseline/optimized/memory artifacts intact (200 workloads each), Ruff,
   compileall, Markdown-link, whitespace, and `git diff --check` checks clean.
-  **No commit, push, tag, GitHub Release, or publication action has occurred;**
-  the prepared release awaits explicit approval.
+  Published by the maintainer as the `base64-v0.1.0` source tag plus GitHub
+  Release on 2026-12-18 (release commit
+  `c4f0a48 feat(base64): release native Mojo implementation v0.1.0` plus a
+  follow-up documentation commit recording publication status).
 
-Unrelated working-tree changes (`TIMESTAMP.md`, `THIRD_PARTY_NOTICES.md`,
-`pixi.toml`, and test-runner files) are preserved. Stage 6 added the root
-`README.md` catalog/license integration; other changes outside
-`libraries/base64/` remain limited to the earlier root test-runner and Pixi
-task integration.
+Pre-existing unrelated working-tree changes (`TIMESTAMP.md`) remain untouched.
+The release commit integrated `THIRD_PARTY_NOTICES.md`, `pixi.toml`, the root
+`README.md` catalog/license entry, and the root test-runner files; no unrelated
+libraries were modified.
 
 ## Design, validation, and implementation documents
 
@@ -199,11 +200,11 @@ task integration.
 - [CHANGELOG.md](CHANGELOG.md) — v0.1.0 release history (Added, Compatibility,
   Performance, Testing, Known limitations).
 - [docs/RELEASE_NOTES_v0.1.0.md](docs/RELEASE_NOTES_v0.1.0.md) — release
-  notes for the v0.1.0 release candidate.
+  notes for the published v0.1.0 source release.
 - [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) — release-gate
-  checklist with evidence and publication approval status.
-- [docs/GITHUB_RELEASE_DRAFT.md](docs/GITHUB_RELEASE_DRAFT.md) — prepared
-  GitHub release description (not published; no tag created).
+  checklist with evidence and publication record.
+- [docs/GITHUB_RELEASE_DRAFT.md](docs/GITHUB_RELEASE_DRAFT.md) — GitHub
+  release description published as `base64-v0.1.0`.
 - [docs/DIFFERENTIAL_TEST_REPORT.md](docs/DIFFERENTIAL_TEST_REPORT.md) —
   Stage 3 methodology, deterministic/randomized/malformed/adversarial counts,
   mismatch classification, applied fix, remaining differences, Base85/Ascii85

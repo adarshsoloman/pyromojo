@@ -13,7 +13,7 @@ Verified against the originals. Benchmarked honestly.
 [![Tests](https://github.com/adarshsoloman/pyromojo/actions/workflows/tests.yml/badge.svg)](https://github.com/adarshsoloman/pyromojo/actions/workflows/tests.yml)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%99%A5-ea4aaa.svg?style=flat-square)](https://github.com/sponsors/adarshsoloman)
 
-<sub>10 published source tags &nbsp;·&nbsp; 12 implemented &nbsp;·&nbsp; 6,549 golden cases &nbsp;·&nbsp; 576 native test functions + 874 pytest cases &nbsp;·&nbsp; every number below is measured, not claimed</sub>
+<sub>11 published source tags &nbsp;·&nbsp; 12 implemented &nbsp;·&nbsp; 6,549 golden cases &nbsp;·&nbsp; 576 native test functions + 874 pytest cases &nbsp;·&nbsp; every number below is measured, not claimed</sub>
 
 </div>
 
@@ -66,9 +66,9 @@ A Mojo port is **not assumed to be faster** than an optimized native implementat
 | 09 | [Fractions](libraries/fractions/) | `v0.1.0` | Source tag + GitHub Release | Exact arbitrary-precision rational arithmetic | 9 native tests · 815 differential comparisons · 161 benchmark workloads |
 | 10 | [Difflib](libraries/difflib/) | `v0.1.0` | Source tag + GitHub Release | Native `SequenceMatcher`, close matching, and unified/context diffs | 19 native tests · 9 pytest tests · 43 golden vectors · 620 seeded differential cases · 81 benchmark workloads |
 | 11 | [Struct](libraries/struct/) | `v0.1.0` | Source tag + GitHub Release | Native binary packing/unpacking (`struct` standard-mode subset + typed API) | 213 golden vectors · 4,000 seeded differential cases · 28 native + 36 pytest cases · 137 benchmark workloads |
-| 12 | [Base64](libraries/base64/) | `v0.1.0` | Release candidate — tag pending approval | Native Base16, Base32/Base32hex, Base64, multiline, Base85, and Ascii85 byte codecs | 4,125 golden vectors · 24 native + 46 pytest cases · 200 benchmark workloads |
+| 12 | [Base64](libraries/base64/) | `v0.1.0` | Source tag + GitHub Release | Native Base16, Base32/Base32hex, Base64, multiline, Base85, and Ascii85 byte codecs | 4,125 golden vectors · 24 native + 46 pytest cases · 200 benchmark workloads |
 
-<sub>01–04, Heapq (06), Bisect (07), Statistics (08), Fractions (09), Difflib (10), and Struct (11) have published `v0.1.0` source tags; Bitarray, Audioop, Bisect, Statistics, Fractions, Difflib, and Struct also have GitHub Releases. Heapq has no separate GitHub Release page or package artifacts. Resampy (05) is technically complete and benchmarked, but its public release is blocked pending written clearance to redistribute the production coefficient table; see [release readiness](libraries/resampy/RELEASE_READINESS.md). Base64 (12) is prepared as a `v0.1.0` release candidate; its source tag, GitHub Release, and any publication actions are pending explicit approval and have not been created.</sub>
+<sub>01–04, Heapq (06), Bisect (07), Statistics (08), Fractions (09), Difflib (10), Struct (11), and Base64 (12) have published `v0.1.0` source tags; Bitarray, Audioop, Bisect, Statistics, Fractions, Difflib, Struct, and Base64 also have GitHub Releases. Heapq has no separate GitHub Release page or package artifacts. Resampy (05) is technically complete and benchmarked, but its public release is blocked pending written clearance to redistribute the production coefficient table; see [release readiness](libraries/resampy/RELEASE_READINESS.md).</sub>
 
 ### Resampy (05) — technically complete, not released
 
@@ -223,7 +223,7 @@ pyromojo/
 │   ├── heapq/                                          # v0.1.0 source tag; no GitHub Release page
 │   ├── bisect/  statistics/  fractions/  difflib/      # v0.1.0 source releases
 │   ├── struct/                                         # v0.1.0 source release
-│   ├── base64/                                         # v0.1.0 release candidate — not yet tagged/published
+│   ├── base64/                                         # v0.1.0 source release
 │   └── resampy/                                        # v0.1.0 target; licensing blocked
 │       └── (port-specific) mojo/ · python_reference/ · tests/ · benchmarks/ · docs/
 ├── shared/

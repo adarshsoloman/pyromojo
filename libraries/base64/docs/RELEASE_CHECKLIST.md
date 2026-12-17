@@ -1,13 +1,13 @@
 # Base64 v0.1.0 — Release Candidate Checklist
 
-**Status:** Release candidate prepared — **pending explicit approval**. No
-commit, push, source tag, GitHub Release, or publication action has been
-performed.
+**Status:** Published as source tag `base64-v0.1.0` plus GitHub Release. The
+release-candidate audit, approval gate, and pre-publication snapshot below are
+retained as the historical review record.
 
 **Prepared:** 2026-12-18 (UTC) · **Library:** `base64` · **Version:** `0.1.0` ·
-**Proposed tag:** `base64-v0.1.0` · **Proposed release title:**
-`PyroMojo Base64 v0.1.0` · **Repository:** PyroMojo monorepo (branch `main`,
-HEAD `1af99d2`)
+**Tag:** `base64-v0.1.0` · **Release title:** `PyroMojo Base64 v0.1.0` ·
+**Repository:** PyroMojo monorepo (branch `main`, pre-release base HEAD
+`1af99d2`)
 
 This document is the release-readiness artifact for the native Mojo `base64`
 port. Status key: **Passed** = executed with evidence; **Failed** = executed
@@ -16,8 +16,7 @@ awaiting approval/action.
 
 ## 1. Release readiness verdict
 
-**Release-ready with documented limitations — awaiting explicit publication
-approval.**
+**Release-ready with documented limitations — approved and published as `base64-v0.1.0`.**
 
 - The approved v0.1.0 API, error contract, compatibility matrix, scalar fast
   paths, and all tested behavior are implemented and re-validated against
@@ -33,8 +32,8 @@ approval.**
   full-repository `scripts/run_all_tests.py` validation remains unavailable and
   no `pixi.lock` exists; library-level gates were executed directly with the
   pinned toolchain.
-- All publication actions (commit, push, tag, GitHub Release) remain pending
-  explicit approval.
+- All publication actions (commit, push, tag, GitHub Release) were explicitly
+  approved and completed on 2026-12-18; see §12.
 
 ## 2. Environment verification — Passed
 
@@ -49,7 +48,7 @@ approval.**
 | Ruff | `.venv/bin/ruff --version` → `ruff 0.17.4` |
 | Pixi | `pixi --version` → `/bin/sh: 2: pixi: not found` (**Blocked** for Pixi/full-repo validation) |
 | `.venv/bin/mojo` | Present, reports `Mojo 1.2.0 (2016d0cd)`; does not satisfy `run_all_tests.py`'s Pixi requirement for Fractions |
-| Working tree | Pre-existing modifications preserved: `THIRD_PARTY_NOTICES.md`, `TIMESTAMP.md`, `pixi.toml`, `scripts/run_all_tests.py`, `scripts/run_library_tests.py`; untracked `libraries/base64/`; Stage 6 added root `README.md` modification |
+| Working tree (pre-release snapshot) | Pre-existing modifications preserved: `THIRD_PARTY_NOTICES.md`, `TIMESTAMP.md`, `pixi.toml`, `scripts/run_all_tests.py`, `scripts/run_library_tests.py`; untracked `libraries/base64/`; Stage 6 added root `README.md` modification |
 
 ## 3. API and implementation audit — Passed
 
@@ -101,7 +100,8 @@ Verified from `libraries/base64/mojo/mojo_base64/__init__.mojo`, family modules,
 - **Stage 6 code changes:** **None** to production Mojo code, public API,
   golden vectors, or benchmark result files. Only documentation, root README,
   and a non-functional `pixi.toml` description update
-  (`v0.1.0 release candidate`) were made.
+  (`v0.1.0 release candidate` at preparation, now `v0.1.0 source release`)
+  were made.
 - **Findings/fixes:** no release-blocking API or implementation
   inconsistency found. `docs/RELEASE_CHECKLIST.md` and release docs added;
   `CHANGELOG.md` added.
@@ -196,19 +196,20 @@ Created/updated for Stage 6:
 - `libraries/base64/CHANGELOG.md` — Keep a Changelog-style v0.1.0 entry
   (Added, Compatibility, Performance, Testing, Known limitations).
 - `libraries/base64/docs/RELEASE_NOTES_v0.1.0.md` — complete release notes
-  for the v0.1.0 release candidate.
+  published with the release.
 - `libraries/base64/docs/RELEASE_CHECKLIST.md` — this document.
-- `libraries/base64/docs/GITHUB_RELEASE_DRAFT.md` — prepared release
-  description (not published; no tag or release created).
+- `libraries/base64/docs/GITHUB_RELEASE_DRAFT.md` — GitHub release
+  description published as the release body for `base64-v0.1.0`.
 - `libraries/base64/README.md` — Stage 6 release-candidate status,
   installation/usage note, release document index, preserved Stage 1–5
   history.
 - `libraries/base64/IMPLEMENTATION_NOTES.md` — added §13 Stage 6 release
   preparation and updated document index/status.
-- `libraries/base64/pixi.toml` — description says v0.1.0 release candidate
+- `libraries/base64/pixi.toml` — description identified the v0.1.0 release
+  candidate at preparation and now says v0.1.0 source release
   (name/version/tasks/dependencies unchanged).
-- Root `README.md` — added Base64 row (v0.1.0 release candidate, not yet
-  tagged/published), reference-license row (CPython 3.12.3 base64, PSF-2.0
+- Root `README.md` — added Base64 row (`Source tag + GitHub Release`),
+  reference-license row (CPython 3.12.3 base64, PSF-2.0
   behavioral reference only), honest-benchmark paragraph/link, summary counts
   updated for Base64's 4,125 vectors / 24 native / 46 pytest / 200 benchmark
   workloads, repository tree entry, and Pixi lockfile/workspace notes
@@ -291,12 +292,14 @@ Inspectable without Pixi:
 
 ## 11. Git hygiene — Passed
 
+Pre-release snapshot (retained as historical audit):
+
 - Pre-existing tracked modifications preserved unchanged: `THIRD_PARTY_NOTICES.md`,
   `TIMESTAMP.md`, `pixi.toml`, `scripts/run_all_tests.py`,
   `scripts/run_library_tests.py`.
 - Stage 6 intentional tracked modification: root `README.md` (catalog/license
   integration).
-- Stage 6 new/modified files are within `libraries/base64/`:
+- Stage 6 new/modified files within `libraries/base64/`:
   `CHANGELOG.md`, `README.md`, `IMPLEMENTATION_NOTES.md`, `pixi.toml`,
   `docs/RELEASE_NOTES_v0.1.0.md`, `docs/RELEASE_CHECKLIST.md`,
   `docs/GITHUB_RELEASE_DRAFT.md` (plus Stage 1–5 untracked library tree).
@@ -304,21 +307,26 @@ Inspectable without Pixi:
   crash dumps, or accidental benchmark dataset staging under
   `libraries/base64/` after final cleanup; `benchmarks/datasets/workloads.bin`
   remains gitignored and generated.
-- No files staged; no commit, push, tag, or release created.
-- Final `git status --short` and `git diff --check` recorded in the Stage 6
-  final report; `git diff --check` exit 0.
+- Nothing was staged and no commit, push, tag, or release had been created at
+  the time of preparation; `git diff --check` was exit 0.
+- The unrelated `TIMESTAMP.md` modification was left untouched; publication
+  committed only explicit Base64 release paths.
 
-## 12. Publication approval — Pending
+## 12. Publication record — Published
 
-Not performed and awaiting explicit approval:
+Explicit maintainer approval was given and all actions were completed on
+2026-12-18:
 
-- [ ] Stage and commit the release changes (including `libraries/base64/` and
-      root `README.md`, preserving pre-existing unrelated modifications or
-      handling them per maintainer instruction).
-- [ ] Push branch/commit to the remote.
-- [ ] Create source tag `base64-v0.1.0`.
-- [ ] Create GitHub Release `PyroMojo Base64 v0.1.0` using
-      `docs/GITHUB_RELEASE_DRAFT.md` (no release URL exists yet; no assets).
-- [ ] Publish/announce the release.
-
-**Stop after preparation:** no publication action has occurred.
+- [x] Staged and committed the release changes in
+      `c4f0a48 feat(base64): release native Mojo implementation v0.1.0`
+      (96 files: `libraries/base64/`, root `README.md`,
+      `THIRD_PARTY_NOTICES.md`, `pixi.toml`, `scripts/run_all_tests.py`,
+      `scripts/run_library_tests.py`; unrelated `TIMESTAMP.md` left
+      uncommitted).
+- [x] Pushed `main` and the tag to `origin`.
+- [x] Created annotated source tag `base64-v0.1.0`.
+- [x] Created GitHub Release `PyroMojo Base64 v0.1.0` from
+      `docs/GITHUB_RELEASE_DRAFT.md` (no assets):
+      <https://github.com/adarshsoloman/pyromojo/releases/tag/base64-v0.1.0>.
+- [x] Published as the latest non-draft, non-prerelease GitHub Release; this
+      follow-up documentation commit records the publication status.
