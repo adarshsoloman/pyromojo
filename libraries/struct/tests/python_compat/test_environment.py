@@ -1,51 +1,33 @@
-"""Phase 2 environment and pinned-oracle checks for the struct port.
-
-The full differential campaign belongs to Phase 3. This test only verifies
-that the repository's exact CPython 3.12.3 oracle is present and that the
-Phase 2 library layout exists. It deliberately does not depend on the
-interpreter executing pytest.
-"""
+"""Environment and oracle checks for the struct compatibility suite."""
 
 from __future__ import annotations
 
-import os
-import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 LIBRARY = ROOT / "libraries/struct"
 
+COMPAT = Path(__file__).resolve().parent
+if str(COMPAT) not in sys.path:
+    sys.path.insert(0, str(COMPAT))
 
-def _exact_oracle() -> str:
-    candidates = [
-        os.environ.get("PYROMOJO_STRUCT_ORACLE"),
-        "/usr/bin/python3.12",
-    ]
-    for candidate in candidates:
-        if not candidate:
-            continue
-        probe = subprocess.run(
-            [
-                candidate,
-                "-c",
-                "import sys, struct; "
-                "print('.'.join(map(str, sys.version_info[:3]))); "
-                "print(struct.calcsize('>i'))",
-            ],
-            capture_output=True,
-            text=True,
-            timeout=30,
-        )
-        if probe.returncode == 0 and probe.stdout.splitlines() == ["3.12.3", "4"]:
-            return candidate
-    raise AssertionError(
-        "struct needs an exact CPython 3.12.3 oracle "
-        "(set PYROMOJO_STRUCT_ORACLE or provide /usr/bin/python3.12)"
-    )
+from support.mojo_runner import mojo_version  # noqa: E402
+from support.oracle import find_oracle, reference_environment  # noqa: E402
 
 
 def test_reference_oracle_is_exact_cpython_3123() -> None:
-    assert _exact_oracle() == "/usr/bin/python3.12"
+    oracle = find_oracle()
+    environment = reference_environment()
+    assert str(oracle) == "/usr/bin/python3.12"
+    assert environment["version"] == "3.12.3"
+    assert Path(environment["executable"]).resolve() == oracle.resolve()
+    assert environment["struct_file"].endswith("struct.py")
+
+
+def test_mojo_toolchain_is_pinned() -> None:
+    _, version = mojo_version()
+    assert version == "Mojo 1.2.0 (2016d0cd)"
 
 
 def test_phase2_library_layout_exists() -> None:
@@ -63,3 +45,4 @@ def test_phase2_library_layout_exists() -> None:
     tests = LIBRARY / "tests/mojo"
     for name in ["test_codec", "test_io", "test_value", "test_format"]:
         assert (tests / f"{name}.mojo").is_file(), f"missing test: {name}"
+    assert (COMPAT / "cli/struct_cli.mojo").is_file()

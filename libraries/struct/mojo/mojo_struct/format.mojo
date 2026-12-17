@@ -464,15 +464,17 @@ def _pack_field(
     if symbol == SYM_P:
         var count = field.count
         if count > 0:
-            var capacity = count - 1
-            if capacity > 255:
-                capacity = 255
-            var length = len(values[value_index].bytes_value)
-            if length > capacity:
-                length = capacity
-            buffer[offset] = UInt8(length)
+            var content_capacity = count - 1
+            var source_len = len(values[value_index].bytes_value)
+            var content_length = source_len
+            if content_length > content_capacity:
+                content_length = content_capacity
+            var length_byte = content_length
+            if length_byte > 255:
+                length_byte = 255
+            buffer[offset] = UInt8(length_byte)
             for index in range(count - 1):
-                if index < length:
+                if index < content_length:
                     buffer[offset + 1 + index] = values[value_index].bytes_value[index]
                 else:
                     buffer[offset + 1 + index] = 0

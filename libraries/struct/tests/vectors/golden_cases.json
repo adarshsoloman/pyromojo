@@ -1,0 +1,5122 @@
+{
+  "schema_version": 1,
+  "generator": "libraries/struct/tests/vectors/generate_vectors.py",
+  "seed": 20261230,
+  "reference": {
+    "version": "3.12.3",
+    "executable": "/usr/bin/python3.12",
+    "struct_file": "/usr/lib/python3.12/struct.py"
+  },
+  "case_count": 208,
+  "cases": [
+    {
+      "id": "000-int b min",
+      "index": 0,
+      "label": "int b min",
+      "category": "integer",
+      "op": "pack",
+      "format": ">b",
+      "values": [
+        {
+          "kind": "int",
+          "value": -128
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "80"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "001-int b max",
+      "index": 1,
+      "label": "int b max",
+      "category": "integer",
+      "op": "pack",
+      "format": ">b",
+      "values": [
+        {
+          "kind": "int",
+          "value": 127
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "7f"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "002-int B min",
+      "index": 2,
+      "label": "int B min",
+      "category": "integer",
+      "op": "pack",
+      "format": ">B",
+      "values": [
+        {
+          "kind": "uint",
+          "value": 0
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "00"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "003-int B max",
+      "index": 3,
+      "label": "int B max",
+      "category": "integer",
+      "op": "pack",
+      "format": ">B",
+      "values": [
+        {
+          "kind": "uint",
+          "value": 255
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "ff"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "004-int h min little",
+      "index": 4,
+      "label": "int h min little",
+      "category": "integer",
+      "op": "pack",
+      "format": "<h",
+      "values": [
+        {
+          "kind": "int",
+          "value": -32768
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "0080"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "005-int h max big",
+      "index": 5,
+      "label": "int h max big",
+      "category": "integer",
+      "op": "pack",
+      "format": ">h",
+      "values": [
+        {
+          "kind": "int",
+          "value": 32767
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "7fff"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "006-int H max",
+      "index": 6,
+      "label": "int H max",
+      "category": "integer",
+      "op": "pack",
+      "format": ">H",
+      "values": [
+        {
+          "kind": "uint",
+          "value": 65535
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "ffff"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "007-int i min little",
+      "index": 7,
+      "label": "int i min little",
+      "category": "integer",
+      "op": "pack",
+      "format": "<i",
+      "values": [
+        {
+          "kind": "int",
+          "value": -2147483648
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "00000080"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "008-int I max big",
+      "index": 8,
+      "label": "int I max big",
+      "category": "integer",
+      "op": "pack",
+      "format": ">I",
+      "values": [
+        {
+          "kind": "uint",
+          "value": 4294967295
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "ffffffff"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "009-int l standard width",
+      "index": 9,
+      "label": "int l standard width",
+      "category": "integer",
+      "op": "pack",
+      "format": ">l",
+      "values": [
+        {
+          "kind": "int",
+          "value": -2147483648
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "80000000"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "010-int L standard width",
+      "index": 10,
+      "label": "int L standard width",
+      "category": "integer",
+      "op": "pack",
+      "format": ">L",
+      "values": [
+        {
+          "kind": "uint",
+          "value": 4294967295
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "ffffffff"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "011-int q min",
+      "index": 11,
+      "label": "int q min",
+      "category": "integer",
+      "op": "pack",
+      "format": ">q",
+      "values": [
+        {
+          "kind": "int",
+          "value": -9223372036854775808
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "8000000000000000"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "012-int Q max",
+      "index": 12,
+      "label": "int Q max",
+      "category": "integer",
+      "op": "pack",
+      "format": ">Q",
+      "values": [
+        {
+          "kind": "uint",
+          "value": 18446744073709551615
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "ffffffffffffffff"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "013-int mixed boundaries big",
+      "index": 13,
+      "label": "int mixed boundaries big",
+      "category": "integer",
+      "op": "pack",
+      "format": ">bBhHiIlLqQ",
+      "values": [
+        {
+          "kind": "int",
+          "value": -128
+        },
+        {
+          "kind": "uint",
+          "value": 255
+        },
+        {
+          "kind": "int",
+          "value": -32768
+        },
+        {
+          "kind": "uint",
+          "value": 65535
+        },
+        {
+          "kind": "int",
+          "value": -2147483648
+        },
+        {
+          "kind": "uint",
+          "value": 4294967295
+        },
+        {
+          "kind": "int",
+          "value": -2147483648
+        },
+        {
+          "kind": "uint",
+          "value": 4294967295
+        },
+        {
+          "kind": "int",
+          "value": -9223372036854775808
+        },
+        {
+          "kind": "uint",
+          "value": 18446744073709551615
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "80ff8000ffff80000000ffffffff80000000ffffffff8000000000000000ffffffffffffffff"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "014-int unpack signed unsigned big",
+      "index": 14,
+      "label": "int unpack signed unsigned big",
+      "category": "integer",
+      "op": "unpack",
+      "format": ">bBhH",
+      "values": [],
+      "buffer_hex": "80ff8000ffff",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "int",
+            "value": -128
+          },
+          {
+            "kind": "uint",
+            "value": 255
+          },
+          {
+            "kind": "int",
+            "value": -32768
+          },
+          {
+            "kind": "uint",
+            "value": 65535
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "015-int unpack little order",
+      "index": 15,
+      "label": "int unpack little order",
+      "category": "integer",
+      "op": "unpack",
+      "format": "<iH",
+      "values": [],
+      "buffer_hex": "78563412cdab",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "int",
+            "value": 305419896
+          },
+          {
+            "kind": "uint",
+            "value": 43981
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "016-int network prefix",
+      "index": 16,
+      "label": "int network prefix",
+      "category": "integer",
+      "op": "pack",
+      "format": "!h",
+      "values": [
+        {
+          "kind": "int",
+          "value": -2
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "fffe"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "017-int native-equals prefix",
+      "index": 17,
+      "label": "int native-equals prefix",
+      "category": "integer",
+      "op": "pack",
+      "format": "=h",
+      "values": [
+        {
+          "kind": "int",
+          "value": 4660
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "3412"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "018-int leading zero count",
+      "index": 18,
+      "label": "int leading zero count",
+      "category": "integer",
+      "op": "pack",
+      "format": ">02h",
+      "values": [
+        {
+          "kind": "int",
+          "value": 1
+        },
+        {
+          "kind": "int",
+          "value": 2
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "00010002"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "019-float e zero",
+      "index": 19,
+      "label": "float e zero",
+      "category": "float",
+      "op": "pack",
+      "format": ">e",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "0000000000000000"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "0000"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "020-float e neg zero",
+      "index": 20,
+      "label": "float e neg zero",
+      "category": "float",
+      "op": "pack",
+      "format": ">e",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "8000000000000000"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "8000"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "021-float e one",
+      "index": 21,
+      "label": "float e one",
+      "category": "float",
+      "op": "pack",
+      "format": ">e",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "3ff0000000000000"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "3c00"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "022-float e neg one",
+      "index": 22,
+      "label": "float e neg one",
+      "category": "float",
+      "op": "pack",
+      "format": "<e",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "bff0000000000000"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "00bc"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "023-float e 0.1",
+      "index": 23,
+      "label": "float e 0.1",
+      "category": "float",
+      "op": "pack",
+      "format": ">e",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "3fb999999999999a"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "2e66"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "024-float e one third",
+      "index": 24,
+      "label": "float e one third",
+      "category": "float",
+      "op": "pack",
+      "format": ">e",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "3fd5555555555555"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "3555"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "025-float e smallest half subnormal",
+      "index": 25,
+      "label": "float e smallest half subnormal",
+      "category": "float",
+      "op": "pack",
+      "format": ">e",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "3e70000000000000"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "0001"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "026-float e below half subnormal",
+      "index": 26,
+      "label": "float e below half subnormal",
+      "category": "float",
+      "op": "pack",
+      "format": ">e",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "3e60000000000000"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "0000"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "027-float e max finite",
+      "index": 27,
+      "label": "float e max finite",
+      "category": "float",
+      "op": "pack",
+      "format": ">e",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "40effc0000000000"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "7bff"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "028-float e boundary 65519",
+      "index": 28,
+      "label": "float e boundary 65519",
+      "category": "float",
+      "op": "pack",
+      "format": ">e",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "40effde000000000"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "7bff"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "029-float e boundary below 65520",
+      "index": 29,
+      "label": "float e boundary below 65520",
+      "category": "float",
+      "op": "pack",
+      "format": ">e",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "40effdffe0000000"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "7bff"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "030-float e inf",
+      "index": 30,
+      "label": "float e inf",
+      "category": "float",
+      "op": "pack",
+      "format": ">e",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "7ff0000000000000"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "7c00"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "031-float e neg inf",
+      "index": 31,
+      "label": "float e neg inf",
+      "category": "float",
+      "op": "pack",
+      "format": ">e",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "fff0000000000000"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "fc00"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "032-float e nan",
+      "index": 32,
+      "label": "float e nan",
+      "category": "float",
+      "op": "pack",
+      "format": ">e",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "7ff8000000000000"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "7e00"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "033-float f zero",
+      "index": 33,
+      "label": "float f zero",
+      "category": "float",
+      "op": "pack",
+      "format": ">f",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "0000000000000000"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "00000000"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "034-float f neg zero",
+      "index": 34,
+      "label": "float f neg zero",
+      "category": "float",
+      "op": "pack",
+      "format": ">f",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "8000000000000000"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "80000000"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "035-float f one",
+      "index": 35,
+      "label": "float f one",
+      "category": "float",
+      "op": "pack",
+      "format": ">f",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "3ff0000000000000"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "3f800000"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "036-float f 0.1",
+      "index": 36,
+      "label": "float f 0.1",
+      "category": "float",
+      "op": "pack",
+      "format": ">f",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "3fb999999999999a"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "3dcccccd"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "037-float f one third",
+      "index": 37,
+      "label": "float f one third",
+      "category": "float",
+      "op": "pack",
+      "format": ">f",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "3fd5555555555555"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "3eaaaaab"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "038-float f min normal",
+      "index": 38,
+      "label": "float f min normal",
+      "category": "float",
+      "op": "pack",
+      "format": ">f",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "3810000000000000"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "00800000"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "039-float f min subnormal",
+      "index": 39,
+      "label": "float f min subnormal",
+      "category": "float",
+      "op": "pack",
+      "format": ">f",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "36a0000000000000"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "00000001"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "040-float f max finite",
+      "index": 40,
+      "label": "float f max finite",
+      "category": "float",
+      "op": "pack",
+      "format": ">f",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "47efffffe54daff8"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "7f7fffff"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "041-float f inf",
+      "index": 41,
+      "label": "float f inf",
+      "category": "float",
+      "op": "pack",
+      "format": ">f",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "7ff0000000000000"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "7f800000"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "042-float f nan",
+      "index": 42,
+      "label": "float f nan",
+      "category": "float",
+      "op": "pack",
+      "format": ">f",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "7ff8000000000000"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "7fc00000"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "043-float d zero",
+      "index": 43,
+      "label": "float d zero",
+      "category": "float",
+      "op": "pack",
+      "format": ">d",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "0000000000000000"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "0000000000000000"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "044-float d neg zero",
+      "index": 44,
+      "label": "float d neg zero",
+      "category": "float",
+      "op": "pack",
+      "format": ">d",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "8000000000000000"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "8000000000000000"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "045-float d 1.5",
+      "index": 45,
+      "label": "float d 1.5",
+      "category": "float",
+      "op": "pack",
+      "format": ">d",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "3ff8000000000000"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "3ff8000000000000"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "046-float d -1.5 little",
+      "index": 46,
+      "label": "float d -1.5 little",
+      "category": "float",
+      "op": "pack",
+      "format": "<d",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "bff8000000000000"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "000000000000f8bf"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "047-float d 0.1",
+      "index": 47,
+      "label": "float d 0.1",
+      "category": "float",
+      "op": "pack",
+      "format": ">d",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "3fb999999999999a"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "3fb999999999999a"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "048-float d one third",
+      "index": 48,
+      "label": "float d one third",
+      "category": "float",
+      "op": "pack",
+      "format": ">d",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "3fd5555555555555"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "3fd5555555555555"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "049-float d min subnormal",
+      "index": 49,
+      "label": "float d min subnormal",
+      "category": "float",
+      "op": "pack",
+      "format": ">d",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "0000000000000001"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "0000000000000001"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "050-float d max finite",
+      "index": 50,
+      "label": "float d max finite",
+      "category": "float",
+      "op": "pack",
+      "format": ">d",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "7fefffffffffffff"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "7fefffffffffffff"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "051-float d inf",
+      "index": 51,
+      "label": "float d inf",
+      "category": "float",
+      "op": "pack",
+      "format": ">d",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "7ff0000000000000"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "7ff0000000000000"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "052-float d nan",
+      "index": 52,
+      "label": "float d nan",
+      "category": "float",
+      "op": "pack",
+      "format": ">d",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "7ff8000000000000"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "7ff8000000000000"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "053-float unpack half one",
+      "index": 53,
+      "label": "float unpack half one",
+      "category": "float",
+      "op": "unpack",
+      "format": ">e",
+      "values": [],
+      "buffer_hex": "3c00",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "float",
+            "bits": "3ff0000000000000"
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "054-float unpack half subnormal",
+      "index": 54,
+      "label": "float unpack half subnormal",
+      "category": "float",
+      "op": "unpack",
+      "format": ">e",
+      "values": [],
+      "buffer_hex": "0001",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "float",
+            "bits": "3e70000000000000"
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "055-float unpack half inf",
+      "index": 55,
+      "label": "float unpack half inf",
+      "category": "float",
+      "op": "unpack",
+      "format": ">e",
+      "values": [],
+      "buffer_hex": "7c00",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "float",
+            "bits": "7ff0000000000000"
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "056-float unpack half neg inf",
+      "index": 56,
+      "label": "float unpack half neg inf",
+      "category": "float",
+      "op": "unpack",
+      "format": ">e",
+      "values": [],
+      "buffer_hex": "fc00",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "float",
+            "bits": "fff0000000000000"
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "057-float unpack half nan",
+      "index": 57,
+      "label": "float unpack half nan",
+      "category": "float",
+      "op": "unpack",
+      "format": ">e",
+      "values": [],
+      "buffer_hex": "7e00",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "float",
+            "bits": "7ff8000000000000"
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "058-float unpack half payload nan",
+      "index": 58,
+      "label": "float unpack half payload nan",
+      "category": "float",
+      "op": "unpack",
+      "format": ">e",
+      "values": [],
+      "buffer_hex": "7c01",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "float",
+            "bits": "7ff8000000000000"
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "059-float unpack half negative nan",
+      "index": 59,
+      "label": "float unpack half negative nan",
+      "category": "float",
+      "op": "unpack",
+      "format": ">e",
+      "values": [],
+      "buffer_hex": "fe00",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "float",
+            "bits": "fff8000000000000"
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "060-float unpack single one",
+      "index": 60,
+      "label": "float unpack single one",
+      "category": "float",
+      "op": "unpack",
+      "format": ">f",
+      "values": [],
+      "buffer_hex": "3f800000",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "float",
+            "bits": "3ff0000000000000"
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "061-float unpack single nan",
+      "index": 61,
+      "label": "float unpack single nan",
+      "category": "float",
+      "op": "unpack",
+      "format": ">f",
+      "values": [],
+      "buffer_hex": "7fc00001",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "float",
+            "bits": "7ff8000020000000"
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "062-float unpack double one little",
+      "index": 62,
+      "label": "float unpack double one little",
+      "category": "float",
+      "op": "unpack",
+      "format": "<d",
+      "values": [],
+      "buffer_hex": "000000000000f83f",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "float",
+            "bits": "3ff8000000000000"
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "063-float unpack double neg zero",
+      "index": 63,
+      "label": "float unpack double neg zero",
+      "category": "float",
+      "op": "unpack",
+      "format": ">d",
+      "values": [],
+      "buffer_hex": "8000000000000000",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "float",
+            "bits": "8000000000000000"
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "064-bool true",
+      "index": 64,
+      "label": "bool true",
+      "category": "bool",
+      "op": "pack",
+      "format": ">?",
+      "values": [
+        {
+          "kind": "bool",
+          "value": true
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "01"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "065-bool false",
+      "index": 65,
+      "label": "bool false",
+      "category": "bool",
+      "op": "pack",
+      "format": ">?",
+      "values": [
+        {
+          "kind": "bool",
+          "value": false
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "00"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "066-bool repeated pack",
+      "index": 66,
+      "label": "bool repeated pack",
+      "category": "bool",
+      "op": "pack",
+      "format": ">3?",
+      "values": [
+        {
+          "kind": "bool",
+          "value": true
+        },
+        {
+          "kind": "bool",
+          "value": false
+        },
+        {
+          "kind": "bool",
+          "value": true
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "010001"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "067-bool unpack labels",
+      "index": 67,
+      "label": "bool unpack labels",
+      "category": "bool",
+      "op": "unpack",
+      "format": ">3?",
+      "values": [],
+      "buffer_hex": "0200ff",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "bool",
+            "value": true
+          },
+          {
+            "kind": "bool",
+            "value": false
+          },
+          {
+            "kind": "bool",
+            "value": true
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "068-bool unpack one zero",
+      "index": 68,
+      "label": "bool unpack one zero",
+      "category": "bool",
+      "op": "unpack",
+      "format": "<?",
+      "values": [],
+      "buffer_hex": "00",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "bool",
+            "value": false
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "069-s pack zero length",
+      "index": 69,
+      "label": "s pack zero length",
+      "category": "string",
+      "op": "pack",
+      "format": ">0s",
+      "values": [
+        {
+          "kind": "bytes",
+          "hex": "616263"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": ""
+      },
+      "expected_category": null
+    },
+    {
+      "id": "070-s pack short pads",
+      "index": 70,
+      "label": "s pack short pads",
+      "category": "string",
+      "op": "pack",
+      "format": ">4s",
+      "values": [
+        {
+          "kind": "bytes",
+          "hex": "6162"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "61620000"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "071-s pack long truncates",
+      "index": 71,
+      "label": "s pack long truncates",
+      "category": "string",
+      "op": "pack",
+      "format": ">2s",
+      "values": [
+        {
+          "kind": "bytes",
+          "hex": "61626364"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "6162"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "072-s pack empty field",
+      "index": 72,
+      "label": "s pack empty field",
+      "category": "string",
+      "op": "pack",
+      "format": ">4s",
+      "values": [
+        {
+          "kind": "bytes",
+          "hex": ""
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "00000000"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "073-s unpack full field",
+      "index": 73,
+      "label": "s unpack full field",
+      "category": "string",
+      "op": "unpack",
+      "format": ">4s",
+      "values": [],
+      "buffer_hex": "61620000",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "bytes",
+            "hex": "61620000"
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "074-s unpack zero length",
+      "index": 74,
+      "label": "s unpack zero length",
+      "category": "string",
+      "op": "unpack",
+      "format": ">0s",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "bytes",
+            "hex": ""
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "075-s unpack non-ascii",
+      "index": 75,
+      "label": "s unpack non-ascii",
+      "category": "string",
+      "op": "unpack",
+      "format": ">3s",
+      "values": [],
+      "buffer_hex": "ff00aa",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "bytes",
+            "hex": "ff00aa"
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "076-p pack count zero",
+      "index": 76,
+      "label": "p pack count zero",
+      "category": "string",
+      "op": "pack",
+      "format": ">0p",
+      "values": [
+        {
+          "kind": "bytes",
+          "hex": "6162"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": ""
+      },
+      "expected_category": null
+    },
+    {
+      "id": "077-p pack default count",
+      "index": 77,
+      "label": "p pack default count",
+      "category": "string",
+      "op": "pack",
+      "format": ">p",
+      "values": [
+        {
+          "kind": "bytes",
+          "hex": "6162"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "00"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "078-p pack count two",
+      "index": 78,
+      "label": "p pack count two",
+      "category": "string",
+      "op": "pack",
+      "format": ">2p",
+      "values": [
+        {
+          "kind": "bytes",
+          "hex": "6162"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "0161"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "079-p pack count five",
+      "index": 79,
+      "label": "p pack count five",
+      "category": "string",
+      "op": "pack",
+      "format": ">5p",
+      "values": [
+        {
+          "kind": "bytes",
+          "hex": "6162"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "0261620000"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "080-p pack count 255",
+      "index": 80,
+      "label": "p pack count 255",
+      "category": "string",
+      "op": "pack",
+      "format": ">255p",
+      "values": [
+        {
+          "kind": "bytes",
+          "hex": "616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "fe6161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "081-p pack count 256",
+      "index": 81,
+      "label": "p pack count 256",
+      "category": "string",
+      "op": "pack",
+      "format": ">256p",
+      "values": [
+        {
+          "kind": "bytes",
+          "hex": "626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "ff626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "082-p pack count 300",
+      "index": 82,
+      "label": "p pack count 300",
+      "category": "string",
+      "op": "pack",
+      "format": ">300p",
+      "values": [
+        {
+          "kind": "bytes",
+          "hex": "6162"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "026162000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "083-p pack count 300 content clamp",
+      "index": 83,
+      "label": "p pack count 300 content clamp",
+      "category": "string",
+      "op": "pack",
+      "format": ">300p",
+      "values": [
+        {
+          "kind": "bytes",
+          "hex": "636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "ff6363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "084-p unpack default",
+      "index": 84,
+      "label": "p unpack default",
+      "category": "string",
+      "op": "unpack",
+      "format": ">p",
+      "values": [],
+      "buffer_hex": "00",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "bytes",
+            "hex": ""
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "085-p unpack count two",
+      "index": 85,
+      "label": "p unpack count two",
+      "category": "string",
+      "op": "unpack",
+      "format": ">2p",
+      "values": [],
+      "buffer_hex": "0161",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "bytes",
+            "hex": "61"
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "086-p unpack clamp ff",
+      "index": 86,
+      "label": "p unpack clamp ff",
+      "category": "string",
+      "op": "unpack",
+      "format": ">5p",
+      "values": [],
+      "buffer_hex": "ff61626364",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "bytes",
+            "hex": "61626364"
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "087-p unpack length byte five",
+      "index": 87,
+      "label": "p unpack length byte five",
+      "category": "string",
+      "op": "unpack",
+      "format": ">5p",
+      "values": [],
+      "buffer_hex": "0561626364",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "bytes",
+            "hex": "61626364"
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "088-c pack single",
+      "index": 88,
+      "label": "c pack single",
+      "category": "string",
+      "op": "pack",
+      "format": ">c",
+      "values": [
+        {
+          "kind": "bytes",
+          "hex": "41"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "41"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "089-c pack three",
+      "index": 89,
+      "label": "c pack three",
+      "category": "string",
+      "op": "pack",
+      "format": ">3c",
+      "values": [
+        {
+          "kind": "bytes",
+          "hex": "41"
+        },
+        {
+          "kind": "bytes",
+          "hex": "42"
+        },
+        {
+          "kind": "bytes",
+          "hex": "43"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "414243"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "090-c unpack three",
+      "index": 90,
+      "label": "c unpack three",
+      "category": "string",
+      "op": "unpack",
+      "format": ">3c",
+      "values": [],
+      "buffer_hex": "414243",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "bytes",
+            "hex": "41"
+          },
+          {
+            "kind": "bytes",
+            "hex": "42"
+          },
+          {
+            "kind": "bytes",
+            "hex": "43"
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "091-c unpack high byte",
+      "index": 91,
+      "label": "c unpack high byte",
+      "category": "string",
+      "op": "unpack",
+      "format": "<c",
+      "values": [],
+      "buffer_hex": "ff",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "bytes",
+            "hex": "ff"
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "092-pad three zeros",
+      "index": 92,
+      "label": "pad three zeros",
+      "category": "padding",
+      "op": "pack",
+      "format": ">3x",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "000000"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "093-pad between ints",
+      "index": 93,
+      "label": "pad between ints",
+      "category": "padding",
+      "op": "pack",
+      "format": ">i3xi",
+      "values": [
+        {
+          "kind": "int",
+          "value": 1
+        },
+        {
+          "kind": "int",
+          "value": 2
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "0000000100000000000002"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "094-pad zero count",
+      "index": 94,
+      "label": "pad zero count",
+      "category": "padding",
+      "op": "pack",
+      "format": ">0x",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": ""
+      },
+      "expected_category": null
+    },
+    {
+      "id": "095-pad unpack consumed",
+      "index": 95,
+      "label": "pad unpack consumed",
+      "category": "padding",
+      "op": "unpack",
+      "format": ">3x",
+      "values": [],
+      "buffer_hex": "000000",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": []
+      },
+      "expected_category": null
+    },
+    {
+      "id": "096-pad pack_into zeroes destination",
+      "index": 96,
+      "label": "pad pack_into zeroes destination",
+      "category": "padding",
+      "op": "pack_into",
+      "format": ">2x",
+      "values": [],
+      "buffer_hex": "aaaaaaaa",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": {
+          "error": null,
+          "buffer": "0000aaaa"
+        }
+      },
+      "expected_category": null
+    },
+    {
+      "id": "097-repeated zero count int",
+      "index": 97,
+      "label": "repeated zero count int",
+      "category": "padding",
+      "op": "pack",
+      "format": ">0i",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": ""
+      },
+      "expected_category": null
+    },
+    {
+      "id": "098-calc empty format",
+      "index": 98,
+      "label": "calc empty format",
+      "category": "parsing",
+      "op": "calcsize",
+      "format": "",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": 0
+      },
+      "expected_category": null
+    },
+    {
+      "id": "099-calc whitespace format",
+      "index": 99,
+      "label": "calc whitespace format",
+      "category": "parsing",
+      "op": "calcsize",
+      "format": "   ",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": 0
+      },
+      "expected_category": null
+    },
+    {
+      "id": "100-calc prefix only",
+      "index": 100,
+      "label": "calc prefix only",
+      "category": "parsing",
+      "op": "calcsize",
+      "format": ">",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": 0
+      },
+      "expected_category": null
+    },
+    {
+      "id": "101-calc whitespace between",
+      "index": 101,
+      "label": "calc whitespace between",
+      "category": "parsing",
+      "op": "calcsize",
+      "format": "> i",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": 4
+      },
+      "expected_category": null
+    },
+    {
+      "id": "102-calc trailing whitespace",
+      "index": 102,
+      "label": "calc trailing whitespace",
+      "category": "parsing",
+      "op": "calcsize",
+      "format": ">i  ",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": 4
+      },
+      "expected_category": null
+    },
+    {
+      "id": "103-calc tab whitespace",
+      "index": 103,
+      "label": "calc tab whitespace",
+      "category": "parsing",
+      "op": "calcsize",
+      "format": ">\ti",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": 4
+      },
+      "expected_category": null
+    },
+    {
+      "id": "104-calc all standard codes",
+      "index": 104,
+      "label": "calc all standard codes",
+      "category": "parsing",
+      "op": "calcsize",
+      "format": ">xcbB?hHiIlLqQefdsp",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": 57
+      },
+      "expected_category": null
+    },
+    {
+      "id": "105-calc little mixed",
+      "index": 105,
+      "label": "calc little mixed",
+      "category": "parsing",
+      "op": "calcsize",
+      "format": "<bh",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": 3
+      },
+      "expected_category": null
+    },
+    {
+      "id": "106-calc zero repeated l",
+      "index": 106,
+      "label": "calc zero repeated l",
+      "category": "parsing",
+      "op": "calcsize",
+      "format": "<llh0l",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": 10
+      },
+      "expected_category": null
+    },
+    {
+      "id": "107-calc native byte order standard size",
+      "index": 107,
+      "label": "calc native byte order standard size",
+      "category": "parsing",
+      "op": "calcsize",
+      "format": "=llh0l",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": 10
+      },
+      "expected_category": null
+    },
+    {
+      "id": "108-calc large string size",
+      "index": 108,
+      "label": "calc large string size",
+      "category": "parsing",
+      "op": "calcsize",
+      "format": ">100000000000s",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": 100000000000
+      },
+      "expected_category": null
+    },
+    {
+      "id": "109-calc allocation boundary size",
+      "index": 109,
+      "label": "calc allocation boundary size",
+      "category": "parsing",
+      "op": "calcsize",
+      "format": ">2000000000s",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": 2000000000
+      },
+      "expected_category": null
+    },
+    {
+      "id": "110-calc format info mixed",
+      "index": 110,
+      "label": "calc format info mixed",
+      "category": "parsing",
+      "op": "format_info",
+      "format": "<b3xH2s",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": {
+          "format": "<b3xH2s",
+          "size": 8,
+          "fields": [
+            {
+              "symbol": 98,
+              "count": 1,
+              "offset": 0,
+              "size": 1,
+              "alignment": 1
+            },
+            {
+              "symbol": 120,
+              "count": 3,
+              "offset": 1,
+              "size": 3,
+              "alignment": 1
+            },
+            {
+              "symbol": 72,
+              "count": 1,
+              "offset": 4,
+              "size": 2,
+              "alignment": 1
+            },
+            {
+              "symbol": 115,
+              "count": 2,
+              "offset": 6,
+              "size": 2,
+              "alignment": 1
+            }
+          ]
+        }
+      },
+      "expected_category": null
+    },
+    {
+      "id": "111-format info single int",
+      "index": 111,
+      "label": "format info single int",
+      "category": "parsing",
+      "op": "format_info",
+      "format": ">i",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": {
+          "format": ">i",
+          "size": 4,
+          "fields": [
+            {
+              "symbol": 105,
+              "count": 1,
+              "offset": 0,
+              "size": 4,
+              "alignment": 1
+            }
+          ]
+        }
+      },
+      "expected_category": null
+    },
+    {
+      "id": "112-format info empty",
+      "index": 112,
+      "label": "format info empty",
+      "category": "parsing",
+      "op": "format_info",
+      "format": "",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": {
+          "format": "",
+          "size": 0,
+          "fields": []
+        }
+      },
+      "expected_category": null
+    },
+    {
+      "id": "113-format info whitespace items",
+      "index": 113,
+      "label": "format info whitespace items",
+      "category": "parsing",
+      "op": "format_info",
+      "format": ">i i",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": {
+          "format": ">i i",
+          "size": 8,
+          "fields": [
+            {
+              "symbol": 105,
+              "count": 1,
+              "offset": 0,
+              "size": 4,
+              "alignment": 1
+            },
+            {
+              "symbol": 105,
+              "count": 1,
+              "offset": 4,
+              "size": 4,
+              "alignment": 1
+            }
+          ]
+        }
+      },
+      "expected_category": null
+    },
+    {
+      "id": "114-format info leading zero count",
+      "index": 114,
+      "label": "format info leading zero count",
+      "category": "parsing",
+      "op": "format_info",
+      "format": ">02h",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": {
+          "format": ">02h",
+          "size": 4,
+          "fields": [
+            {
+              "symbol": 104,
+              "count": 2,
+              "offset": 0,
+              "size": 4,
+              "alignment": 1
+            }
+          ]
+        }
+      },
+      "expected_category": null
+    },
+    {
+      "id": "115-format info chars",
+      "index": 115,
+      "label": "format info chars",
+      "category": "parsing",
+      "op": "format_info",
+      "format": ">3c",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": {
+          "format": ">3c",
+          "size": 3,
+          "fields": [
+            {
+              "symbol": 99,
+              "count": 3,
+              "offset": 0,
+              "size": 3,
+              "alignment": 1
+            }
+          ]
+        }
+      },
+      "expected_category": null
+    },
+    {
+      "id": "116-format info pascal",
+      "index": 116,
+      "label": "format info pascal",
+      "category": "parsing",
+      "op": "format_info",
+      "format": ">5p",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": {
+          "format": ">5p",
+          "size": 5,
+          "fields": [
+            {
+              "symbol": 112,
+              "count": 5,
+              "offset": 0,
+              "size": 5,
+              "alignment": 1
+            }
+          ]
+        }
+      },
+      "expected_category": null
+    },
+    {
+      "id": "117-format pack matches module pack",
+      "index": 117,
+      "label": "format pack matches module pack",
+      "category": "parsing",
+      "op": "format_pack",
+      "format": "<h3s",
+      "values": [
+        {
+          "kind": "int",
+          "value": -2
+        },
+        {
+          "kind": "bytes",
+          "hex": "616263"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "feff616263"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "118-format pack unsigned byte",
+      "index": 118,
+      "label": "format pack unsigned byte",
+      "category": "parsing",
+      "op": "format_pack",
+      "format": ">B",
+      "values": [
+        {
+          "kind": "uint",
+          "value": 7
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "07"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "119-repeat three ints",
+      "index": 119,
+      "label": "repeat three ints",
+      "category": "repeated",
+      "op": "pack",
+      "format": ">3i",
+      "values": [
+        {
+          "kind": "int",
+          "value": 1
+        },
+        {
+          "kind": "int",
+          "value": 2
+        },
+        {
+          "kind": "int",
+          "value": 3
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "000000010000000200000003"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "120-repeat unpack ints",
+      "index": 120,
+      "label": "repeat unpack ints",
+      "category": "repeated",
+      "op": "unpack",
+      "format": ">3i",
+      "values": [],
+      "buffer_hex": "000000010000000200000003",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "int",
+            "value": 1
+          },
+          {
+            "kind": "int",
+            "value": 2
+          },
+          {
+            "kind": "int",
+            "value": 3
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "121-repeat shorts and bytes",
+      "index": 121,
+      "label": "repeat shorts and bytes",
+      "category": "repeated",
+      "op": "pack",
+      "format": "<2h4B",
+      "values": [
+        {
+          "kind": "int",
+          "value": -1
+        },
+        {
+          "kind": "int",
+          "value": 2
+        },
+        {
+          "kind": "uint",
+          "value": 3
+        },
+        {
+          "kind": "uint",
+          "value": 4
+        },
+        {
+          "kind": "uint",
+          "value": 5
+        },
+        {
+          "kind": "uint",
+          "value": 6
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "ffff020003040506"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "122-repeat bool",
+      "index": 122,
+      "label": "repeat bool",
+      "category": "repeated",
+      "op": "pack",
+      "format": ">2?",
+      "values": [
+        {
+          "kind": "bool",
+          "value": true
+        },
+        {
+          "kind": "bool",
+          "value": false
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "0100"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "123-repeat halves",
+      "index": 123,
+      "label": "repeat halves",
+      "category": "repeated",
+      "op": "pack",
+      "format": ">2e",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "3ff0000000000000"
+        },
+        {
+          "kind": "float",
+          "bits": "3fe0000000000000"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "3c003800"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "124-repeat chars",
+      "index": 124,
+      "label": "repeat chars",
+      "category": "repeated",
+      "op": "pack",
+      "format": ">3c",
+      "values": [
+        {
+          "kind": "bytes",
+          "hex": "61"
+        },
+        {
+          "kind": "bytes",
+          "hex": "62"
+        },
+        {
+          "kind": "bytes",
+          "hex": "63"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "616263"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "125-repeat mixed ints",
+      "index": 125,
+      "label": "repeat mixed ints",
+      "category": "repeated",
+      "op": "pack",
+      "format": ">2h4B",
+      "values": [
+        {
+          "kind": "int",
+          "value": -2
+        },
+        {
+          "kind": "int",
+          "value": 2
+        },
+        {
+          "kind": "uint",
+          "value": 1
+        },
+        {
+          "kind": "uint",
+          "value": 2
+        },
+        {
+          "kind": "uint",
+          "value": 3
+        },
+        {
+          "kind": "uint",
+          "value": 4
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "fffe000201020304"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "126-repeat zero count unpack",
+      "index": 126,
+      "label": "repeat zero count unpack",
+      "category": "repeated",
+      "op": "unpack",
+      "format": ">0i",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": []
+      },
+      "expected_category": null
+    },
+    {
+      "id": "127-repeat zero char unpack",
+      "index": 127,
+      "label": "repeat zero char unpack",
+      "category": "repeated",
+      "op": "unpack",
+      "format": ">0c",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": []
+      },
+      "expected_category": null
+    },
+    {
+      "id": "128-repeat long string",
+      "index": 128,
+      "label": "repeat long string",
+      "category": "repeated",
+      "op": "pack",
+      "format": ">3s",
+      "values": [
+        {
+          "kind": "bytes",
+          "hex": "616263646566"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": "616263"
+      },
+      "expected_category": null
+    },
+    {
+      "id": "129-repeat mixed unpack",
+      "index": 129,
+      "label": "repeat mixed unpack",
+      "category": "repeated",
+      "op": "unpack",
+      "format": ">2h4B",
+      "values": [],
+      "buffer_hex": "fffe000201020304",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "int",
+            "value": -2
+          },
+          {
+            "kind": "int",
+            "value": 2
+          },
+          {
+            "kind": "uint",
+            "value": 1
+          },
+          {
+            "kind": "uint",
+            "value": 2
+          },
+          {
+            "kind": "uint",
+            "value": 3
+          },
+          {
+            "kind": "uint",
+            "value": 4
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "130-repeat nonzero whitespace format",
+      "index": 130,
+      "label": "repeat nonzero whitespace format",
+      "category": "repeated",
+      "op": "calcsize",
+      "format": ">3i 2h",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": 16
+      },
+      "expected_category": null
+    },
+    {
+      "id": "131-unpack_from offset zero",
+      "index": 131,
+      "label": "unpack_from offset zero",
+      "category": "offsets",
+      "op": "unpack_from",
+      "format": ">i",
+      "values": [],
+      "buffer_hex": "0001020304050607",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "int",
+            "value": 66051
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "132-unpack_from offset two",
+      "index": 132,
+      "label": "unpack_from offset two",
+      "category": "offsets",
+      "op": "unpack_from",
+      "format": ">i",
+      "values": [],
+      "buffer_hex": "0001020304050607",
+      "offset": 2,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "int",
+            "value": 33752069
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "133-unpack_from offset exact end",
+      "index": 133,
+      "label": "unpack_from offset exact end",
+      "category": "offsets",
+      "op": "unpack_from",
+      "format": ">i",
+      "values": [],
+      "buffer_hex": "0001020304050607",
+      "offset": 4,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "int",
+            "value": 67438087
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "134-unpack_from extra trailing",
+      "index": 134,
+      "label": "unpack_from extra trailing",
+      "category": "offsets",
+      "op": "unpack_from",
+      "format": "<h",
+      "values": [],
+      "buffer_hex": "0001020304050607",
+      "offset": 5,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "int",
+            "value": 1541
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "135-pack_into offset zero",
+      "index": 135,
+      "label": "pack_into offset zero",
+      "category": "offsets",
+      "op": "pack_into",
+      "format": ">i",
+      "values": [
+        {
+          "kind": "int",
+          "value": 16909060
+        }
+      ],
+      "buffer_hex": "aaaaaaaaaaaaaaaa",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": {
+          "error": null,
+          "buffer": "01020304aaaaaaaa"
+        }
+      },
+      "expected_category": null
+    },
+    {
+      "id": "136-pack_into offset four",
+      "index": 136,
+      "label": "pack_into offset four",
+      "category": "offsets",
+      "op": "pack_into",
+      "format": ">i",
+      "values": [
+        {
+          "kind": "int",
+          "value": 16909060
+        }
+      ],
+      "buffer_hex": "aaaaaaaaaaaaaaaa",
+      "offset": 4,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": {
+          "error": null,
+          "buffer": "aaaaaaaa01020304"
+        }
+      },
+      "expected_category": null
+    },
+    {
+      "id": "137-pack_into offset two short",
+      "index": 137,
+      "label": "pack_into offset two short",
+      "category": "offsets",
+      "op": "pack_into",
+      "format": "<h",
+      "values": [
+        {
+          "kind": "int",
+          "value": -2
+        }
+      ],
+      "buffer_hex": "55555555",
+      "offset": 2,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": {
+          "error": null,
+          "buffer": "5555feff"
+        }
+      },
+      "expected_category": null
+    },
+    {
+      "id": "138-format pack_into offset",
+      "index": 138,
+      "label": "format pack_into offset",
+      "category": "offsets",
+      "op": "format_pack_into",
+      "format": ">h",
+      "values": [
+        {
+          "kind": "int",
+          "value": 4660
+        }
+      ],
+      "buffer_hex": "111111111111",
+      "offset": 3,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": {
+          "error": null,
+          "buffer": "111111123411"
+        }
+      },
+      "expected_category": null
+    },
+    {
+      "id": "139-format unpack_from offset",
+      "index": 139,
+      "label": "format unpack_from offset",
+      "category": "offsets",
+      "op": "format_unpack_from",
+      "format": ">h",
+      "values": [],
+      "buffer_hex": "0000112200",
+      "offset": 2,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "int",
+            "value": 4386
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "140-unpack exact size",
+      "index": 140,
+      "label": "unpack exact size",
+      "category": "buffers",
+      "op": "unpack",
+      "format": ">hI",
+      "values": [],
+      "buffer_hex": "123456789abc",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "int",
+            "value": 4660
+          },
+          {
+            "kind": "uint",
+            "value": 1450744508
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "141-unpack empty format empty buffer",
+      "index": 141,
+      "label": "unpack empty format empty buffer",
+      "category": "buffers",
+      "op": "unpack",
+      "format": "",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": []
+      },
+      "expected_category": null
+    },
+    {
+      "id": "142-unpack zero string empty",
+      "index": 142,
+      "label": "unpack zero string empty",
+      "category": "buffers",
+      "op": "unpack",
+      "format": ">0s",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "bytes",
+            "hex": ""
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "143-unpack_format empty",
+      "index": 143,
+      "label": "unpack_format empty",
+      "category": "buffers",
+      "op": "format_unpack",
+      "format": "",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": []
+      },
+      "expected_category": null
+    },
+    {
+      "id": "144-unpack_format short string",
+      "index": 144,
+      "label": "unpack_format short string",
+      "category": "buffers",
+      "op": "format_unpack",
+      "format": ">2s",
+      "values": [],
+      "buffer_hex": "6162",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "bytes",
+            "hex": "6162"
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "145-unpack_extra_data",
+      "index": 145,
+      "label": "unpack_extra_data",
+      "category": "buffers",
+      "op": "unpack",
+      "format": ">h",
+      "values": [],
+      "buffer_hex": "000100",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "unpack requires a buffer of 2 bytes"
+      },
+      "expected_category": "buffer"
+    },
+    {
+      "id": "146-unpack_short_data",
+      "index": 146,
+      "label": "unpack_short_data",
+      "category": "buffers",
+      "op": "unpack",
+      "format": ">i",
+      "values": [],
+      "buffer_hex": "000000",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "unpack requires a buffer of 4 bytes"
+      },
+      "expected_category": "buffer"
+    },
+    {
+      "id": "147-unpack_long_data",
+      "index": 147,
+      "label": "unpack_long_data",
+      "category": "buffers",
+      "op": "unpack",
+      "format": ">i",
+      "values": [],
+      "buffer_hex": "0000000000",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "unpack requires a buffer of 4 bytes"
+      },
+      "expected_category": "buffer"
+    },
+    {
+      "id": "148-unpack_too_many_values_for_trailing",
+      "index": 148,
+      "label": "unpack_too_many_values_for_trailing",
+      "category": "buffers",
+      "op": "unpack_from",
+      "format": ">h",
+      "values": [],
+      "buffer_hex": "00010203",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "int",
+            "value": 1
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "149-buffer_pack_into_overwrite_middle",
+      "index": 149,
+      "label": "buffer_pack_into_overwrite_middle",
+      "category": "buffers",
+      "op": "pack_into",
+      "format": "<h",
+      "values": [
+        {
+          "kind": "int",
+          "value": 4660
+        }
+      ],
+      "buffer_hex": "cccccccccc",
+      "offset": 1,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": {
+          "error": null,
+          "buffer": "cc3412cccc"
+        }
+      },
+      "expected_category": null
+    },
+    {
+      "id": "150-iter two records",
+      "index": 150,
+      "label": "iter two records",
+      "category": "iteration",
+      "op": "iter_unpack",
+      "format": ">h",
+      "values": [],
+      "buffer_hex": "000100020003",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          [
+            {
+              "kind": "int",
+              "value": 1
+            }
+          ],
+          [
+            {
+              "kind": "int",
+              "value": 2
+            }
+          ],
+          [
+            {
+              "kind": "int",
+              "value": 3
+            }
+          ]
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "151-iter empty buffer",
+      "index": 151,
+      "label": "iter empty buffer",
+      "category": "iteration",
+      "op": "iter_unpack",
+      "format": ">h",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": []
+      },
+      "expected_category": null
+    },
+    {
+      "id": "152-iter two int records",
+      "index": 152,
+      "label": "iter two int records",
+      "category": "iteration",
+      "op": "format_iter_unpack",
+      "format": "<i",
+      "values": [],
+      "buffer_hex": "01000000feffffff",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          [
+            {
+              "kind": "int",
+              "value": 1
+            }
+          ],
+          [
+            {
+              "kind": "int",
+              "value": -2
+            }
+          ]
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "153-iter string records",
+      "index": 153,
+      "label": "iter string records",
+      "category": "iteration",
+      "op": "iter_unpack",
+      "format": ">4s",
+      "values": [],
+      "buffer_hex": "6162636465666768",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          [
+            {
+              "kind": "bytes",
+              "hex": "61626364"
+            }
+          ],
+          [
+            {
+              "kind": "bytes",
+              "hex": "65666768"
+            }
+          ]
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "154-iter mixed records",
+      "index": 154,
+      "label": "iter mixed records",
+      "category": "iteration",
+      "op": "iter_unpack",
+      "format": ">b?",
+      "values": [],
+      "buffer_hex": "01010200",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": [
+          [
+            {
+              "kind": "int",
+              "value": 1
+            },
+            {
+              "kind": "bool",
+              "value": true
+            }
+          ],
+          [
+            {
+              "kind": "int",
+              "value": 2
+            },
+            {
+              "kind": "bool",
+              "value": false
+            }
+          ]
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "155-iter_zero_size_error",
+      "index": 155,
+      "label": "iter_zero_size_error",
+      "category": "iteration",
+      "op": "iter_unpack",
+      "format": ">0s",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "cannot iteratively unpack with a struct of length 0"
+      },
+      "expected_category": "buffer"
+    },
+    {
+      "id": "156-iter_nonmultiple_error",
+      "index": 156,
+      "label": "iter_nonmultiple_error",
+      "category": "iteration",
+      "op": "iter_unpack",
+      "format": ">i",
+      "values": [],
+      "buffer_hex": "000102",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "iterative unpacking requires a buffer of a multiple of 4 bytes"
+      },
+      "expected_category": "buffer"
+    },
+    {
+      "id": "157-iter_format_empty_error",
+      "index": 157,
+      "label": "iter_format_empty_error",
+      "category": "iteration",
+      "op": "format_iter_unpack",
+      "format": "",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "cannot iteratively unpack with a struct of length 0"
+      },
+      "expected_category": "buffer"
+    },
+    {
+      "id": "158-error b above max",
+      "index": 158,
+      "label": "error b above max",
+      "category": "errors",
+      "op": "pack",
+      "format": ">b",
+      "values": [
+        {
+          "kind": "int",
+          "value": 128
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "'b' format requires -128 <= number <= 127"
+      },
+      "expected_category": "value"
+    },
+    {
+      "id": "159-error b below min",
+      "index": 159,
+      "label": "error b below min",
+      "category": "errors",
+      "op": "pack",
+      "format": ">b",
+      "values": [
+        {
+          "kind": "int",
+          "value": -129
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "'b' format requires -128 <= number <= 127"
+      },
+      "expected_category": "value"
+    },
+    {
+      "id": "160-error B above max",
+      "index": 160,
+      "label": "error B above max",
+      "category": "errors",
+      "op": "pack",
+      "format": ">B",
+      "values": [
+        {
+          "kind": "uint",
+          "value": 256
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "'B' format requires 0 <= number <= 255"
+      },
+      "expected_category": "value"
+    },
+    {
+      "id": "161-error h above max",
+      "index": 161,
+      "label": "error h above max",
+      "category": "errors",
+      "op": "pack",
+      "format": ">h",
+      "values": [
+        {
+          "kind": "int",
+          "value": 32768
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "'h' format requires -32768 <= number <= 32767"
+      },
+      "expected_category": "value"
+    },
+    {
+      "id": "162-error H above max",
+      "index": 162,
+      "label": "error H above max",
+      "category": "errors",
+      "op": "pack",
+      "format": ">H",
+      "values": [
+        {
+          "kind": "uint",
+          "value": 65536
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "'H' format requires 0 <= number <= 65535"
+      },
+      "expected_category": "value"
+    },
+    {
+      "id": "163-error i above max",
+      "index": 163,
+      "label": "error i above max",
+      "category": "errors",
+      "op": "pack",
+      "format": ">i",
+      "values": [
+        {
+          "kind": "int",
+          "value": 2147483648
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "'i' format requires -2147483648 <= number <= 2147483647"
+      },
+      "expected_category": "value"
+    },
+    {
+      "id": "164-error I above max",
+      "index": 164,
+      "label": "error I above max",
+      "category": "errors",
+      "op": "pack",
+      "format": ">I",
+      "values": [
+        {
+          "kind": "uint",
+          "value": 4294967296
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "'I' format requires 0 <= number <= 4294967295"
+      },
+      "expected_category": "value"
+    },
+    {
+      "id": "165-error l above max",
+      "index": 165,
+      "label": "error l above max",
+      "category": "errors",
+      "op": "pack",
+      "format": ">l",
+      "values": [
+        {
+          "kind": "int",
+          "value": 2147483648
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "'l' format requires -2147483648 <= number <= 2147483647"
+      },
+      "expected_category": "value"
+    },
+    {
+      "id": "166-error L above max",
+      "index": 166,
+      "label": "error L above max",
+      "category": "errors",
+      "op": "pack",
+      "format": ">L",
+      "values": [
+        {
+          "kind": "uint",
+          "value": 4294967296
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "'L' format requires 0 <= number <= 4294967295"
+      },
+      "expected_category": "value"
+    },
+    {
+      "id": "167-error half overflow high",
+      "index": 167,
+      "label": "error half overflow high",
+      "category": "errors",
+      "op": "pack",
+      "format": ">e",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "40effe0000000000"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "OverflowError",
+        "error_message": "float too large to pack with e format"
+      },
+      "expected_category": "value"
+    },
+    {
+      "id": "168-error half overflow negative",
+      "index": 168,
+      "label": "error half overflow negative",
+      "category": "errors",
+      "op": "pack",
+      "format": ">e",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "c0effe0000000000"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "OverflowError",
+        "error_message": "float too large to pack with e format"
+      },
+      "expected_category": "value"
+    },
+    {
+      "id": "169-error float overflow threshold",
+      "index": 169,
+      "label": "error float overflow threshold",
+      "category": "errors",
+      "op": "pack",
+      "format": ">f",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "47effffff0000000"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "OverflowError",
+        "error_message": "float too large to pack with f format"
+      },
+      "expected_category": "value"
+    },
+    {
+      "id": "170-error float overflow huge",
+      "index": 170,
+      "label": "error float overflow huge",
+      "category": "errors",
+      "op": "pack",
+      "format": ">f",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "48078287f49c4a1d"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "OverflowError",
+        "error_message": "float too large to pack with f format"
+      },
+      "expected_category": "value"
+    },
+    {
+      "id": "171-error wrong type int float",
+      "index": 171,
+      "label": "error wrong type int float",
+      "category": "errors",
+      "op": "pack",
+      "format": ">i",
+      "values": [
+        {
+          "kind": "float",
+          "bits": "3ff0000000000000"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "required argument is not an integer"
+      },
+      "expected_category": "value"
+    },
+    {
+      "id": "172-error wrong type int bytes",
+      "index": 172,
+      "label": "error wrong type int bytes",
+      "category": "errors",
+      "op": "pack",
+      "format": ">i",
+      "values": [
+        {
+          "kind": "bytes",
+          "hex": "78"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "required argument is not an integer"
+      },
+      "expected_category": "value"
+    },
+    {
+      "id": "173-error wrong type s int",
+      "index": 173,
+      "label": "error wrong type s int",
+      "category": "errors",
+      "op": "pack",
+      "format": ">4s",
+      "values": [
+        {
+          "kind": "int",
+          "value": 1
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "argument for 's' must be a bytes object"
+      },
+      "expected_category": "value"
+    },
+    {
+      "id": "174-error wrong type p int",
+      "index": 174,
+      "label": "error wrong type p int",
+      "category": "errors",
+      "op": "pack",
+      "format": ">4p",
+      "values": [
+        {
+          "kind": "int",
+          "value": 1
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "argument for 'p' must be a bytes object"
+      },
+      "expected_category": "value"
+    },
+    {
+      "id": "175-error c length two",
+      "index": 175,
+      "label": "error c length two",
+      "category": "errors",
+      "op": "pack",
+      "format": ">c",
+      "values": [
+        {
+          "kind": "bytes",
+          "hex": "6162"
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "char format requires a bytes object of length 1"
+      },
+      "expected_category": "value"
+    },
+    {
+      "id": "176-error c empty",
+      "index": 176,
+      "label": "error c empty",
+      "category": "errors",
+      "op": "pack",
+      "format": ">c",
+      "values": [
+        {
+          "kind": "bytes",
+          "hex": ""
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "char format requires a bytes object of length 1"
+      },
+      "expected_category": "value"
+    },
+    {
+      "id": "177-error pack expected zero",
+      "index": 177,
+      "label": "error pack expected zero",
+      "category": "errors",
+      "op": "pack",
+      "format": ">i",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "pack expected 1 items for packing (got 0)"
+      },
+      "expected_category": "value"
+    },
+    {
+      "id": "178-error pack expected extra",
+      "index": 178,
+      "label": "error pack expected extra",
+      "category": "errors",
+      "op": "pack",
+      "format": ">i",
+      "values": [
+        {
+          "kind": "int",
+          "value": 1
+        },
+        {
+          "kind": "int",
+          "value": 2
+        }
+      ],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "pack expected 1 items for packing (got 2)"
+      },
+      "expected_category": "value"
+    },
+    {
+      "id": "179-error string value count",
+      "index": 179,
+      "label": "error string value count",
+      "category": "errors",
+      "op": "pack",
+      "format": ">4s",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "pack expected 1 items for packing (got 0)"
+      },
+      "expected_category": "value"
+    },
+    {
+      "id": "180-error bad char",
+      "index": 180,
+      "label": "error bad char",
+      "category": "errors",
+      "op": "calcsize",
+      "format": ">z",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "bad char in struct format"
+      },
+      "expected_category": "format"
+    },
+    {
+      "id": "181-error bad char with count",
+      "index": 181,
+      "label": "error bad char with count",
+      "category": "errors",
+      "op": "calcsize",
+      "format": ">2z",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "bad char in struct format"
+      },
+      "expected_category": "format"
+    },
+    {
+      "id": "182-error count without code",
+      "index": 182,
+      "label": "error count without code",
+      "category": "errors",
+      "op": "calcsize",
+      "format": ">0",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "repeat count given without format specifier"
+      },
+      "expected_category": "format"
+    },
+    {
+      "id": "183-error count at end after item",
+      "index": 183,
+      "label": "error count at end after item",
+      "category": "errors",
+      "op": "calcsize",
+      "format": ">i0",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "repeat count given without format specifier"
+      },
+      "expected_category": "format"
+    },
+    {
+      "id": "184-error count separated by space",
+      "index": 184,
+      "label": "error count separated by space",
+      "category": "errors",
+      "op": "calcsize",
+      "format": ">i 2",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "repeat count given without format specifier"
+      },
+      "expected_category": "format"
+    },
+    {
+      "id": "185-error whitespace inside count",
+      "index": 185,
+      "label": "error whitespace inside count",
+      "category": "errors",
+      "op": "calcsize",
+      "format": ">2 i",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "bad char in struct format"
+      },
+      "expected_category": "format"
+    },
+    {
+      "id": "186-error non-ascii char",
+      "index": 186,
+      "label": "error non-ascii char",
+      "category": "errors",
+      "op": "calcsize",
+      "format": ">\u00e9",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "UnicodeEncodeError",
+        "error_message": "'ascii' codec can't encode character '\\xe9' in position 1: ordinal not in range(128)"
+      },
+      "expected_category": "format"
+    },
+    {
+      "id": "187-error count overflow",
+      "index": 187,
+      "label": "error count overflow",
+      "category": "errors",
+      "op": "calcsize",
+      "format": ">999999999999999999999i",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "total struct size too long"
+      },
+      "expected_category": "size"
+    },
+    {
+      "id": "188-error total size overflow",
+      "index": 188,
+      "label": "error total size overflow",
+      "category": "errors",
+      "op": "calcsize",
+      "format": ">9223372036854775807i",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "total struct size too long"
+      },
+      "expected_category": "size"
+    },
+    {
+      "id": "189-error huge string size overflow",
+      "index": 189,
+      "label": "error huge string size overflow",
+      "category": "errors",
+      "op": "calcsize",
+      "format": ">100000000000000000000000s",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "total struct size too long"
+      },
+      "expected_category": "size"
+    },
+    {
+      "id": "190-error unpack short",
+      "index": 190,
+      "label": "error unpack short",
+      "category": "errors",
+      "op": "unpack",
+      "format": ">i",
+      "values": [],
+      "buffer_hex": "000000",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "unpack requires a buffer of 4 bytes"
+      },
+      "expected_category": "buffer"
+    },
+    {
+      "id": "191-error unpack long",
+      "index": 191,
+      "label": "error unpack long",
+      "category": "errors",
+      "op": "unpack",
+      "format": ">i",
+      "values": [],
+      "buffer_hex": "0000000000",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "unpack requires a buffer of 4 bytes"
+      },
+      "expected_category": "buffer"
+    },
+    {
+      "id": "192-error unpack_from offset far",
+      "index": 192,
+      "label": "error unpack_from offset far",
+      "category": "errors",
+      "op": "unpack_from",
+      "format": ">i",
+      "values": [],
+      "buffer_hex": "0000000000000000",
+      "offset": 6,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "unpack_from requires a buffer of at least 10 bytes for unpacking 4 bytes at offset 6 (actual buffer size is 8)"
+      },
+      "expected_category": "buffer"
+    },
+    {
+      "id": "193-error unpack_from short buffer",
+      "index": 193,
+      "label": "error unpack_from short buffer",
+      "category": "errors",
+      "op": "unpack_from",
+      "format": ">i",
+      "values": [],
+      "buffer_hex": "0000",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "unpack_from requires a buffer of at least 4 bytes for unpacking 4 bytes at offset 0 (actual buffer size is 2)"
+      },
+      "expected_category": "buffer"
+    },
+    {
+      "id": "194-error pack_into short",
+      "index": 194,
+      "label": "error pack_into short",
+      "category": "errors",
+      "op": "pack_into",
+      "format": ">i",
+      "values": [
+        {
+          "kind": "int",
+          "value": 1
+        }
+      ],
+      "buffer_hex": "000000",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": {
+          "error": {
+            "type": "error",
+            "message": "pack_into requires a buffer of at least 4 bytes for packing 4 bytes at offset 0 (actual buffer size is 3)"
+          },
+          "buffer": "000000"
+        }
+      },
+      "expected_category": null
+    },
+    {
+      "id": "195-error pack_into offset far",
+      "index": 195,
+      "label": "error pack_into offset far",
+      "category": "errors",
+      "op": "pack_into",
+      "format": ">h",
+      "values": [
+        {
+          "kind": "int",
+          "value": 1
+        }
+      ],
+      "buffer_hex": "0000",
+      "offset": 3,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": {
+          "error": {
+            "type": "error",
+            "message": "pack_into requires a buffer of at least 5 bytes for packing 2 bytes at offset 3 (actual buffer size is 2)"
+          },
+          "buffer": "0000"
+        }
+      },
+      "expected_category": null
+    },
+    {
+      "id": "196-error iter nonmultiple",
+      "index": 196,
+      "label": "error iter nonmultiple",
+      "category": "errors",
+      "op": "iter_unpack",
+      "format": ">h",
+      "values": [],
+      "buffer_hex": "000100",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "iterative unpacking requires a buffer of a multiple of 2 bytes"
+      },
+      "expected_category": "buffer"
+    },
+    {
+      "id": "197-error iter zero size",
+      "index": 197,
+      "label": "error iter zero size",
+      "category": "errors",
+      "op": "iter_unpack",
+      "format": ">0p",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "cannot iteratively unpack with a struct of length 0"
+      },
+      "expected_category": "buffer"
+    },
+    {
+      "id": "198-deviation unprefixed calcsize",
+      "index": 198,
+      "label": "deviation unprefixed calcsize",
+      "category": "deviations",
+      "op": "calcsize",
+      "format": "i",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "deferred_native",
+      "notes": "CPython defaults to native @; native rejects unprefixed formats",
+      "expected": {
+        "ok": true,
+        "value": 4
+      },
+      "expected_category": null
+    },
+    {
+      "id": "199-deviation native @ calcsize",
+      "index": 199,
+      "label": "deviation native @ calcsize",
+      "category": "deviations",
+      "op": "calcsize",
+      "format": "@i",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "deferred_native",
+      "notes": "native @ alignment deferred",
+      "expected": {
+        "ok": true,
+        "value": 4
+      },
+      "expected_category": null
+    },
+    {
+      "id": "200-deviation native n calcsize",
+      "index": 200,
+      "label": "deviation native n calcsize",
+      "category": "deviations",
+      "op": "calcsize",
+      "format": "n",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "deferred_native",
+      "notes": "prefixed-equivalent native n deferred",
+      "expected": {
+        "ok": true,
+        "value": 8
+      },
+      "expected_category": null
+    },
+    {
+      "id": "201-deviation standard n rejected",
+      "index": 201,
+      "label": "deviation standard n rejected",
+      "category": "deviations",
+      "op": "calcsize",
+      "format": ">n",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "deferred_native_code",
+      "notes": "CPython rejects native code in standard mode; native reports deferred code",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "bad char in struct format"
+      },
+      "expected_category": "format"
+    },
+    {
+      "id": "202-deviation standard N rejected",
+      "index": 202,
+      "label": "deviation standard N rejected",
+      "category": "deviations",
+      "op": "calcsize",
+      "format": ">N",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "deferred_native_code",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "bad char in struct format"
+      },
+      "expected_category": "format"
+    },
+    {
+      "id": "203-deviation standard P rejected",
+      "index": 203,
+      "label": "deviation standard P rejected",
+      "category": "deviations",
+      "op": "calcsize",
+      "format": ">P",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "deferred_native_code",
+      "notes": "",
+      "expected": {
+        "ok": false,
+        "error_type": "error",
+        "error_message": "bad char in struct format"
+      },
+      "expected_category": "format"
+    },
+    {
+      "id": "204-deviation zero pascal unpack",
+      "index": 204,
+      "label": "deviation zero pascal unpack",
+      "category": "deviations",
+      "op": "unpack",
+      "format": ">0p",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "zero_pascal_unpack",
+      "notes": "CPython 3.12.3 raises SystemError; native returns empty bytes",
+      "expected": {
+        "ok": false,
+        "error_type": "SystemError",
+        "error_message": "Negative size passed to PyBytes_FromStringAndSize"
+      },
+      "expected_category": "systemerror-0p"
+    },
+    {
+      "id": "205-deviation negative unpack_from",
+      "index": 205,
+      "label": "deviation negative unpack_from",
+      "category": "deviations",
+      "op": "unpack_from",
+      "format": ">i",
+      "values": [],
+      "buffer_hex": "0000000000000000",
+      "offset": -4,
+      "seed": 20261230,
+      "deviation": "negative_offset",
+      "notes": "CPython accepts a narrow negative-offset window; native rejects all negatives",
+      "expected": {
+        "ok": true,
+        "value": [
+          {
+            "kind": "int",
+            "value": 0
+          }
+        ]
+      },
+      "expected_category": null
+    },
+    {
+      "id": "206-deviation negative pack_into",
+      "index": 206,
+      "label": "deviation negative pack_into",
+      "category": "deviations",
+      "op": "pack_into",
+      "format": ">i",
+      "values": [
+        {
+          "kind": "int",
+          "value": 1
+        }
+      ],
+      "buffer_hex": "0000000000000000",
+      "offset": -4,
+      "seed": 20261230,
+      "deviation": "negative_offset",
+      "notes": "",
+      "expected": {
+        "ok": true,
+        "value": {
+          "error": null,
+          "buffer": "0000000000000001"
+        }
+      },
+      "expected_category": null
+    },
+    {
+      "id": "207-deviation allocation guard calcsize",
+      "index": 207,
+      "label": "deviation allocation guard calcsize",
+      "category": "deviations",
+      "op": "calcsize",
+      "format": ">2000000000s",
+      "values": [],
+      "buffer_hex": "",
+      "offset": 0,
+      "seed": 20261230,
+      "deviation": "allocation_guard_note",
+      "notes": "calcsize parity; pack allocation guard tested separately",
+      "expected": {
+        "ok": true,
+        "value": 2000000000
+      },
+      "expected_category": null
+    }
+  ]
+}

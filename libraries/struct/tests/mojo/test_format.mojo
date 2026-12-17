@@ -274,6 +274,7 @@ def test_char_string_and_pascal_fields() raises:
     var long_encoded = pack(">300p", Span(long_p))
     assert_equal(len(long_encoded), 300)
     assert_equal(long_encoded[0], 255)
+    assert_equal(long_encoded[299], 97)
     var long_decoded = unpack(">300p", Span(long_encoded))
     assert_equal(len(long_decoded[0].bytes_value), 255)
 

@@ -29,7 +29,22 @@ VECTOR_COMMANDS = {
     ],
     "resampy": ["libraries/resampy/tests/vectors/generate_resample_vectors.py", "--check"],
     "difflib": ["libraries/difflib/tests/vectors/generate_vectors.py", "--check"],
+    "struct": ["libraries/struct/tests/vectors/generate_vectors.py", "--check"],
 }
+
+
+def _struct_reference_python() -> list[str]:
+    """Require the exact CPython 3.12.3 interpreter for struct vectors."""
+    candidate = "/usr/bin/python3.12"
+    check = subprocess.run(
+        [candidate, "-c", "import sys; print('.'.join(map(str, sys.version_info[:3])))"],
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    if check.returncode == 0 and check.stdout.strip() == "3.12.3":
+        return [candidate]
+    raise SystemExit("struct differential vectors need exact CPython 3.12.3 at /usr/bin/python3.12")
 
 
 def _difflib_reference_python() -> list[str]:
@@ -103,6 +118,8 @@ def main() -> int:
             vector_python = _audioop_reference_python()
         elif library == "difflib":
             vector_python = _difflib_reference_python()
+        elif library == "struct":
+            vector_python = _struct_reference_python()
         else:
             vector_python = [sys.executable]
         run(

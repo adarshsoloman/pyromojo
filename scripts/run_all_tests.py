@@ -261,6 +261,10 @@ def main() -> int:
         "resampy vector drift check",
         [*python, "libraries/resampy/tests/vectors/generate_resample_vectors.py", "--check"],
     )
+    _run(
+        "struct vector drift check",
+        [*python, "libraries/struct/tests/vectors/generate_vectors.py", "--check"],
+    )
     _run("pytest", [*pytest, "-q"])
 
     BUILD_DIR.mkdir(exist_ok=True)

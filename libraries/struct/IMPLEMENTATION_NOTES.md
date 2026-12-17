@@ -1,8 +1,8 @@
-# Struct implementation notes (Phase 2)
+# Struct implementation notes
 
-Status: **Phase 2 native implementation complete; Phase 3 differential
-validation not started.** This document records what is implemented, how it is
-built, and the decisions and evidence behind the implementation.
+Status: **Phase 3 differential validation complete; Phase 4 code review not started.**
+This document records what is implemented, how it is built, and the decisions and
+evidence behind the implementation.
 
 ## 1. Scope implemented
 
@@ -180,8 +180,9 @@ These are Phase 2 targeted probes, not the Phase 3 full differential campaign.
   and sign-extended on unpack.
 - `s`: pack copies `min(len, count)` bytes and zero-pads to count; unpack returns
   all count bytes.
-- `p`: for count > 0, length byte is `min(len(bytes), min(255, count - 1))`,
-  content is copied up to that length, remaining bytes are zero. For count 0,
+- `p`: for count > 0, the length byte is
+  `min(len(bytes), min(255, count - 1))`; content is copied for
+  `min(len(bytes), count - 1)` bytes, remaining bytes are zero. For count 0,
   pack writes nothing while still consuming one bytes value. Unpack returns
   bytes at offset+1 with length clamped to `min(length_byte, count - 1)`.
   `unpack(">0p", b"")` returns an empty bytes value (clean deviation from
@@ -241,33 +242,54 @@ MODULAR_HOME="$PWD/.pixi/envs/default/share/max" \
 /tmp/struct_test_codec
 ```
 
-The same pattern applies to `test_io.mojo`, `test_value.mojo`, and
-`test_format.mojo`. Repository integration is registered in
-`scripts/run_all_tests.py` (Mojo suite) and `scripts/run_library_tests.py`
-(usage list); the library `pixi.toml` defines `test` and `test-python` tasks.
+Python compatibility and differential commands (Phase 3):
+
+```bash
+# Golden drift check against exact CPython 3.12.3
+/usr/bin/python3.12 libraries/struct/tests/vectors/generate_vectors.py --check
+
+# Differential suite (33 pytest tests)
+env PATH="$PWD/.pixi/envs/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" \
+  MODULAR_HOME="$PWD/.pixi/envs/default/share/max" \
+  .venv/bin/python -m pytest -q libraries/struct/tests/python_compat
+
+# Combined library validation (vector drift + pytest + 27 native tests)
+env PATH="$PWD/.pixi/envs/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" \
+  MODULAR_HOME="$PWD/.pixi/envs/default/share/max" \
+  .venv/bin/python scripts/run_library_tests.py struct
+```
+
+The Phase 3 campaign validated 208 golden cases, 4,000 seeded randomized cases,
+explicit API/format coverage, and error-contract tests against the exact
+`/usr/bin/python3.12` oracle. It found and fixed one native defect: Pascal pack
+content was clamped to 255 bytes when the length byte clamped; content must use
+`min(len(value), count - 1)` while only the length byte clamps to 255.
+`tests/mojo/test_format.mojo` and golden case `p pack count 300 content clamp`
+cover the regression. Compatibility details and deviations are in
+[`docs/compatibility-matrix.md`](docs/compatibility-matrix.md) and
+[`docs/PHASE3_REPORT.md`](docs/PHASE3_REPORT.md). `benchmarks/` still carries a
+placeholder README for Phase 5.
+
 Pixi CLI was unavailable in this environment, so no `pixi.lock`, Pixi solve,
 install, or Pixi task execution was validated or fabricated.
 
-Python environment check (`tests/python_compat/test_environment.py`) verifies
-the exact `/usr/bin/python3.12` 3.12.3 oracle and the Phase 2 package/test
-layout; it is not the Phase 3 differential harness. `tests/vectors/` and
-`benchmarks/` carry only placeholder READMEs for Phase 3/5.
+## 10. Phase 3 validation outcome and remaining risks
 
-## 10. Phase 3 handoff risks
-
-- Full differential validation of all public APIs, format/value combinations,
-  error categories, offsets, ownership behavior, and randomized cases remains
-  to be built.
-- NaN payload behavior differs on binary16 widening (see §5); compare NaN-ness
-  and documented canonical bytes rather than arbitrary payload equality.
+- Phase 3 completed differential validation of all public APIs, format/value
+  combinations, error categories, offsets, randomized cases, and golden vectors.
+  Results are in [`docs/PHASE3_REPORT.md`](docs/PHASE3_REPORT.md).
+- NaN payload behavior differs on binary16 widening (see §5); differential tests
+  compare NaN-ness/sign and canonical pack bytes rather than arbitrary payload
+  equality.
 - `pack` allocation guard (1 GiB) and `unpack(">0p", b"")` clean behavior are
-  intentional deviations that Phase 3 tests must encode explicitly.
+  intentional deviations encoded explicitly in golden and error-contract tests.
 - Error messages are category-stable but not Python message/class parity; tests
-  should check categories/behavior rather than exact Python exception text.
-- Binary16/binary32 conversion was verified on the targeted probe set in §5;
-  Phase 3 should still exercise broader randomized cases and extreme rounding
-  ties, and treat any discovered mismatch as a defect to fix before release.
-- Extra native behavior beyond Python (e.g. `write_zeros_at` internal helper,
-  `StructFormat.fields()` metadata, explicit typed APIs) is not part of the
-  Python compatibility claim; Phase 3 should test the Python-compatible
-  surface and document native extensions.
+  check categories/behavior rather than exact Python exception text.
+- Binary16/binary32 conversion matched CPython across the targeted probe,
+  golden cases, and 1,000 seeded randomized float cases (excluding documented
+  NaN payload preservation).
+- Extra native behavior beyond Python (for example `write_zeros_at` internal
+  helper, `StructFormat.fields()` metadata, explicit typed APIs) is not part of
+  the Python compatibility claim; the Python-compatible surface is tested and
+  deviations are documented in [`docs/compatibility-matrix.md`](docs/compatibility-matrix.md).
+- Native benchmarks (Phase 5) and release packaging (Phase 6) remain future work.
