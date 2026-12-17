@@ -1,6 +1,6 @@
 # Struct implementation notes
 
-Status: **Phase 4 code review complete; Phase 5 benchmarks not started.**
+Status: **Phase 6 release candidate prepared — publication pending explicit approval.**
 This document records what is implemented, how it is built, and the decisions and
 evidence behind the implementation.
 
@@ -283,8 +283,12 @@ harness tests (36 pytest tests total). The golden corpus stores only the
 checks remain reproducible across hosts with the same exact CPython 3.12.3.
 Compatibility details and deviations are in
 [`docs/compatibility-matrix.md`](docs/compatibility-matrix.md); the Phase 4
-review is in [`docs/PHASE4_REVIEW.md`](docs/PHASE4_REVIEW.md). `benchmarks/`
-still carries a placeholder README for Phase 5.
+review is in [`docs/PHASE4_REVIEW.md`](docs/PHASE4_REVIEW.md). Phase 5 added
+the reproducible benchmark suite under `benchmarks/` (137 validated workloads,
+see [`benchmarks/README.md`](benchmarks/README.md) and
+[`benchmarks/PERFORMANCE_REPORT.md`](benchmarks/PERFORMANCE_REPORT.md)); Phase 6
+prepared the v0.1.0 release candidate documentation, changelog, release notes,
+and checklist without native implementation changes.
 
 Pixi CLI was unavailable in this environment, so no `pixi.lock`, Pixi solve,
 install, or Pixi task execution was validated or fabricated.
@@ -320,4 +324,10 @@ install, or Pixi task execution was validated or fabricated.
   `fields()` and treat exposed state as read-only. Direct mutation is
   unsupported and can break parser invariants. This is recorded as a Phase 4
   API-hardening finding rather than changed with a breaking rename.
-- Native benchmarks (Phase 5) and release packaging (Phase 6) remain future work.
+- Native benchmarks (Phase 5) are complete: 137 deterministic workloads, all
+  validated against CPython 3.12.3 before timing, with raw results in
+  [`benchmarks/results/baseline.json`](benchmarks/results/baseline.json). Phase 6
+  release-candidate documentation is prepared in [`CHANGELOG.md`](CHANGELOG.md),
+  [`docs/RELEASE_NOTES_v0.1.0.md`](docs/RELEASE_NOTES_v0.1.0.md), and
+  [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md); publication and tagging await
+  explicit approval.

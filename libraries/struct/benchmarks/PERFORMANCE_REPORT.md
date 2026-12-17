@@ -400,7 +400,7 @@ was modified for performance in Phase 5.
 ## 14. Reproduction commands
 
 ```bash
-cd "/mnt/games/ADARSH/7_Programming Files/4. my_projects/1_pyromojo"
+# Run from the repository root
 
 env PATH="$PWD/.pixi/envs/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" \
   MODULAR_HOME="$PWD/.pixi/envs/default/share/max" \

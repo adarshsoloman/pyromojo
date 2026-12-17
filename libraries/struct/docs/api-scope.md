@@ -4,10 +4,13 @@ This is the Phase 1 design. The native Phase 2 implementation realizes the
 in-scope API described here; implementation deltas and verified evidence are
 recorded in [§9](#9-phase-2-implementation-status) and in
 [`../IMPLEMENTATION_NOTES.md`](../IMPLEMENTATION_NOTES.md). Phase 3 completed
-full differential validation against exact CPython 3.12.3, and Phase 4 reviewed
-the implementation, harness, and documentation; see
-[`PHASE3_REPORT.md`](PHASE3_REPORT.md), [`PHASE4_REVIEW.md`](PHASE4_REVIEW.md),
-and [`compatibility-matrix.md`](compatibility-matrix.md).
+full differential validation against exact CPython 3.12.3, Phase 4 reviewed
+the implementation, harness, and documentation, and Phase 5 added the
+137-workload benchmark suite. Phase 6 prepared the release candidate without
+changing this scope; see [`PHASE3_REPORT.md`](PHASE3_REPORT.md),
+[`PHASE4_REVIEW.md`](PHASE4_REVIEW.md), [`compatibility-matrix.md`](compatibility-matrix.md),
+[`../benchmarks/PERFORMANCE_REPORT.md`](../benchmarks/PERFORMANCE_REPORT.md), and
+[`../RELEASE_CHECKLIST.md`](../RELEASE_CHECKLIST.md).
 
 ## 1. Design principles
 

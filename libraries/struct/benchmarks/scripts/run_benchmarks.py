@@ -271,6 +271,10 @@ def environment(
                 break
     except OSError:
         memory_kib = 0
+    try:
+        mojo_path = str(mojo.resolve().relative_to(ROOT))
+    except ValueError:
+        mojo_path = str(mojo)
     return {
         "cpu": cpu,
         "logical_cores": os.cpu_count(),
@@ -278,7 +282,7 @@ def environment(
         "os": platform.platform(),
         "kernel": platform.release(),
         "machine": platform.machine(),
-        "mojo_path": str(mojo),
+        "mojo_path": mojo_path,
         "mojo_version": mojo_version,
         "mojo_optimization": "mojo build default flags (no extra optimization flags)",
         "cpython_path": str(ORACLE),

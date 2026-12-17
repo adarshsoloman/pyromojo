@@ -11,7 +11,7 @@
 | Kernel | 7.0.0-28-generic |
 | Architecture | x86_64 |
 | Mojo | Mojo 1.2.0 (2016d0cd) |
-| Mojo path | /mnt/games/ADARSH/7_Programming Files/4. my_projects/1_pyromojo/.pixi/envs/default/bin/mojo |
+| Mojo path | .pixi/envs/default/bin/mojo |
 | Mojo build | mojo build default flags (no extra optimization flags) |
 | CPython | Python 3.12.3 |
 | CPython path | /usr/bin/python3.12 |

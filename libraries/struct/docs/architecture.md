@@ -1,11 +1,13 @@
 # Proposed architecture
 
 **Implementation status:** the native package, native tests, differential
-harness, golden vectors, and compatibility documentation are implemented and
-reviewed through Phase 4. The layout below matches the implementation with the
-refinements recorded in [§10](#10-phase-2-implementation-status). Phase 5
-benchmarks and Phase 6 release preparation are not started; `pixi.lock` is
-absent because the Pixi CLI was unavailable and no lockfile was fabricated.
+harness, golden vectors, benchmark suite, and release-candidate documentation
+are implemented through Phase 6. The layout below matches the implementation
+with the refinements recorded in [§10](#10-phase-2-implementation-status).
+Phase 5 benchmarks are complete (137 validated workloads); Phase 6 release
+candidate documentation is prepared but publication is pending approval.
+`pixi.lock` is absent because the Pixi CLI was unavailable and no lockfile was
+fabricated.
 
 ## 1. Proposed directory layout
 
@@ -31,9 +33,11 @@ libraries/struct/
 │   ├── python/
 │   ├── scripts/
 │   └── results/
-├── pixi.toml                  # Phase 2: isolated workspace
-├── pixi.lock                  # Phase 2: only after actual resolution
-└── RELEASE_NOTES.md           # release phase only
+├── pixi.toml                  # isolated workspace (0.1.0)
+├── CHANGELOG.md               # release changelog
+├── RELEASE_CHECKLIST.md       # release candidate checklist + tag metadata
+├── docs/RELEASE_NOTES_v0.1.0.md
+└── (pixi.lock only after real resolution; absent here because Pixi was unavailable)
 ```
 
 No additional module is proposed beyond those listed. If implementation
@@ -338,7 +342,7 @@ for native `l`/`L`/`n`/`N`/`P`. Keeping the parser structured around
   value; NaN payload bits differ because CPython canonicalizes, so payload
   equality is not claimed). See `toolchain-feasibility.md` §7 and
   `IMPLEMENTATION_NOTES.md` §5.
-- **Tests/integration (updated through Phase 4):** native suites live under
+- **Tests/integration (updated through Phase 6):** native suites live under
   `tests/mojo/` (28 tests), the CPython 3.12.3 differential harness lives under
   `tests/python_compat/` (36 pytest tests, private framed Mojo CLI, 4,000 seeded
   randomized cases), and `tests/vectors/generate_vectors.py` generates/drift
@@ -347,8 +351,12 @@ for native `l`/`L`/`n`/`N`/`P`. Keeping the parser structured around
   `test-python` tasks. `pixi.lock` is absent because Pixi was unavailable and no
   lockfile was fabricated. Phase 3 found and fixed one Pascal-content clamping
   defect; Phase 4 documented the zero-length Pascal `unpack_from`/`pack_into`
-  deviation and hardened harness input checking. See
-  [`PHASE3_REPORT.md`](PHASE3_REPORT.md) and [`PHASE4_REVIEW.md`](PHASE4_REVIEW.md).
+  deviation and hardened harness input checking. Phase 5 added the 137-workload
+  benchmark suite (137/137 validation checks before timing) and report; Phase 6
+  prepared the v0.1.0 release candidate, changelog, release notes, and checklist
+  without modifying the implementation. See
+  [`PHASE3_REPORT.md`](PHASE3_REPORT.md), [`PHASE4_REVIEW.md`](PHASE4_REVIEW.md),
+  and [`../benchmarks/PERFORMANCE_REPORT.md`](../benchmarks/PERFORMANCE_REPORT.md).
 - **Compiler quirk recorded:** direct compilation of a top-level file with
   explicit `__copyinit__`/`__moveinit__` and `out self` triggered
   `'None' has no attributes` in Mojo 1.2.0 probes, while package imports compile

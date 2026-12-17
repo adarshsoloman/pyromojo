@@ -12,7 +12,7 @@
 | CPU | AMD Ryzen 7 6800H with Radeon Graphics; 16 logical CPUs (`nproc`) |
 | RAM | `MemTotal: 15528948 kB` (~14.8 GiB) |
 | Endianness | little-endian x86-64 |
-| Pixi CLI | `which pixi` found nothing (confirmed again in Phase 4); no Pixi solve/install/lock validation performed. `.pixi/envs/default` pre-existed in the checkout and was used directly. |
+| Pixi CLI | `which pixi` found nothing (rechecked in Phases 4–6); no Pixi solve/install/lock validation performed. `.pixi/envs/default` pre-existed in the checkout and was used directly. |
 | Probe location | `/tmp/mojo_probe*.mojo` (temporary, not committed) |
 
 Python reference probes were executed with `/usr/bin/python3.12` and outputs
@@ -442,5 +442,8 @@ Implementation-time toolchain observations (also recorded in
 These were Phase 2 targeted probes and native tests; Phase 3 later completed
 the full differential campaign (213 golden cases including Phase 4 additions,
 4,000 seeded randomized cases, 36 pytest tests) and Phase 4 reviewed the
-implementation and harness. See [`PHASE3_REPORT.md`](PHASE3_REPORT.md) and
-[`PHASE4_REVIEW.md`](PHASE4_REVIEW.md).
+implementation and harness. Phase 5 validated all 137 benchmark workloads
+against CPython 3.12.3 before timing, and Phase 6 re-ran the release checks
+with the same pinned Mojo 1.2.0 and CPython 3.12.3 toolchain; Pixi CLI remained
+unavailable. See [`PHASE3_REPORT.md`](PHASE3_REPORT.md),
+[`PHASE4_REVIEW.md`](PHASE4_REVIEW.md), and [`../RELEASE_CHECKLIST.md`](../RELEASE_CHECKLIST.md).

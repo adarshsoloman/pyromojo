@@ -1,6 +1,11 @@
 # Testing strategy
 
-Phase 1 design only. No test files exist yet for `struct`.
+This file records the Phase 1 testing design. The implemented suites are
+documented in [`../tests/python_compat/README.md`](../tests/python_compat/README.md)
+and [`../tests/vectors/README.md`](../tests/vectors/README.md); final validation
+evidence is in [`PHASE3_REPORT.md`](PHASE3_REPORT.md),
+[`PHASE4_REVIEW.md`](PHASE4_REVIEW.md), and
+[`../RELEASE_CHECKLIST.md`](../RELEASE_CHECKLIST.md).
 
 ## 1. Testing layers
 
