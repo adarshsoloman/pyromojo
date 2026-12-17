@@ -1,0 +1,23 @@
+{
+  "note": "Process-level peak RSS for one full timing-driver run in a fresh child process (getrusage RUSAGE_CHILDREN). Includes the 121,180,966-byte dataset in memory plus the largest workload allocations; not a per-workload measurement.",
+  "dataset": "libraries/base64/benchmarks/datasets/workloads.bin",
+  "dataset_bytes": 121180966,
+  "toolchain": {
+    "mojo": "Mojo 1.2.0 (2016d0cd), mojo build default (-O3)",
+    "cpython": "CPython 3.12.3 (/usr/bin/python3.12)",
+    "git_revision": "1af99d29a2d7ddc7c95c1e3fd3b321b658efe6f8",
+    "git_worktree": "dirty (Stage 5 uncommitted working tree changes)"
+  },
+  "runs": [
+    {
+      "impl": "mojo",
+      "peak_rss_kib": 167028,
+      "command": "/usr/bin/python3.12 libraries/base64/benchmarks/scripts/measure_memory.py mojo --binary /tmp/b64probe/benchmark_base64_final --dataset libraries/base64/benchmarks/datasets/workloads.bin"
+    },
+    {
+      "impl": "python",
+      "peak_rss_kib": 524788,
+      "command": "/usr/bin/python3.12 libraries/base64/benchmarks/scripts/measure_memory.py python --oracle /usr/bin/python3.12 --dataset libraries/base64/benchmarks/datasets/workloads.bin"
+    }
+  ]
+}

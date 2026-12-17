@@ -18,6 +18,7 @@ _RUNNER = module_from_spec(_RUNNER_SPEC)
 _RUNNER_SPEC.loader.exec_module(_RUNNER)
 MOJO_SUITES = _RUNNER.MOJO_SUITES
 _audioop_reference_python = _RUNNER._audioop_reference_python
+_base64_reference_python = _RUNNER._base64_reference_python
 
 VECTOR_COMMANDS = {
     "msgpack": ["libraries/msgpack/python_reference/generate_vectors.py", "--check"],
@@ -30,7 +31,22 @@ VECTOR_COMMANDS = {
     "resampy": ["libraries/resampy/tests/vectors/generate_resample_vectors.py", "--check"],
     "difflib": ["libraries/difflib/tests/vectors/generate_vectors.py", "--check"],
     "struct": ["libraries/struct/tests/vectors/generate_vectors.py", "--check"],
+    "base64": ["libraries/base64/tests/vectors/generate_vectors.py", "--check"],
 }
+
+
+def _base64_reference_python() -> list[str]:
+    """Require the exact CPython 3.12.3 interpreter for base64 vectors."""
+    candidate = "/usr/bin/python3.12"
+    check = subprocess.run(
+        [candidate, "-c", "import sys; print('.'.join(map(str, sys.version_info[:3])))"],
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    if check.returncode == 0 and check.stdout.strip() == "3.12.3":
+        return [candidate]
+    raise SystemExit("base64 differential vectors need exact CPython 3.12.3 at /usr/bin/python3.12")
 
 
 def _struct_reference_python() -> list[str]:
@@ -85,7 +101,7 @@ def main() -> int:
     if len(sys.argv) != 2:
         raise SystemExit(
             "usage: run_library_tests.py "
-            "<msgpack|levenshtein|bitarray|audioop|heapq|bisect|statistics|resampy|fractions|difflib|struct>"
+            "<msgpack|levenshtein|bitarray|audioop|heapq|bisect|statistics|resampy|fractions|difflib|struct|base64>"
         )
 
     library = sys.argv[1]
@@ -120,6 +136,8 @@ def main() -> int:
             vector_python = _difflib_reference_python()
         elif library == "struct":
             vector_python = _struct_reference_python()
+        elif library == "base64":
+            vector_python = _base64_reference_python()
         else:
             vector_python = [sys.executable]
         run(

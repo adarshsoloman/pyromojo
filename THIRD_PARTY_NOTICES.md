@@ -158,3 +158,16 @@ entry to this file.
   implemented from the documented behavior and local reference probes.
 - No third-party Mojo implementation (including `amarbaro/mojo-struct` / the
   `pystruct` package) is copied, imported, or used as a dependency.
+
+## base64 (native Mojo port)
+
+- Reference: CPython 3.12.3 standard-library `base64` and its `binascii`
+  dependency, licensed under PSF-2.0. They are used only for tests and
+  behavioral/differential comparison, not as a runtime dependency.
+- No CPython source code was vendored or copied into the Mojo implementation.
+  The codecs are independently implemented from RFC 4648, RFC 1924, and the
+  Adobe Ascii85 format, and verified against local reference behavior.
+- No third-party Mojo implementation (including `std.base64` and community
+  packages) is copied, imported, or used as a dependency. Golden vectors in
+  `libraries/base64/tests/vectors/` are derived data recorded from observed
+  CPython 3.12.3 behavior.

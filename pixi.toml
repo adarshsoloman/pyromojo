@@ -17,7 +17,7 @@ mojo-version = "mojo --version"
 lint = "ruff check libraries shared scripts"
 format-check = "ruff format --check libraries shared scripts"
 test-uv = "uv run --locked python scripts/run_all_tests.py"
-test = { depends-on = ["test-msgpack", "test-levenshtein", "test-bitarray", "test-audioop", "test-heapq", "test-bisect", "test-statistics", "test-resampy", "test-fractions", "test-difflib", "test-struct"] }
+test = { depends-on = ["test-msgpack", "test-levenshtein", "test-bitarray", "test-audioop", "test-heapq", "test-bisect", "test-statistics", "test-resampy", "test-fractions", "test-difflib", "test-struct", "test-base64"] }
 test-msgpack = "pixi run --manifest-path libraries/msgpack/pixi.toml test"
 test-levenshtein = "pixi run --manifest-path libraries/levenshtein/pixi.toml test"
 test-bitarray = "pixi run --manifest-path libraries/bitarray/pixi.toml test"
@@ -29,3 +29,4 @@ test-resampy = "pixi run --manifest-path libraries/resampy/pixi.toml test"
 test-fractions = "pixi run --manifest-path libraries/fractions/pixi.toml test"
 test-difflib = "pixi run --manifest-path libraries/difflib/pixi.toml test"
 test-struct = "pixi run --manifest-path libraries/struct/pixi.toml test"
+test-base64 = "pixi run --manifest-path libraries/base64/pixi.toml test"

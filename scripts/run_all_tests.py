@@ -153,6 +153,23 @@ MOJO_SUITES = [
         ],
     },
     {
+        "tests_dir": "libraries/base64/tests/mojo",
+        "includes": [
+            "libraries/base64/mojo",
+            "libraries/base64/tests/mojo",
+        ],
+        "prefix": "base64_",
+        "tests": [
+            "test_base16",
+            "test_base32",
+            "test_base64",
+            "test_base85",
+            "test_multiline",
+            "test_options",
+            "test_safety",
+        ],
+    },
+    {
         "tests_dir": "libraries/resampy/tests/mojo",
         "includes": [
             "libraries/resampy/mojo",
@@ -201,6 +218,20 @@ def _audioop_reference_python() -> list[str]:
             f"CPython 3.12 reference venv at {venv_python}"
         )
     return [str(venv_python)]
+
+
+def _base64_reference_python() -> list[str]:
+    """Require the exact CPython 3.12.3 interpreter for base64 vectors."""
+    candidate = "/usr/bin/python3.12"
+    check = subprocess.run(
+        [candidate, "-c", "import sys; print('.'.join(map(str, sys.version_info[:3])))"],
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    if check.returncode == 0 and check.stdout.strip() == "3.12.3":
+        return [candidate]
+    sys.exit("run_all_tests: base64 vectors need exact CPython 3.12.3 at /usr/bin/python3.12")
 
 
 def _check_mojo(mojo: list[str]) -> None:
@@ -264,6 +295,14 @@ def main() -> int:
     _run(
         "struct vector drift check",
         [*python, "libraries/struct/tests/vectors/generate_vectors.py", "--check"],
+    )
+    _run(
+        "base64 vector drift check",
+        [
+            *_base64_reference_python(),
+            "libraries/base64/tests/vectors/generate_vectors.py",
+            "--check",
+        ],
     )
     _run("pytest", [*pytest, "-q"])
 
