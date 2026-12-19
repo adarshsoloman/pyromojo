@@ -1,9 +1,15 @@
 # Reconnaissance — CPython 3.12.3 `csv` → native Mojo
 
-Phase 1 reconnaissance for the PyroMojo `csv` port (Port #12, planned
-v0.1.0). This document records verified environment facts, CPython 3.12.3
-behavioral observations, Mojo ecosystem findings, and licensing conclusions.
-No production code was written.
+> **Historical Phase 1 record.** Phase 2 implemented the native CSV package
+> and Phase 3 completed CPython 3.12.3 differential verification. Current
+> status and results are in [`PHASE_3_REPORT.md`](PHASE_3_REPORT.md),
+> [`COMPATIBILITY_REPORT.md`](COMPATIBILITY_REPORT.md), and (after Phase 4)
+> [`CODE_REVIEW.md`](CODE_REVIEW.md)/[`PHASE_4_REPORT.md`](PHASE_4_REPORT.md).
+
+Phase 1 reconnaissance for the PyroMojo `csv` port (Port #12, v0.1.0). This
+document records verified environment facts, CPython 3.12.3 behavioral
+observations, Mojo ecosystem findings, and licensing conclusions. No
+production code was written in Phase 1.
 
 Evidence labels:
 
@@ -11,7 +17,8 @@ Evidence labels:
   toolchain and `/usr/bin/python3.12`.
 - **Static source** — read from the installed CPython 3.12.3 `Lib/csv.py` or
   the pinned upstream `v3.12.3` `Doc/library/csv.rst` / `Modules/_csv.c`.
-- **Unverified / planned** — design intent for Phase 2, not yet executed.
+- **Unverified / planned (at Phase 1)** — design intent for Phase 2; later
+  implemented or resolved as recorded in the Phase 2/3 documents.
 
 ## 1. Live environment (verified)
 

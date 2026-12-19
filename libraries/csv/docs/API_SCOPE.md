@@ -1,11 +1,52 @@
-# API scope — proposed `csv` v0.1.0 native Mojo API (Phase 1)
+# API scope — `csv` v0.1.0 native Mojo API (Phase 3 differential verified)
 
-This is the Phase 1 design proposal, **not an implementation status report**.
-The behavioral reference is CPython 3.12.3 `csv`/`_csv` at
-`/usr/bin/python3.12`; compatibility claims begin only after Phase 2/3
-differential validation. Evidence and limitations are in
+This document records the frozen Phase 1 API design, the Phase 2 native
+implementation, and the Phase 3 differential verification status. The
+behavioral reference is CPython 3.12.3 `csv`/`_csv` at `/usr/bin/python3.12`;
+the executed Phase 3 campaign is recorded in
+[`COMPATIBILITY_REPORT.md`](COMPATIBILITY_REPORT.md),
+[`DIFFERENTIAL_TESTING.md`](DIFFERENTIAL_TESTING.md),
+[`GOLDEN_CORPUS.md`](GOLDEN_CORPUS.md), and
+[`PHASE_3_REPORT.md`](PHASE_3_REPORT.md). Evidence and limitations remain in
 `TOOLCHAIN_FEASIBILITY.md`, `RECONNAISSANCE.md`, and
 `COMPATIBILITY_MATRIX.md`.
+
+## 0. Phase 2 implementation status
+
+The approved public API, constants, defaults, and return types below are
+implemented in `libraries/csv/mojo/mojo_csv/` (`common`, `dialect`, `parser`,
+`reader`, `writer`, `__init__`).
+
+- **Exports:** `QUOTE_MINIMAL`, `QUOTE_ALL`, `QUOTE_NONNUMERIC`, `QUOTE_NONE`,
+  `QUOTE_STRINGS`, `QUOTE_NOTNULL`, `DEFAULT_FIELD_SIZE_LIMIT`,
+  `MAX_OUTPUT_BYTES`, `Dialect`, `ReaderOptions`, `parse_csv`, `write_csv`,
+  `get_dialect`, `list_dialects`. No private parser/writer helpers are
+  re-exported.
+- **Validation/error order:** `Dialect.validate()` checks quoting range,
+  delimiter code-point count, quotechar code-point count (when enabled),
+  escapechar code-point count (when enabled), and quotechar-required-for-
+  quoting; `parse_csv`/`write_csv` then reject unsupported quoting modes
+  `2`/`4`/`5` with `value:` before processing data.
+- **Reader:** `parse_csv` scans UTF-8 code points with explicit CR/LF/CRLF line
+  handling and EOF finalization; field-size limits count code points and check
+  before append (`limit:`). Output budget accounting charges 16 bytes plus the
+  field's UTF-8 byte length per saved field and 16 bytes per row (`size:` if
+  the estimated aggregate exceeds `MAX_OUTPUT_BYTES`); this is a native safety
+  estimate, not exact allocator overhead.
+- **Writer:** `write_csv` validates dialect/mode first, computes the quoted /
+  escaped decision in a first pass over each field, then emits UTF-8 bytes with
+  exact `MAX_OUTPUT_BYTES` byte accounting before each append (`size:`). Errors
+  for missing escapechar, empty fields under space delimiter plus
+  `skipinitialspace`, and single empty-field records use `value:`.
+- **Tests:** 24 native tests across 5 executables and 23 Python tests (6
+  Phase 2 smoke + 17 Phase 3 differential/metamorphic/adversarial) pass with
+  pinned Mojo 1.2.0 and exact CPython 3.12.3. The development CLI under
+  `tests/python/cli/csv_cli.mojo` is test-only and not an exported API.
+- **Phase 3 result:** 874 golden cases (drift clean) and 4,654 differential
+  requests passed with zero mismatches; no production compatibility defect
+  was found and no production module changed. Deferred features in Section 5
+  remain unimplemented and unsupported modes raise `value:`. Performance
+  benchmarking remains a later phase.
 
 ## 1. Design principles
 
@@ -30,7 +71,7 @@ differential validation. Evidence and limitations are in
 - **Independent implementation:** no Python import, no `std.csv`/community CSV
   wrapper, no copied CPython or third-party code.
 
-## 2. Proposed public API (v0.1.0 target)
+## 2. Public API (implemented v0.1.0 target)
 
 All fallible functions/methods are `raises`; a call can raise Mojo `Error`.
 The package root `mojo_csv/__init__.mojo` will export exactly the items below
@@ -203,6 +244,9 @@ def write_csv(
   rule.
 - Output size is checked with `MAX_OUTPUT_BYTES` (1 GiB) and checked arithmetic
   before/while building the output; overflow/limit raises `Error("size: ...")`.
+  The guard bounds tracked logical output bytes (writer: exact emitted UTF-8;
+  parser: documented structural estimate); it is not a cap on caller input
+  size, internal container capacity, allocator overhead, or process RSS.
 - `writerow` return value of Python file objects is not modeled; `write_csv`
   returns the serialized `String` directly. No file handle is accepted in
   v0.1.0.
@@ -233,7 +277,7 @@ def write_csv(
   `has_*` flags rather than `Optional[...]` to keep defaults/validation
   explicit and match PyroMojo option-struct conventions.
 
-## 3. Error contract (planned)
+## 3. Error contract (implemented; categories verified in Phase 3)
 
 Mojo `Error` values with deterministic prefixes; Python exception class/message
 parity is not promised.
@@ -267,7 +311,7 @@ implemented only if required for correctness; not promised); **Deferred**
 | `parse_csv` from `String` to `List[List[String]]` | **Required** | Core reader; covers quoted/unquoted, doubled quotes, escapes, embedded newlines, CR/LF/CRLF, empty fields, blank lines, strict mode. |
 | `write_csv` from `List[List[String]]` to `String` | **Required** | Core writer; covers quoting modes `QUOTE_MINIMAL`, `QUOTE_ALL`, `QUOTE_NONE`, escaping, empty/space rules, custom line terminators. |
 | `field_size_limit` as per-call `ReaderOptions.field_size_limit` (default 131072) | **Required** | Core safety/behavior; per-reader value replaces unavailable global setter; codepoint limit matches CPython parser. |
-| `MAX_OUTPUT_BYTES = 1 GiB` and checked size arithmetic | **Required** | Native safety policy for allocating writer/parser outputs; prevents unbounded allocation/overflow. |
+| `MAX_OUTPUT_BYTES = 1 GiB` and checked size arithmetic | **Required** | Native safety policy bounding tracked logical writer/parser output bytes and arithmetic overflow; does not cap caller input size, container capacity, allocator overhead, or total process RSS. |
 | Quoting modes `QUOTE_MINIMAL`, `QUOTE_ALL`, `QUOTE_NONE` | **Required** | Sufficient for core text-only CSV v0.1.0; all CPython text-only edge cases included. |
 | `QUOTE_NONNUMERIC` numeric float reader conversion / numeric writer distinctions | **Deferred** | Requires heterogeneous value type and Python float grammar/formatting parity; Python `float()` accepts details not verified in Mojo; avoid silent approximation. Constants exported. |
 | `QUOTE_STRINGS` / `QUOTE_NOTNULL` null (`None`) semantics | **Deferred** | Requires distinct null vs empty string field representation; actual CPython 3.12.3 reader behavior was probed and differs from docs; no v0.1.0 row type for null. Constants exported. |
@@ -281,7 +325,7 @@ implemented only if required for correctness; not promised); **Deferred**
 | Python module-global `field_size_limit()` getter/setter | **Deferred / not suitable** | Global mutable state unsupported in Mojo 1.2.0 probe; per-call `ReaderOptions` is intentional native equivalent. |
 | Exact `csv.__version__ = "1.0"` attribute | **Excluded** | Package version tracked by PyroMojo manifest; no Python module simulation. |
 
-## 5. Intentional deviations from CPython (planned)
+## 5. Intentional deviations from CPython
 
 1. **Whole `String` input/output instead of file/iterator objects.** CPython
    `reader`/`writer` consume/write file-like objects and iterate lines;
@@ -319,12 +363,15 @@ implemented only if required for correctness; not promised); **Deferred**
    replace Python exception classes/messages; exact exception compatibility is
    not claimed.
 9. **Allocation guard.** Allocating APIs enforce `MAX_OUTPUT_BYTES = 1 GiB`
-   with checked arithmetic; CPython has no such library-level cap.
+   with checked arithmetic on tracked logical output bytes (writer exact
+   emitted UTF-8 bytes; parser documented structural estimate). CPython has no
+   such library-level cap, and this guard is not a total-memory or input-size
+   limit; callers must bound input size.
 10. **No streaming/dictionary/heuristic APIs in v0.1.0.** `DictReader`,
     `DictWriter`, `Sniffer`, `line_num`, writer `writerow` return values, and
     file-object factories are deferred/excluded as listed above.
 
-## 6. Questions resolved for Phase 1 and open implementation questions
+## 6. Questions resolved for Phase 1 and implementation decisions
 
 Resolved design decisions:
 
@@ -356,3 +403,31 @@ Open questions to settle with Phase 2 probes/differential evidence:
 - Validate error-category mapping for writer/dialect/parser cases against
   CPython accept/reject outcomes in the differential harness; do not claim
   exception-class parity.
+
+
+## 7. Phase 2 implementation decisions recorded
+
+- The nine-state parser in `parser.mojo` (state names documented in
+  `ARCHITECTURE.md`) was implemented over `String.codepoints()` with explicit
+  EOF handling and no sentinel code point. CRLF line handling is performed by
+  a pending-CR scanner that injects an end-of-line transition per logical input
+  line, matching the verified CPython reader behavior for correctly
+  newline-split text.
+- Field construction uses `String.append(Codepoint)` directly (`String`
+  verified in Phase 1/2 probes), avoiding per-codepoint `String` allocation;
+  field content owns its UTF-8 bytes and no input view escapes `parse_csv`.
+- Writer quoting uses a two-pass field scan: decide quoted/escape requirements
+  (and validate missing escapechar) before appending output bytes. Output byte
+  accounting uses checked add helpers and increments by codepoint UTF-8 length;
+  no real 1 GiB allocation is performed in tests.
+- Parser output budget uses documented native structural estimates (16 bytes
+  per field and 16 bytes per row, plus field UTF-8 bytes) because exact Mojo
+  allocator overhead is not observable. This is an intentional native guard,
+  separate from CPython's lack of an output cap.
+- `get_dialect` returns a fresh mutable value copy for the three fixed built-in
+  names only; `list_dialects` returns the fixed list. No module-global mutable
+  state is used (Mojo 1.2.0 rejects global variables).
+- The Python smoke harness lives at `tests/python/` (not `tests/python_compat`)
+  as required by the Phase 2 instructions; its CLI is private and development-
+  only. Phase 3 added the oracle/differential modules and `tests/vectors/`
+  golden corpus under repository conventions (see Phase 3 report).

@@ -1,9 +1,14 @@
-# Testing strategy — planned CPython 3.12.3 differential validation
+# Testing strategy — CPython 3.12.3 differential validation (Phase 3 executed)
 
-This is the Phase 1 test plan for the native Mojo `csv` port. No native tests
-or test infrastructure exist yet; Phase 2 creates native tests and the initial
-compatibility harness, and Phase 3 must run the full differential campaign.
-Correctness claims require executed evidence from exact CPython 3.12.3.
+This is the Phase 1 test plan for the native Mojo `csv` port, updated with
+Phase 2 status and Phase 3 execution. Phase 2 created native tests under
+`tests/mojo/` (5 executables, 24 tests) and a small Python smoke harness under
+`tests/python/` (6 pytest tests) with a private framed development CLI. Phase
+3 created and executed the golden corpus and differential/metamorphic/
+adversarial campaign described in [`DIFFERENTIAL_TESTING.md`](DIFFERENTIAL_TESTING.md),
+[`GOLDEN_CORPUS.md`](GOLDEN_CORPUS.md), and
+[`PHASE_3_REPORT.md`](PHASE_3_REPORT.md). Correctness claims below refer to
+executed evidence from exact CPython 3.12.3 within the approved scope.
 
 ## 1. Oracle and toolchain requirements
 
@@ -40,7 +45,9 @@ Correctness claims require executed evidence from exact CPython 3.12.3.
    runner + pytest tests for differential, boundary, randomized, regression,
    round-trip/metamorphic, and adversarial safety checks.
 
-Planned directories (created in Phase 2/3, not Phase 1):
+Executed Phase 3 layout (Phase 2 created `tests/mojo/`, `tests/python/`, and
+its private `tests/python/cli/csv_cli.mojo`; Phase 3 added the oracle/diff
+modules and golden corpus under `tests/python/` and `tests/vectors/`):
 
 ```text
 tests/
@@ -48,21 +55,24 @@ tests/
 │   ├── test_dialect.mojo
 │   ├── test_parser.mojo
 │   ├── test_writer.mojo
-│   ├── test_limits_safety.mojo
+│   ├── test_utf8.mojo
+│   ├── test_safety.mojo
 │   └── test_support.mojo
 ├── vectors/
 │   ├── generate_vectors.py       # requires /usr/bin/python3.12 == 3.12.3
-│   └── golden_cases.json
-└── python_compat/
+│   └── golden_cases.json         # 874 deterministic observations
+└── python/
     ├── cli/csv_cli.mojo          # framed request/response CLI
-    ├── support/                  # oracle, serialization, harness, reproducer
+    ├── csv_oracle.py             # CPython 3.12.3 reference core
+    ├── csv_oracle_runner.py      # framed oracle subprocess
+    ├── csv_diff_support.py       # outcomes, comparison, error mapping
+    ├── csv_smoke_support.py      # request encoders + CLI runner
     ├── conftest.py
-    ├── test_environment.py
+    ├── test_smoke.py
     ├── test_golden_vectors.py
     ├── test_differential.py
-    ├── test_randomized_base.py   # per-family randomized suites
-    ├── test_regressions.py
-    ├── test_roundtrip.py
+    ├── test_randomized.py
+    ├── test_metamorphic.py
     └── test_adversarial.py
 ```
 
@@ -87,8 +97,10 @@ tests/
     strict-after-quote vs EOF, field-limit vs syntax) are checked.
   - Never normalize away a success/failure or output-content mismatch, and do
     not make broad exception classes hide meaningful differences.
-- Every case records seed/inputs/options/oracle result/Mojo result to allow
-  deterministic reproduction (`support/reproduce.py` planned).
+- Every randomized failure message records seed, case index, dialect, and
+  input/rows so failures are reproducible deterministically; golden cases are
+  version-controlled under `tests/vectors/golden_cases.json` with an exact
+  CPython 3.12.3 `--check` drift mode.
 
 ## 4. Deterministic golden vector coverage
 
@@ -134,10 +146,10 @@ recorded only after actual generation; no fabricated numbers):
   across all supported dialects, including empty fields/rows, Unicode,
   embedded quotes/newlines/escapes, custom line terminators.
 
-## 5. Randomized differential testing (planned Phase 3)
+## 5. Randomized differential testing (executed in Phase 3)
 
-Seeded and deterministic; every case records the seed and inputs. Planned
-families and generation strategies:
+Seeded and deterministic; every case records the seed and inputs. Executed
+families and generation strategies (actual counts in `PHASE_3_REPORT.md`):
 
 - **Valid payloads:** arbitrary strings over ASCII/Unicode alphabets (short
   and long fields), rows with varying field counts (0–20), empty fields,
@@ -231,23 +243,24 @@ Independent of CPython differential checks (both required):
   rejection, CLI timeout/exit handling, deterministic vector sorting and
   drift check.
 
-## 9. Phase 2/3 validation commands (planned)
+## 9. Phase 2/3 validation commands (executed)
 
-From repository root (when Phase 2 creates the package/tests and integration):
+From repository root:
 
 ```bash
 /usr/bin/python3.12 libraries/csv/tests/vectors/generate_vectors.py --check
-MODULAR_HOME="$PWD/.pixi/envs/default/share/max" \
-  ./.pixi/envs/default/bin/mojo build libraries/csv/tests/mojo/test_parser.mojo ...
-.venv/bin/python -m pytest -q libraries/csv/tests/python_compat
-.venv/bin/python scripts/run_library_tests.py csv      # after Phase 2 integration
+.venv/bin/python libraries/csv/tests/run_tests.py
+.venv/bin/python -m pytest -q libraries/csv/tests/python
 ```
 
-Exact commands and counts must be recorded only after execution. Phase 1 did
-not execute native CSV tests (none exist) and did not run the full differential
-campaign; only CPython 3.12.3 behavioral probes and Mojo feasibility probes
-were executed and recorded in `RECONNAISSANCE.md` and
-`TOOLCHAIN_FEASIBILITY.md`.
+Exact executed results: Phase 2 ran 24 native tests (5 executables) and 6
+Python smoke tests. Phase 3 ran 874 golden cases (drift check clean), 3,000
+seeded randomized differential operations, 720 metamorphic differential
+operations, 20 adversarial differential cases, 40 targeted differential/
+scope cases, and 23 Python tests total — all passing with zero compatibility
+mismatches. Root-runner integration (`scripts/run_library_tests.py`) remains
+outside Phase 3 scope; detailed evidence and commands are in
+[`PHASE_3_REPORT.md`](PHASE_3_REPORT.md).
 
 ## 10. Future performance benchmarking strategy (planned; not executed)
 

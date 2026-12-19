@@ -1,11 +1,13 @@
-# Architecture — proposed native Mojo `csv` package (Phase 1 design)
+# Architecture — native Mojo `csv` package (Phase 2 implemented; Phase 3 differential verified)
 
-This is a Phase 1 design only; no production modules exist yet. It separates
-shared types, dialect validation, parsing, reading, and writing so each
-concern can be implemented and differentially tested independently against
-CPython 3.12.3.
+This document records the Phase 1 architecture, the Phase 2 native
+implementation, and Phase 3 verification status. The six production modules
+exist under `libraries/csv/mojo/mojo_csv/` and compile with pinned Mojo 1.2.0;
+Phase 3 CPython 3.12.3 differential validation is complete (see
+[`PHASE_3_REPORT.md`](PHASE_3_REPORT.md)). The separation of shared types,
+dialect validation, parsing, reading, and writing is preserved as designed.
 
-## 1. Proposed module layout
+## 1. Module layout (implemented)
 
 ```text
 libraries/csv/mojo/mojo_csv/
@@ -54,11 +56,15 @@ all ──────────▶ __init__ (re-export only)
 - `writer.mojo` owns `write_csv` and all quoting/escaping decisions; it does
   not import `parser.mojo` or `reader.mojo` (no circular dependency).
 - `__init__.mojo` imports and re-exports the public surface only; private
-  helpers (leading `_`) and module tables are not re-exported.
+  helpers (leading `_`) and module internals are not re-exported.
 
-No production module was created in Phase 1; this structure matches the
-repository's `libraries/<name>/mojo/mojo_<name>/` convention and mirrors the
-module separation used by `mojo_base64` and `mojo_struct`.
+This structure matches the repository's `libraries/<name>/mojo/mojo_<name>/`
+convention and mirrors the module separation used by `mojo_base64` and
+`mojo_struct`. The actual tree also contains `tests/mojo/`, `tests/python/`
+(with a private development CLI, CPython 3.12.3 oracle runner, and Phase 3
+differential/metamorphic/adversarial tests), `tests/vectors/`
+(golden generator + 874-case corpus), and `pixi.toml` (no lockfile; Pixi CLI
+was unavailable).
 
 ## 2. Data model and ownership
 
@@ -106,7 +112,7 @@ module separation used by `mojo_base64` and `mojo_struct`.
   invoked with user-visible partial results. This follows the PyroMojo
   convention of keeping `*_into` helpers internal in v0.1.0.
 - There are no unsafe pointers, raw address operations, or unchecked casts in
-  the planned design. All indexing is through validated ranges or iterator
+  the implemented design. All indexing is through validated ranges or iterator
   traversal.
 
 ## 3. Parser state machine (reader)
@@ -118,7 +124,7 @@ The Phase 1 prompt sketched five states (`START_FIELD`, `IN_FIELD`,
 3.12.3 behavior shows that five states are **not sufficient** to represent all
 required cases (escaped newlines, escape inside quotes, doubled-quote
 lookahead, CR/LF/CRLF record boundaries/blank lines, EOF flushing). The
-planned native parser therefore uses an independent nine-state machine
+native parser therefore uses an independent nine-state machine
 corresponding to the observed behavior (implemented anew, not copied from
 CPython source):
 
@@ -182,9 +188,9 @@ Documented validation order for `parse_csv`:
 5. Enforce output budget (`size:`), if aggregate accounting reaches
    `MAX_OUTPUT_BYTES`.
 
-This ordering is designed to align with CPython's constructor-time dialect
-validation followed by iteration-time errors; Phase 3 differential tests must
-verify ordering for combined-invalid cases before claiming parity.
+This ordering aligns with CPython's constructor-time dialect validation
+followed by iteration-time errors; Phase 3 differential tests verified
+ordering for combined-invalid cases.
 
 ## 4. Writer architecture
 
@@ -219,14 +225,15 @@ verify ordering for combined-invalid cases before claiming parity.
 - `lineterminator` is appended to every row, including empty rows and rows
   with a custom multi-codepoint/empty terminator. `\r`/`\n` in fields are
   special regardless of `lineterminator`, matching CPython's special set.
-- Output size policy: before building/growing output, compute an upper bound
-  with `checked_add`/`checked_mul` (or incremental checked accounting) against
-  `MAX_OUTPUT_BYTES` (1 GiB); though quoting can expand bytes, each input code
-  point contributes a bounded number of output UTF-8 bytes plus constant
-  delimiters/quotes/lineterminators. Checks avoid `Int` overflow and never
-  narrow unchecked. Exceeding the guard raises `size:` and allocates nothing
-  further. No real 1 GiB allocation is used in tests; arithmetic/guard logic
-  is unit-tested directly.
+- Output size policy: the writer uses incremental checked accounting of exact
+  emitted UTF-8 bytes before each append; the parser charges the documented
+  structural output estimate when saving fields/rows. Both use
+  `checked_output_add`/`checked_output_mul` against `MAX_OUTPUT_BYTES`
+  (1 GiB). Checks avoid `Int` overflow and never narrow unchecked. Exceeding
+  the guard raises `size:` without appending the rejected output. The guard
+  tracks logical output only and does not bound caller input size, container
+  capacity, allocator overhead, or process RSS. No real 1 GiB allocation is
+  used in tests; arithmetic/guard logic is unit-tested directly.
 - Writer does not mutate input rows; failures discard the local output. No
   borrowed slice of input escapes in output.
 
@@ -248,12 +255,18 @@ verify ordering for combined-invalid cases before claiming parity.
 
 - **Input lifetime:** borrowed for the duration of the call; returned fields
   are copies, so callers may drop input immediately after `parse_csv` returns.
-- **Output growth:** writer starts with capacity estimated from input sizes
-  where cheaply computable (checked) or grows amortized while enforcing the
-  output guard; parser appends fields to owned rows. `List` capacity/growth was
+- **Output growth:** the writer starts from an empty owned `String` and grows
+  it through appends while enforcing checked accounting on emitted UTF-8
+  bytes; the parser appends fields to owned rows. `List` capacity/growth was
   probed in Mojo 1.2.0 (`List[UInt8](capacity=n)`, append, nested lists).
+  Internal capacity/growth is not precisely predicted in v0.1.0.
+- **Output guard scope:** `MAX_OUTPUT_BYTES` bounds tracked logical output
+  bytes only (exact emitted UTF-8 bytes for the writer; 16-byte per-field and
+  per-row structural estimates plus field UTF-8 bytes for the parser). It
+  does not cap caller input size, `String`/`List` reservoir capacity,
+  allocator metadata, or total process RSS; callers must bound input size.
 - **No aliasing/paths through interior pointers:** no unsafe pointer operations
-  are planned; no `Span` field is stored in public value structs.
+  are used; no `Span` field is stored in public value structs.
 - **Potential performance hotspots to measure in Stage 5 (not claims):**
   code-point iteration and per-code-point `String` construction for field
   building/escaping; dialect validation per call; repeated `String` appends;
@@ -276,3 +289,39 @@ verify ordering for combined-invalid cases before claiming parity.
    unchecked narrowing, and no OOB indexing.
 8. No production code imports Python, another CSV implementation, or unrelated
    PyroMojo libraries.
+
+
+## 8. Phase 2 implementation outcome
+
+- `common.mojo`: constants (`QUOTE_*`, `DEFAULT_FIELD_SIZE_LIMIT`,
+  `MAX_OUTPUT_BYTES`, output overhead constants), `checked_output_add`,
+  `checked_output_mul`, UTF-8 byte-length/codepoint helpers and unsupported-
+  quoting check. `checked_output_add/mul` reject negative values and values
+  over 1 GiB before arithmetic that could wrap; Mojo 1.2.0 silent wrapping and
+  narrowing were avoided with explicit guards.
+- `dialect.mojo`: `Dialect` value struct (defaults/`excel`/`excel_tab`/
+  `unix`), `validate()` (code-point count validation, quoting `0..5`,
+  quotechar-required check), `get_dialect`, `list_dialects`.
+- `parser.mojo`: private `_Parser` with all nine states and private
+  `parse_records`. Streams `text.codepoints()`, handles CR/LF/CRLF line
+  boundaries with a pending-CR state, flushes fields/rows on EOL, implements
+  EOF strict/non-strict behavior, tracks code-point field length before append,
+  and tracks estimated output budget. Field building uses `String.append
+  (Codepoint)`; saved strings are moved into `List[String]` rows.
+- `reader.mojo`: `ReaderOptions` (default 131072, builder) and public
+  `parse_csv`; performs dialect validation, quoting-mode support check, then
+  parser delegation. No borrowed input view escapes.
+- `writer.mojo`: private `_Writer` with two-pass field quote planning plus
+  emission, delimiter/escape/quote/newline/lineterminator handling, empty-row
+  and single-empty-field rules, space-delimiter behavior, and exact emitted
+  UTF-8 output budget accounting; public `write_csv`.
+- `__init__.mojo`: exports exactly the approved public API. No Python/FFI,
+  pointers, or third-party code.
+
+Testing status: 24 native Mojo tests pass across `test_dialect`,
+`test_parser`, `test_writer`, `test_utf8`, and `test_safety`; 23 Python tests
+pass (6 Phase 2 smoke + 17 Phase 3 differential/oracle/metamorphic/adversarial)
+through the private framed development CLI and exact CPython 3.12.3 oracle;
+874 golden cases pass drift check. See
+[`DIFFERENTIAL_TESTING.md`](DIFFERENTIAL_TESTING.md) and
+[`PHASE_3_REPORT.md`](PHASE_3_REPORT.md).

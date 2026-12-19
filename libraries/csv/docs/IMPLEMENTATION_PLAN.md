@@ -1,9 +1,11 @@
-# Implementation plan — `csv` v0.1.0 (Phase 2 plan)
+# Implementation plan — `csv` v0.1.0 (Phase 2 executed; Phase 3 verified)
 
-Phase 1 is complete with documentation only. This plan describes the proposed
-Phase 2 implementation work against the frozen scope in `API_SCOPE.md` and
-architecture in `ARCHITECTURE.md`; it has not been executed. Phase 2 should
-not begin until the design is approved.
+Phase 1 completed documentation only. This plan was the approved Phase 2
+implementation sequence against the frozen scope in `API_SCOPE.md` and
+architecture in `ARCHITECTURE.md`; Phase 2 has now been executed and Phase 3
+differential validation completed (see [`PHASE_3_REPORT.md`](PHASE_3_REPORT.md)).
+The plan is retained as the historical sequence with the actual outcome
+recorded below and in the status note.
 
 ## 1. Preconditions and environment
 
@@ -138,7 +140,7 @@ harness before moving on (full campaign deferred to Phase 3).
      allocating 1 GiB.
 3. Add simple native round-trip tests (`parse_csv(write_csv(rows))`) for
    representative supported dialects/rows; full property testing planned for
-   Phase 3.
+   Phase 3 (completed in Phase 3).
 
 **Gate 2c:** native writer/round-trip tests pass; writer behavior agrees with
 all Phase 1 reference probe cases; no unchecked arithmetic/OOB paths.
@@ -221,3 +223,45 @@ consistent with frozen scope; no unimplemented feature advertised.
    API should silently behave like CPython for unsupported modes.
 7. **Pixi unavailable:** manifest and integration must be tested directly with
    the pinned toolchain; do not fabricate lockfile/solve validation.
+
+
+## 6. Phase 2 execution outcome (completed)
+
+- **Modules created (6):** `libraries/csv/mojo/mojo_csv/common.mojo`,
+  `dialect.mojo`, `parser.mojo`, `reader.mojo`, `writer.mojo`, `__init__.mojo`.
+  All compile with pinned Mojo **1.2.0 (`2016d0cd`)**. No Python import, FFI,
+  unsafe pointers, or copied third-party code is present.
+- **Native tests created (5 executables, 24 tests):**
+  `tests/mojo/test_support.mojo` plus `test_dialect` (4), `test_parser` (5),
+  `test_writer` (5), `test_utf8` (4), `test_safety` (6). All pass under the
+  pinned Mojo toolchain.
+- **Python smoke harness:** `tests/python/csv_smoke_support.py`,
+  `tests/python/test_smoke.py` (6 pytest tests pass), and a private
+  binary-safe framed development CLI at
+  `tests/python/cli/csv_cli.mojo` (outside production/public exports).
+  `tests/run_tests.py` runs native tests and smoke tests with pinned Mojo.
+  `tests/python/` is used per the Phase 2 instruction; no `tests/vectors/` or
+  full differential campaign was created.
+- **Manifest:** `libraries/csv/pixi.toml` created following per-library
+  dependency/workspace conventions with local `test`/`test-python` tasks.
+  Pixi CLI is unavailable (`pixi: not found`), so no lockfile was fabricated
+  and no Pixi solve/install/task validation is claimed. Root manifests/runners
+  were not modified; root integration awaits an approved integration step.
+- **Validation gates executed:** all 24 native tests passed; 6 Python smoke
+  tests passed; public API example compiled and ran under pinned Mojo; Ruff
+  check/format and Python compileall on test tooling; Markdown link,
+  whitespace, and `git diff --check` checks (see final Phase 2 report).
+- **Deferred (not implemented):** `DictReader`, `DictWriter`, `Sniffer`,
+  global dialect registration, global field-size-limit setter,
+  `QUOTE_NONNUMERIC` numeric conversion, `QUOTE_STRINGS`/`QUOTE_NOTNULL` null
+  semantics, Python `None`/numeric/arbitrary values, file/iterable/streaming
+  APIs, `line_num`, Python exception classes/messages, golden vectors and
+  Phase 3 differential campaigns, and Phase 4/5 work.
+
+**Gate outcome (historical, end of Phase 2):** Phase 2 implementation,
+native tests, smoke tests, and documentation were complete for the approved
+scope; CPython differential verification was still pending at that time.
+Phase 3 subsequently completed golden/randomized/metamorphic/adversarial
+validation with zero mismatches (see [`PHASE_3_REPORT.md`](PHASE_3_REPORT.md)),
+and Phase 4 review is recorded in [`CODE_REVIEW.md`](CODE_REVIEW.md) and
+[`PHASE_4_REPORT.md`](PHASE_4_REPORT.md).

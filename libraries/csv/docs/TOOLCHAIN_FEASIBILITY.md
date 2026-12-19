@@ -1,5 +1,10 @@
 # Toolchain feasibility — Mojo 1.2.0 live probes
 
+> **Historical Phase 1 record.** Phase 2 implemented the CSV package and Phase
+> 3 completed CPython 3.12.3 differential verification; current results are in
+> [`COMPATIBILITY_REPORT.md`](COMPATIBILITY_REPORT.md) and
+> [`PHASE_3_REPORT.md`](PHASE_3_REPORT.md).
+
 This document records isolated probes run on 2026-12-19 for the proposed CSV
 implementation. Probe sources were temporary files under
 `/tmp/pyromojo_csv_probe/` (not committed, removed after recording). They
@@ -194,7 +199,7 @@ UInt8(300) => 44
 - Therefore size arithmetic, output budget accumulation, field limits,
   codepoint-to-byte narrowing, and any conversion before indexing must be
   explicitly range-checked with `if` guards / checked helper functions.
-- Mojo `Int` is 64-bit on this host; the planned parser uses `Int` counts and
+- Mojo `Int` is 64-bit on this host; the native parser uses `Int` counts and
   checks limits before use, never relying on overflow behavior.
 - Repository-recorded from base64/struct phases: Mojo out-of-bounds indexing
   aborts the process with an assertion (not catchable as `Error`); every
@@ -237,30 +242,33 @@ later). `comptime` constants (quote values, the 1 GiB limit) are supported.
 
 ## 7. Unverified items and Phase 2 risks
 
-1. **Production module compilation:** no `mojo_csv` module exists yet; module
-   import/export structure, `@staticmethod` builders, and default struct
-   arguments have precedent in base64/struct and small probes, but must be
-   compiled for real in Phase 2.
-2. **Field-builder append micro-choice:** efficient codepoint/UTF-8 byte
-   appending to build `String` fields without per-codepoint heap allocation is
-   not yet benchmarked; correctness-first implementation may initially append
-   `String(cp)` and later optimize. Verify `String` append behavior in Phase 2.
-3. **Astral/combining codepoints:** `Codepoint` iteration semantics for
-   non-BMP/combining marks were not probed beyond BMP `é`/`α`; CPython treats
-   strings as code points, so native codepoint iteration should be tested on
-   astral characters and dialect controls in Phase 2/3; lone surrogates cannot
-   be represented in `String`.
-4. **Output budget accounting:** exact `MAX_OUTPUT_BYTES` estimation for
-   `List[List[String]]` structural overhead and escaped output is a design
-   choice to implement/test with arithmetic probes; do not allocate 1 GiB to
-   test.
-5. **`String.codepoints()` performance/lifetime:** iteration is verified;
-   large-input throughput and temporary `String(cp)` cost need measurement in
-   Stage 5, not assumed in Phase 1.
-6. **Exception/message parity:** not attempted; native `Error` categories are
-   intentional. CPython exception classes (`_csv.Error`, `ValueError`,
-   `TypeError`) must be mapped carefully in the differential harness so error
-   normalization does not hide accept/reject differences.
-7. **Pixi:** unavailable (`pixi: not found`); no lockfile/manifest validation
-   claimed. Phase 2 creates `libraries/csv/pixi.toml` following repository
-   convention without fabricating a lockfile.
+1. **Production module compilation — resolved Phase 2:** all six `mojo_csv`
+   modules compile with pinned Mojo 1.2.0; default struct arguments,
+   `@staticmethod` builders, `String.append(Codepoint)`, nested lists, and
+   error propagation were exercised by the native tests.
+2. **Field-builder append — resolved Phase 2:** `String.append(Codepoint)` was
+   verified live and used directly for field building, avoiding per-codepoint
+   `String` allocation. Performance/throughput is still unmeasured and belongs
+   to a future benchmark phase.
+3. **Astral/combining codepoints — partially verified Phase 2:** native tests
+   cover `😀`, `é`, combining `e` + U+0301, multibyte/astral dialect controls,
+   and code-point field limits. Lone surrogates remain unrepresentable in
+   `String` (documented). Broader randomized differential coverage was
+   executed in Phase 3 (see `PHASE_3_REPORT.md`).
+4. **Output budget accounting — implemented Phase 2:** writer tracks exact
+   emitted UTF-8 bytes with checked helpers; parser uses documented native
+   structural estimates (16 bytes per field + field UTF-8 bytes, 16 bytes per
+   row). Boundary arithmetic is unit-tested; no real 1 GiB allocation occurs.
+5. **`String.codepoints()` performance/lifetime:** iteration is verified and
+   used; large-input throughput is not measured and no performance claim is
+   made.
+6. **Exception/message parity — intentionally not attempted:** native `Error`
+   categories are implemented (`dialect:`, `parse:`, `limit:`, `value:`,
+   `size:`). Phase 3 mapped CPython exception classes (`_csv.Error`,
+   `ValueError`, `TypeError`) carefully in differential comparison so
+   normalization did not hide accept/reject differences (see
+   `DIFFERENTIAL_TESTING.md`).
+7. **Pixi — still unavailable:** `pixi: not found`; `libraries/csv/pixi.toml`
+   exists following convention, no lockfile was fabricated, and no solve/
+   install/task validation is claimed. Root test-runner/Pixi integration was
+   not modified in Phase 2.
