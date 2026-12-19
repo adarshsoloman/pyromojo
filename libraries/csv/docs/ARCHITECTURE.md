@@ -259,7 +259,11 @@ ordering for combined-invalid cases.
   it through appends while enforcing checked accounting on emitted UTF-8
   bytes; the parser appends fields to owned rows. `List` capacity/growth was
   probed in Mojo 1.2.0 (`List[UInt8](capacity=n)`, append, nested lists).
-  Internal capacity/growth is not precisely predicted in v0.1.0.
+  Internal capacity/growth is not precisely predicted in v0.1.0. The Phase 5
+  writer precomputes single-codepoint delimiter/quote/escape glyphs and the
+  lineterminator glyph list at construction (avoiding per-emission String
+  copies) and records whether the lineterminator is CR/LF-only to skip a
+  redundant membership scan; see `BENCHMARK_RESULTS.md`.
 - **Output guard scope:** `MAX_OUTPUT_BYTES` bounds tracked logical output
   bytes only (exact emitted UTF-8 bytes for the writer; 16-byte per-field and
   per-row structural estimates plus field UTF-8 bytes for the parser). It

@@ -1,13 +1,13 @@
 # CSV (Mojo port)
 
-**Status:** Phase 3 CPython 3.12.3 differential validation complete within the
-approved v0.1.0 scope — **ready for Phase 4 review** (not started here). This
-directory contains a native, scalar Mojo implementation of the approved
-v0.1.0 CSV scope, native Mojo tests, a smoke-test harness, the Phase 3
-CPython 3.12.3 oracle/differential test harness, and an 874-case golden
-corpus. Compatibility results are scoped to the documented API and
-intentional deviations; no performance result or SIMD optimization is
-claimed, and deferred features remain unimplemented.
+**Status:** Phase 5 performance benchmarking complete within the approved
+v0.1.0 scope — **ready for Phase 6 review** (not started here). This directory
+contains a native, scalar Mojo implementation of the approved v0.1.0 CSV
+scope, native Mojo tests, the Phase 3 CPython 3.12.3 oracle/differential
+harness with an 874-case golden corpus, the Phase 4 review records, and the
+Phase 5 benchmark infrastructure/results. Compatibility results are scoped to
+the documented API and intentional deviations; no SIMD optimization is used,
+and deferred features remain unimplemented.
 
 - **Target compiler:** Mojo 1.2.0 (`2016d0cd`) at
   `.pixi/envs/default/bin/mojo`, `MODULAR_HOME` set to
@@ -197,7 +197,20 @@ release preparation have not started.
   compatibility results, verified categories, and remaining differences.
 - [`docs/PHASE_3_REPORT.md`](docs/PHASE_3_REPORT.md) — full Phase 3 execution
   report, validation commands, limitations, and completion decision.
+- [`docs/CODE_REVIEW.md`](docs/CODE_REVIEW.md) — Phase 4 engineering review,
+  findings severity, and remediation status.
+- [`docs/PHASE_4_REPORT.md`](docs/PHASE_4_REPORT.md) — Phase 4 review summary,
+  fixes, validation results, and deferred low-severity items.
+- [`docs/BENCHMARK_METHODOLOGY.md`](docs/BENCHMARK_METHODOLOGY.md) — Phase 5
+  benchmark datasets, correctness gate, timing/RSS methodology, reproducibility.
+- [`docs/BENCHMARK_RESULTS.md`](docs/BENCHMARK_RESULTS.md) — Phase 5 parsing,
+  writing, scaling, memory, optimization experiments, and limitations.
+- [`docs/PHASE_5_REPORT.md`](docs/PHASE_5_REPORT.md) — full Phase 5 execution
+  report, before/after results, modified files, and completion decision.
 - [`docs/TOOLCHAIN_FEASIBILITY.md`](docs/TOOLCHAIN_FEASIBILITY.md) — verified
   Mojo 1.2.0 probes and limitations.
 - [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md) — Phase 2 plan
   and execution outcome.
+
+Benchmark infrastructure and machine-readable results are under
+[`benchmarks/`](benchmarks/README.md).

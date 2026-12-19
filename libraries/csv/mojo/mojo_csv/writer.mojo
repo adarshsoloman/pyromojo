@@ -20,26 +20,30 @@ struct _Writer(Movable):
     var delimiter_cp: Int
     var quote_cp: Int
     var escape_cp: Int
-    var delimiter_text: String
-    var quote_text: String
-    var escape_text: String
+    var delimiter_glyph: Codepoint
+    var quote_glyph: Codepoint
+    var escape_glyph: Codepoint
     var doublequote: Bool
     var skipinitialspace: Bool
     var quoting: Int
     var lineterminator: String
+    var lineterminator_glyphs: List[Codepoint]
+    var lineterminator_is_newline_only: Bool
     var out: String
     var out_bytes: Int
 
     def __init__(out self, dialect: Dialect) raises:
-        self.delimiter_text = dialect.delimiter
+        self.delimiter_glyph = Codepoint(UInt8(0))
+        for codepoint in dialect.delimiter.codepoints():
+            self.delimiter_glyph = codepoint
+        self.quote_glyph = Codepoint(UInt8(0))
         if dialect.has_quotechar:
-            self.quote_text = dialect.quotechar
-        else:
-            self.quote_text = ""
+            for codepoint in dialect.quotechar.codepoints():
+                self.quote_glyph = codepoint
+        self.escape_glyph = Codepoint(UInt8(0))
         if dialect.has_escapechar:
-            self.escape_text = dialect.escapechar
-        else:
-            self.escape_text = ""
+            for codepoint in dialect.escapechar.codepoints():
+                self.escape_glyph = codepoint
         self.delimiter_cp = _single_codepoint_value(dialect.delimiter)
         if dialect.has_quotechar:
             self.quote_cp = _single_codepoint_value(dialect.quotechar)
@@ -53,6 +57,14 @@ struct _Writer(Movable):
         self.skipinitialspace = dialect.skipinitialspace
         self.quoting = dialect.quoting
         self.lineterminator = dialect.lineterminator
+        self.lineterminator_glyphs = List[Codepoint]()
+        var newline_only = True
+        for codepoint in dialect.lineterminator.codepoints():
+            var value = Int(codepoint)
+            if value != 10 and value != 13:
+                newline_only = False
+            self.lineterminator_glyphs.append(codepoint)
+        self.lineterminator_is_newline_only = newline_only
         self.out = String("")
         self.out_bytes = 0
 
@@ -61,25 +73,22 @@ struct _Writer(Movable):
         self.out_bytes = checked_output_add(self.out_bytes, added)
         self.out.append(codepoint)
 
-    def _emit_text(mut self, text: String) raises:
-        for codepoint in text.codepoints():
-            self._emit_codepoint(codepoint)
-
     def _emit_delimiter(mut self) raises:
-        var text = self.delimiter_text.copy()
-        self._emit_text(text)
+        var glyph = self.delimiter_glyph
+        self._emit_codepoint(glyph)
 
     def _emit_quotechar(mut self) raises:
-        var text = self.quote_text.copy()
-        self._emit_text(text)
+        var glyph = self.quote_glyph
+        self._emit_codepoint(glyph)
 
     def _emit_escapechar(mut self) raises:
-        var text = self.escape_text.copy()
-        self._emit_text(text)
+        var glyph = self.escape_glyph
+        self._emit_codepoint(glyph)
 
     def _emit_lineterminator(mut self) raises:
-        var text = self.lineterminator.copy()
-        self._emit_text(text)
+        for index in range(len(self.lineterminator_glyphs)):
+            var glyph = self.lineterminator_glyphs[index]
+            self._emit_codepoint(glyph)
 
     def _is_special(self, value: Int) -> Bool:
         if value == self.delimiter_cp:
@@ -90,6 +99,8 @@ struct _Writer(Movable):
             return True
         if self.escape_cp >= 0 and value == self.escape_cp:
             return True
+        if self.lineterminator_is_newline_only:
+            return False
         return _contains_codepoint(self.lineterminator, value)
 
     def _require_escape(self) raises:

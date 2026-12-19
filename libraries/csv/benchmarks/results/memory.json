@@ -1,0 +1,306 @@
+{
+  "meta": {
+    "report_version": 1,
+    "method": "Linux ru_maxrss KiB via getrusage(RUSAGE_CHILDREN) inside a fresh helper process for exactly one driver child per measurement; run-once workload (reps=1, warmups=0, samples=1); process peak RSS includes interpreter/runtime, dataset buffer, prepared inputs, and output",
+    "baseline_dataset": "empty dataset (magic, zero payloads/workloads)",
+    "timestamp_utc": "2026-12-19T19:30:08.783341+00:00",
+    "os": "Linux-7.0.0-28-generic-x86_64-with-glibc2.39",
+    "mojo_version": "Mojo 1.2.0 (2016d0cd)",
+    "cpython_version": "Python 3.12.3 at /usr/bin/python3.12",
+    "pixi": "unavailable in the benchmark shell; no solve/install performed"
+  },
+  "baseline_peak_rss_kib": {
+    "mojo": 18956,
+    "python": 19184
+  },
+  "measurements": [
+    {
+      "id": "parse-mixed-10000",
+      "operation": "parse_csv",
+      "profile": "scaling-mixed",
+      "row_count": 10000,
+      "input_bytes": 225645,
+      "payload_bytes": 225645,
+      "output_bytes": 342397,
+      "peak_rss_kib": {
+        "mojo": 19284,
+        "python": 18960
+      },
+      "incremental_peak_rss_kib": {
+        "mojo": 328,
+        "python": -224
+      },
+      "correctness": "validated benchmark campaign (optimized.json)"
+    },
+    {
+      "id": "parse-mixed-100000",
+      "operation": "parse_csv",
+      "profile": "scaling-mixed",
+      "row_count": 100000,
+      "input_bytes": 2455685,
+      "payload_bytes": 2455685,
+      "output_bytes": 3623163,
+      "peak_rss_kib": {
+        "mojo": 31160,
+        "python": 62016
+      },
+      "incremental_peak_rss_kib": {
+        "mojo": 12204,
+        "python": 42832
+      },
+      "correctness": "validated benchmark campaign (optimized.json)"
+    },
+    {
+      "id": "parse-mixed-500000",
+      "operation": "parse_csv",
+      "profile": "scaling-mixed",
+      "row_count": 500000,
+      "input_bytes": 13152735,
+      "payload_bytes": 13152735,
+      "output_bytes": 18990113,
+      "peak_rss_kib": {
+        "mojo": 99404,
+        "python": 259712
+      },
+      "incremental_peak_rss_kib": {
+        "mojo": 80448,
+        "python": 240528
+      },
+      "correctness": "validated benchmark campaign (optimized.json)"
+    },
+    {
+      "id": "parse-mixed-1000000",
+      "operation": "parse_csv",
+      "profile": "scaling-mixed",
+      "row_count": 1000000,
+      "input_bytes": 26525837,
+      "payload_bytes": 26525837,
+      "output_bytes": 38200593,
+      "peak_rss_kib": {
+        "mojo": 183756,
+        "python": 511716
+      },
+      "incremental_peak_rss_kib": {
+        "mojo": 164800,
+        "python": 492532
+      },
+      "correctness": "validated benchmark campaign (optimized.json)"
+    },
+    {
+      "id": "write-simple-10000",
+      "operation": "write_csv",
+      "profile": "scaling-simple",
+      "row_count": 10000,
+      "input_bytes": 190158,
+      "payload_bytes": 350162,
+      "output_bytes": 230158,
+      "peak_rss_kib": {
+        "mojo": 19292,
+        "python": 19296
+      },
+      "incremental_peak_rss_kib": {
+        "mojo": 336,
+        "python": 112
+      },
+      "correctness": "validated benchmark campaign (optimized.json)"
+    },
+    {
+      "id": "write-simple-100000",
+      "operation": "write_csv",
+      "profile": "scaling-simple",
+      "row_count": 100000,
+      "input_bytes": 2001656,
+      "payload_bytes": 3601660,
+      "output_bytes": 2401656,
+      "peak_rss_kib": {
+        "mojo": 33520,
+        "python": 48544
+      },
+      "incremental_peak_rss_kib": {
+        "mojo": 14564,
+        "python": 29360
+      },
+      "correctness": "validated benchmark campaign (optimized.json)"
+    },
+    {
+      "id": "write-simple-500000",
+      "operation": "write_csv",
+      "profile": "scaling-simple",
+      "row_count": 500000,
+      "input_bytes": 10452723,
+      "payload_bytes": 18452727,
+      "output_bytes": 12452723,
+      "peak_rss_kib": {
+        "mojo": 114592,
+        "python": 185692
+      },
+      "incremental_peak_rss_kib": {
+        "mojo": 95636,
+        "python": 166508
+      },
+      "correctness": "validated benchmark campaign (optimized.json)"
+    },
+    {
+      "id": "write-simple-1000000",
+      "operation": "write_csv",
+      "profile": "scaling-simple",
+      "row_count": 1000000,
+      "input_bytes": 21016559,
+      "payload_bytes": 37016563,
+      "output_bytes": 25016559,
+      "peak_rss_kib": {
+        "mojo": 216224,
+        "python": 358260
+      },
+      "incremental_peak_rss_kib": {
+        "mojo": 197268,
+        "python": 339076
+      },
+      "correctness": "validated benchmark campaign (optimized.json)"
+    },
+    {
+      "id": "parse-long",
+      "operation": "parse_csv",
+      "profile": "long",
+      "row_count": 2000,
+      "input_bytes": 617780,
+      "payload_bytes": 617780,
+      "output_bytes": 635784,
+      "peak_rss_kib": {
+        "mojo": 19000,
+        "python": 19132
+      },
+      "incremental_peak_rss_kib": {
+        "mojo": 44,
+        "python": -52
+      },
+      "correctness": "validated benchmark campaign (optimized.json)"
+    },
+    {
+      "id": "parse-wide",
+      "operation": "parse_csv",
+      "profile": "wide",
+      "row_count": 2000,
+      "input_bytes": 312960,
+      "payload_bytes": 312960,
+      "output_bytes": 462964,
+      "peak_rss_kib": {
+        "mojo": 19012,
+        "python": 19188
+      },
+      "incremental_peak_rss_kib": {
+        "mojo": 56,
+        "python": 4
+      },
+      "correctness": "validated benchmark campaign (optimized.json)"
+    },
+    {
+      "id": "parse-narrow",
+      "operation": "parse_csv",
+      "profile": "narrow",
+      "row_count": 20000,
+      "input_bytes": 466672,
+      "payload_bytes": 466672,
+      "output_bytes": 586676,
+      "peak_rss_kib": {
+        "mojo": 19144,
+        "python": 20068
+      },
+      "incremental_peak_rss_kib": {
+        "mojo": 188,
+        "python": 884
+      },
+      "correctness": "validated benchmark campaign (optimized.json)"
+    },
+    {
+      "id": "write-wide-minimal",
+      "operation": "write_csv",
+      "profile": "wide",
+      "row_count": 2000,
+      "input_bytes": 444400,
+      "payload_bytes": 644404,
+      "output_bytes": 494400,
+      "peak_rss_kib": {
+        "mojo": 18884,
+        "python": 19560
+      },
+      "incremental_peak_rss_kib": {
+        "mojo": -72,
+        "python": 376
+      },
+      "correctness": "validated benchmark campaign (optimized.json)"
+    },
+    {
+      "id": "memory-parse-field-16",
+      "operation": "parse_csv",
+      "profile": "field-size-16",
+      "row_count": 5000,
+      "input_bytes": 90000,
+      "payload_bytes": 90000,
+      "output_bytes": 120004,
+      "peak_rss_kib": {
+        "mojo": 18812,
+        "python": 18976
+      },
+      "incremental_peak_rss_kib": {
+        "mojo": -144,
+        "python": -208
+      },
+      "correctness": "exact byte validation in measure_memory.py"
+    },
+    {
+      "id": "memory-parse-field-256",
+      "operation": "parse_csv",
+      "profile": "field-size-256",
+      "row_count": 5000,
+      "input_bytes": 1290000,
+      "payload_bytes": 1290000,
+      "output_bytes": 1320004,
+      "peak_rss_kib": {
+        "mojo": 19292,
+        "python": 24144
+      },
+      "incremental_peak_rss_kib": {
+        "mojo": 336,
+        "python": 4960
+      },
+      "correctness": "exact byte validation in measure_memory.py"
+    },
+    {
+      "id": "memory-write-field-16",
+      "operation": "write_csv",
+      "profile": "field-size-16",
+      "row_count": 5000,
+      "input_bytes": 80000,
+      "payload_bytes": 120004,
+      "output_bytes": 90000,
+      "peak_rss_kib": {
+        "mojo": 19184,
+        "python": 19096
+      },
+      "incremental_peak_rss_kib": {
+        "mojo": 228,
+        "python": -88
+      },
+      "correctness": "exact byte validation in measure_memory.py"
+    },
+    {
+      "id": "memory-write-field-256",
+      "operation": "write_csv",
+      "profile": "field-size-256",
+      "row_count": 5000,
+      "input_bytes": 1280000,
+      "payload_bytes": 1320004,
+      "output_bytes": 1290000,
+      "peak_rss_kib": {
+        "mojo": 18836,
+        "python": 20168
+      },
+      "incremental_peak_rss_kib": {
+        "mojo": -120,
+        "python": 984
+      },
+      "correctness": "exact byte validation in measure_memory.py"
+    }
+  ]
+}
