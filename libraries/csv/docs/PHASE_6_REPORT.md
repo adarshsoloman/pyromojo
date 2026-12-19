@@ -1,8 +1,20 @@
 # Phase 6 report — `csv` v0.1.0 release preparation
 
 Date: 2026-12-20
-Branch: `main` · HEAD: `9721f1d`
+Branch: `main` · Preparation baseline HEAD: `9721f1d`
 (`perf(csv): benchmark v0.1.0 and optimize writer emission path (phase 5)`)
+
+**Publication record (2026-12-20):** Following explicit authorization, the
+prepared changes were committed as `c62ba6f`
+(`feat(csv): release native Mojo implementation v0.1.0`), pushed to
+`origin/main`, tagged with annotated tag `csv-v0.1.0` (remote tag object
+`6def4f85395364fe80ea8cee081781768f631c8d`), and published as the source-only
+GitHub Release
+<https://github.com/adarshsoloman/pyromojo/releases/tag/csv-v0.1.0>
+(verified: `draft=false`, `prerelease=false`, 0 assets). A follow-up
+`docs(csv): mark v0.1.0 release as published` commit updates status
+documentation. The preparation sections below are preserved as the
+pre-publication audit record.
 
 ## 1. Release-readiness assessment
 
@@ -15,8 +27,8 @@ preserved unchanged; repository integration, licensing notices, version
 metadata, README catalog, changelog, release notes, and GitHub Release draft
 are complete; and static checks pass.
 
-No commit, push, tag, or GitHub Release action was performed. Publication
-awaits explicit authorization at Checkpoints A, B, and C. The Pixi CLI is
+Preparation itself performed no publication actions; publication was executed
+after explicit authorization as recorded above and in §17. The Pixi CLI is
 unavailable in this environment, so no Pixi solve/install/task validation,
 no `pixi.lock`, and no full `scripts/run_all_tests.py` run is claimed; root
 integration was validated directly with the pinned toolchain.
@@ -43,8 +55,9 @@ integration was validated directly with the pinned toolchain.
   totals (13 implemented, 7,423 golden cases, 600 native + 897 pytest cases),
   added CSV benchmark summary, added CSV license/attribution row, documented
   CSV/Struct/Base64 lockfile limitation and 13-project task graph, and updated
-  repository structure tree. CSV is explicitly marked release candidate —
-  awaiting publication, not tagged or released.
+  repository structure tree. At preparation time CSV was marked release
+  candidate — awaiting publication; the publication follow-up updates it to
+  Source tag + GitHub Release.
 - **`THIRD_PARTY_NOTICES.md`:** added CSV reference/notice section (CPython
   3.12.3 PSF-2.0 behavioral reference only; no source copied; no third-party
   implementation dependency; derived data documentation).
@@ -75,8 +88,9 @@ integration, and no unrelated library was modified.
 - Public package exports and implementation files were not changed.
 - Existing dependency pins (`mojo ==1.2.0`, `python ==3.12.3`, pytest range)
   were not changed or fabricated; no `pixi.lock` was created.
-- CSV status is consistently "release candidate / awaiting publication"; no
-  document claims the library is already published.
+- At preparation time CSV status was consistently "release candidate /
+  awaiting publication"; the publication follow-up marks it published after
+  verified commit, tag, and GitHub Release completion.
 
 ## 5. Changelog and release-note summary
 
@@ -84,7 +98,8 @@ integration, and no unrelated library was modified.
   native package exports, dialect configuration, reader and writer behavior,
   safety/error contract, tests and differential harness, benchmarks,
   documentation, compatibility scope, measured performance, testing results,
-  and known limitations. Marked prepared/publication pending.
+  and known limitations. Marked prepared/publication pending at preparation;
+  updated to published in the follow-up commit.
 - Created `libraries/csv/docs/RELEASE_NOTES_v0.1.0.md`: release status,
   overview, features, public API, verified usage example, supported reader and
   writer behavior, errors, CPython 3.12.3 compatibility scope and deferred
@@ -92,16 +107,19 @@ integration, and no unrelated library was modified.
   requirements, license/attribution, and repository/document links.
 - Created `libraries/csv/docs/GITHUB_RELEASE_DRAFT.md`: prepared description
   for stable source-only release `PyroMojo CSV v0.1.0` with tag `csv-v0.1.0`;
-  explicitly marked not published and awaiting Checkpoint C authorization.
+  explicitly marked not published and awaiting Checkpoint C authorization at
+  preparation; updated to published in the follow-up commit.
 - Created `libraries/csv/docs/RELEASE_CHECKLIST.md` with per-gate status and
-  pending publication checkpoints.
+  pending publication checkpoints at preparation; updated with the verified
+  publication record in the follow-up commit.
 
 ## 6. Documentation validation
 
-- Updated `libraries/csv/README.md` status to Phase 6 release preparation
-  complete — awaiting publication authorization; updated root-integration
-  description; added links to changelog, release notes, checklist, GitHub
-  release draft, and this report.
+- Updated `libraries/csv/README.md` status at preparation to Phase 6 release
+  preparation complete — awaiting publication authorization; the follow-up
+  commit marks it published. Updated root-integration description and added
+  links to changelog, release notes, checklist, GitHub release draft, and this
+  report.
 - Verified documentation commands and the public usage example against the
   actual package/CLI. The README/release-notes example compiled and ran with
   the pinned compiler, printing:
@@ -179,8 +197,8 @@ long-field profiles), write median 1.03× (Mojo faster 15/27), overall median
 
 ## 10. Git working-tree status
 
-HEAD remains `9721f1d`; no commit was created. Working tree changes are all
-intended Phase 6 preparation changes:
+At preparation time HEAD remained `9721f1d`; no commit had been created. The
+preparation working-tree snapshot was:
 
 ```text
  M README.md
@@ -197,14 +215,17 @@ intended Phase 6 preparation changes:
 ?? libraries/csv/docs/RELEASE_NOTES_v0.1.0.md
 ```
 
-No unrelated tracked modifications exist. Generated Python caches (if any)
-and `libraries/csv/benchmarks/datasets/workloads.bin` are gitignored.
+No unrelated tracked modifications existed. After authorization, those files
+were committed as `c62ba6f`, pushed, tagged as `csv-v0.1.0`, and published as
+the GitHub Release; the follow-up docs commit marks the release published.
+Generated Python caches (if any) and
+`libraries/csv/benchmarks/datasets/workloads.bin` are gitignored.
 `TIMESTAMP.md` remains untouched and gitignored.
 
 ## 11. Intended commit contents
 
-When authorized at Checkpoint A, stage and commit exactly the files above,
-classified as:
+Committed at Checkpoint A as `c62ba6f`
+(`feat(csv): release native Mojo implementation v0.1.0`), classified as:
 
 1. **CSV release documentation (new):**
    `libraries/csv/CHANGELOG.md`,
@@ -220,20 +241,21 @@ classified as:
 4. **Licensing/notices (modified):** `THIRD_PARTY_NOTICES.md`.
 
 No CSV implementation source, test file, golden vector, or benchmark result
-file is modified by Phase 6. No unrelated files should be staged.
+file was modified by Phase 6. No unrelated files were staged.
 
-## 12. Proposed commit message
+## 12. Commit message
 
 ```text
 feat(csv): release native Mojo implementation v0.1.0
 ```
 
-## 13. Proposed annotated tag
+## 13. Annotated tag
 
-Tag name: `csv-v0.1.0` (annotated; do not create until Checkpoint B
-authorization after commit/push).
+Tag name: `csv-v0.1.0` — annotated tag created and pushed after authorization;
+points to `c62ba6f` (remote tag object
+`6def4f85395364fe80ea8cee081781768f631c8d`).
 
-Proposed annotation message:
+Annotation message:
 
 ```text
 PyroMojo CSV v0.1.0
@@ -244,12 +266,13 @@ differentially against CPython 3.12.3 and benchmarked over 50 workloads.
 
 ## 14. GitHub release description status
 
-Prepared in `libraries/csv/docs/GITHUB_RELEASE_DRAFT.md`: title
+Published from `libraries/csv/docs/GITHUB_RELEASE_DRAFT.md`: title
 `PyroMojo CSV v0.1.0`, tag `csv-v0.1.0`, stable, source-only release with no
-uploaded assets. The description accurately states the implemented v0.1.0
-API, compatibility scope, deferred features, measured performance caveats, and
-license/attribution. It is **draft/unpublished**; do not publish until
-Checkpoint C authorization.
+uploaded assets. Verified at
+<https://github.com/adarshsoloman/pyromojo/releases/tag/csv-v0.1.0> as
+non-draft, non-prerelease, and 0 assets. The description accurately states the
+implemented v0.1.0 API, compatibility scope, deferred features, measured
+performance caveats, and license/attribution.
 
 ## 15. Final static validation results
 
@@ -270,9 +293,9 @@ Checkpoint C authorization.
 
 ## 16. Remaining blockers and limitations
 
-- **Publication authorization pending:** commit/push (Checkpoint A), annotated
-  tag (Checkpoint B), and GitHub Release publication (Checkpoint C) are
-  deliberately not performed.
+- **No publication blockers remain:** after explicit authorization,
+  commit/push (Checkpoint A), annotated tag (Checkpoint B), and GitHub
+  Release publication (Checkpoint C) were completed and verified.
 - **Pixi unavailable:** `pixi: not found`; no `pixi.lock` was created, no Pixi
   solve/install/task execution was validated, and the full
   `scripts/run_all_tests.py` run (which requires Pixi) was not executed.
@@ -288,12 +311,12 @@ Checkpoint C authorization.
 
 | Checkpoint | Required action | Status |
 |---|---|---|
-| A | Commit prepared files and push current branch `main` | **PENDING — explicit authorization required** |
-| B | Create and push annotated tag `csv-v0.1.0` | Blocked pending Checkpoint A |
-| C | Publish GitHub Release `PyroMojo CSV v0.1.0` | Blocked pending Checkpoint B |
+| A | Commit prepared files and push current branch `main` | **Completed and verified** — `c62ba6f` on `origin/main` |
+| B | Create and push annotated tag `csv-v0.1.0` | **Completed and verified** — tag points to `c62ba6f` |
+| C | Publish GitHub Release `PyroMojo CSV v0.1.0` | **Completed and verified** — <https://github.com/adarshsoloman/pyromojo/releases/tag/csv-v0.1.0> |
 
-The library is **not** claimed to be released. Review the intended files,
-proposed commit message, tag, and release draft, then provide explicit
-authorization for Checkpoint A if ready.
+The library is published as source tag `csv-v0.1.0` plus source-only GitHub
+Release on 2026-12-20. A follow-up `docs(csv): mark v0.1.0 release as
+published` commit updates status documentation on `main`.
 
-**PHASE 6 PREPARATION COMPLETE — AWAITING PUBLICATION AUTHORIZATION**
+**PHASE 6 COMPLETE — CSV v0.1.0 PUBLISHED**

@@ -1,8 +1,8 @@
 # PyroMojo CSV v0.1.0
 
-**Status:** Prepared GitHub Release draft — **not published**. Publishing
-requires explicit authorization at Checkpoint C after the commit/push and tag
-checkpoints. Source-only release (no assets uploaded).
+**Published:** 2026-12-20 as source tag `csv-v0.1.0`
+(<https://github.com/adarshsoloman/pyromojo/releases/tag/csv-v0.1.0>).
+Source-only release (no assets uploaded).
 
 Tag: `csv-v0.1.0` · Title: `PyroMojo CSV v0.1.0` · Release type: stable ·
 Repository: <https://github.com/adarshsoloman/pyromojo>
@@ -162,5 +162,5 @@ executable must not be used.
 - Compatibility report: `libraries/csv/docs/COMPATIBILITY_REPORT.md`
 - Benchmark results: `libraries/csv/docs/BENCHMARK_RESULTS.md`
 
-*Draft — not published. Publication awaits explicit authorization
-(Checkpoint C).*
+*Published 2026-12-20 as source tag `csv-v0.1.0`
+(<https://github.com/adarshsoloman/pyromojo/releases/tag/csv-v0.1.0>).*

@@ -4,13 +4,13 @@ All notable changes to the `csv` native Mojo port will be documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and
 [Semantic Versioning](https://semver.org/).
 
-## [csv-v0.1.0] — 2026-12-20 (prepared; publication pending)
+## [csv-v0.1.0] — 2026-12-20
 
 Initial native Mojo implementation of the approved v0.1.0 subset of CPython
 3.12.3's `csv` module, verified differentially against the exact CPython 3.12.3
-oracle and benchmarked on 50 workloads. Release preparation is complete; the
-commit, source tag `csv-v0.1.0`, and GitHub Release await explicit publication
-authorization.
+oracle and benchmarked on 50 workloads. Released as the `csv-v0.1.0` source
+tag plus source-only GitHub Release
+(<https://github.com/adarshsoloman/pyromojo/releases/tag/csv-v0.1.0>).
 
 ### Added
 
@@ -149,5 +149,5 @@ details in [`docs/BENCHMARK_RESULTS.md`](docs/BENCHMARK_RESULTS.md)):
   1 GiB.
 - Deferred/excluded APIs listed above are not implemented.
 - No standalone packaged distribution artifact (wheel/Conda/`.mojopkg`) exists;
-  v0.1.0 is a source release inside the PyroMojo monorepo, and publication is
-  still pending authorization.
+  v0.1.0 is a source release inside the PyroMojo monorepo, published as source
+  tag `csv-v0.1.0` plus GitHub Release on 2026-12-20.

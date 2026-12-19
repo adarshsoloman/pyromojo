@@ -7,15 +7,16 @@ Branch: `main` · HEAD before release commit: `9721f1d`
 
 ## 1. Release readiness verdict
 
-**Prepared release candidate — awaiting publication authorization.**
+**Published — CSV v0.1.0 released on 2026-12-20.**
 
 All correctness, compatibility, documentation, licensing, benchmark-integrity,
 and direct repository-integration gates passed for the prepared source tree.
-Git publication actions (commit, push, annotated tag `csv-v0.1.0`, GitHub
-Release) have **not** been performed and require explicit authorization at
-Checkpoints A, B, and C. The Pixi CLI is unavailable in this environment, so
-no Pixi task execution, lockfile, or `scripts/run_all_tests.py` full-repository
-validation is claimed.
+After explicit authorization, the release commit (`c62ba6f`), annotated source
+tag `csv-v0.1.0`, and source-only GitHub Release
+(<https://github.com/adarshsoloman/pyromojo/releases/tag/csv-v0.1.0>) were
+created, pushed, and verified (`draft=false`, `prerelease=false`, 0 assets).
+The Pixi CLI is unavailable in this environment, so no Pixi task execution,
+lockfile, or `scripts/run_all_tests.py` full-repository validation is claimed.
 
 ## 2. Environment verification — Passed
 
@@ -103,10 +104,11 @@ committed Phase 2–5 tree:
   `libraries/csv/docs/PHASE_6_REPORT.md`.
 - Release documents accurately distinguish implemented v0.1.0 behavior,
   CPython 3.12.3 differential evidence, intentional deviations, deferred
-  features, work-in-progress status, and measured performance.
+  features, published release status, and measured performance.
 - Local Markdown link validation: **122 local links checked in 31 files,
   0 broken** (fenced and inline code excluded).
-- No claim that CSV v0.1.0 is committed, tagged, or published.
+- Follow-up status documentation marks `v0.1.0` published after verified
+  commit, tag, and GitHub Release completion.
 
 ## 8. Licensing and notices audit — Passed
 
@@ -129,9 +131,9 @@ committed Phase 2–5 tree:
   `"PyroMojo native Mojo csv port (v0.1.0 source release)."`, test task wired to
   `python ../../scripts/run_library_tests.py csv`.
 - Root `pixi.toml`: `test-csv` task delegates to `libraries/csv/pixi.toml`.
-- Library README, changelog, release notes, GitHub draft, root README catalog,
-  and notices consistently identify the `v0.1.0` source release candidate and
-  pending publication status.
+- Library README, changelog, release notes, GitHub description, root README
+  catalog, and notices consistently identify the `v0.1.0` source release and
+  its published GitHub Release.
 - No dependency versions were invented or changed.
 
 ## 10. Repository integration — Passed (direct; Pixi execution unavailable)
@@ -152,8 +154,7 @@ committed Phase 2–5 tree:
   because the Pixi CLI is unavailable; TOML syntax was parsed and validated
   statically with Python `tomllib`.
 - Root `README.md` catalog updated to 13 implemented libraries, 7,423 golden
-  cases, 600 native + 897 pytest cases; CSV marked release candidate and not
-  yet published.
+  cases, 600 native + 897 pytest cases; CSV marked Source tag + GitHub Release.
 - No unrelated library was modified.
 
 ## 11. Static validation — Passed
@@ -170,23 +171,29 @@ committed Phase 2–5 tree:
 
 ## 12. Git hygiene — Passed
 
-- HEAD remains `9721f1d`; no commit, push, tag, or publication action taken.
-- Working tree contains only the intended Phase 6 integration and release
-  documentation changes plus ignored generated caches/dataset data.
+- Release preparation changes were committed as
+  `c62ba6f`
+  (`feat(csv): release native Mojo implementation v0.1.0`) and pushed to
+  `origin/main`.
+- Annotated tag `csv-v0.1.0` was created and pushed, pointing to `c62ba6f`
+  (remote tag object `6def4f85395364fe80ea8cee081781768f631c8d`).
+- GitHub Release `PyroMojo CSV v0.1.0` was published and verified
+  (`draft=false`, `prerelease=false`, 0 assets).
+- A follow-up `docs(csv): mark v0.1.0 release as published` commit updates the
+  status documentation on `main`.
 - Existing Phase 2–5 commits and artifacts preserved; no unrelated changes
   were reset, cleaned, stashed, or overwritten.
 
-## 13. Publication checkpoints — Pending explicit authorization
+## 13. Publication checkpoints — Completed and verified
 
 | Checkpoint | Action | Status |
 |---|---|---|
-| A | Commit and push release changes on `main` | **PENDING — awaits explicit authorization** |
-| B | Create and push annotated tag `csv-v0.1.0` | Blocked pending Checkpoint A |
-| C | Publish GitHub Release `PyroMojo CSV v0.1.0` | Blocked pending Checkpoint B |
+| A | Commit and push release changes on `main` | **Completed** — `c62ba6f` pushed to `origin/main` |
+| B | Create and push annotated tag `csv-v0.1.0` | **Completed** — tag points to `c62ba6f` |
+| C | Publish GitHub Release `PyroMojo CSV v0.1.0` | **Completed** — <https://github.com/adarshsoloman/pyromojo/releases/tag/csv-v0.1.0> |
 
-Proposed commit message:
+Commit message used:
 `feat(csv): release native Mojo implementation v0.1.0`
 
-Proposed annotated tag: `csv-v0.1.0` (source-only release; no uploaded
-assets). The library must not be described as publicly released until all
-checkpoints are executed and verified.
+Published as source tag `csv-v0.1.0` plus source-only GitHub Release on
+2026-12-20; verified non-draft, non-prerelease, and with 0 uploaded assets.

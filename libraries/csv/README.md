@@ -1,15 +1,16 @@
 # CSV (Mojo port)
 
-**Status:** Phase 6 release preparation complete — **awaiting publication
-authorization**. This directory contains a native, scalar Mojo implementation
-of the approved v0.1.0 CSV scope, native Mojo tests, the Phase 3 CPython
-3.12.3 oracle/differential harness with an 874-case golden corpus, the Phase
-4 review records, the Phase 5 benchmark infrastructure/results, and the
-Phase 6 release-preparation artifacts (changelog, release notes, checklist,
-and GitHub release draft). The implementation is not yet committed, tagged,
-or published. Compatibility results are scoped to the documented API and
-intentional deviations; no SIMD optimization is used, and deferred features
-remain unimplemented.
+**Status:** Published 2026-12-20 as source tag `csv-v0.1.0` plus source-only
+GitHub Release
+(<https://github.com/adarshsoloman/pyromojo/releases/tag/csv-v0.1.0>). This
+directory contains a native, scalar Mojo implementation of the approved
+v0.1.0 CSV scope, native Mojo tests, the Phase 3 CPython 3.12.3 oracle/
+differential harness with an 874-case golden corpus, the Phase 4 review
+records, the Phase 5 benchmark infrastructure/results, and the Phase 6
+release-preparation artifacts (changelog, release notes, checklist, and
+GitHub release draft). Compatibility results are scoped to the documented
+API and intentional deviations; no SIMD optimization is used, and deferred
+features remain unimplemented.
 
 - **Target compiler:** Mojo 1.2.0 (`2016d0cd`) at
   `.pixi/envs/default/bin/mojo`, `MODULAR_HOME` set to
@@ -180,9 +181,11 @@ and exact-CPython-3.12.3 golden-vector drift check), cataloged in the root
 `README.md`, and covered by `THIRD_PARTY_NOTICES.md`. The Pixi CLI is
 unavailable in this environment (`pixi: not found`); no `pixi.lock` is
 committed and no Pixi solve/install/task validation is claimed. Root
-integration was validated directly with the pinned toolchain. Phase 6
-release preparation is complete; commit, tag, and publication await explicit
-authorization at each checkpoint.
+integration was validated directly with the pinned toolchain. The v0.1.0
+release is published as source tag `csv-v0.1.0` plus GitHub Release on
+2026-12-20:
+<https://github.com/adarshsoloman/pyromojo/releases/tag/csv-v0.1.0>
+(source-only release; 0 assets).
 
 ## Documentation
 
@@ -218,16 +221,15 @@ authorization at each checkpoint.
   Mojo 1.2.0 probes and limitations.
 - [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md) — Phase 2 plan
   and execution outcome.
-- [`CHANGELOG.md`](CHANGELOG.md) — v0.1.0 release changelog (prepared; publication
-  pending).
+- [`CHANGELOG.md`](CHANGELOG.md) — v0.1.0 release changelog.
 - [`docs/RELEASE_NOTES_v0.1.0.md`](docs/RELEASE_NOTES_v0.1.0.md) — v0.1.0
   release notes, compatibility scope, measured performance, and limitations.
 - [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) — release-readiness
-  audit and publication checkpoint status.
-- [`docs/GITHUB_RELEASE_DRAFT.md`](docs/GITHUB_RELEASE_DRAFT.md) — prepared
-  GitHub Release description for tag `csv-v0.1.0` (not published).
+  audit and verified publication record.
+- [`docs/GITHUB_RELEASE_DRAFT.md`](docs/GITHUB_RELEASE_DRAFT.md) — published
+  GitHub Release description for tag `csv-v0.1.0` (source-only).
 - [`docs/PHASE_6_REPORT.md`](docs/PHASE_6_REPORT.md) — full Phase 6
-  release-preparation report, validation results, and approval status.
+  release-preparation report, verification results, and publication record.
 
 Benchmark infrastructure and machine-readable results are under
 [`benchmarks/`](benchmarks/README.md).
