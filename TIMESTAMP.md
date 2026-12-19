@@ -375,3 +375,129 @@ Added shared sift-up and early-stop sift-down helpers, a private framed CLI for 
   claims; per-workload allocation counts were not instrumented.
 - Pixi lockfile was not generated; full repository `scripts/run_all_tests.py`
   validation remains unavailable in this environment.
+
+# Work Log — 2026-12-20
+
+## PyroMojo CSV v0.1.0 — Phases 1–6 and Release
+
+### Release
+
+- Published the native Mojo `csv` v0.1.0 source release covering the approved
+  scope: `Dialect`, `ReaderOptions`, `parse_csv`, `write_csv`, `get_dialect`,
+  and `list_dialects`; built-in `excel`, `excel-tab`, and `unix` dialects;
+  quoted/unquoted reading with doubled quotes, escape characters,
+  `doublequote=False`, embedded newlines, CR/LF/CRLF record handling, empty
+  fields/records, `skipinitialspace`, strict parsing, and per-call
+  code-point-based field-size limits; and writing with `QUOTE_MINIMAL`,
+  `QUOTE_ALL`, `QUOTE_NONE`, quote doubling/escaping, custom line terminators,
+  and checked 1 GiB output-size accounting. Public constants include
+  `QUOTE_MINIMAL` through `QUOTE_NOTNULL`, `DEFAULT_FIELD_SIZE_LIMIT = 131072`,
+  and `MAX_OUTPUT_BYTES = 1073741824`; unsupported runtime modes `2`, `4`, and
+  `5` are rejected with deterministic `value:` errors.
+- Release commit: **`c62ba6f4cf45b75e0a8aeaf72218b4be360edbe0`**
+  (`feat(csv): release native Mojo implementation v0.1.0`).
+- Published-status follow-up commit:
+  **`48c7f4e5c62f05ae622e67a1f953be728162ceec`**
+  (`docs(csv): mark v0.1.0 release as published`).
+- Created and pushed annotated tag **`csv-v0.1.0`** (tag object
+  `6def4f85395364fe80ea8cee081781768f631c8d`), pointing to the release commit
+  `c62ba6f4cf45b75e0a8aeaf72218b4be360edbe0`.
+- Published GitHub release: **[PyroMojo CSV v0.1.0](https://github.com/adarshsoloman/pyromojo/releases/tag/csv-v0.1.0)**
+  (published `2026-12-19T19:48:36Z` / `2026-12-20 01:18 +0530` local; marked
+  Latest; not draft/prerelease; source-only release with no binary assets).
+
+### Phase history in this release
+
+- **Phase 1 + 2:** `45ca4798aeef198a81a140fad5e21dba07cfa87a`
+  (`intitial commit: csv, phase-1`) and
+  `70ead0a5dc6e663c9e26abce413cd0925fefbdd8`
+  (`feat(csv): implement and validate native Mojo CSV v0.1.0 (phases 2-4)`);
+  native package under `libraries/csv/mojo/mojo_csv/` (`__init__`, `common`,
+  `dialect`, `parser`, `reader`, `writer`), UTF-8 field handling, nine-state
+  parser, writer, checked arithmetic and 1 GiB output guard, native tests,
+  Python smoke harness, golden corpus, and differential validation.
+- **Phase 3 differential validation:** 874 deterministic golden cases generated
+  from exact CPython 3.12.3 (drift check clean) and 4,654 differential requests
+  with 0 mismatches; seeded randomized, metamorphic, and adversarial campaigns
+  within the approved v0.1.0 scope.
+- **Phase 4 code review:** architecture, ownership/memory safety, parser/writer
+  edge cases, API/error design, test quality, security/robustness, and
+  documentation reviewed; findings and remediation documented in
+  `libraries/csv/docs/CODE_REVIEW.md` and `PHASE_4_REPORT.md`.
+- **Phase 5 benchmarking:** `9721f1da2b0b35139fc82189489cf0c72600a350`
+  (`perf(csv): benchmark v0.1.0 and optimize writer emission path (phase 5)`);
+  50 deterministic workloads (23 parse, 27 write) with a 129,076,169-byte
+  exact-match validation stream; baseline, writer glyph/lineterminator
+  fast-path experiments, optimized, and process RSS artifacts preserved;
+  measured median speedups parse 0.80× (6/23 faster), write 1.03× (15/27
+  faster), overall 0.90× (21/50), 1M-row parse 2.10×, and lower peak RSS at
+  1M rows (~2.8× parse, ~1.7× write). Writer optimization preserved exact
+  compatibility. No SIMD or unsafe operations added.
+- **Phase 6 release preparation:** repository Pixi/test-runner integration,
+  root README catalog/license/benchmark entries, `THIRD_PARTY_NOTICES.md`
+  CSV notice, changelog, release notes, release checklist, GitHub release
+  draft, Phase 6 report, commit, annotated tag, push, and GitHub Release.
+
+### Verification
+
+- Confirmed pinned toolchain: Mojo **1.2.0 (`2016d0cd`)** at
+  `.pixi/envs/default/bin/mojo` with
+  `MODULAR_HOME=$PWD/.pixi/envs/default/share/max`; CPython **3.12.3** at
+  `/usr/bin/python3.12`; Python **3.13.14** at `.venv/bin/python` for
+  pytest/orchestration only; Ruff **0.17.4**. Pixi CLI remains unavailable, so
+  no `pixi.lock`, solve, install, or full-repository `run_all_tests.py`
+  validation is claimed.
+- Golden vector drift check: **874 cases, drift check clean** against exact
+  CPython 3.12.3.
+- CSV library validation: **24 native Mojo tests passed** across five
+  executables (`test_dialect` 4, `test_parser` 5, `test_writer` 5,
+  `test_utf8` 4, `test_safety` 6) and **23 Python tests passed**; final line
+  `csv: all tests passed` via both `libraries/csv/tests/run_tests.py` and root
+  `scripts/run_library_tests.py csv` with the pinned Mojo toolchain.
+- Benchmark integrity verified: `baseline.json` and `optimized.json` each
+  cover **50 workloads, 3 runs, 129,076,169-byte validation stream**; both
+  writer experiment files cover **27 workloads, 3 runs, 51,582,084 bytes**;
+  all pass `validate_results.py` and were preserved unchanged.
+- Static checks: Ruff lint `All checks passed!`, Ruff format check clean
+  (`375 files already formatted`), Python compileall clean, Markdown local
+  link scan (**122 local links across 31 files, 0 broken**), trailing
+  whitespace clean, `git diff --check` clean.
+- Publication verified: remote `main` at
+  `48c7f4e5c62f05ae622e67a1f953be728162ceec`, remote tag `csv-v0.1.0`
+  resolves to `c62ba6f4cf45b75e0a8aeaf72218b4be360edbe0`, and GitHub release
+  is published, Latest, non-draft/non-prerelease, with 0 assets.
+
+### Files changed
+
+- Added the complete `libraries/csv/` tree: production Mojo package
+  (`mojo/mojo_csv/`, 6 modules), native tests (5 executables plus support),
+  Python smoke/differential harness and tests, 874-case golden corpus and
+  generator, benchmark suite and result artifacts, and Phase 1–6
+  documentation/release metadata (including `CHANGELOG.md`,
+  `RELEASE_NOTES_v0.1.0.md`, `RELEASE_CHECKLIST.md`,
+  `GITHUB_RELEASE_DRAFT.md`, and `PHASE_6_REPORT.md`).
+- Updated root `README.md` (catalog row/counts, CSV benchmark summary,
+  reference-license table, repository tree, Pixi notes),
+  `THIRD_PARTY_NOTICES.md` (CSV PSF-2.0 behavioral-reference notice),
+  `pixi.toml` (`test-csv` task), `scripts/run_all_tests.py`, and
+  `scripts/run_library_tests.py`.
+- Appended this `TIMESTAMP.md` work log.
+
+### Notes and documented limitations
+
+- Compatibility is scoped to the approved v0.1.0 API and documented
+  deviations; deferred features (`DictReader`, `DictWriter`, `Sniffer`,
+  global dialect registration, global field-size setter, `QUOTE_NONNUMERIC`
+  conversion, `QUOTE_STRINGS`/`QUOTE_NOTNULL` null semantics, Python
+  `None`/numeric/heterogeneous values, file/iterable/streaming classes,
+  `line_num`, Python exception classes/exact messages, full CPython `csv`
+  compatibility) are not implemented or advertised.
+- No SIMD/byte-level parser rewrite; medium-profile parsing (0.41×–0.99×) and
+  quote/escape-heavy or custom non-newline lineterminator writing
+  (0.72×–0.92×) remain slower than CPython on recorded workloads. Performance
+  figures are single-host, workload-scoped results, not universal speedup
+  claims; peak RSS is process-level and the 1 GiB guard is tracked logical
+  output bytes only.
+- Pixi lockfile was not generated; full repository
+  `scripts/run_all_tests.py` validation remains unavailable in this
+  environment.
