@@ -170,6 +170,21 @@ MOJO_SUITES = [
         ],
     },
     {
+        "tests_dir": "libraries/csv/tests/mojo",
+        "includes": [
+            "libraries/csv/mojo",
+            "libraries/csv/tests/mojo",
+        ],
+        "prefix": "csv_",
+        "tests": [
+            "test_dialect",
+            "test_parser",
+            "test_writer",
+            "test_utf8",
+            "test_safety",
+        ],
+    },
+    {
         "tests_dir": "libraries/resampy/tests/mojo",
         "includes": [
             "libraries/resampy/mojo",
@@ -232,6 +247,20 @@ def _base64_reference_python() -> list[str]:
     if check.returncode == 0 and check.stdout.strip() == "3.12.3":
         return [candidate]
     sys.exit("run_all_tests: base64 vectors need exact CPython 3.12.3 at /usr/bin/python3.12")
+
+
+def _csv_reference_python() -> list[str]:
+    """Require the exact CPython 3.12.3 interpreter for CSV vectors."""
+    candidate = "/usr/bin/python3.12"
+    check = subprocess.run(
+        [candidate, "-c", "import sys; print('.'.join(map(str, sys.version_info[:3])))"],
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    if check.returncode == 0 and check.stdout.strip() == "3.12.3":
+        return [candidate]
+    sys.exit("run_all_tests: csv vectors need exact CPython 3.12.3 at /usr/bin/python3.12")
 
 
 def _check_mojo(mojo: list[str]) -> None:
@@ -301,6 +330,14 @@ def main() -> int:
         [
             *_base64_reference_python(),
             "libraries/base64/tests/vectors/generate_vectors.py",
+            "--check",
+        ],
+    )
+    _run(
+        "csv vector drift check",
+        [
+            *_csv_reference_python(),
+            "libraries/csv/tests/vectors/generate_vectors.py",
             "--check",
         ],
     )

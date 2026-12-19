@@ -32,6 +32,7 @@ VECTOR_COMMANDS = {
     "difflib": ["libraries/difflib/tests/vectors/generate_vectors.py", "--check"],
     "struct": ["libraries/struct/tests/vectors/generate_vectors.py", "--check"],
     "base64": ["libraries/base64/tests/vectors/generate_vectors.py", "--check"],
+    "csv": ["libraries/csv/tests/vectors/generate_vectors.py", "--check"],
 }
 
 
@@ -61,6 +62,20 @@ def _struct_reference_python() -> list[str]:
     if check.returncode == 0 and check.stdout.strip() == "3.12.3":
         return [candidate]
     raise SystemExit("struct differential vectors need exact CPython 3.12.3 at /usr/bin/python3.12")
+
+
+def _csv_reference_python() -> list[str]:
+    """Require the exact CPython 3.12.3 interpreter for CSV vectors."""
+    candidate = "/usr/bin/python3.12"
+    check = subprocess.run(
+        [candidate, "-c", "import sys; print('.'.join(map(str, sys.version_info[:3])))"],
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    if check.returncode == 0 and check.stdout.strip() == "3.12.3":
+        return [candidate]
+    raise SystemExit("csv differential vectors need exact CPython 3.12.3 at /usr/bin/python3.12")
 
 
 def _difflib_reference_python() -> list[str]:
@@ -101,7 +116,7 @@ def main() -> int:
     if len(sys.argv) != 2:
         raise SystemExit(
             "usage: run_library_tests.py "
-            "<msgpack|levenshtein|bitarray|audioop|heapq|bisect|statistics|resampy|fractions|difflib|struct|base64>"
+            "<msgpack|levenshtein|bitarray|audioop|heapq|bisect|statistics|resampy|fractions|difflib|struct|base64|csv>"
         )
 
     library = sys.argv[1]
@@ -138,6 +153,8 @@ def main() -> int:
             vector_python = _struct_reference_python()
         elif library == "base64":
             vector_python = _base64_reference_python()
+        elif library == "csv":
+            vector_python = _csv_reference_python()
         else:
             vector_python = [sys.executable]
         run(
@@ -145,6 +162,11 @@ def main() -> int:
             [*vector_python, *VECTOR_COMMANDS[library]],
         )
 
+    python_tests = (
+        "libraries/csv/tests/python"
+        if library == "csv"
+        else f"libraries/{library}/tests/python_compat"
+    )
     run(
         f"{library} pytest",
         [
@@ -152,7 +174,7 @@ def main() -> int:
             "-m",
             "pytest",
             "-q",
-            f"libraries/{library}/tests/python_compat",
+            python_tests,
         ],
     )
 

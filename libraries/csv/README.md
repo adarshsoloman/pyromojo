@@ -1,13 +1,15 @@
 # CSV (Mojo port)
 
-**Status:** Phase 5 performance benchmarking complete within the approved
-v0.1.0 scope — **ready for Phase 6 review** (not started here). This directory
-contains a native, scalar Mojo implementation of the approved v0.1.0 CSV
-scope, native Mojo tests, the Phase 3 CPython 3.12.3 oracle/differential
-harness with an 874-case golden corpus, the Phase 4 review records, and the
-Phase 5 benchmark infrastructure/results. Compatibility results are scoped to
-the documented API and intentional deviations; no SIMD optimization is used,
-and deferred features remain unimplemented.
+**Status:** Phase 6 release preparation complete — **awaiting publication
+authorization**. This directory contains a native, scalar Mojo implementation
+of the approved v0.1.0 CSV scope, native Mojo tests, the Phase 3 CPython
+3.12.3 oracle/differential harness with an 874-case golden corpus, the Phase
+4 review records, the Phase 5 benchmark infrastructure/results, and the
+Phase 6 release-preparation artifacts (changelog, release notes, checklist,
+and GitHub release draft). The implementation is not yet committed, tagged,
+or published. Compatibility results are scoped to the documented API and
+intentional deviations; no SIMD optimization is used, and deferred features
+remain unimplemented.
 
 - **Target compiler:** Mojo 1.2.0 (`2016d0cd`) at
   `.pixi/envs/default/bin/mojo`, `MODULAR_HOME` set to
@@ -168,14 +170,19 @@ Phase 3 differential/metamorphic/adversarial tests). The golden corpus has
 framed development CLI at `tests/python/cli/csv_cli.mojo` and oracle runner
 `tests/python/csv_oracle_runner.py`.
 
-`libraries/csv/pixi.toml` exists following per-library conventions with local
-test tasks (`test = "python tests/run_tests.py"`,
-`test-python = "python -m pytest -q tests/python"`). The Pixi CLI is
+`libraries/csv/pixi.toml` follows per-library conventions and delegates
+testing to the root library runner (`test = "python
+../../scripts/run_library_tests.py csv"`,
+`test-python = "python -m pytest -q tests/python"`); the root `pixi.toml`
+exposes the matching `test-csv` task. CSV is also integrated into root
+`scripts/run_library_tests.py` and `scripts/run_all_tests.py` (native suite
+and exact-CPython-3.12.3 golden-vector drift check), cataloged in the root
+`README.md`, and covered by `THIRD_PARTY_NOTICES.md`. The Pixi CLI is
 unavailable in this environment (`pixi: not found`); no `pixi.lock` is
 committed and no Pixi solve/install/task validation is claimed. Root
-test-runner/Pixi integration and `THIRD_PARTY_NOTICES.md` updates remain for a
-later approved integration step; Phase 4 code review, benchmarking, and
-release preparation have not started.
+integration was validated directly with the pinned toolchain. Phase 6
+release preparation is complete; commit, tag, and publication await explicit
+authorization at each checkpoint.
 
 ## Documentation
 
@@ -211,6 +218,16 @@ release preparation have not started.
   Mojo 1.2.0 probes and limitations.
 - [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md) — Phase 2 plan
   and execution outcome.
+- [`CHANGELOG.md`](CHANGELOG.md) — v0.1.0 release changelog (prepared; publication
+  pending).
+- [`docs/RELEASE_NOTES_v0.1.0.md`](docs/RELEASE_NOTES_v0.1.0.md) — v0.1.0
+  release notes, compatibility scope, measured performance, and limitations.
+- [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) — release-readiness
+  audit and publication checkpoint status.
+- [`docs/GITHUB_RELEASE_DRAFT.md`](docs/GITHUB_RELEASE_DRAFT.md) — prepared
+  GitHub Release description for tag `csv-v0.1.0` (not published).
+- [`docs/PHASE_6_REPORT.md`](docs/PHASE_6_REPORT.md) — full Phase 6
+  release-preparation report, validation results, and approval status.
 
 Benchmark infrastructure and machine-readable results are under
 [`benchmarks/`](benchmarks/README.md).

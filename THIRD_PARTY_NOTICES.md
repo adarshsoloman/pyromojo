@@ -171,3 +171,18 @@ entry to this file.
   packages) is copied, imported, or used as a dependency. Golden vectors in
   `libraries/base64/tests/vectors/` are derived data recorded from observed
   CPython 3.12.3 behavior.
+
+## csv (native Mojo port)
+
+- Reference: CPython 3.12.3 standard-library `csv` and its `_csv` C
+  accelerator, licensed under PSF-2.0. They are used only for tests and
+  behavioral/differential comparison, not as a runtime dependency.
+- No CPython source code was vendored or copied into the Mojo implementation.
+  The parser state machine, writer, dialect validation, and UTF-8 field
+  handling are independently implemented from observed CPython 3.12.3 behavior
+  and the documented standard-library contract.
+- No third-party Mojo/CSV implementation is copied, imported, or used as a
+  dependency.
+- Golden vectors in `libraries/csv/tests/vectors/` and benchmark datasets are
+  derived data recorded from observed CPython 3.12.3 behavior; the generated
+  benchmark dataset file is gitignored and regenerated deterministically.
