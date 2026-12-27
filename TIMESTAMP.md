@@ -527,6 +527,10 @@ Added shared sift-up and early-stop sift-down helpers, a private framed CLI for 
 - Published GitHub release: **[PyroMojo Regex v0.1.0](https://github.com/adarshsoloman/pyromojo/releases/tag/re-v0.1.0)**
   (published `2026-12-27T18:56:45Z` / `2026-12-28` local; marked Latest; not
   draft/prerelease; source-only release with no binary assets).
+- Published-status follow-up commits pushed to `origin/main`:
+  **`93596fd`** (`docs(re): mark v0.1.0 release as published`) and
+  **`9ae31f3`** (`docs(re): record v0.1.0 release in TIMESTAMP.md`), after the
+  release commit `b8d96ac`. No existing commit was amended or rewritten.
 
 ### Phase history in this release
 
@@ -597,10 +601,15 @@ Added shared sift-up and early-stop sift-down helpers, a private framed CLI for 
   Pixi TOMLs parse with `tomllib`; Markdown local links 275 checked across 35
   files, 0 missing; `git diff --check` clean.
 - Publication verified: `git ls-remote origin refs/heads/main
-  refs/tags/re-v0.1.0` shows `main` at `b8d96ac` (release commit) and annotated
-  tag `re-v0.1.0` object `131e6607bd42fc22e08016b5a56f1dcd2a3c2b9e` pointing to
+  refs/tags/re-v0.1.0` confirmed the release commit `b8d96ac` and follow-up
+  status commits on `main`, and annotated tag `re-v0.1.0` object
+  `131e6607bd42fc22e08016b5a56f1dcd2a3c2b9e` pointing to
   `b8d96ac9d9157936727472585defff577e04fb2b`; GitHub Release `PyroMojo Regex
-  v0.1.0` is visible, Latest, `draft=false`, `prerelease=false`, with 0 assets.
+  v0.1.0` is visible, Latest, `draft=false`, `prerelease=false`, with 0 assets
+  (<https://github.com/adarshsoloman/pyromojo/releases/tag/re-v0.1.0>).
+  Root README and library README links validated (275 local links, 0 missing);
+  working tree clean and `main` synchronized with `origin/main` after the
+  status/documentation follow-up commits.
 
 ### Files changed
 
@@ -613,7 +622,9 @@ Added shared sift-up and early-stop sift-down helpers, a private framed CLI for 
   `RELEASE_CHECKLIST.md`, and `PHASE_6_REPORT.md`).
 - Updated root `README.md`, `THIRD_PARTY_NOTICES.md`, `pixi.toml`,
   `scripts/run_all_tests.py`, and `scripts/run_library_tests.py`.
-- Recorded this work log in `TIMESTAMP.md`.
+- Updated published-status documentation in root README, `libraries/re`
+  README/changelog/release notes/GitHub release draft/checklist/Phase 6 report,
+  and recorded this work log in `TIMESTAMP.md`.
 
 ### Notes and documented limitations
 
