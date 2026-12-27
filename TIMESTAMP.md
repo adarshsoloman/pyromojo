@@ -501,3 +501,137 @@ Added shared sift-up and early-stop sift-down helpers, a private framed CLI for 
 - Pixi lockfile was not generated; full repository
   `scripts/run_all_tests.py` validation remains unavailable in this
   environment.
+
+# Work Log — 2026-12-28
+
+## PyroMojo Regex v0.1.0 — Phases 1–6 and Release
+
+### Release
+
+- Published the native Mojo `re` v0.1.0 source release covering the approved
+  v0.1.0 scope: native package `mojo_re` under `libraries/re/mojo/mojo_re/`
+  with `compile`, `search`, `match_prefix`, `fullmatch`, `findall`, `finditer`,
+  `split`, `sub`, `subn`, `escape`, `Pattern`, `Match`, flag/limit constants,
+  groups and named groups, backreferences, positive/negative lookahead and
+  fixed-width lookbehind, inline/scoped flags, Unicode 15.0.0 tables and
+  simple case folding plus CPython `_EXTRA_CASES`, replacement templates, and
+  deterministic error categories. The engine is a tokenizer + flat-AST parser
+  + bytecode compiler + iterative bounded backtracking VM with explicit stacks,
+  capture undo log, shared 100M-step execution budget, and 1 GiB tracked
+  logical output/working-memory guard.
+- Release commit: **`b8d96ac9d9157936727472585defff577e04fb2b`**
+  (`feat(re): release native Mojo implementation v0.1.0`).
+- Created and pushed annotated tag **`re-v0.1.0`** (tag object
+  `131e6607bd42fc22e08016b5a56f1dcd2a3c2b9e`), pointing to release commit
+  `b8d96ac9d9157936727472585defff577e04fb2b`.
+- Published GitHub release: **[PyroMojo Regex v0.1.0](https://github.com/adarshsoloman/pyromojo/releases/tag/re-v0.1.0)**
+  (published `2026-12-27T18:56:45Z` / `2026-12-28` local; marked Latest; not
+  draft/prerelease; source-only release with no binary assets).
+
+### Phase history in this release
+
+- **Phase 1:** lightweight reconnaissance and design under
+  `libraries/re/docs/` — CPython 3.12.3 `re`/`_sre` behavior study, Mojo
+  feasibility probes, engine architecture comparison, frozen v0.1.0 API scope,
+  syntax/compatibility matrices, security analysis, and testing strategy.
+- **Phase 2:** native Mojo implementation in commit
+  `f5da19e` (`feat(re): add reconnaissance and native Mojo regex
+  implementation (phases 1-2)`): 13 production modules, 44 native Mojo tests
+  across seven executables, Python smoke harness/private framed CLI, Unicode
+  table generator, and provisional documentation.
+- **Phase 3 + 4:** CPython differential validation and review hardening in
+  commit `c4042e2` (`feat(re): add CPython differential validation and review
+  hardening (phases 3-4)`): 1,306 golden cases, live differential, Unicode
+  matrix, randomized, metamorphic, and adversarial suites; fixed
+  `Match.group_named("")` and hardened malformed-program/pattern-limit guards;
+  review findings and regression coverage documented.
+- **Phase 5:** performance benchmarking and VM scratch-buffer reuse in commit
+  `0524b6b` (`feat(re): add performance benchmark harness and VM scratch reuse
+  (phase 5)`): 185 deterministic timing workloads (12 categories, 100–1,000,000
+  code points), 11 memory cases, byte-for-byte validation gate (14,079,561
+  bytes), recorded baseline/optimized/memory results, and a scratch-buffer
+  optimization that reduced Mojo campaign wall time from 20.13–20.62 s to
+  12.28–12.79 s with documented regressions (44 workloads <0.95x, worst 0.80x).
+  Compilation favored Mojo in 31/34 workloads (6.21x–20.11x); overall execution
+  favored Mojo in 37, CPython in 148, 0 similar. No universal speedup claim.
+- **Phase 6:** release preparation and publication: root README catalog/counts/
+  benchmark/license/repository entries, root `pixi.toml` `test-re` task,
+  `scripts/run_all_tests.py` and `scripts/run_library_tests.py` integration
+  (native `re_` suite, exact CPython 3.12.3 golden drift check, pytest path),
+  root `THIRD_PARTY_NOTICES.md` `re` notice including Unicode License V3
+  attribution, release-ready library README, `CHANGELOG.md`,
+  `docs/RELEASE_NOTES_v0.1.0.md`, `docs/GITHUB_RELEASE_DRAFT.md`,
+  `docs/RELEASE_CHECKLIST.md`, and `docs/PHASE_6_REPORT.md`; release commit,
+  tag, push, and source-only GitHub Release.
+
+### Verification
+
+- Confirmed pinned toolchain: Mojo **1.2.0 (`2016d0cd`)** at
+  `.pixi/envs/default/bin/mojo` with
+  `MODULAR_HOME=$PWD/.pixi/envs/default/share/max`; exact CPython **3.12.3** at
+  `/usr/bin/python3.12`; Python **3.13.14** at `.venv/bin/python` for
+  orchestration/tests only; Ruff **0.17.4**. Pixi CLI remains unavailable
+  (`pixi: not found`), so no `pixi.lock`, solve, install, Pixi task, or full
+  root `scripts/run_all_tests.py` validation is claimed.
+- Full library validation (`PYTHONDONTWRITEBYTECODE=1 .venv/bin/python
+  libraries/re/tests/run_tests.py`, exit 0): native **44/44** (7 executables),
+  golden **1,306/1,306**, differential **392/392**, Unicode matrix
+  **19,232/19,232**, randomized **4,134/4,134**, metamorphic **730/730**
+  checks, adversarial **57/57**, Unicode tables **OK**, pytest **16/16**.
+- Golden drift check: **1,306 cases across 9 files, drift check clean**
+  against exact CPython 3.12.3.
+- Root library-runner integration: `scripts/run_library_tests.py re` (pinned
+  Mojo on `PATH`) exited 0: golden drift OK, 16 pytest passed, 44 native tests
+  passed, `re: all tests passed`. Existing-library regression check
+  `scripts/run_library_tests.py csv` exited 0.
+- Root `scripts/run_all_tests.py` exited 1 at the existing Fractions/Pixi
+  prerequisite (`pixi: not found`); direct integration gates were run instead.
+  Global root pytest collection reports pre-existing cross-library
+  module-basename collisions in this checkout; isolated Regex pytest passes.
+- Benchmark integrity: `validate_results.py` passed for baseline and optimized
+  results (185 workloads, 3 runs, validation matched, SHA-256
+  `b40fd1c8580cc68d586885906926ad6dcbb1d8c210129bb1b860f4646f215d80`); memory
+  results contain 11 validated cases; baseline/optimized dataset hashes match.
+- Static checks: Ruff check `All checks passed!`; Ruff format check
+  `445 files already formatted`; 37 Regex Python files byte-compile; both
+  Pixi TOMLs parse with `tomllib`; Markdown local links 275 checked across 35
+  files, 0 missing; `git diff --check` clean.
+- Publication verified: `git ls-remote origin refs/heads/main
+  refs/tags/re-v0.1.0` shows `main` at `b8d96ac` (release commit) and annotated
+  tag `re-v0.1.0` object `131e6607bd42fc22e08016b5a56f1dcd2a3c2b9e` pointing to
+  `b8d96ac9d9157936727472585defff577e04fb2b`; GitHub Release `PyroMojo Regex
+  v0.1.0` is visible, Latest, `draft=false`, `prerelease=false`, with 0 assets.
+
+### Files changed
+
+- Added the complete `libraries/re/` tree: production Mojo package
+  (`mojo/mojo_re/`, 13 modules), native tests (7 executables plus support),
+  Python smoke/differential harness and tests, 1,306-case golden corpus and
+  generator, benchmark suite and result artifacts, probes, Unicode generator,
+  and Phases 1–6 documentation/release metadata (including `CHANGELOG.md`,
+  `RELEASE_NOTES_v0.1.0.md`, `GITHUB_RELEASE_DRAFT.md`,
+  `RELEASE_CHECKLIST.md`, and `PHASE_6_REPORT.md`).
+- Updated root `README.md`, `THIRD_PARTY_NOTICES.md`, `pixi.toml`,
+  `scripts/run_all_tests.py`, and `scripts/run_library_tests.py`.
+- Recorded this work log in `TIMESTAMP.md`.
+
+### Notes and documented limitations
+
+- Compatibility is scoped to the tested CPython 3.12.3 behavior within the
+  documented v0.1.0 API; deferred features (`\N{name}`, atomic groups,
+  possessive quantifiers, conditional groups, `LOCALE`/`TEMPLATE`/`DEBUG`,
+  bytes patterns, `Scanner`, `purge`, `template`, `RegexFlag`, global compile
+  cache, callable replacements, full Unicode `casefold()`) are not implemented
+  or advertised.
+- The engine is a bounded backtracking VM, not linear-time or ReDoS-immune;
+  the 100M-step budget is a deterministic mitigation and is not publicly
+  configurable in v0.1.0. `MAX_OUTPUT_BYTES` bounds tracked logical working/
+  output bytes, not total process RSS or retained eager results.
+- Measured bottlenecks include eager input decoding, bytecode dispatch, owned
+  `Match` materialization, eager `finditer`, and Unicode range-table lookup;
+  several workloads remain slower than CPython and optimization regressions
+  remain documented. Results are single-host and workload-scoped, not
+  universal speedup claims.
+- No standalone packaged distribution artifact (wheel/Conda/`.mojopkg`) exists;
+  v0.1.0 is a source release inside the PyroMojo monorepo, published as source
+  tag `re-v0.1.0` plus source-only GitHub Release on 2026-12-28.
