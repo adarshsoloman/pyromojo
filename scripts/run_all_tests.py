@@ -185,6 +185,23 @@ MOJO_SUITES = [
         ],
     },
     {
+        "tests_dir": "libraries/re/tests/native",
+        "includes": [
+            "libraries/re/mojo",
+            "libraries/re/tests/native",
+        ],
+        "prefix": "re_",
+        "tests": [
+            "test_unicode",
+            "test_tokenizer",
+            "test_parser",
+            "test_compiler",
+            "test_vm",
+            "test_api",
+            "test_security",
+        ],
+    },
+    {
         "tests_dir": "libraries/resampy/tests/mojo",
         "includes": [
             "libraries/resampy/mojo",
@@ -263,6 +280,20 @@ def _csv_reference_python() -> list[str]:
     sys.exit("run_all_tests: csv vectors need exact CPython 3.12.3 at /usr/bin/python3.12")
 
 
+def _re_reference_python() -> list[str]:
+    """Require the exact CPython 3.12.3 interpreter for Regex golden checks."""
+    candidate = "/usr/bin/python3.12"
+    check = subprocess.run(
+        [candidate, "-c", "import sys; print('.'.join(map(str, sys.version_info[:3])))"],
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    if check.returncode == 0 and check.stdout.strip() == "3.12.3":
+        return [candidate]
+    sys.exit("run_all_tests: re golden cases need exact CPython 3.12.3 at /usr/bin/python3.12")
+
+
 def _check_mojo(mojo: list[str]) -> None:
     result = subprocess.run([*mojo, "--version"], capture_output=True, text=True, cwd=ROOT)
     version = (result.stdout + result.stderr).strip()
@@ -338,6 +369,14 @@ def main() -> int:
         [
             *_csv_reference_python(),
             "libraries/csv/tests/vectors/generate_vectors.py",
+            "--check",
+        ],
+    )
+    _run(
+        "re golden corpus drift check",
+        [
+            *_re_reference_python(),
+            "libraries/re/tests/python/golden/generate_golden.py",
             "--check",
         ],
     )

@@ -1,22 +1,23 @@
 # Regular Expressions (`re`) — Mojo port
 
-**Status:** Phase 5 — Performance Benchmarking & Analysis **complete, pending
-Phase 6 release preparation**. This directory contains a native, self-contained
-Mojo regex engine in `mojo/mojo_re/`, native Mojo tests, the Phase 3 CPython
-3.12.3 oracle/differential/golden/randomized/metamorphic/adversarial test
-suites and reports, Phase 4 review findings and regression tests, the Phase 5
-reproducible benchmark harness and results under `benchmarks/`, and
-implementation/review/performance documentation. The Phase 1–4 reports and
-artifacts are preserved. The library is **not released** yet; root test-runner
-integration, release notes, tags, and publication belong to later phases.
+**Status:** Release candidate for v0.1.0 — release preparation complete,
+awaiting publication approval. The source tag `re-v0.1.0` and GitHub Release
+are **not yet created**; publication is a separate explicitly approved step.
+This directory contains a native, self-contained Mojo regex engine in
+`mojo/mojo_re/`, native Mojo tests, the Phase 3 CPython 3.12.3 oracle/
+differential/golden/randomized/metamorphic/adversarial test suites and
+reports, Phase 4 review findings and regression tests, the Phase 5
+reproducible benchmark harness and results under `benchmarks/`, and Phases
+1–6 implementation, performance, and release documentation. The library is
+**not released** yet.
 
 Validated compatibility claim: **validated compatibility with the tested
 CPython 3.12.3 behavior within the explicitly documented v0.1.0 scope.** It is
 not a claim of full Python standard-library `re` compatibility.
 
 - **Package:** `mojo_re` under `libraries/re/mojo/mojo_re/`.
-- **Version:** `v0.1.0` (development).
-- **Target compiler:** Mojo 1.2.0 (`2016d0cd`) at
+- **Version:** `v0.1.0` (release candidate).
+- **Supported compiler:** Mojo 1.2.0 (`2016d0cd`) at
   `.pixi/envs/default/bin/mojo`, `MODULAR_HOME` set to
   `.pixi/envs/default/share/max`.
 - **Behavioral reference (oracle):** CPython 3.12.3 `re` / `_sre` at
@@ -39,6 +40,51 @@ an iterative bounded backtracking VM with explicit capture rollback and step
 accounting. Ownership is explicit: `Pattern` owns its compiled program and
 metadata, `Match` owns its spans and captured text, and no borrowed input view
 or pointer escapes.
+
+## Why it exists
+
+`mojo_re` provides a native Mojo regular-expression engine without a Python
+runtime, CPython FFI, or third-party regex dependency. It targets the
+approved CPython 3.12.3 `str` regex subset used by common text-processing
+workloads (groups, named groups, backreferences, lookaround, inline flags,
+Unicode classes, and replacement templates), while making resource behavior
+explicit through bounded execution and deterministic errors. It is intended
+for Mojo code that wants Python-like regex semantics without embedding Python,
+and for users who value a documented, testable compatibility boundary.
+
+## Installation and workspace usage
+
+There is no standalone packaged distribution artifact (wheel/Conda/
+`.mojopkg`) for v0.1.0; this is a source release inside the PyroMojo monorepo.
+From the repository root, compile and run against the pinned Mojo 1.2.0
+compiler using the package include directory:
+
+```bash
+MODULAR_HOME="$PWD/.pixi/envs/default/share/max" \
+  ./.pixi/envs/default/bin/mojo run -I libraries/re/mojo /tmp/re_example.mojo
+```
+
+Import instructions in Mojo source:
+
+```mojo
+from mojo_re import Pattern, Match, compile, search, match_prefix, fullmatch
+from mojo_re import findall, finditer, split, sub, subn, escape, IGNORECASE
+```
+
+`libraries/re/pixi.toml` declares the `pyromojo-re` workspace (`version =
+"0.1.0"`) and delegates `test` to the root library runner
+(`python ../../scripts/run_library_tests.py re` from the library workspace).
+From the repository root, validate directly with the pinned toolchain:
+
+```bash
+PATH="$PWD/.pixi/envs/default/bin:$PATH" \
+MODULAR_HOME="$PWD/.pixi/envs/default/share/max" \
+.venv/bin/python scripts/run_library_tests.py re
+```
+
+The root `pixi.toml` exposes the matching `test-re` task. The Pixi CLI is
+unavailable in the verified environment (`pixi: not found`), so no Pixi
+solve/install/task execution is claimed and no `pixi.lock` is committed.
 
 ## Public API (v0.1.0)
 
@@ -109,6 +155,25 @@ with no input/pattern references. These are documented in Phase 1's
 [`docs/API_SCOPE.md`](docs/API_SCOPE.md) and
 [`docs/COMPATIBILITY_MATRIX.md`](docs/COMPATIBILITY_MATRIX.md); this is not
 full Python standard-library `re` compatibility.
+
+## Resource limits and security
+
+| Limit | Value | Behavior |
+|---|---:|---|
+| `MAX_PATTERN_CODEPOINTS` | 1,048,576 | Longer patterns rejected with `limit:` |
+| `MAX_GROUPS` | 65,535 | Group 65,536 rejected with `limit:` |
+| `MAX_NESTING_DEPTH` | 256 | Deeper parser/group nesting rejected with `limit:` |
+| `MAX_MATCH_STEPS` | 100,000,000 | Per-operation VM step budget; exhaustion raises `limit:` |
+| `MAX_OUTPUT_BYTES` | 1 GiB | Checked tracked working-memory/output guard (`size:`) |
+
+Repeat bounds are validated (`< 4,294,967,295`); lookbehind must be fixed-width
+and `<= 100,000,000`. The matching engine is a bounded backtracking VM: the
+step budget turns unbounded backtracking into a deterministic error, but the
+engine is **not ReDoS-immune**, the budget is not publicly configurable in
+v0.1.0, and `MAX_OUTPUT_BYTES` bounds tracked logical bytes rather than total
+process RSS or retained eager results. See [`docs/SECURITY.md`](docs/SECURITY.md)
+for enforcement points, residual risks, and tested boundaries, and
+[`docs/ERRORS.md`](docs/ERRORS.md) for deterministic error categories.
 
 ## Quick start (verified with pinned Mojo 1.2.0)
 
@@ -267,6 +332,16 @@ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python \
 
 ## Documentation
 
+### Phase 6 release documents
+
+| Document | Contents |
+|---|---|
+| [`CHANGELOG.md`](CHANGELOG.md) | v0.1.0 added features, compatibility, performance, testing, and known limitations |
+| [`docs/RELEASE_NOTES_v0.1.0.md`](docs/RELEASE_NOTES_v0.1.0.md) | Concise technical release summary for v0.1.0 |
+| [`docs/GITHUB_RELEASE_DRAFT.md`](docs/GITHUB_RELEASE_DRAFT.md) | Prepared GitHub Release description (publication pending approval) |
+| [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) | Release gate checklist and publication checkpoint status |
+| [`docs/PHASE_6_REPORT.md`](docs/PHASE_6_REPORT.md) | Phase 6 audit, integration, validation, and approval status |
+
 ### Phase 5 performance documents
 
 | Document | Contents |
@@ -352,9 +427,32 @@ compatibility oracle.
 - Phase 3 differential testing and compatibility validation: complete;
   artifacts preserved.
 - Phase 4 code review and documentation: complete; artifacts preserved.
-- Phase 5 performance benchmarking and analysis: complete (this tree),
-  pending Phase 6 release preparation.
-- Phase 6 release: not started.
+- Phase 5 performance benchmarking and analysis: complete; artifacts preserved.
+- Phase 6 release preparation: complete; release candidate awaiting explicit
+  publication approval. The `re-v0.1.0` source tag and GitHub Release have
+  **not** been created.
 
-No root test-runner/catalog integration or release artifacts exist yet.
-Approval is required before Phase 6 begins.
+Root test-runner, Pixi task, catalog, and third-party-notice integration are
+prepared in this tree. Publication actions (commit, push, tag, GitHub Release)
+require explicit approval and are not claimed until verified.
+
+## License and provenance
+
+- **PyroMojo implementation code:** Apache-2.0 (root [`LICENSE`](../../LICENSE)).
+- **Behavioral reference:** CPython 3.12.3 standard-library `re`/`_sre`
+  (PSF-2.0), used only for tests and behavioral/differential comparison; no
+  CPython source code is vendored or copied. The implementation is native
+  Mojo and does not invoke Python or link a third-party regex engine.
+- **Generated Unicode tables:** `mojo/mojo_re/unicode_tables.mojo` is
+  generated at development time by `tools/gen_unicode_tables.py` from CPython
+  3.12.3 / Unicode 15.0.0 data (`unicodedata`, `_sre.unicode_tolower`,
+  `re._casefix._EXTRA_CASES`, and `str.isdecimal`/`isspace`/`isidentifier`).
+  The file records `UNICODE_VERSION = "15.0.0"`,
+  `CPYTHON_ORACLE_VERSION = "3.12.3"`, and `TABLE_SOURCE`. Unicode Character
+  Database data is under the Unicode License V3
+  (<https://www.unicode.org/license.txt>). The generator is not a runtime
+  dependency.
+- **Derived data:** golden corpus files, probe results, and benchmark results
+  are derived from observed CPython 3.12.3 behavior or pinned-toolchain test
+  runs; generated benchmark datasets are not committed.
+- **Full notices:** root [`THIRD_PARTY_NOTICES.md`](../../THIRD_PARTY_NOTICES.md).

@@ -251,7 +251,7 @@ runtime as defense in depth (`match:` errors).
   represented entirely by branch frame order.
 - `OP_ASSERT` runs `_run_vm` recursively on the assertion subprogram with the
   shared `MatchBudget`. Recursion depth is bounded by parser nesting depth
-  - Positive assertion replaces changed slots through `_set_slot`
+  (<= 256). Positive assertion replaces changed slots through `_set_slot`
   (recorded in the outer undo log); negative assertions never commit slots.
   Nested assertion subprograms use their own local buffers and read the
   subprogram's final slots on success; the shared `MatchBudget` bounds them.
@@ -290,8 +290,9 @@ pinned CPython 3.12.3 interpreter. It derives tables from CPython 3.12.3
 `TABLE_SOURCE`. CPython source is a behavioral reference only under PSF-2.0;
 Unicode Character Database data is under the Unicode License (see
 [`../probes/cpython_behavior_results.json`](../probes/cpython_behavior_results.json)
-and the Phase 1 reconnaissance for licensing context; root-third-party notice
-updates belong to Phase 6).
+and the Phase 1 reconnaissance for licensing context; the root
+[`THIRD_PARTY_NOTICES.md`](../../../THIRD_PARTY_NOTICES.md) records the
+reference, generated-table provenance, and Unicode License notice in Phase 6).
 
 Lookup behavior:
 
@@ -320,7 +321,8 @@ for `str`, not full Unicode `casefold()` multi-character folding; `\N{...}`
 named escapes and locale-aware behavior are deferred. The covered tables and
 behavior were validated in Phase 3 (611 golden Unicode cases and 19,232 matrix
 operations); Phase 4 re-verified generator determinism and table provenance.
-Root `THIRD_PARTY_NOTICES.md` integration remains Phase 6 work.
+Root `THIRD_PARTY_NOTICES.md` integration was completed in Phase 6, including
+the CPython behavioral-reference notice and Unicode License attribution.
 
 ## 7. Replacement processing
 

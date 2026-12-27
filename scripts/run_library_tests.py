@@ -33,6 +33,7 @@ VECTOR_COMMANDS = {
     "struct": ["libraries/struct/tests/vectors/generate_vectors.py", "--check"],
     "base64": ["libraries/base64/tests/vectors/generate_vectors.py", "--check"],
     "csv": ["libraries/csv/tests/vectors/generate_vectors.py", "--check"],
+    "re": ["libraries/re/tests/python/golden/generate_golden.py", "--check"],
 }
 
 
@@ -78,6 +79,20 @@ def _csv_reference_python() -> list[str]:
     raise SystemExit("csv differential vectors need exact CPython 3.12.3 at /usr/bin/python3.12")
 
 
+def _re_reference_python() -> list[str]:
+    """Require the exact CPython 3.12.3 interpreter for Regex golden cases."""
+    candidate = "/usr/bin/python3.12"
+    check = subprocess.run(
+        [candidate, "-c", "import sys; print('.'.join(map(str, sys.version_info[:3])))"],
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    if check.returncode == 0 and check.stdout.strip() == "3.12.3":
+        return [candidate]
+    raise SystemExit("re golden cases need exact CPython 3.12.3 at /usr/bin/python3.12")
+
+
 def _difflib_reference_python() -> list[str]:
     """Require an exact CPython 3.12.3 interpreter for Difflib vectors."""
     candidates = [
@@ -116,7 +131,7 @@ def main() -> int:
     if len(sys.argv) != 2:
         raise SystemExit(
             "usage: run_library_tests.py "
-            "<msgpack|levenshtein|bitarray|audioop|heapq|bisect|statistics|resampy|fractions|difflib|struct|base64|csv>"
+            "<msgpack|levenshtein|bitarray|audioop|heapq|bisect|statistics|resampy|fractions|difflib|struct|base64|csv|re>"
         )
 
     library = sys.argv[1]
@@ -155,6 +170,8 @@ def main() -> int:
             vector_python = _base64_reference_python()
         elif library == "csv":
             vector_python = _csv_reference_python()
+        elif library == "re":
+            vector_python = _re_reference_python()
         else:
             vector_python = [sys.executable]
         run(
@@ -165,7 +182,11 @@ def main() -> int:
     python_tests = (
         "libraries/csv/tests/python"
         if library == "csv"
-        else f"libraries/{library}/tests/python_compat"
+        else (
+            "libraries/re/tests/python"
+            if library == "re"
+            else f"libraries/{library}/tests/python_compat"
+        )
     )
     run(
         f"{library} pytest",

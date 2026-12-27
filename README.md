@@ -13,7 +13,7 @@ Verified against the originals. Benchmarked honestly.
 [![Tests](https://github.com/adarshsoloman/pyromojo/actions/workflows/tests.yml/badge.svg)](https://github.com/adarshsoloman/pyromojo/actions/workflows/tests.yml)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%99%A5-ea4aaa.svg?style=flat-square)](https://github.com/sponsors/adarshsoloman)
 
-<sub>12 published source tags &nbsp;·&nbsp; 13 implemented &nbsp;·&nbsp; 7,423 golden cases &nbsp;·&nbsp; 600 native test functions + 897 pytest cases &nbsp;·&nbsp; every number below is measured, not claimed</sub>
+<sub>12 published source tags &nbsp;·&nbsp; 14 implemented &nbsp;·&nbsp; 8,729 golden cases &nbsp;·&nbsp; 644 native test functions + 913 pytest cases &nbsp;·&nbsp; every number below is measured, not claimed</sub>
 
 </div>
 
@@ -68,8 +68,9 @@ A Mojo port is **not assumed to be faster** than an optimized native implementat
 | 11 | [Struct](libraries/struct/) | `v0.1.0` | Source tag + GitHub Release | Native binary packing/unpacking (`struct` standard-mode subset + typed API) | 213 golden vectors · 4,000 seeded differential cases · 28 native + 36 pytest cases · 137 benchmark workloads |
 | 12 | [Base64](libraries/base64/) | `v0.1.0` | Source tag + GitHub Release | Native Base16, Base32/Base32hex, Base64, multiline, Base85, and Ascii85 byte codecs | 4,125 golden vectors · 24 native + 46 pytest cases · 200 benchmark workloads |
 | 13 | [CSV](libraries/csv/) | `v0.1.0` | Source tag + GitHub Release | Native CSV parsing/writing (`Dialect`, `ReaderOptions`, `parse_csv`, `write_csv`, built-in dialects) | 874 golden cases · 4,654 differential requests · 24 native + 23 pytest cases · 50 benchmark workloads |
+| 14 | [Regex](libraries/re/) | `v0.1.0` | Release candidate — awaiting publication | Native regular-expression engine (`compile`, `search`, `match_prefix`, `fullmatch`, `findall`, `finditer`, `split`, `sub`, `subn`, `escape`, `Pattern`, `Match`) | 1,306 golden cases · 392 differential + 19,232 Unicode matrix · 44 native + 16 pytest cases · 185 benchmark workloads |
 
-<sub>01–04, Heapq (06), Bisect (07), Statistics (08), Fractions (09), Difflib (10), Struct (11), Base64 (12), and CSV (13) have published `v0.1.0` source tags; Bitarray, Audioop, Bisect, Statistics, Fractions, Difflib, Struct, Base64, and CSV also have GitHub Releases. Heapq has no separate GitHub Release page or package artifacts. Resampy (05) is technically complete and benchmarked, but its public release is blocked pending written clearance to redistribute the production coefficient table; see [release readiness](libraries/resampy/RELEASE_READINESS.md).</sub>
+<sub>01–04, Heapq (06), Bisect (07), Statistics (08), Fractions (09), Difflib (10), Struct (11), Base64 (12), and CSV (13) have published `v0.1.0` source tags; Bitarray, Audioop, Bisect, Statistics, Fractions, Difflib, Struct, Base64, and CSV also have GitHub Releases. Regex (14) is prepared for v0.1.0 and awaiting publication authorization; it is not yet tagged or released. Heapq has no separate GitHub Release page or package artifacts. Resampy (05) is technically complete and benchmarked, but its public release is blocked pending written clearance to redistribute the production coefficient table; see [release readiness](libraries/resampy/RELEASE_READINESS.md).</sub>
 
 ### Resampy (05) — technically complete, not released
 
@@ -104,11 +105,13 @@ Base64 (12) is benchmarked against CPython 3.12.3's standard-library `base64` (C
 
 CSV (13) is benchmarked against CPython 3.12.3's standard-library `csv` (C `_csv` accelerator) over 50 validated workloads (23 parse, 27 write) with a 129,076,169-byte exact-match validation stream. After an evidence-based writer optimization, parsing median speedup was 0.80× (Mojo faster on 6/23; 0.41× on long-field profiles up to 2.10× at 1M mixed rows) and writing median speedup was 1.03× (Mojo faster on 15/27). At 1M rows, measured peak RSS was ~2.8× lower for Mojo parsing and ~1.7× lower for writing. See the [CSV benchmark results](libraries/csv/docs/BENCHMARK_RESULTS.md); these results are workload-scoped and not universal speedup claims.
 
+Regex (14) is benchmarked against CPython 3.12.3's standard-library `re` over 185 validated workloads (12 categories, 100–1,000,000 code-point inputs) with a 14,079,561-byte exact-match validation stream. Compilation favored Mojo in 31 of 34 workloads (6.21×–20.11×), while overall execution favored Mojo in 37, CPython in 148, and 0 were similar; `escape` was 8.2×–10.5× faster in Mojo and long `(a+)\1` backreference scaling reached 108.7× at 100k input, while decode/VM/dispatch workloads mostly favored CPython's C engine. A VM scratch-buffer optimization reduced the 3-run Mojo campaign wall time from 20.13–20.62 s to 12.28–12.79 s (74 workloads >1.05× faster, 44 <0.95× slower, worst 0.80×). See the [Regex performance report](libraries/re/docs/PERFORMANCE.md); these results are single-host, workload-scoped, and not universal speedup claims.
+
 Neither side is universally faster, and Mojo is **not assumed to be faster** than an optimized native implementation. Where it trails, the gaps have identified causes (per-call allocation, byte-serial loops, scalar arithmetic) and are the subject of the next phase: **profile first, then optimize.**
 
 Timings measure steady-state execution after warmup, over repeated samples reported as medians. Cold compilation and per-request process/CLI overhead are measured and reported separately, never folded into kernel numbers. Workloads are deterministic, each report records its environment and toolchain versions, and raw data is retained so results can be reproduced.
 
-<sub>Full tables and methodology: [Audioop](libraries/audioop/benchmarks/reports/BENCHMARK_REPORT.md) · [Bitarray](libraries/bitarray/benchmarks/README.md) · [Levenshtein](docs/benchmarks/releases/levenshtein-v0.1.md) · [MessagePack](docs/benchmarks/releases/msgpack-v0.1.md) · [Resampy](libraries/resampy/benchmarks/reports/BENCHMARK_REPORT.md) · [Heapq](libraries/heapq/benchmarks/README.md) · [Difflib](libraries/difflib/benchmarks/PERFORMANCE_REPORT.md) · [Struct](libraries/struct/benchmarks/PERFORMANCE_REPORT.md) · [Base64](libraries/base64/docs/PERFORMANCE_REPORT.md) · [CSV](libraries/csv/docs/BENCHMARK_RESULTS.md)</sub>
+<sub>Full tables and methodology: [Audioop](libraries/audioop/benchmarks/reports/BENCHMARK_REPORT.md) · [Bitarray](libraries/bitarray/benchmarks/README.md) · [Levenshtein](docs/benchmarks/releases/levenshtein-v0.1.md) · [MessagePack](docs/benchmarks/releases/msgpack-v0.1.md) · [Resampy](libraries/resampy/benchmarks/reports/BENCHMARK_REPORT.md) · [Heapq](libraries/heapq/benchmarks/README.md) · [Difflib](libraries/difflib/benchmarks/PERFORMANCE_REPORT.md) · [Struct](libraries/struct/benchmarks/PERFORMANCE_REPORT.md) · [Base64](libraries/base64/docs/PERFORMANCE_REPORT.md) · [CSV](libraries/csv/docs/BENCHMARK_RESULTS.md) · [Regex](libraries/re/benchmarks/results/optimized_tables.md)</sub>
 
 <br>
 
@@ -145,6 +148,7 @@ reference audit → toolchain probes → native port → golden vectors
 | Struct | CPython 3.12.3 standard-library `struct` | PSF-2.0; behavioral reference only |
 | Base64 | CPython 3.12.3 standard-library `base64` | PSF-2.0; behavioral reference only |
 | CSV | CPython 3.12.3 standard-library `csv` | PSF-2.0; behavioral reference only |
+| Regex | CPython 3.12.3 standard-library `re` | PSF-2.0; behavioral reference only; generated Unicode 15.0.0 tables under Unicode License |
 | Resampy | `resampy==0.4.3` | ISC; production coefficient-table redistribution unresolved |
 
 The GPL-licensed `Levenshtein` wrapper package is used only for black-box observation and never enters the code, tests, or dependencies. Resampy ships only a synthetic coefficient resource; the production table is not redistributed. Third-party notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
@@ -183,7 +187,7 @@ pixi run mojo-version
 pixi run --manifest-path pixi.toml test-heapq
 ```
 
-Each library is an independent Pixi workspace with its own `pixi.toml`; the other ten libraries have committed `pixi.lock` files. Struct's, Base64's, and CSV's lockfiles are not committed because the Pixi CLI was unavailable in their development environments; see their READMEs ([Struct](libraries/struct/README.md), [Base64](libraries/base64/README.md), [CSV](libraries/csv/README.md)) for the documented limitation. Install and test Heapq, for example:
+Each library is an independent Pixi workspace with its own `pixi.toml`; the other ten libraries have committed `pixi.lock` files. Struct's, Base64's, CSV's, and Regex's lockfiles are not committed because the Pixi CLI was unavailable in their development environments; see their READMEs ([Struct](libraries/struct/README.md), [Base64](libraries/base64/README.md), [CSV](libraries/csv/README.md), [Regex](libraries/re/README.md)) for the documented limitation. Install and test Heapq, for example:
 
 ```bash
 pixi install --manifest-path libraries/heapq/pixi.toml
@@ -191,7 +195,7 @@ pixi run --manifest-path libraries/heapq/pixi.toml test
 pixi run --manifest-path libraries/heapq/pixi.toml build-cli
 ```
 
-The same manifest-path form addresses the other library projects. The root task `test-heapq` delegates to Heapq’s project task. Pixi’s stable manifest does not provide root membership for separately locked nested workspaces; the root task graph explicitly addresses all thirteen library projects, including Fractions' isolated Decimo workspace and Difflib's, Struct's, Base64's, and CSV's exact-CPython-3.12.3 differential workspaces. Pixi’s documented multi-package build flow requires the `pixi-build` preview feature; PyroMojo does not enable it or create Conda/`.mojopkg` release artifacts. Mojo is pinned to `1.2.0` from the official Modular channel; the lockfile records the selected packages for Linux x86-64, Linux ARM64, and macOS ARM64. Only Linux x86-64 has been installed and executed in this checkout.
+The same manifest-path form addresses the other library projects. The root task `test-heapq` delegates to Heapq’s project task. Pixi’s stable manifest does not provide root membership for separately locked nested workspaces; the root task graph explicitly addresses all fourteen library projects, including Fractions' isolated Decimo workspace and Difflib's, Struct's, Base64's, CSV's, and Regex's exact-CPython-3.12.3 differential workspaces. Pixi’s documented multi-package build flow requires the `pixi-build` preview feature; PyroMojo does not enable it or create Conda/`.mojopkg` release artifacts. Mojo is pinned to `1.2.0` from the official Modular channel; the lockfile records the selected packages for Linux x86-64, Linux ARM64, and macOS ARM64. Only Linux x86-64 has been installed and executed in this checkout.
 
 Audioop’s test task retains its existing isolated CPython 3.12 reference-environment requirement; see [its setup instructions](libraries/audioop/README.md) before running that project’s tests.
 
@@ -229,6 +233,7 @@ pyromojo/
 │   ├── struct/                                         # v0.1.0 source release
 │   ├── base64/                                         # v0.1.0 source release
 │   ├── csv/                                            # v0.1.0 source release
+│   ├── re/                                             # v0.1.0 release candidate; publication pending
 │   └── resampy/                                        # v0.1.0 target; licensing blocked
 │       └── (port-specific) mojo/ · python_reference/ · tests/ · benchmarks/ · docs/
 ├── shared/
