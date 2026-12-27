@@ -1,0 +1,6510 @@
+{
+  "anchor_cases": [
+    {
+      "finditer": {
+        "ok": true,
+        "value": []
+      },
+      "flags": 0,
+      "pattern": "a\\Z",
+      "search": {
+        "ok": true,
+        "value": null
+      },
+      "string": "a\n"
+    },
+    {
+      "finditer": {
+        "ok": true,
+        "value": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "flags": 0,
+      "pattern": "a$",
+      "search": {
+        "ok": true,
+        "value": {
+          "endpos": 2,
+          "group": "a",
+          "groupdict": {},
+          "groups": [],
+          "lastgroup": null,
+          "lastindex": null,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              1
+            ]
+          ],
+          "span": [
+            0,
+            1
+          ]
+        }
+      },
+      "string": "a\n"
+    },
+    {
+      "finditer": {
+        "ok": true,
+        "value": []
+      },
+      "flags": 0,
+      "pattern": "a$",
+      "search": {
+        "ok": true,
+        "value": null
+      },
+      "string": "a\nb"
+    },
+    {
+      "finditer": {
+        "ok": true,
+        "value": [
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "flags": 8,
+      "pattern": "^b$",
+      "search": {
+        "ok": true,
+        "value": {
+          "endpos": 5,
+          "group": "b",
+          "groupdict": {},
+          "groups": [],
+          "lastgroup": null,
+          "lastindex": null,
+          "pos": 0,
+          "regs": [
+            [
+              2,
+              3
+            ]
+          ],
+          "span": [
+            2,
+            3
+          ]
+        }
+      },
+      "string": "a\nb\nc"
+    },
+    {
+      "finditer": {
+        "ok": true,
+        "value": []
+      },
+      "flags": 0,
+      "pattern": "^b",
+      "search": {
+        "ok": true,
+        "value": null
+      },
+      "string": "a\nb"
+    },
+    {
+      "finditer": {
+        "ok": true,
+        "value": []
+      },
+      "flags": 0,
+      "pattern": "\\b",
+      "search": {
+        "ok": true,
+        "value": null
+      },
+      "string": ""
+    },
+    {
+      "finditer": {
+        "ok": true,
+        "value": []
+      },
+      "flags": 0,
+      "pattern": "\\B",
+      "search": {
+        "ok": true,
+        "value": null
+      },
+      "string": ""
+    },
+    {
+      "finditer": {
+        "ok": true,
+        "value": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "flags": 0,
+      "pattern": "\\B",
+      "search": {
+        "ok": true,
+        "value": {
+          "endpos": 1,
+          "group": "",
+          "groupdict": {},
+          "groups": [],
+          "lastgroup": null,
+          "lastindex": null,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              0
+            ]
+          ],
+          "span": [
+            0,
+            0
+          ]
+        }
+      },
+      "string": " "
+    },
+    {
+      "finditer": {
+        "ok": true,
+        "value": []
+      },
+      "flags": 0,
+      "pattern": "\\B",
+      "search": {
+        "ok": true,
+        "value": null
+      },
+      "string": "é"
+    },
+    {
+      "finditer": {
+        "ok": true,
+        "value": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "flags": 0,
+      "pattern": "(?a)\\B",
+      "search": {
+        "ok": true,
+        "value": {
+          "endpos": 1,
+          "group": "",
+          "groupdict": {},
+          "groups": [],
+          "lastgroup": null,
+          "lastindex": null,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              0
+            ]
+          ],
+          "span": [
+            0,
+            0
+          ]
+        }
+      },
+      "string": "é"
+    },
+    {
+      "finditer": {
+        "ok": true,
+        "value": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "flags": 0,
+      "pattern": "\\b",
+      "search": {
+        "ok": true,
+        "value": {
+          "endpos": 3,
+          "group": "",
+          "groupdict": {},
+          "groups": [],
+          "lastgroup": null,
+          "lastindex": null,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              0
+            ]
+          ],
+          "span": [
+            0,
+            0
+          ]
+        }
+      },
+      "string": "a b"
+    },
+    {
+      "finditer": {
+        "ok": true,
+        "value": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "flags": 0,
+      "pattern": "\\b",
+      "search": {
+        "ok": true,
+        "value": {
+          "endpos": 1,
+          "group": "",
+          "groupdict": {},
+          "groups": [],
+          "lastgroup": null,
+          "lastindex": null,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              0
+            ]
+          ],
+          "span": [
+            0,
+            0
+          ]
+        }
+      },
+      "string": "é"
+    },
+    {
+      "finditer": {
+        "ok": true,
+        "value": []
+      },
+      "flags": 0,
+      "pattern": "(?a)\\b",
+      "search": {
+        "ok": true,
+        "value": null
+      },
+      "string": "é"
+    },
+    {
+      "finditer": {
+        "ok": true,
+        "value": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "flags": 0,
+      "pattern": "(?s).",
+      "search": {
+        "ok": true,
+        "value": {
+          "endpos": 1,
+          "group": "\n",
+          "groupdict": {},
+          "groups": [],
+          "lastgroup": null,
+          "lastindex": null,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              1
+            ]
+          ],
+          "span": [
+            0,
+            1
+          ]
+        }
+      },
+      "string": "\n"
+    },
+    {
+      "finditer": {
+        "ok": true,
+        "value": []
+      },
+      "flags": 0,
+      "pattern": ".",
+      "search": {
+        "ok": true,
+        "value": null
+      },
+      "string": "\n"
+    },
+    {
+      "finditer": {
+        "ok": true,
+        "value": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "flags": 0,
+      "pattern": ".",
+      "search": {
+        "ok": true,
+        "value": {
+          "endpos": 1,
+          "group": "\r",
+          "groupdict": {},
+          "groups": [],
+          "lastgroup": null,
+          "lastindex": null,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              1
+            ]
+          ],
+          "span": [
+            0,
+            1
+          ]
+        }
+      },
+      "string": "\r"
+    }
+  ],
+  "api_inventory": {
+    "all": [
+      "match",
+      "fullmatch",
+      "search",
+      "sub",
+      "subn",
+      "split",
+      "findall",
+      "finditer",
+      "compile",
+      "purge",
+      "template",
+      "escape",
+      "error",
+      "Pattern",
+      "Match",
+      "A",
+      "I",
+      "L",
+      "M",
+      "S",
+      "X",
+      "U",
+      "ASCII",
+      "IGNORECASE",
+      "LOCALE",
+      "MULTILINE",
+      "DOTALL",
+      "VERBOSE",
+      "UNICODE",
+      "NOFLAG",
+      "RegexFlag"
+    ],
+    "dir_public": [
+      "A",
+      "ASCII",
+      "DEBUG",
+      "DOTALL",
+      "I",
+      "IGNORECASE",
+      "L",
+      "LOCALE",
+      "M",
+      "MULTILINE",
+      "Match",
+      "NOFLAG",
+      "Pattern",
+      "RegexFlag",
+      "S",
+      "Scanner",
+      "T",
+      "TEMPLATE",
+      "U",
+      "UNICODE",
+      "VERBOSE",
+      "X",
+      "compile",
+      "copyreg",
+      "enum",
+      "error",
+      "escape",
+      "findall",
+      "finditer",
+      "fullmatch",
+      "functools",
+      "match",
+      "purge",
+      "search",
+      "split",
+      "sub",
+      "subn",
+      "template"
+    ],
+    "flags": {
+      "A": 256,
+      "ASCII": 256,
+      "DEBUG": 128,
+      "DOTALL": 16,
+      "I": 2,
+      "IGNORECASE": 2,
+      "L": 4,
+      "LOCALE": 4,
+      "M": 8,
+      "MULTILINE": 8,
+      "NOFLAG": 0,
+      "S": 16,
+      "T": 1,
+      "TEMPLATE": 1,
+      "U": 32,
+      "UNICODE": 32,
+      "VERBOSE": 64,
+      "X": 64
+    },
+    "match_attrs": [
+      "end",
+      "endpos",
+      "expand",
+      "group",
+      "groupdict",
+      "groups",
+      "lastgroup",
+      "lastindex",
+      "pos",
+      "re",
+      "regs",
+      "span",
+      "start",
+      "string"
+    ],
+    "pattern_attrs": [
+      "findall",
+      "finditer",
+      "flags",
+      "fullmatch",
+      "groupindex",
+      "groups",
+      "match",
+      "pattern",
+      "scanner",
+      "search",
+      "split",
+      "sub",
+      "subn"
+    ],
+    "sre": {
+      "codesize": 4,
+      "magic": 20221023,
+      "maxgroups": 1073741823,
+      "maxrepeat": 4294967295
+    },
+    "version": "2.2.1"
+  },
+  "case_insensitive_cases": [
+    {
+      "matches": {
+        "I": true,
+        "K": true,
+        "S": true,
+        "i": true,
+        "k": true,
+        "s": true,
+        "É": false,
+        "ß": false,
+        "é": false,
+        "İ": true,
+        "ı": true,
+        "ſ": true,
+        "ẞ": false,
+        "K": true
+      },
+      "pattern": "(?i)[a-z]"
+    },
+    {
+      "matches": {
+        "I": true,
+        "K": true,
+        "S": true,
+        "i": true,
+        "k": true,
+        "s": true,
+        "É": false,
+        "ß": false,
+        "é": false,
+        "İ": true,
+        "ı": true,
+        "ſ": true,
+        "ẞ": false,
+        "K": true
+      },
+      "pattern": "(?i)[A-Z]"
+    },
+    {
+      "matches": {
+        "I": false,
+        "K": false,
+        "S": true,
+        "i": false,
+        "k": false,
+        "s": true,
+        "É": false,
+        "ß": false,
+        "é": false,
+        "İ": false,
+        "ı": false,
+        "ſ": true,
+        "ẞ": false,
+        "K": false
+      },
+      "pattern": "(?i)[s]"
+    },
+    {
+      "matches": {
+        "I": false,
+        "K": false,
+        "S": true,
+        "i": false,
+        "k": false,
+        "s": true,
+        "É": false,
+        "ß": false,
+        "é": false,
+        "İ": false,
+        "ı": false,
+        "ſ": true,
+        "ẞ": false,
+        "K": false
+      },
+      "pattern": "(?i)[ſ]"
+    },
+    {
+      "matches": {
+        "I": false,
+        "K": true,
+        "S": false,
+        "i": false,
+        "k": true,
+        "s": false,
+        "É": false,
+        "ß": false,
+        "é": false,
+        "İ": false,
+        "ı": false,
+        "ſ": false,
+        "ẞ": false,
+        "K": true
+      },
+      "pattern": "(?i)[k]"
+    },
+    {
+      "matches": {
+        "I": false,
+        "K": true,
+        "S": false,
+        "i": false,
+        "k": true,
+        "s": false,
+        "É": false,
+        "ß": false,
+        "é": false,
+        "İ": false,
+        "ı": false,
+        "ſ": false,
+        "ẞ": false,
+        "K": true
+      },
+      "pattern": "(?i)[K]"
+    },
+    {
+      "matches": {
+        "I": false,
+        "K": false,
+        "S": false,
+        "i": false,
+        "k": false,
+        "s": false,
+        "É": false,
+        "ß": true,
+        "é": false,
+        "İ": false,
+        "ı": false,
+        "ſ": false,
+        "ẞ": true,
+        "K": false
+      },
+      "pattern": "(?i)ß"
+    },
+    {
+      "matches": {
+        "I": false,
+        "K": false,
+        "S": false,
+        "i": false,
+        "k": false,
+        "s": false,
+        "É": false,
+        "ß": true,
+        "é": false,
+        "İ": false,
+        "ı": false,
+        "ſ": false,
+        "ẞ": true,
+        "K": false
+      },
+      "pattern": "(?i)ẞ"
+    },
+    {
+      "matches": {
+        "I": true,
+        "K": false,
+        "S": false,
+        "i": true,
+        "k": false,
+        "s": false,
+        "É": false,
+        "ß": false,
+        "é": false,
+        "İ": true,
+        "ı": true,
+        "ſ": false,
+        "ẞ": false,
+        "K": false
+      },
+      "pattern": "(?i)i"
+    },
+    {
+      "matches": {
+        "I": true,
+        "K": false,
+        "S": false,
+        "i": true,
+        "k": false,
+        "s": false,
+        "É": false,
+        "ß": false,
+        "é": false,
+        "İ": true,
+        "ı": true,
+        "ſ": false,
+        "ẞ": false,
+        "K": false
+      },
+      "pattern": "(?i)İ"
+    },
+    {
+      "matches": {
+        "I": true,
+        "K": false,
+        "S": false,
+        "i": true,
+        "k": false,
+        "s": false,
+        "É": false,
+        "ß": false,
+        "é": false,
+        "İ": true,
+        "ı": true,
+        "ſ": false,
+        "ẞ": false,
+        "K": false
+      },
+      "pattern": "(?i)ı"
+    }
+  ],
+  "empty_loop_cases": [
+    {
+      "pattern": "(a?)*",
+      "result": {
+        "ok": true,
+        "value": {
+          "endpos": 0,
+          "group": "",
+          "groupdict": {},
+          "groups": [
+            ""
+          ],
+          "lastgroup": null,
+          "lastindex": 1,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "span": [
+            0,
+            0
+          ]
+        }
+      },
+      "string": ""
+    },
+    {
+      "pattern": "(a?)*",
+      "result": {
+        "ok": true,
+        "value": {
+          "endpos": 1,
+          "group": "a",
+          "groupdict": {},
+          "groups": [
+            ""
+          ],
+          "lastgroup": null,
+          "lastindex": 1,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "span": [
+            0,
+            1
+          ]
+        }
+      },
+      "string": "a"
+    },
+    {
+      "pattern": "(a?)*",
+      "result": {
+        "ok": true,
+        "value": {
+          "endpos": 1,
+          "group": "",
+          "groupdict": {},
+          "groups": [
+            ""
+          ],
+          "lastgroup": null,
+          "lastindex": 1,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "span": [
+            0,
+            0
+          ]
+        }
+      },
+      "string": "b"
+    },
+    {
+      "pattern": "(a?)*",
+      "result": {
+        "ok": true,
+        "value": {
+          "endpos": 2,
+          "group": "aa",
+          "groupdict": {},
+          "groups": [
+            ""
+          ],
+          "lastgroup": null,
+          "lastindex": 1,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "span": [
+            0,
+            2
+          ]
+        }
+      },
+      "string": "aa"
+    },
+    {
+      "pattern": "(a*)*",
+      "result": {
+        "ok": true,
+        "value": {
+          "endpos": 0,
+          "group": "",
+          "groupdict": {},
+          "groups": [
+            ""
+          ],
+          "lastgroup": null,
+          "lastindex": 1,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "span": [
+            0,
+            0
+          ]
+        }
+      },
+      "string": ""
+    },
+    {
+      "pattern": "(a*)*",
+      "result": {
+        "ok": true,
+        "value": {
+          "endpos": 1,
+          "group": "a",
+          "groupdict": {},
+          "groups": [
+            ""
+          ],
+          "lastgroup": null,
+          "lastindex": 1,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "span": [
+            0,
+            1
+          ]
+        }
+      },
+      "string": "a"
+    },
+    {
+      "pattern": "(a*)*",
+      "result": {
+        "ok": true,
+        "value": {
+          "endpos": 1,
+          "group": "",
+          "groupdict": {},
+          "groups": [
+            ""
+          ],
+          "lastgroup": null,
+          "lastindex": 1,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "span": [
+            0,
+            0
+          ]
+        }
+      },
+      "string": "b"
+    },
+    {
+      "pattern": "(a*)*",
+      "result": {
+        "ok": true,
+        "value": {
+          "endpos": 2,
+          "group": "aa",
+          "groupdict": {},
+          "groups": [
+            ""
+          ],
+          "lastgroup": null,
+          "lastindex": 1,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "span": [
+            0,
+            2
+          ]
+        }
+      },
+      "string": "aa"
+    },
+    {
+      "pattern": "(a?)+",
+      "result": {
+        "ok": true,
+        "value": {
+          "endpos": 0,
+          "group": "",
+          "groupdict": {},
+          "groups": [
+            ""
+          ],
+          "lastgroup": null,
+          "lastindex": 1,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "span": [
+            0,
+            0
+          ]
+        }
+      },
+      "string": ""
+    },
+    {
+      "pattern": "(a?)+",
+      "result": {
+        "ok": true,
+        "value": {
+          "endpos": 1,
+          "group": "a",
+          "groupdict": {},
+          "groups": [
+            ""
+          ],
+          "lastgroup": null,
+          "lastindex": 1,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "span": [
+            0,
+            1
+          ]
+        }
+      },
+      "string": "a"
+    },
+    {
+      "pattern": "(a?)+",
+      "result": {
+        "ok": true,
+        "value": {
+          "endpos": 1,
+          "group": "",
+          "groupdict": {},
+          "groups": [
+            ""
+          ],
+          "lastgroup": null,
+          "lastindex": 1,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "span": [
+            0,
+            0
+          ]
+        }
+      },
+      "string": "b"
+    },
+    {
+      "pattern": "(a?)+",
+      "result": {
+        "ok": true,
+        "value": {
+          "endpos": 2,
+          "group": "aa",
+          "groupdict": {},
+          "groups": [
+            ""
+          ],
+          "lastgroup": null,
+          "lastindex": 1,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "span": [
+            0,
+            2
+          ]
+        }
+      },
+      "string": "aa"
+    },
+    {
+      "pattern": "(a?)*?",
+      "result": {
+        "ok": true,
+        "value": {
+          "endpos": 0,
+          "group": "",
+          "groupdict": {},
+          "groups": [
+            null
+          ],
+          "lastgroup": null,
+          "lastindex": null,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              -1
+            ]
+          ],
+          "span": [
+            0,
+            0
+          ]
+        }
+      },
+      "string": ""
+    },
+    {
+      "pattern": "(a?)*?",
+      "result": {
+        "ok": true,
+        "value": {
+          "endpos": 1,
+          "group": "",
+          "groupdict": {},
+          "groups": [
+            null
+          ],
+          "lastgroup": null,
+          "lastindex": null,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              -1
+            ]
+          ],
+          "span": [
+            0,
+            0
+          ]
+        }
+      },
+      "string": "a"
+    },
+    {
+      "pattern": "(a?)*?",
+      "result": {
+        "ok": true,
+        "value": {
+          "endpos": 1,
+          "group": "",
+          "groupdict": {},
+          "groups": [
+            null
+          ],
+          "lastgroup": null,
+          "lastindex": null,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              -1
+            ]
+          ],
+          "span": [
+            0,
+            0
+          ]
+        }
+      },
+      "string": "b"
+    },
+    {
+      "pattern": "(a?)*?",
+      "result": {
+        "ok": true,
+        "value": {
+          "endpos": 2,
+          "group": "",
+          "groupdict": {},
+          "groups": [
+            null
+          ],
+          "lastgroup": null,
+          "lastindex": null,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              -1
+            ]
+          ],
+          "span": [
+            0,
+            0
+          ]
+        }
+      },
+      "string": "aa"
+    },
+    {
+      "pattern": "(a*)+",
+      "result": {
+        "ok": true,
+        "value": {
+          "endpos": 0,
+          "group": "",
+          "groupdict": {},
+          "groups": [
+            ""
+          ],
+          "lastgroup": null,
+          "lastindex": 1,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "span": [
+            0,
+            0
+          ]
+        }
+      },
+      "string": ""
+    },
+    {
+      "pattern": "(a*)+",
+      "result": {
+        "ok": true,
+        "value": {
+          "endpos": 1,
+          "group": "a",
+          "groupdict": {},
+          "groups": [
+            ""
+          ],
+          "lastgroup": null,
+          "lastindex": 1,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "span": [
+            0,
+            1
+          ]
+        }
+      },
+      "string": "a"
+    },
+    {
+      "pattern": "(a*)+",
+      "result": {
+        "ok": true,
+        "value": {
+          "endpos": 1,
+          "group": "",
+          "groupdict": {},
+          "groups": [
+            ""
+          ],
+          "lastgroup": null,
+          "lastindex": 1,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "span": [
+            0,
+            0
+          ]
+        }
+      },
+      "string": "b"
+    },
+    {
+      "pattern": "(a*)+",
+      "result": {
+        "ok": true,
+        "value": {
+          "endpos": 2,
+          "group": "aa",
+          "groupdict": {},
+          "groups": [
+            ""
+          ],
+          "lastgroup": null,
+          "lastindex": 1,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "span": [
+            0,
+            2
+          ]
+        }
+      },
+      "string": "aa"
+    },
+    {
+      "pattern": "(a|)*",
+      "result": {
+        "ok": true,
+        "value": {
+          "endpos": 0,
+          "group": "",
+          "groupdict": {},
+          "groups": [
+            ""
+          ],
+          "lastgroup": null,
+          "lastindex": 1,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "span": [
+            0,
+            0
+          ]
+        }
+      },
+      "string": ""
+    },
+    {
+      "pattern": "(a|)*",
+      "result": {
+        "ok": true,
+        "value": {
+          "endpos": 1,
+          "group": "a",
+          "groupdict": {},
+          "groups": [
+            ""
+          ],
+          "lastgroup": null,
+          "lastindex": 1,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "span": [
+            0,
+            1
+          ]
+        }
+      },
+      "string": "a"
+    },
+    {
+      "pattern": "(a|)*",
+      "result": {
+        "ok": true,
+        "value": {
+          "endpos": 1,
+          "group": "",
+          "groupdict": {},
+          "groups": [
+            ""
+          ],
+          "lastgroup": null,
+          "lastindex": 1,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "span": [
+            0,
+            0
+          ]
+        }
+      },
+      "string": "b"
+    },
+    {
+      "pattern": "(a|)*",
+      "result": {
+        "ok": true,
+        "value": {
+          "endpos": 2,
+          "group": "aa",
+          "groupdict": {},
+          "groups": [
+            ""
+          ],
+          "lastgroup": null,
+          "lastindex": 1,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "span": [
+            0,
+            2
+          ]
+        }
+      },
+      "string": "aa"
+    },
+    {
+      "pattern": "((a)*)*",
+      "result": {
+        "ok": true,
+        "value": {
+          "endpos": 0,
+          "group": "",
+          "groupdict": {},
+          "groups": [
+            "",
+            null
+          ],
+          "lastgroup": null,
+          "lastindex": 1,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              -1
+            ]
+          ],
+          "span": [
+            0,
+            0
+          ]
+        }
+      },
+      "string": ""
+    },
+    {
+      "pattern": "((a)*)*",
+      "result": {
+        "ok": true,
+        "value": {
+          "endpos": 1,
+          "group": "a",
+          "groupdict": {},
+          "groups": [
+            "",
+            "a"
+          ],
+          "lastgroup": null,
+          "lastindex": 1,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "span": [
+            0,
+            1
+          ]
+        }
+      },
+      "string": "a"
+    },
+    {
+      "pattern": "((a)*)*",
+      "result": {
+        "ok": true,
+        "value": {
+          "endpos": 1,
+          "group": "",
+          "groupdict": {},
+          "groups": [
+            "",
+            null
+          ],
+          "lastgroup": null,
+          "lastindex": 1,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              -1
+            ]
+          ],
+          "span": [
+            0,
+            0
+          ]
+        }
+      },
+      "string": "b"
+    },
+    {
+      "pattern": "((a)*)*",
+      "result": {
+        "ok": true,
+        "value": {
+          "endpos": 2,
+          "group": "aa",
+          "groupdict": {},
+          "groups": [
+            "",
+            "a"
+          ],
+          "lastgroup": null,
+          "lastindex": 1,
+          "pos": 0,
+          "regs": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "span": [
+            0,
+            2
+          ]
+        }
+      },
+      "string": "aa"
+    }
+  ],
+  "error_results": [
+    {
+      "name": "unbalanced_paren",
+      "pattern": "(",
+      "result": {
+        "error": {
+          "colno": 1,
+          "lineno": 1,
+          "message": "missing ), unterminated subpattern at position 0",
+          "msg": "missing ), unterminated subpattern",
+          "pattern": "(",
+          "pos": 0,
+          "type": "error"
+        },
+        "ok": false
+      }
+    },
+    {
+      "name": "unterminated_set",
+      "pattern": "[",
+      "result": {
+        "error": {
+          "colno": 1,
+          "lineno": 1,
+          "message": "unterminated character set at position 0",
+          "msg": "unterminated character set",
+          "pattern": "[",
+          "pos": 0,
+          "type": "error"
+        },
+        "ok": false
+      }
+    },
+    {
+      "name": "nothing_to_repeat",
+      "pattern": "*",
+      "result": {
+        "error": {
+          "colno": 1,
+          "lineno": 1,
+          "message": "nothing to repeat at position 0",
+          "msg": "nothing to repeat",
+          "pattern": "*",
+          "pos": 0,
+          "type": "error"
+        },
+        "ok": false
+      }
+    },
+    {
+      "name": "multiple_repeat",
+      "pattern": "a**",
+      "result": {
+        "error": {
+          "colno": 3,
+          "lineno": 1,
+          "message": "multiple repeat at position 2",
+          "msg": "multiple repeat",
+          "pattern": "a**",
+          "pos": 2,
+          "type": "error"
+        },
+        "ok": false
+      }
+    },
+    {
+      "name": "min_gt_max",
+      "pattern": "a{3,2}",
+      "result": {
+        "error": {
+          "colno": 3,
+          "lineno": 1,
+          "message": "min repeat greater than max repeat at position 2",
+          "msg": "min repeat greater than max repeat",
+          "pattern": "a{3,2}",
+          "pos": 2,
+          "type": "error"
+        },
+        "ok": false
+      }
+    },
+    {
+      "name": "bad_escape",
+      "pattern": "\\q",
+      "result": {
+        "error": {
+          "colno": 1,
+          "lineno": 1,
+          "message": "bad escape \\q at position 0",
+          "msg": "bad escape \\q",
+          "pattern": "\\q",
+          "pos": 0,
+          "type": "error"
+        },
+        "ok": false
+      }
+    },
+    {
+      "name": "bad_escape_end",
+      "pattern": "\\",
+      "result": {
+        "error": {
+          "colno": 1,
+          "lineno": 1,
+          "message": "bad escape (end of pattern) at position 0",
+          "msg": "bad escape (end of pattern)",
+          "pattern": "\\",
+          "pos": 0,
+          "type": "error"
+        },
+        "ok": false
+      }
+    },
+    {
+      "name": "incomplete_hex",
+      "pattern": "\\x1",
+      "result": {
+        "error": {
+          "colno": 1,
+          "lineno": 1,
+          "message": "incomplete escape \\x1 at position 0",
+          "msg": "incomplete escape \\x1",
+          "pattern": "\\x1",
+          "pos": 0,
+          "type": "error"
+        },
+        "ok": false
+      }
+    },
+    {
+      "name": "bad_group_ref",
+      "pattern": "\\8",
+      "result": {
+        "error": {
+          "colno": 2,
+          "lineno": 1,
+          "message": "invalid group reference 8 at position 1",
+          "msg": "invalid group reference 8",
+          "pattern": "\\8",
+          "pos": 1,
+          "type": "error"
+        },
+        "ok": false
+      }
+    },
+    {
+      "name": "bad_group_ref_after",
+      "pattern": "(a)\\2",
+      "result": {
+        "error": {
+          "colno": 5,
+          "lineno": 1,
+          "message": "invalid group reference 2 at position 4",
+          "msg": "invalid group reference 2",
+          "pattern": "(a)\\2",
+          "pos": 4,
+          "type": "error"
+        },
+        "ok": false
+      }
+    },
+    {
+      "name": "open_group_ref",
+      "pattern": "(\\1)",
+      "result": {
+        "error": {
+          "colno": 2,
+          "lineno": 1,
+          "message": "cannot refer to an open group at position 1",
+          "msg": "cannot refer to an open group",
+          "pattern": "(\\1)",
+          "pos": 1,
+          "type": "error"
+        },
+        "ok": false
+      }
+    },
+    {
+      "name": "bad_range",
+      "pattern": "[z-a]",
+      "result": {
+        "error": {
+          "colno": 2,
+          "lineno": 1,
+          "message": "bad character range z-a at position 1",
+          "msg": "bad character range z-a",
+          "pattern": "[z-a]",
+          "pos": 1,
+          "type": "error"
+        },
+        "ok": false
+      }
+    },
+    {
+      "name": "bad_range_class",
+      "pattern": "[\\d-a]",
+      "result": {
+        "error": {
+          "colno": 2,
+          "lineno": 1,
+          "message": "bad character range \\d-a at position 1",
+          "msg": "bad character range \\d-a",
+          "pattern": "[\\d-a]",
+          "pos": 1,
+          "type": "error"
+        },
+        "ok": false
+      }
+    },
+    {
+      "name": "lookbehind_variable",
+      "pattern": "(?<=a*)b",
+      "result": {
+        "error": {
+          "colno": null,
+          "lineno": null,
+          "message": "look-behind requires fixed-width pattern",
+          "msg": "look-behind requires fixed-width pattern",
+          "pattern": null,
+          "pos": null,
+          "type": "error"
+        },
+        "ok": false
+      }
+    },
+    {
+      "name": "lookbehind_alt_variable",
+      "pattern": "(?<=a|ab)c",
+      "result": {
+        "error": {
+          "colno": null,
+          "lineno": null,
+          "message": "look-behind requires fixed-width pattern",
+          "msg": "look-behind requires fixed-width pattern",
+          "pattern": null,
+          "pos": null,
+          "type": "error"
+        },
+        "ok": false
+      }
+    },
+    {
+      "name": "duplicate_group_name",
+      "pattern": "(?P<x>a)(?P<x>b)",
+      "result": {
+        "error": {
+          "colno": 13,
+          "lineno": 1,
+          "message": "redefinition of group name 'x' as group 2; was group 1 at position 12",
+          "msg": "redefinition of group name 'x' as group 2; was group 1",
+          "pattern": "(?P<x>a)(?P<x>b)",
+          "pos": 12,
+          "type": "error"
+        },
+        "ok": false
+      }
+    },
+    {
+      "name": "unknown_group_name_ref",
+      "pattern": "(?P=n)",
+      "result": {
+        "error": {
+          "colno": 5,
+          "lineno": 1,
+          "message": "unknown group name 'n' at position 4",
+          "msg": "unknown group name 'n'",
+          "pattern": "(?P=n)",
+          "pos": 4,
+          "type": "error"
+        },
+        "ok": false
+      }
+    },
+    {
+      "name": "bad_group_name",
+      "pattern": "(?P<1a>a)",
+      "result": {
+        "error": {
+          "colno": 5,
+          "lineno": 1,
+          "message": "bad character in group name '1a' at position 4",
+          "msg": "bad character in group name '1a'",
+          "pattern": "(?P<1a>a)",
+          "pos": 4,
+          "type": "error"
+        },
+        "ok": false
+      }
+    },
+    {
+      "name": "missing_group_name",
+      "pattern": "(?P<>a)",
+      "result": {
+        "error": {
+          "colno": 5,
+          "lineno": 1,
+          "message": "missing group name at position 4",
+          "msg": "missing group name",
+          "pattern": "(?P<>a)",
+          "pos": 4,
+          "type": "error"
+        },
+        "ok": false
+      }
+    },
+    {
+      "name": "unknown_extension",
+      "pattern": "(?)",
+      "result": {
+        "error": {
+          "colno": 2,
+          "lineno": 1,
+          "message": "unknown extension ?) at position 1",
+          "msg": "unknown extension ?)",
+          "pattern": "(?)",
+          "pos": 1,
+          "type": "error"
+        },
+        "ok": false
+      }
+    },
+    {
+      "name": "bad_inline_flag",
+      "pattern": "(?i-i:a)",
+      "result": {
+        "error": {
+          "colno": 6,
+          "lineno": 1,
+          "message": "bad inline flags: flag turned on and off at position 5",
+          "msg": "bad inline flags: flag turned on and off",
+          "pattern": "(?i-i:a)",
+          "pos": 5,
+          "type": "error"
+        },
+        "ok": false
+      }
+    },
+    {
+      "name": "global_flag_not_first",
+      "pattern": "a(?i)b",
+      "result": {
+        "error": {
+          "colno": 2,
+          "lineno": 1,
+          "message": "global flags not at the start of the expression at position 1",
+          "msg": "global flags not at the start of the expression",
+          "pattern": "a(?i)b",
+          "pos": 1,
+          "type": "error"
+        },
+        "ok": false
+      }
+    },
+    {
+      "name": "missing_comment_paren",
+      "pattern": "(?#abc",
+      "result": {
+        "error": {
+          "colno": 1,
+          "lineno": 1,
+          "message": "missing ), unterminated comment at position 0",
+          "msg": "missing ), unterminated comment",
+          "pattern": "(?#abc",
+          "pos": 0,
+          "type": "error"
+        },
+        "ok": false
+      }
+    },
+    {
+      "name": "empty_class",
+      "pattern": "[]",
+      "result": {
+        "error": {
+          "colno": 1,
+          "lineno": 1,
+          "message": "unterminated character set at position 0",
+          "msg": "unterminated character set",
+          "pattern": "[]",
+          "pos": 0,
+          "type": "error"
+        },
+        "ok": false
+      }
+    },
+    {
+      "name": "empty_neg_class",
+      "pattern": "[^]",
+      "result": {
+        "error": {
+          "colno": 1,
+          "lineno": 1,
+          "message": "unterminated character set at position 0",
+          "msg": "unterminated character set",
+          "pattern": "[^]",
+          "pos": 0,
+          "type": "error"
+        },
+        "ok": false
+      }
+    },
+    {
+      "name": "bad_conditional_ref",
+      "pattern": "(a)(?(2)b|c)",
+      "result": {
+        "error": {
+          "colno": 7,
+          "lineno": 1,
+          "message": "invalid group reference 2 at position 6",
+          "msg": "invalid group reference 2",
+          "pattern": "(a)(?(2)b|c)",
+          "pos": 6,
+          "type": "error"
+        },
+        "ok": false
+      }
+    },
+    {
+      "name": "bad_escape_z",
+      "pattern": "\\z",
+      "result": {
+        "error": {
+          "colno": 1,
+          "lineno": 1,
+          "message": "bad escape \\z at position 0",
+          "msg": "bad escape \\z",
+          "pattern": "\\z",
+          "pos": 0,
+          "type": "error"
+        },
+        "ok": false
+      }
+    },
+    {
+      "name": "bad_escape_p",
+      "pattern": "\\p{L}",
+      "result": {
+        "error": {
+          "colno": 1,
+          "lineno": 1,
+          "message": "bad escape \\p at position 0",
+          "msg": "bad escape \\p",
+          "pattern": "\\p{L}",
+          "pos": 0,
+          "type": "error"
+        },
+        "ok": false
+      }
+    },
+    {
+      "name": "bytes_pattern",
+      "pattern": "a",
+      "result": {
+        "ok": true,
+        "value": {
+          "flags": 0,
+          "groupindex": {},
+          "groups": 0
+        }
+      }
+    },
+    {
+      "name": "compiled_with_flags",
+      "pattern": "<compiled Pattern>",
+      "result": {
+        "error": {
+          "message": "cannot process flags argument with a compiled pattern",
+          "type": "ValueError"
+        },
+        "ok": false
+      }
+    }
+  ],
+  "escape_cases": [
+    {
+      "escaped": "a\\.b\\ c\\\nd\\\te\\(f\\)\\[g\\]\\{h\\}\\\\i\\^j\\$k\\|l\\*m\\+n\\?o\\&\\~\\#",
+      "input": "a.b c\nd\te(f)[g]{h}\\i^j$k|l*m+n?o&~#"
+    },
+    {
+      "escaped": "é😀\\ a\\-b",
+      "input": "é😀 a-b"
+    },
+    {
+      "escaped": "\u0000",
+      "input": "\u0000"
+    },
+    {
+      "escaped": "",
+      "input": ""
+    }
+  ],
+  "flag_validation": [
+    {
+      "flags": 4,
+      "name": "locale_str",
+      "result": {
+        "error": {
+          "message": "cannot use LOCALE flag with a str pattern",
+          "type": "ValueError"
+        },
+        "ok": false
+      }
+    },
+    {
+      "flags": 288,
+      "name": "ascii_unicode",
+      "result": {
+        "error": {
+          "message": "ASCII and UNICODE flags are incompatible",
+          "type": "ValueError"
+        },
+        "ok": false
+      }
+    },
+    {
+      "flags": 1048576,
+      "name": "unknown_high_bit",
+      "result": {
+        "ok": true,
+        "value": {
+          "flags": 1048608,
+          "groupindex": {},
+          "groups": 0
+        }
+      }
+    },
+    {
+      "flags": 1,
+      "name": "template",
+      "result": {
+        "ok": true,
+        "value": {
+          "flags": 33,
+          "groupindex": {},
+          "groups": 0
+        }
+      }
+    },
+    {
+      "flags": 2,
+      "name": "compiled_nonzero_flags",
+      "result": {
+        "error": {
+          "message": "cannot process flags argument with a compiled pattern",
+          "type": "ValueError"
+        },
+        "ok": false
+      }
+    }
+  ],
+  "limited_cases": {
+    "group_counts": [
+      {
+        "groups": 100,
+        "result": {
+          "ok": true,
+          "value": {
+            "flags": 32,
+            "groupindex": {},
+            "groups": 100
+          }
+        }
+      },
+      {
+        "groups": 1000,
+        "result": {
+          "ok": true,
+          "value": {
+            "flags": 32,
+            "groupindex": {},
+            "groups": 1000
+          }
+        }
+      }
+    ],
+    "nesting_limits": [
+      {
+        "depth": 10,
+        "result": {
+          "ok": true,
+          "value": {
+            "flags": 32,
+            "groupindex": {},
+            "groups": 10
+          }
+        }
+      },
+      {
+        "depth": 50,
+        "result": {
+          "ok": true,
+          "value": {
+            "flags": 32,
+            "groupindex": {},
+            "groups": 50
+          }
+        }
+      },
+      {
+        "depth": 100,
+        "result": {
+          "ok": true,
+          "value": {
+            "flags": 32,
+            "groupindex": {},
+            "groups": 100
+          }
+        }
+      },
+      {
+        "depth": 200,
+        "result": {
+          "ok": true,
+          "value": {
+            "flags": 32,
+            "groupindex": {},
+            "groups": 200
+          }
+        }
+      },
+      {
+        "depth": 500,
+        "result": {
+          "error": {
+            "message": "maximum recursion depth exceeded",
+            "type": "RecursionError"
+          },
+          "ok": false
+        }
+      }
+    ],
+    "pattern_lengths": [
+      {
+        "length": 1000,
+        "result": {
+          "ok": true,
+          "value": {
+            "flags": 32,
+            "groupindex": {},
+            "groups": 0
+          }
+        }
+      },
+      {
+        "length": 100000,
+        "result": {
+          "ok": true,
+          "value": {
+            "flags": 32,
+            "groupindex": {},
+            "groups": 0
+          }
+        }
+      }
+    ],
+    "repeat_limits": [
+      {
+        "pattern": "a{4294967294}",
+        "result": {
+          "ok": true,
+          "value": {
+            "flags": 32,
+            "groupindex": {},
+            "groups": 0
+          }
+        }
+      },
+      {
+        "pattern": "a{4294967295}",
+        "result": {
+          "error": {
+            "message": "the repetition number is too large",
+            "type": "OverflowError"
+          },
+          "ok": false
+        }
+      },
+      {
+        "pattern": "a{0,4294967295}",
+        "result": {
+          "error": {
+            "message": "the repetition number is too large",
+            "type": "OverflowError"
+          },
+          "ok": false
+        }
+      },
+      {
+        "pattern": "a{0,4294967294}",
+        "result": {
+          "ok": true,
+          "value": {
+            "flags": 32,
+            "groupindex": {},
+            "groups": 0
+          }
+        }
+      },
+      {
+        "pattern": "a{65536}",
+        "result": {
+          "ok": true,
+          "value": {
+            "flags": 32,
+            "groupindex": {},
+            "groups": 0
+          }
+        }
+      }
+    ],
+    "ternary_boundary_observations": {
+      "maxgroups": 1073741823,
+      "maxrepeat": 4294967295
+    }
+  },
+  "metadata": {
+    "expected_version": "3.12.3",
+    "format": "pyromojo-re-cpython-probes-v1",
+    "note": "Phase 1 CPython re observations; not the Phase 3 golden corpus.",
+    "oracle": "CPython",
+    "oracle_version": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+    "oracle_version_short": "3.12.3",
+    "re_version": "2.2.1"
+  },
+  "operation_cases": {
+    "empty_match_iteration": [
+      {
+        "findall": {
+          "ok": true,
+          "value": [
+            ""
+          ]
+        },
+        "finditer": {
+          "ok": true,
+          "value": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "pattern": "",
+        "split": {
+          "ok": true,
+          "value": [
+            "",
+            ""
+          ]
+        },
+        "string": "",
+        "sub": {
+          "ok": true,
+          "value": "-"
+        },
+        "subn": {
+          "ok": true,
+          "value": [
+            "-",
+            1
+          ]
+        }
+      },
+      {
+        "findall": {
+          "ok": true,
+          "value": [
+            "",
+            ""
+          ]
+        },
+        "finditer": {
+          "ok": true,
+          "value": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "pattern": "",
+        "split": {
+          "ok": true,
+          "value": [
+            "",
+            "a",
+            ""
+          ]
+        },
+        "string": "a",
+        "sub": {
+          "ok": true,
+          "value": "-a-"
+        },
+        "subn": {
+          "ok": true,
+          "value": [
+            "-a-",
+            2
+          ]
+        }
+      },
+      {
+        "findall": {
+          "ok": true,
+          "value": [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        "finditer": {
+          "ok": true,
+          "value": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        "pattern": "",
+        "split": {
+          "ok": true,
+          "value": [
+            "",
+            "a",
+            "b",
+            "x",
+            "d",
+            ""
+          ]
+        },
+        "string": "abxd",
+        "sub": {
+          "ok": true,
+          "value": "-a-b-x-d-"
+        },
+        "subn": {
+          "ok": true,
+          "value": [
+            "-a-b-x-d-",
+            5
+          ]
+        }
+      },
+      {
+        "findall": {
+          "ok": true,
+          "value": [
+            ""
+          ]
+        },
+        "finditer": {
+          "ok": true,
+          "value": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "pattern": "x*",
+        "split": {
+          "ok": true,
+          "value": [
+            "",
+            ""
+          ]
+        },
+        "string": "",
+        "sub": {
+          "ok": true,
+          "value": "-"
+        },
+        "subn": {
+          "ok": true,
+          "value": [
+            "-",
+            1
+          ]
+        }
+      },
+      {
+        "findall": {
+          "ok": true,
+          "value": [
+            "",
+            ""
+          ]
+        },
+        "finditer": {
+          "ok": true,
+          "value": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "pattern": "x*",
+        "split": {
+          "ok": true,
+          "value": [
+            "",
+            "a",
+            ""
+          ]
+        },
+        "string": "a",
+        "sub": {
+          "ok": true,
+          "value": "-a-"
+        },
+        "subn": {
+          "ok": true,
+          "value": [
+            "-a-",
+            2
+          ]
+        }
+      },
+      {
+        "findall": {
+          "ok": true,
+          "value": [
+            "",
+            "",
+            "x",
+            "",
+            ""
+          ]
+        },
+        "finditer": {
+          "ok": true,
+          "value": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        "pattern": "x*",
+        "split": {
+          "ok": true,
+          "value": [
+            "",
+            "a",
+            "b",
+            "",
+            "d",
+            ""
+          ]
+        },
+        "string": "abxd",
+        "sub": {
+          "ok": true,
+          "value": "-a-b--d-"
+        },
+        "subn": {
+          "ok": true,
+          "value": [
+            "-a-b--d-",
+            5
+          ]
+        }
+      },
+      {
+        "findall": {
+          "ok": true,
+          "value": [
+            ""
+          ]
+        },
+        "finditer": {
+          "ok": true,
+          "value": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "pattern": "|a",
+        "split": {
+          "ok": true,
+          "value": [
+            "",
+            ""
+          ]
+        },
+        "string": "",
+        "sub": {
+          "ok": true,
+          "value": "-"
+        },
+        "subn": {
+          "ok": true,
+          "value": [
+            "-",
+            1
+          ]
+        }
+      },
+      {
+        "findall": {
+          "ok": true,
+          "value": [
+            "",
+            "a",
+            ""
+          ]
+        },
+        "finditer": {
+          "ok": true,
+          "value": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "pattern": "|a",
+        "split": {
+          "ok": true,
+          "value": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        "string": "a",
+        "sub": {
+          "ok": true,
+          "value": "---"
+        },
+        "subn": {
+          "ok": true,
+          "value": [
+            "---",
+            3
+          ]
+        }
+      },
+      {
+        "findall": {
+          "ok": true,
+          "value": [
+            "",
+            "a",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        "finditer": {
+          "ok": true,
+          "value": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        "pattern": "|a",
+        "split": {
+          "ok": true,
+          "value": [
+            "",
+            "",
+            "",
+            "b",
+            "x",
+            "d",
+            ""
+          ]
+        },
+        "string": "abxd",
+        "sub": {
+          "ok": true,
+          "value": "---b-x-d-"
+        },
+        "subn": {
+          "ok": true,
+          "value": [
+            "---b-x-d-",
+            6
+          ]
+        }
+      },
+      {
+        "findall": {
+          "ok": true,
+          "value": [
+            ""
+          ]
+        },
+        "finditer": {
+          "ok": true,
+          "value": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "pattern": "(a)?",
+        "split": {
+          "ok": true,
+          "value": [
+            "",
+            null,
+            ""
+          ]
+        },
+        "string": "",
+        "sub": {
+          "ok": true,
+          "value": "-"
+        },
+        "subn": {
+          "ok": true,
+          "value": [
+            "-",
+            1
+          ]
+        }
+      },
+      {
+        "findall": {
+          "ok": true,
+          "value": [
+            "a",
+            ""
+          ]
+        },
+        "finditer": {
+          "ok": true,
+          "value": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "pattern": "(a)?",
+        "split": {
+          "ok": true,
+          "value": [
+            "",
+            "a",
+            "",
+            null,
+            ""
+          ]
+        },
+        "string": "a",
+        "sub": {
+          "ok": true,
+          "value": "--"
+        },
+        "subn": {
+          "ok": true,
+          "value": [
+            "--",
+            2
+          ]
+        }
+      },
+      {
+        "findall": {
+          "ok": true,
+          "value": [
+            "a",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        "finditer": {
+          "ok": true,
+          "value": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        "pattern": "(a)?",
+        "split": {
+          "ok": true,
+          "value": [
+            "",
+            "a",
+            "",
+            null,
+            "b",
+            null,
+            "x",
+            null,
+            "d",
+            null,
+            ""
+          ]
+        },
+        "string": "abxd",
+        "sub": {
+          "ok": true,
+          "value": "--b-x-d-"
+        },
+        "subn": {
+          "ok": true,
+          "value": [
+            "--b-x-d-",
+            5
+          ]
+        }
+      },
+      {
+        "findall": {
+          "ok": true,
+          "value": [
+            ""
+          ]
+        },
+        "finditer": {
+          "ok": true,
+          "value": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "pattern": "a*",
+        "split": {
+          "ok": true,
+          "value": [
+            "",
+            ""
+          ]
+        },
+        "string": "",
+        "sub": {
+          "ok": true,
+          "value": "-"
+        },
+        "subn": {
+          "ok": true,
+          "value": [
+            "-",
+            1
+          ]
+        }
+      },
+      {
+        "findall": {
+          "ok": true,
+          "value": [
+            "a",
+            ""
+          ]
+        },
+        "finditer": {
+          "ok": true,
+          "value": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "pattern": "a*",
+        "split": {
+          "ok": true,
+          "value": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "string": "a",
+        "sub": {
+          "ok": true,
+          "value": "--"
+        },
+        "subn": {
+          "ok": true,
+          "value": [
+            "--",
+            2
+          ]
+        }
+      },
+      {
+        "findall": {
+          "ok": true,
+          "value": [
+            "a",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        "finditer": {
+          "ok": true,
+          "value": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        "pattern": "a*",
+        "split": {
+          "ok": true,
+          "value": [
+            "",
+            "",
+            "b",
+            "x",
+            "d",
+            ""
+          ]
+        },
+        "string": "abxd",
+        "sub": {
+          "ok": true,
+          "value": "--b-x-d-"
+        },
+        "subn": {
+          "ok": true,
+          "value": [
+            "--b-x-d-",
+            5
+          ]
+        }
+      }
+    ],
+    "findall_shape": [
+      {
+        "findall": {
+          "ok": true,
+          "value": [
+            "a",
+            "a",
+            "a"
+          ]
+        },
+        "pattern": "a",
+        "string": "banana"
+      },
+      {
+        "findall": {
+          "ok": true,
+          "value": [
+            "a",
+            "a",
+            "a"
+          ]
+        },
+        "pattern": "(a)",
+        "string": "banana"
+      },
+      {
+        "findall": {
+          "ok": true,
+          "value": [
+            [
+              "a",
+              ""
+            ],
+            [
+              "a",
+              "b"
+            ]
+          ]
+        },
+        "pattern": "(a)(b)?",
+        "string": "a ab"
+      },
+      {
+        "findall": {
+          "ok": true,
+          "value": [
+            "aa",
+            ""
+          ]
+        },
+        "pattern": "(a*)",
+        "string": "aa"
+      },
+      {
+        "findall": {
+          "ok": true,
+          "value": [
+            "",
+            ""
+          ]
+        },
+        "pattern": "(a)?",
+        "string": "b"
+      },
+      {
+        "findall": {
+          "ok": true,
+          "value": [
+            "a"
+          ]
+        },
+        "pattern": "(?P<x>a)",
+        "string": "a"
+      }
+    ],
+    "match_helpers": [
+      {
+        "expand": {
+          "ok": true,
+          "value": "<a|a|>"
+        },
+        "getitem": {
+          "ok": true,
+          "value": "a"
+        },
+        "group": {
+          "ok": true,
+          "value": "a"
+        },
+        "groupdict": {
+          "ok": true,
+          "value": {}
+        },
+        "groups": {
+          "ok": true,
+          "value": [
+            "a",
+            null
+          ]
+        },
+        "pattern": "(a)(b)?",
+        "span2": {
+          "ok": true,
+          "value": [
+            -1,
+            -1
+          ]
+        },
+        "string": "a"
+      },
+      {
+        "expand": {
+          "ok": true,
+          "value": "<ab|a|b>"
+        },
+        "getitem": {
+          "ok": true,
+          "value": "a"
+        },
+        "group": {
+          "ok": true,
+          "value": "ab"
+        },
+        "groupdict": {
+          "ok": true,
+          "value": {}
+        },
+        "groups": {
+          "ok": true,
+          "value": [
+            "a",
+            "b"
+          ]
+        },
+        "pattern": "(a)(b)?",
+        "span2": {
+          "ok": true,
+          "value": [
+            1,
+            2
+          ]
+        },
+        "string": "ab"
+      },
+      {
+        "expand": {
+          "ok": true,
+          "value": "<a|a|>"
+        },
+        "getitem": {
+          "ok": true,
+          "value": "a"
+        },
+        "group": {
+          "ok": true,
+          "value": "a"
+        },
+        "groupdict": {
+          "ok": true,
+          "value": {
+            "x": "a",
+            "y": null
+          }
+        },
+        "groups": {
+          "ok": true,
+          "value": [
+            "a",
+            null
+          ]
+        },
+        "pattern": "(?P<x>a)(?P<y>b)?",
+        "span2": {
+          "ok": true,
+          "value": [
+            -1,
+            -1
+          ]
+        },
+        "string": "a"
+      }
+    ],
+    "search_match_fullmatch": [
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": {
+            "endpos": 3,
+            "group": "abc",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                3
+              ]
+            ],
+            "span": [
+              0,
+              3
+            ]
+          },
+          "match": {
+            "endpos": 3,
+            "group": "abc",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                3
+              ]
+            ],
+            "span": [
+              0,
+              3
+            ]
+          },
+          "search": {
+            "endpos": 3,
+            "group": "abc",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                3
+              ]
+            ],
+            "span": [
+              0,
+              3
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": null,
+          "match": null,
+          "search": {
+            "endpos": 4,
+            "group": "abc",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                1,
+                4
+              ]
+            ],
+            "span": [
+              1,
+              4
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": null,
+          "match": null,
+          "search": {
+            "endpos": 3,
+            "group": "b",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                1,
+                2
+              ]
+            ],
+            "span": [
+              1,
+              2
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": {
+            "endpos": 0,
+            "group": "",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                0
+              ]
+            ],
+            "span": [
+              0,
+              0
+            ]
+          },
+          "match": {
+            "endpos": 0,
+            "group": "",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                0
+              ]
+            ],
+            "span": [
+              0,
+              0
+            ]
+          },
+          "search": {
+            "endpos": 0,
+            "group": "",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                0
+              ]
+            ],
+            "span": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": null,
+          "match": null,
+          "search": null
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": null,
+          "match": {
+            "endpos": 3,
+            "group": "",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                0
+              ]
+            ],
+            "span": [
+              0,
+              0
+            ]
+          },
+          "search": {
+            "endpos": 3,
+            "group": "",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                0
+              ]
+            ],
+            "span": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": {
+            "endpos": 0,
+            "group": "",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                0
+              ]
+            ],
+            "span": [
+              0,
+              0
+            ]
+          },
+          "match": {
+            "endpos": 0,
+            "group": "",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                0
+              ]
+            ],
+            "span": [
+              0,
+              0
+            ]
+          },
+          "search": {
+            "endpos": 0,
+            "group": "",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                0
+              ]
+            ],
+            "span": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": {
+            "endpos": 3,
+            "group": "aaa",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                3
+              ]
+            ],
+            "span": [
+              0,
+              3
+            ]
+          },
+          "match": {
+            "endpos": 3,
+            "group": "a",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          },
+          "search": {
+            "endpos": 3,
+            "group": "a",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": {
+            "endpos": 3,
+            "group": "aaa",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                3
+              ]
+            ],
+            "span": [
+              0,
+              3
+            ]
+          },
+          "match": {
+            "endpos": 3,
+            "group": "aaa",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                3
+              ]
+            ],
+            "span": [
+              0,
+              3
+            ]
+          },
+          "search": {
+            "endpos": 3,
+            "group": "aaa",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                3
+              ]
+            ],
+            "span": [
+              0,
+              3
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": {
+            "endpos": 1,
+            "group": "a",
+            "groupdict": {},
+            "groups": [
+              "a",
+              null
+            ],
+            "lastgroup": null,
+            "lastindex": 1,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                -1,
+                -1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          },
+          "match": {
+            "endpos": 1,
+            "group": "a",
+            "groupdict": {},
+            "groups": [
+              "a",
+              null
+            ],
+            "lastgroup": null,
+            "lastindex": 1,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                -1,
+                -1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          },
+          "search": {
+            "endpos": 1,
+            "group": "a",
+            "groupdict": {},
+            "groups": [
+              "a",
+              null
+            ],
+            "lastgroup": null,
+            "lastindex": 1,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                -1,
+                -1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": {
+            "endpos": 2,
+            "group": "ab",
+            "groupdict": {},
+            "groups": [
+              "a",
+              "b"
+            ],
+            "lastgroup": null,
+            "lastindex": 2,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "span": [
+              0,
+              2
+            ]
+          },
+          "match": {
+            "endpos": 2,
+            "group": "ab",
+            "groupdict": {},
+            "groups": [
+              "a",
+              "b"
+            ],
+            "lastgroup": null,
+            "lastindex": 2,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "span": [
+              0,
+              2
+            ]
+          },
+          "search": {
+            "endpos": 2,
+            "group": "ab",
+            "groupdict": {},
+            "groups": [
+              "a",
+              "b"
+            ],
+            "lastgroup": null,
+            "lastindex": 2,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "span": [
+              0,
+              2
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": {
+            "endpos": 1,
+            "group": "a",
+            "groupdict": {
+              "x": "a",
+              "y": null
+            },
+            "groups": [
+              "a",
+              null
+            ],
+            "lastgroup": "x",
+            "lastindex": 1,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                -1,
+                -1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          },
+          "match": {
+            "endpos": 1,
+            "group": "a",
+            "groupdict": {
+              "x": "a",
+              "y": null
+            },
+            "groups": [
+              "a",
+              null
+            ],
+            "lastgroup": "x",
+            "lastindex": 1,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                -1,
+                -1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          },
+          "search": {
+            "endpos": 1,
+            "group": "a",
+            "groupdict": {
+              "x": "a",
+              "y": null
+            },
+            "groups": [
+              "a",
+              null
+            ],
+            "lastgroup": "x",
+            "lastindex": 1,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                -1,
+                -1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": {
+            "endpos": 2,
+            "group": "aa",
+            "groupdict": {},
+            "groups": [
+              "a"
+            ],
+            "lastgroup": null,
+            "lastindex": 1,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              2
+            ]
+          },
+          "match": {
+            "endpos": 2,
+            "group": "aa",
+            "groupdict": {},
+            "groups": [
+              "a"
+            ],
+            "lastgroup": null,
+            "lastindex": 1,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              2
+            ]
+          },
+          "search": {
+            "endpos": 2,
+            "group": "aa",
+            "groupdict": {},
+            "groups": [
+              "a"
+            ],
+            "lastgroup": null,
+            "lastindex": 1,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              2
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": null,
+          "match": null,
+          "search": null
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": null,
+          "match": null,
+          "search": null
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": null,
+          "match": {
+            "endpos": 2,
+            "group": "a",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          },
+          "search": {
+            "endpos": 2,
+            "group": "a",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": null,
+          "match": {
+            "endpos": 2,
+            "group": "a",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          },
+          "search": {
+            "endpos": 2,
+            "group": "a",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": null,
+          "match": null,
+          "search": {
+            "endpos": 2,
+            "group": "b",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                1,
+                2
+              ]
+            ],
+            "span": [
+              1,
+              2
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": null,
+          "match": null,
+          "search": {
+            "endpos": 2,
+            "group": "b",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                1,
+                2
+              ]
+            ],
+            "span": [
+              1,
+              2
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": null,
+          "match": null,
+          "search": null
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": {
+            "endpos": 5,
+            "group": "héllo",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                5
+              ]
+            ],
+            "span": [
+              0,
+              5
+            ]
+          },
+          "match": {
+            "endpos": 5,
+            "group": "héllo",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                5
+              ]
+            ],
+            "span": [
+              0,
+              5
+            ]
+          },
+          "search": {
+            "endpos": 5,
+            "group": "héllo",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                5
+              ]
+            ],
+            "span": [
+              0,
+              5
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": {
+            "endpos": 3,
+            "group": "١٢٣",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                3
+              ]
+            ],
+            "span": [
+              0,
+              3
+            ]
+          },
+          "match": {
+            "endpos": 3,
+            "group": "١٢٣",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                3
+              ]
+            ],
+            "span": [
+              0,
+              3
+            ]
+          },
+          "search": {
+            "endpos": 3,
+            "group": "١٢٣",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                3
+              ]
+            ],
+            "span": [
+              0,
+              3
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": null,
+          "match": null,
+          "search": null
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": {
+            "endpos": 1,
+            "group": "É",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          },
+          "match": {
+            "endpos": 1,
+            "group": "É",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          },
+          "search": {
+            "endpos": 1,
+            "group": "É",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": null,
+          "match": null,
+          "search": null
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": {
+            "endpos": 1,
+            "group": "K",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          },
+          "match": {
+            "endpos": 1,
+            "group": "K",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          },
+          "search": {
+            "endpos": 1,
+            "group": "K",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": {
+            "endpos": 1,
+            "group": "]",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          },
+          "match": {
+            "endpos": 1,
+            "group": "]",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          },
+          "search": {
+            "endpos": 1,
+            "group": "]",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": null,
+          "match": {
+            "endpos": 3,
+            "group": "a",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          },
+          "search": {
+            "endpos": 3,
+            "group": "a",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": null,
+          "match": {
+            "endpos": 2,
+            "group": "a",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          },
+          "search": {
+            "endpos": 2,
+            "group": "a",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": null,
+          "match": {
+            "endpos": 4,
+            "group": "-",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          },
+          "search": {
+            "endpos": 4,
+            "group": "-",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": null,
+          "match": {
+            "endpos": 4,
+            "group": "AbC",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                3
+              ]
+            ],
+            "span": [
+              0,
+              3
+            ]
+          },
+          "search": {
+            "endpos": 4,
+            "group": "AbC",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                3
+              ]
+            ],
+            "span": [
+              0,
+              3
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": null,
+          "match": null,
+          "search": null
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": null,
+          "match": {
+            "endpos": 3,
+            "group": "s",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          },
+          "search": {
+            "endpos": 3,
+            "group": "s",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": null,
+          "match": {
+            "endpos": 3,
+            "group": "k",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          },
+          "search": {
+            "endpos": 3,
+            "group": "k",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": null,
+          "match": {
+            "endpos": 4,
+            "group": "i",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          },
+          "search": {
+            "endpos": 4,
+            "group": "i",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": {
+            "endpos": 2,
+            "group": "sS",
+            "groupdict": {},
+            "groups": [
+              "s"
+            ],
+            "lastgroup": null,
+            "lastindex": 1,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              2
+            ]
+          },
+          "match": {
+            "endpos": 2,
+            "group": "sS",
+            "groupdict": {},
+            "groups": [
+              "s"
+            ],
+            "lastgroup": null,
+            "lastindex": 1,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              2
+            ]
+          },
+          "search": {
+            "endpos": 2,
+            "group": "sS",
+            "groupdict": {},
+            "groups": [
+              "s"
+            ],
+            "lastgroup": null,
+            "lastindex": 1,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              2
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "value": {
+          "fullmatch": null,
+          "match": null,
+          "search": null
+        }
+      }
+    ],
+    "split_shape": [
+      {
+        "maxsplit": 0,
+        "pattern": ",",
+        "result": {
+          "ok": true,
+          "value": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "string": "a,b,c"
+      },
+      {
+        "maxsplit": 1,
+        "pattern": ",",
+        "result": {
+          "ok": true,
+          "value": [
+            "a",
+            "b,c"
+          ]
+        },
+        "string": "a,b,c"
+      },
+      {
+        "maxsplit": -1,
+        "pattern": ",",
+        "result": {
+          "ok": true,
+          "value": [
+            "a,b,c"
+          ]
+        },
+        "string": "a,b,c"
+      },
+      {
+        "maxsplit": 0,
+        "pattern": "(,)",
+        "result": {
+          "ok": true,
+          "value": [
+            "a",
+            ",",
+            "b",
+            ",",
+            "c"
+          ]
+        },
+        "string": "a,b,c"
+      },
+      {
+        "maxsplit": 0,
+        "pattern": "(a)(b)?",
+        "result": {
+          "ok": true,
+          "value": [
+            "",
+            "a",
+            null,
+            ""
+          ]
+        },
+        "string": "a"
+      },
+      {
+        "maxsplit": 0,
+        "pattern": "",
+        "result": {
+          "ok": true,
+          "value": [
+            "",
+            "a",
+            "b",
+            ""
+          ]
+        },
+        "string": "ab"
+      },
+      {
+        "maxsplit": 0,
+        "pattern": "x*",
+        "result": {
+          "ok": true,
+          "value": [
+            "",
+            "a",
+            "b",
+            "",
+            "d",
+            ""
+          ]
+        },
+        "string": "abxd"
+      },
+      {
+        "maxsplit": 1,
+        "pattern": "x*",
+        "result": {
+          "ok": true,
+          "value": [
+            "",
+            "abxd"
+          ]
+        },
+        "string": "abxd"
+      },
+      {
+        "maxsplit": 0,
+        "pattern": "",
+        "result": {
+          "ok": true,
+          "value": [
+            "",
+            ""
+          ]
+        },
+        "string": ""
+      }
+    ],
+    "sub_replacement": [
+      {
+        "count": 0,
+        "pattern": "a",
+        "repl": "X",
+        "result": {
+          "ok": true,
+          "value": "bXnXnX"
+        },
+        "string": "banana",
+        "subn": {
+          "ok": true,
+          "value": [
+            "bXnXnX",
+            3
+          ]
+        }
+      },
+      {
+        "count": 2,
+        "pattern": "a",
+        "repl": "X",
+        "result": {
+          "ok": true,
+          "value": "bXnXna"
+        },
+        "string": "banana",
+        "subn": {
+          "ok": true,
+          "value": [
+            "bXnXna",
+            2
+          ]
+        }
+      },
+      {
+        "count": -1,
+        "pattern": "a",
+        "repl": "X",
+        "result": {
+          "ok": true,
+          "value": "banana"
+        },
+        "string": "banana",
+        "subn": {
+          "ok": true,
+          "value": [
+            "banana",
+            0
+          ]
+        }
+      },
+      {
+        "count": 0,
+        "pattern": "(a)(b)?",
+        "repl": "<\\1|\\2>",
+        "result": {
+          "ok": true,
+          "value": "<a|b> <a|>"
+        },
+        "string": "ab a",
+        "subn": {
+          "ok": true,
+          "value": [
+            "<a|b> <a|>",
+            2
+          ]
+        }
+      },
+      {
+        "count": 0,
+        "pattern": "(?P<x>a)",
+        "repl": "<\\g<x>>",
+        "result": {
+          "ok": true,
+          "value": "<a>"
+        },
+        "string": "a",
+        "subn": {
+          "ok": true,
+          "value": [
+            "<a>",
+            1
+          ]
+        }
+      },
+      {
+        "count": 0,
+        "pattern": "a",
+        "repl": "\\g<0>\\g<0>",
+        "result": {
+          "ok": true,
+          "value": "aa"
+        },
+        "string": "a",
+        "subn": {
+          "ok": true,
+          "value": [
+            "aa",
+            1
+          ]
+        }
+      },
+      {
+        "count": 0,
+        "pattern": "a",
+        "repl": "\\n\\t\\\\",
+        "result": {
+          "ok": true,
+          "value": "\n\t\\"
+        },
+        "string": "a",
+        "subn": {
+          "ok": true,
+          "value": [
+            "\n\t\\",
+            1
+          ]
+        }
+      },
+      {
+        "count": 0,
+        "pattern": "a",
+        "repl": "\\0\\07\\077\\101",
+        "result": {
+          "ok": true,
+          "value": "\u0000\u0007?A"
+        },
+        "string": "a",
+        "subn": {
+          "ok": true,
+          "value": [
+            "\u0000\u0007?A",
+            1
+          ]
+        }
+      },
+      {
+        "count": 0,
+        "pattern": "(a)",
+        "repl": "\\2",
+        "result": {
+          "error": {
+            "colno": 2,
+            "lineno": 1,
+            "message": "invalid group reference 2 at position 1",
+            "msg": "invalid group reference 2",
+            "pattern": "\\2",
+            "pos": 1,
+            "type": "error"
+          },
+          "ok": false
+        },
+        "string": "a",
+        "subn": {
+          "error": {
+            "colno": 2,
+            "lineno": 1,
+            "message": "invalid group reference 2 at position 1",
+            "msg": "invalid group reference 2",
+            "pattern": "\\2",
+            "pos": 1,
+            "type": "error"
+          },
+          "ok": false
+        }
+      },
+      {
+        "count": 0,
+        "pattern": "(a)",
+        "repl": "\\q",
+        "result": {
+          "error": {
+            "colno": 1,
+            "lineno": 1,
+            "message": "bad escape \\q at position 0",
+            "msg": "bad escape \\q",
+            "pattern": "\\q",
+            "pos": 0,
+            "type": "error"
+          },
+          "ok": false
+        },
+        "string": "a",
+        "subn": {
+          "error": {
+            "colno": 1,
+            "lineno": 1,
+            "message": "bad escape \\q at position 0",
+            "msg": "bad escape \\q",
+            "pattern": "\\q",
+            "pos": 0,
+            "type": "error"
+          },
+          "ok": false
+        }
+      },
+      {
+        "count": 0,
+        "pattern": "(a)",
+        "repl": "\\g<x>",
+        "result": {
+          "error": {
+            "message": "unknown group name 'x'",
+            "type": "IndexError"
+          },
+          "ok": false
+        },
+        "string": "a",
+        "subn": {
+          "error": {
+            "message": "unknown group name 'x'",
+            "type": "IndexError"
+          },
+          "ok": false
+        }
+      },
+      {
+        "count": 0,
+        "pattern": "(a)",
+        "repl": "\\g<99>",
+        "result": {
+          "error": {
+            "colno": 4,
+            "lineno": 1,
+            "message": "invalid group reference 99 at position 3",
+            "msg": "invalid group reference 99",
+            "pattern": "\\g<99>",
+            "pos": 3,
+            "type": "error"
+          },
+          "ok": false
+        },
+        "string": "a",
+        "subn": {
+          "error": {
+            "colno": 4,
+            "lineno": 1,
+            "message": "invalid group reference 99 at position 3",
+            "msg": "invalid group reference 99",
+            "pattern": "\\g<99>",
+            "pos": 3,
+            "type": "error"
+          },
+          "ok": false
+        }
+      },
+      {
+        "count": 0,
+        "pattern": "(a)",
+        "repl": "\\g<1",
+        "result": {
+          "error": {
+            "colno": 4,
+            "lineno": 1,
+            "message": "missing >, unterminated name at position 3",
+            "msg": "missing >, unterminated name",
+            "pattern": "\\g<1",
+            "pos": 3,
+            "type": "error"
+          },
+          "ok": false
+        },
+        "string": "a",
+        "subn": {
+          "error": {
+            "colno": 4,
+            "lineno": 1,
+            "message": "missing >, unterminated name at position 3",
+            "msg": "missing >, unterminated name",
+            "pattern": "\\g<1",
+            "pos": 3,
+            "type": "error"
+          },
+          "ok": false
+        }
+      },
+      {
+        "count": 0,
+        "pattern": "(a)",
+        "repl": "\\x41",
+        "result": {
+          "error": {
+            "colno": 1,
+            "lineno": 1,
+            "message": "bad escape \\x at position 0",
+            "msg": "bad escape \\x",
+            "pattern": "\\x41",
+            "pos": 0,
+            "type": "error"
+          },
+          "ok": false
+        },
+        "string": "a",
+        "subn": {
+          "error": {
+            "colno": 1,
+            "lineno": 1,
+            "message": "bad escape \\x at position 0",
+            "msg": "bad escape \\x",
+            "pattern": "\\x41",
+            "pos": 0,
+            "type": "error"
+          },
+          "ok": false
+        }
+      },
+      {
+        "count": 0,
+        "pattern": "",
+        "repl": "<\\g<0>>",
+        "result": {
+          "ok": true,
+          "value": "<>a<>b<>"
+        },
+        "string": "ab",
+        "subn": {
+          "ok": true,
+          "value": [
+            "<>a<>b<>",
+            3
+          ]
+        }
+      }
+    ]
+  },
+  "pos_endpos_cases": [
+    {
+      "endpos": 3,
+      "pattern": "",
+      "pos": 0,
+      "result": {
+        "ok": true,
+        "value": {
+          "finditer": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "match": {
+            "endpos": 3,
+            "group": "",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                0
+              ]
+            ],
+            "span": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "string": "aba"
+    },
+    {
+      "endpos": 3,
+      "pattern": "",
+      "pos": 1,
+      "result": {
+        "ok": true,
+        "value": {
+          "finditer": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "match": {
+            "endpos": 3,
+            "group": "",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 1,
+            "regs": [
+              [
+                1,
+                1
+              ]
+            ],
+            "span": [
+              1,
+              1
+            ]
+          }
+        }
+      },
+      "string": "aba"
+    },
+    {
+      "endpos": 10,
+      "pattern": "",
+      "pos": 4,
+      "result": {
+        "ok": true,
+        "value": {
+          "finditer": [
+            [
+              3,
+              3
+            ]
+          ],
+          "match": {
+            "endpos": 3,
+            "group": "",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 3,
+            "regs": [
+              [
+                3,
+                3
+              ]
+            ],
+            "span": [
+              3,
+              3
+            ]
+          }
+        }
+      },
+      "string": "aba"
+    },
+    {
+      "endpos": -1,
+      "pattern": "",
+      "pos": 0,
+      "result": {
+        "ok": true,
+        "value": {
+          "finditer": [
+            [
+              0,
+              0
+            ]
+          ],
+          "match": {
+            "endpos": 0,
+            "group": "",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                0
+              ]
+            ],
+            "span": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "string": "aba"
+    },
+    {
+      "endpos": 10,
+      "pattern": "",
+      "pos": 5,
+      "result": {
+        "ok": true,
+        "value": {
+          "finditer": [
+            [
+              3,
+              3
+            ]
+          ],
+          "match": {
+            "endpos": 3,
+            "group": "",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 3,
+            "regs": [
+              [
+                3,
+                3
+              ]
+            ],
+            "span": [
+              3,
+              3
+            ]
+          }
+        }
+      },
+      "string": "aba"
+    },
+    {
+      "endpos": 2,
+      "pattern": "",
+      "pos": -5,
+      "result": {
+        "ok": true,
+        "value": {
+          "finditer": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "match": {
+            "endpos": 2,
+            "group": "",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                0
+              ]
+            ],
+            "span": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "string": "aba"
+    },
+    {
+      "endpos": 3,
+      "pattern": "a",
+      "pos": 0,
+      "result": {
+        "ok": true,
+        "value": {
+          "finditer": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "match": {
+            "endpos": 3,
+            "group": "a",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "string": "aba"
+    },
+    {
+      "endpos": 3,
+      "pattern": "a",
+      "pos": 1,
+      "result": {
+        "ok": true,
+        "value": {
+          "finditer": [
+            [
+              2,
+              3
+            ]
+          ],
+          "match": {
+            "endpos": 3,
+            "group": "a",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 1,
+            "regs": [
+              [
+                2,
+                3
+              ]
+            ],
+            "span": [
+              2,
+              3
+            ]
+          }
+        }
+      },
+      "string": "aba"
+    },
+    {
+      "endpos": 10,
+      "pattern": "a",
+      "pos": 4,
+      "result": {
+        "ok": true,
+        "value": {
+          "finditer": [],
+          "match": null
+        }
+      },
+      "string": "aba"
+    },
+    {
+      "endpos": -1,
+      "pattern": "a",
+      "pos": 0,
+      "result": {
+        "ok": true,
+        "value": {
+          "finditer": [],
+          "match": null
+        }
+      },
+      "string": "aba"
+    },
+    {
+      "endpos": 10,
+      "pattern": "a",
+      "pos": 5,
+      "result": {
+        "ok": true,
+        "value": {
+          "finditer": [],
+          "match": null
+        }
+      },
+      "string": "aba"
+    },
+    {
+      "endpos": 2,
+      "pattern": "a",
+      "pos": -5,
+      "result": {
+        "ok": true,
+        "value": {
+          "finditer": [
+            [
+              0,
+              1
+            ]
+          ],
+          "match": {
+            "endpos": 2,
+            "group": "a",
+            "groupdict": {},
+            "groups": [],
+            "lastgroup": null,
+            "lastindex": null,
+            "pos": 0,
+            "regs": [
+              [
+                0,
+                1
+              ]
+            ],
+            "span": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "string": "aba"
+    }
+  ],
+  "syntax_results": [
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "literal",
+      "pattern": "abc"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "escaped_literal",
+      "pattern": "a\\.b"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "char_class",
+      "pattern": "[abc]"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "char_range",
+      "pattern": "[a-z]"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "neg_class",
+      "pattern": "[^abc]"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "shorthand_digit",
+      "pattern": "\\d+"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "shorthand_word",
+      "pattern": "\\w+"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "shorthand_space",
+      "pattern": "\\s+"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "quant_star",
+      "pattern": "a*"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "quant_plus",
+      "pattern": "a+"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "quant_opt",
+      "pattern": "a?"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "quant_bounds",
+      "pattern": "a{2,3}"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "quant_lazy",
+      "pattern": "a+?"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "quant_possessive",
+      "pattern": "a++"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "anchor_caret",
+      "pattern": "^a"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "anchor_dollar",
+      "pattern": "a$"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "anchor_A",
+      "pattern": "\\Aa"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "anchor_Z",
+      "pattern": "a\\Z"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "word_boundary",
+      "pattern": "\\bword\\b"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 1
+        }
+      },
+      "name": "group_capture",
+      "pattern": "(a)"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "group_noncapture",
+      "pattern": "(?:ab)"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {
+            "x": 1
+          },
+          "groups": 1
+        }
+      },
+      "name": "group_named",
+      "pattern": "(?P<x>a)"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 1
+        }
+      },
+      "name": "group_backref_num",
+      "pattern": "(a)\\1"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {
+            "x": 1
+          },
+          "groups": 1
+        }
+      },
+      "name": "group_backref_name",
+      "pattern": "(?P<x>a)(?P=x)"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "alternation",
+      "pattern": "cat|dog"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "lookahead_pos",
+      "pattern": "a(?=b)"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "lookahead_neg",
+      "pattern": "a(?!b)"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "lookbehind_pos",
+      "pattern": "(?<=a)b"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "lookbehind_neg",
+      "pattern": "(?<!a)b"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 34,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "inline_flags_global",
+      "pattern": "(?i)abc"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "inline_flags_scoped",
+      "pattern": "(?i:abc)"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "inline_flags_off",
+      "pattern": "(?i:a(?-i:b))"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 96,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "verbose",
+      "pattern": "(?x) a b # comment\\n c"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "comment_group",
+      "pattern": "a(?#comment)b"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "atomic_group",
+      "pattern": "(?>a*)a"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 1
+        }
+      },
+      "name": "conditional",
+      "pattern": "(a)?(?(1)b|c)"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "unicode_escape_x",
+      "pattern": "\\x41"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "unicode_escape_u",
+      "pattern": "\\u00e9"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "unicode_escape_U",
+      "pattern": "\\U0001F600"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "unicode_escape_N",
+      "pattern": "\\N{EM DASH}"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "octal_escape",
+      "pattern": "\\101"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "class_escape",
+      "pattern": "[\\x41-\\x43]"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "class_shorthand",
+      "pattern": "[\\d\\s]"
+    },
+    {
+      "compile": {
+        "ok": true,
+        "value": {
+          "flags": 32,
+          "groupindex": {},
+          "groups": 0
+        }
+      },
+      "name": "class_negated_shorthand",
+      "pattern": "[^\\w]"
+    }
+  ],
+  "unicode_cases": [
+    {
+      "ascii_d": false,
+      "ascii_s": false,
+      "ascii_w": false,
+      "char": "²",
+      "codepoint": 178,
+      "d": false,
+      "isalnum": true,
+      "isdecimal": false,
+      "isspace": false,
+      "s": false,
+      "w": true
+    },
+    {
+      "ascii_d": false,
+      "ascii_s": false,
+      "ascii_w": false,
+      "char": "٣",
+      "codepoint": 1635,
+      "d": true,
+      "isalnum": true,
+      "isdecimal": true,
+      "isspace": false,
+      "s": false,
+      "w": true
+    },
+    {
+      "ascii_d": false,
+      "ascii_s": false,
+      "ascii_w": true,
+      "char": "a",
+      "codepoint": 97,
+      "d": false,
+      "isalnum": true,
+      "isdecimal": false,
+      "isspace": false,
+      "s": false,
+      "w": true
+    },
+    {
+      "ascii_d": false,
+      "ascii_s": false,
+      "ascii_w": true,
+      "char": "_",
+      "codepoint": 95,
+      "d": false,
+      "isalnum": false,
+      "isdecimal": false,
+      "isspace": false,
+      "s": false,
+      "w": true
+    },
+    {
+      "ascii_d": false,
+      "ascii_s": false,
+      "ascii_w": false,
+      "char": "é",
+      "codepoint": 233,
+      "d": false,
+      "isalnum": true,
+      "isdecimal": false,
+      "isspace": false,
+      "s": false,
+      "w": true
+    },
+    {
+      "ascii_d": false,
+      "ascii_s": false,
+      "ascii_w": false,
+      "char": "́",
+      "codepoint": 769,
+      "d": false,
+      "isalnum": false,
+      "isdecimal": false,
+      "isspace": false,
+      "s": false,
+      "w": false
+    },
+    {
+      "ascii_d": false,
+      "ascii_s": false,
+      "ascii_w": false,
+      "char": "‍",
+      "codepoint": 8205,
+      "d": false,
+      "isalnum": false,
+      "isdecimal": false,
+      "isspace": false,
+      "s": false,
+      "w": false
+    },
+    {
+      "ascii_d": false,
+      "ascii_s": false,
+      "ascii_w": false,
+      "char": "\u001c",
+      "codepoint": 28,
+      "d": false,
+      "isalnum": false,
+      "isdecimal": false,
+      "isspace": true,
+      "s": true,
+      "w": false
+    },
+    {
+      "ascii_d": false,
+      "ascii_s": false,
+      "ascii_w": false,
+      "char": "",
+      "codepoint": 133,
+      "d": false,
+      "isalnum": false,
+      "isdecimal": false,
+      "isspace": true,
+      "s": true,
+      "w": false
+    },
+    {
+      "ascii_d": false,
+      "ascii_s": false,
+      "ascii_w": false,
+      "char": " ",
+      "codepoint": 8232,
+      "d": false,
+      "isalnum": false,
+      "isdecimal": false,
+      "isspace": true,
+      "s": true,
+      "w": false
+    }
+  ]
+}
