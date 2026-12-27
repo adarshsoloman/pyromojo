@@ -1,8 +1,9 @@
 # PyroMojo Regex v0.1.0
 
-**Release status:** Prepared release candidate — publication awaiting explicit
-approval. Expected source tag `re-v0.1.0` and GitHub Release
-`PyroMojo Regex v0.1.0` have **not** been created yet.
+**Release status:** Published 2026-12-28 as source tag `re-v0.1.0` plus
+source-only GitHub Release
+(<https://github.com/adarshsoloman/pyromojo/releases/tag/re-v0.1.0>; no assets
+uploaded).
 
 ## Overview
 
@@ -208,5 +209,5 @@ solve/install/lock validation is claimed.
   (<https://www.unicode.org/license.txt>).
 - **Full notices:** root [`THIRD_PARTY_NOTICES.md`](../../../THIRD_PARTY_NOTICES.md).
 
-*Release candidate prepared 2026-12-28; source tag `re-v0.1.0` and GitHub
-Release are pending explicit publication approval and are not yet created.*
+*Published 2026-12-28 as source tag `re-v0.1.0` plus GitHub Release
+<https://github.com/adarshsoloman/pyromojo/releases/tag/re-v0.1.0>.*

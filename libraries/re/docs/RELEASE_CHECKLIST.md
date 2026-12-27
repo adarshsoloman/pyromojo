@@ -1,21 +1,24 @@
-# Regex v0.1.0 — Release Candidate Checklist
+# Regex v0.1.0 — Release Checklist
 
 Date: 2026-12-28
 Repository: `/mnt/games/ADARSH/7_Programming Files/4. my_projects/1_pyromojo`
-Branch: `main` · HEAD before Phase 6 preparation:
-`0524b6b48f421ee265a8986920148f647c74c521`
-(`feat(re): add performance benchmark harness and VM scratch reuse (phase 5)`)
+Branch: `main` · Release commit:
+`b8d96ac9d9157936727472585defff577e04fb2b`
+(`feat(re): release native Mojo implementation v0.1.0`)
 
 ## 1. Release readiness verdict
 
-**Prepared release candidate — publication awaiting explicit approval.**
+**Published — Regex v0.1.0 released on 2026-12-28.**
 
 All correctness, compatibility, documentation, licensing, benchmark-integrity,
 and direct repository-integration gates passed for the prepared source tree.
-No commit, push, source tag, or GitHub Release was created during preparation.
-After explicit approval, the planned release commit, annotated tag
-`re-v0.1.0`, and source-only GitHub Release (`PyroMojo Regex v0.1.0`) may be
-created and verified. The Pixi CLI is unavailable in this environment
+After explicit approval, the release commit (`b8d96ac`), annotated source tag
+`re-v0.1.0` (tag object `131e6607bd42fc22e08016b5a56f1dcd2a3c2b9e`), and
+source-only GitHub Release (`PyroMojo Regex v0.1.0`,
+<https://github.com/adarshsoloman/pyromojo/releases/tag/re-v0.1.0>) were
+created, pushed, and verified (`draft=false`, `prerelease=false`, 0 assets;
+published `2026-12-27T18:56:45Z` / 2026-12-28 local). The tag points to the
+release commit. The Pixi CLI is unavailable in this environment
 (`pixi: not found`), so no Pixi task execution, lockfile, or full root
 `scripts/run_all_tests.py` validation is claimed.
 
@@ -158,18 +161,19 @@ no expensive benchmark campaign was rerun.
 
 ## 9. Version and metadata consistency — Passed
 
-- Intended version: **Regex v0.1.0**.
+- Intended version and release: **Regex v0.1.0**, released 2026-12-28 as
+  source tag `re-v0.1.0` plus source-only GitHub Release.
 - `libraries/re/pixi.toml`: workspace name `pyromojo-re`, `version = "0.1.0"`,
   description `"PyroMojo native Mojo re port (v0.1.0 source release)."`, `test`
   delegates to `python ../../scripts/run_library_tests.py re`.
 - Root `pixi.toml`: adds `test-re` and includes it in the root `test` dependency
   graph.
 - Library README, changelog, release notes, GitHub release draft, root README
-  catalog, and notices consistently identify the v0.1.0 release candidate and
-  its unpublished status.
-- Existing tags inspected: `re-v0.1.0` does **not** exist; no duplicate tag was
-  created. Existing library-specific tag convention (`<library>-v0.1.0`) is
-  followed.
+  catalog, and notices consistently identify the v0.1.0 release and its
+  published status.
+- Existing tags were inspected before publication: `re-v0.1.0` did not exist
+  and was created once as an annotated tag following the
+  `<library>-v0.1.0` convention; no duplicate tag exists.
 
 ## 10. Repository integration and static validation — Passed (direct; Pixi unavailable)
 
@@ -205,45 +209,49 @@ no expensive benchmark campaign was rerun.
   - Markdown local-link validation → **275 local links checked in 35 files,
     0 missing**, exit `0`.
   - `git diff --check` → clean.
-- Root `README.md` catalog updated to row 14 (`Regex`, `v0.1.0`, release
-  candidate — awaiting publication; counts 8,729 golden cases, 644 native
-  functions, 913 pytest cases), benchmark paragraph/link, reference-license
-  row, Pixi notes, and repository structure. Root README does not claim Regex
-  is tagged or published.
+- Root `README.md` catalog updated to row 14 (`Regex`, `v0.1.0`, status
+  `Source tag + GitHub Release`; counts 13 published source tags, 14
+  implemented, 8,729 golden cases, 644 native functions, 913 pytest cases),
+  benchmark paragraph/link, reference-license row, Pixi notes, and repository
+  structure. Published status was verified from Git and GitHub results.
 
-## 11. Git hygiene and publication checkpoints — Pending approval
+## 11. Git hygiene and publication checkpoints — Completed and verified
 
-Initial state: branch `main`, HEAD `0524b6b`, clean working tree. Phase 6
-preparation changes are currently unstaged/uncommitted; no commits, pushes,
-tags, or GitHub Releases were created.
+Initial state: branch `main`, HEAD `0524b6b`, clean working tree. The release
+preparation changes were committed as
+`b8d96ac9d9157936727472585defff577e04fb2b`
+(`feat(re): release native Mojo implementation v0.1.0`) and pushed to
+`origin/main`; the published-status documentation follow-up is committed on
+`main`. No unrelated changes were staged, no existing commit was amended, and
+the working tree is clean after the follow-ups.
 
 | Checkpoint | Action | Status |
 |---|---|---|
-| A | Commit scoped release preparation changes on `main` and push | **Pending explicit approval** |
-| B | Create and push annotated tag `re-v0.1.0` pointing to release commit | **Pending explicit approval** |
-| C | Publish source-only GitHub Release `PyroMojo Regex v0.1.0` | **Pending explicit approval** |
+| A | Commit scoped release preparation changes on `main` and push | **Completed** — `b8d96ac` on `origin/main` |
+| B | Create and push annotated tag `re-v0.1.0` pointing to release commit | **Completed** — tag object `131e6607bd42fc22e08016b5a56f1dcd2a3c2b9e` points to `b8d96ac` |
+| C | Publish source-only GitHub Release `PyroMojo Regex v0.1.0` | **Completed and verified** — `draft=false`, `prerelease=false`, 0 assets, <https://github.com/adarshsoloman/pyromojo/releases/tag/re-v0.1.0> |
 
-Proposed commit message: `feat(re): release native Mojo implementation v0.1.0`
-(or `feat(re): release v0.1.0`). Proposed tag: `re-v0.1.0`. Proposed release
-title: `PyroMojo Regex v0.1.0`; release type: initial stable/source-only; body:
-`libraries/re/docs/GITHUB_RELEASE_DRAFT.md`.
+Actual commit message: `feat(re): release native Mojo implementation v0.1.0`.
+Actual tag: `re-v0.1.0`. Actual release title: `PyroMojo Regex v0.1.0`;
+release type: initial stable/source-only; body:
+`libraries/re/docs/GITHUB_RELEASE_DRAFT.md`. Verification performed with local
+Git, `git ls-remote`, `gh release view`, and the GitHub REST API.
 
-## 12. Known limitations and risks at approval gate
+## 12. Known limitations and residual risks
 
 - Pixi CLI unavailable; no `pixi.lock`, solve/install, or root Pixi/aggregate
   test task validation is claimed. Root `scripts/run_all_tests.py` exits at the
   Fractions/Pixi prerequisite; direct Regex and CSV library-runner gates pass.
-- No standalone wheel/Conda/`.mojopkg`; the planned release is a monorepo source
-  tag plus source-only GitHub Release.
+- No standalone wheel/Conda/`.mojopkg`; v0.1.0 is a monorepo source tag plus
+  source-only GitHub Release.
 - The engine is a bounded backtracking VM, not ReDoS-immune; the step budget is
   not publicly configurable; 1 GiB guards bound tracked logical bytes only.
 - Documented compatibility deviations/deferrals remain in force; this is not
   full Python `re` compatibility.
 - Several benchmark workloads remain slower than CPython; documented
   regressions from the accepted VM scratch-buffer optimization are not hidden.
-- Publication requires explicit approval; after approval, commit/push, tag, and
-  GitHub Release must each be verified from actual Git/GitHub results, and a
-  follow-up status update (plus TIMESTAMP work log) should mark the release
-  published if publication completes.
+- Release publication was explicitly approved and verified; the published-
+  status documentation follow-up and TIMESTAMP work log are recorded on
+  `main`.
 
-**Decision: PHASE 6 PREPARED — AWAITING PUBLICATION APPROVAL**
+**Decision: PHASE 6 COMPLETE — PYROMOJO REGEX v0.1.0 RELEASED**

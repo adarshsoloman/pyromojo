@@ -1,22 +1,22 @@
 # Regular Expressions (`re`) — Mojo port
 
-**Status:** Release candidate for v0.1.0 — release preparation complete,
-awaiting publication approval. The source tag `re-v0.1.0` and GitHub Release
-are **not yet created**; publication is a separate explicitly approved step.
-This directory contains a native, self-contained Mojo regex engine in
+**Status:** Published 2026-12-28 as source tag `re-v0.1.0` plus source-only
+GitHub Release
+(<https://github.com/adarshsoloman/pyromojo/releases/tag/re-v0.1.0>). This
+directory contains a native, self-contained Mojo regex engine in
 `mojo/mojo_re/`, native Mojo tests, the Phase 3 CPython 3.12.3 oracle/
 differential/golden/randomized/metamorphic/adversarial test suites and
 reports, Phase 4 review findings and regression tests, the Phase 5
 reproducible benchmark harness and results under `benchmarks/`, and Phases
 1–6 implementation, performance, and release documentation. The library is
-**not released** yet.
+released as a v0.1.0 source release inside the PyroMojo monorepo.
 
 Validated compatibility claim: **validated compatibility with the tested
 CPython 3.12.3 behavior within the explicitly documented v0.1.0 scope.** It is
 not a claim of full Python standard-library `re` compatibility.
 
 - **Package:** `mojo_re` under `libraries/re/mojo/mojo_re/`.
-- **Version:** `v0.1.0` (release candidate).
+- **Version:** `v0.1.0` (released).
 - **Supported compiler:** Mojo 1.2.0 (`2016d0cd`) at
   `.pixi/envs/default/bin/mojo`, `MODULAR_HOME` set to
   `.pixi/envs/default/share/max`.
@@ -338,7 +338,7 @@ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python \
 |---|---|
 | [`CHANGELOG.md`](CHANGELOG.md) | v0.1.0 added features, compatibility, performance, testing, and known limitations |
 | [`docs/RELEASE_NOTES_v0.1.0.md`](docs/RELEASE_NOTES_v0.1.0.md) | Concise technical release summary for v0.1.0 |
-| [`docs/GITHUB_RELEASE_DRAFT.md`](docs/GITHUB_RELEASE_DRAFT.md) | Prepared GitHub Release description (publication pending approval) |
+| [`docs/GITHUB_RELEASE_DRAFT.md`](docs/GITHUB_RELEASE_DRAFT.md) | Published GitHub Release description |
 | [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) | Release gate checklist and publication checkpoint status |
 | [`docs/PHASE_6_REPORT.md`](docs/PHASE_6_REPORT.md) | Phase 6 audit, integration, validation, and approval status |
 
@@ -428,13 +428,15 @@ compatibility oracle.
   artifacts preserved.
 - Phase 4 code review and documentation: complete; artifacts preserved.
 - Phase 5 performance benchmarking and analysis: complete; artifacts preserved.
-- Phase 6 release preparation: complete; release candidate awaiting explicit
-  publication approval. The `re-v0.1.0` source tag and GitHub Release have
-  **not** been created.
+- Phase 6 release preparation: complete; v0.1.0 published 2026-12-28 as
+  source tag `re-v0.1.0` plus source-only GitHub Release
+  (<https://github.com/adarshsoloman/pyromojo/releases/tag/re-v0.1.0>;
+  no assets uploaded).
 
 Root test-runner, Pixi task, catalog, and third-party-notice integration are
-prepared in this tree. Publication actions (commit, push, tag, GitHub Release)
-require explicit approval and are not claimed until verified.
+committed on `main`. No standalone packaged distribution artifact exists; the
+release is a source tag and source-only GitHub Release inside the PyroMojo
+monorepo.
 
 ## License and provenance
 

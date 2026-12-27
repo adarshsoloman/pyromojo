@@ -1,11 +1,10 @@
 # PyroMojo Regex v0.1.0
 
-**Status:** Prepared release candidate — publication awaiting explicit approval.
-This description is ready for the GitHub Release but the release has **not**
-been created. Expected tag: `re-v0.1.0` · Expected title:
+**Published:** 2026-12-28 as source tag `re-v0.1.0`
+(<https://github.com/adarshsoloman/pyromojo/releases/tag/re-v0.1.0>).
+Source-only release (no assets uploaded). Tag: `re-v0.1.0` · Title:
 `PyroMojo Regex v0.1.0` · Release type: initial stable release · Repository:
-<https://github.com/adarshsoloman/pyromojo> · Source-only release (no assets
-uploaded).
+<https://github.com/adarshsoloman/pyromojo>.
 
 ## Overview
 
@@ -238,5 +237,5 @@ executable is never used.
 - Performance: [`libraries/re/docs/PERFORMANCE.md`](https://github.com/adarshsoloman/pyromojo/blob/main/libraries/re/docs/PERFORMANCE.md)
 - Benchmark tables: [`libraries/re/benchmarks/results/optimized_tables.md`](https://github.com/adarshsoloman/pyromojo/blob/main/libraries/re/benchmarks/results/optimized_tables.md)
 
-*Prepared 2026-12-28 as a release candidate; source tag `re-v0.1.0` and GitHub
-Release publication are pending explicit approval and have not been created.*
+*Published 2026-12-28 as source tag `re-v0.1.0` plus source-only GitHub Release
+<https://github.com/adarshsoloman/pyromojo/releases/tag/re-v0.1.0>.*

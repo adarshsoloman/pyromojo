@@ -4,13 +4,13 @@ All notable changes to the `re` native Mojo port will be documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and
 [Semantic Versioning](https://semver.org/).
 
-## [re-v0.1.0] — 2026-12-28 (release candidate — publication awaiting approval)
+## [re-v0.1.0] — 2026-12-28 (released)
 
 Initial native Mojo implementation of the approved v0.1.0 subset of CPython
 3.12.3's `re` module, verified differentially against the exact CPython 3.12.3
-oracle and benchmarked on 185 workloads. This entry describes the prepared
-release candidate; source tag `re-v0.1.0` and the GitHub Release have **not**
-been created yet and require explicit publication approval.
+oracle and benchmarked on 185 workloads. Released as the `re-v0.1.0` source tag
+plus source-only GitHub Release
+(<https://github.com/adarshsoloman/pyromojo/releases/tag/re-v0.1.0>).
 
 ### Added
 
@@ -181,5 +181,7 @@ cases; details in [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) and
 - Pixi CLI is unavailable in this environment; no Pixi validation or lockfile
   is claimed. No standalone packaged artifact (wheel/Conda/`.mojopkg`) exists;
   v0.1.0 is a source release inside the PyroMojo monorepo.
-- Release candidate status: `re-v0.1.0` tag and GitHub Release are pending
-  explicit publication approval and are not yet created.
+- No standalone packaged distribution artifact (wheel/Conda/`.mojopkg`) exists;
+  v0.1.0 is a source release inside the PyroMojo monorepo, published as source
+  tag `re-v0.1.0` plus GitHub Release on 2026-12-28
+  (<https://github.com/adarshsoloman/pyromojo/releases/tag/re-v0.1.0>).
