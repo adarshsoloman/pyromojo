@@ -3,7 +3,6 @@
 from std.collections import List
 
 from mojo_re.common import (
-    ASCII,
     CAT_DIGIT,
     CAT_LINEBREAK,
     CAT_NOT_DIGIT,
@@ -15,7 +14,6 @@ from mojo_re.common import (
     MAX_MATCH_STEPS,
     MAX_OUTPUT_BYTES,
     unicode_byte_length,
-    IGNORECASE,
     limit_error,
     match_error,
     size_error,
@@ -50,9 +48,7 @@ from mojo_re.compiler import (
     OP_SAVE_END,
     OP_SAVE_START,
     OP_SPLIT,
-    AssertInfo,
     Program,
-    RepeatInfo,
 )
 from mojo_re.unicode import (
     ascii_lower,
@@ -214,6 +210,11 @@ def _anchor_matches(
     return False
 
 
+def _require_slot(slots: List[Int], idx: Int) raises:
+    if idx < 0 or idx >= len(slots):
+        match_error("invalid VM slot index")
+
+
 def _set_slot(
     mut slots: List[Int],
     mut undo_idx: List[Int],
@@ -221,8 +222,7 @@ def _set_slot(
     idx: Int,
     value: Int,
 ) raises:
-    if idx < 0 or idx >= len(slots):
-        match_error("invalid VM slot index")
+    _require_slot(slots, idx)
     if slots[idx] == value:
         return
     undo_idx.append(idx)
@@ -261,6 +261,13 @@ def _run_vm(
     initial_slots: List[Int],
     mut budget: MatchBudget,
 ) raises -> Optional[VMRunResult]:
+    if (
+        endpos < 0
+        or endpos > decoded.length
+        or start_pos < 0
+        or start_pos > endpos
+    ):
+        match_error("invalid match region")
     var slots = initial_slots.copy()
     var frames_pc = List[Int]()
     var frames_pos = List[Int]()
@@ -365,10 +372,14 @@ def _run_vm(
                 match_error("invalid backreference index")
             var start_slot = 2 * (gid - 1)
             var end_slot = start_slot + 1
+            _require_slot(slots, start_slot)
+            _require_slot(slots, end_slot)
             var group_start = slots[start_slot]
             var group_end = slots[end_slot]
             if group_start < 0 or group_end < 0 or group_end < group_start:
                 failed = True
+            elif group_end > decoded.length:
+                match_error("invalid capture span")
             else:
                 var length = group_end - group_start
                 if pos + length > endpos:
@@ -405,6 +416,8 @@ def _run_vm(
             if ins.arg1 < 0 or ins.arg1 >= len(program.repeats):
                 match_error("invalid repeat index")
             var info = program.repeats[ins.arg1].copy()
+            _require_slot(slots, info.count_slot)
+            _require_slot(slots, info.start_slot)
             var count = slots[info.count_slot] + 1
             _set_slot(slots, undo_idx, undo_val, info.count_slot, count)
             _set_slot(slots, undo_idx, undo_val, info.start_slot, pos)
@@ -413,6 +426,8 @@ def _run_vm(
             if ins.arg1 < 0 or ins.arg1 >= len(program.repeats):
                 match_error("invalid repeat index")
             var info = program.repeats[ins.arg1].copy()
+            _require_slot(slots, info.count_slot)
+            _require_slot(slots, info.start_slot)
             var count = slots[info.count_slot]
             var last_start = slots[info.start_slot]
             var stop_pc = ins.arg2
@@ -443,6 +458,10 @@ def _run_vm(
             if ins.arg1 < 0 or ins.arg1 >= len(program.asserts):
                 match_error("invalid assertion index")
             var info = program.asserts[ins.arg1].copy()
+            if info.direction != 1 and info.direction != -1:
+                match_error("invalid assertion direction")
+            if info.width < 0:
+                match_error("invalid assertion width")
             var sub_success = False
             var sub_pos = pos
             var req_end = -1
@@ -500,7 +519,11 @@ def _run_vm(
 
 def _raw_from_result(
     program: Program, start: Int, result: VMRunResult
-) -> RawMatch:
+) raises -> RawMatch:
+    if program.groups < 0 or program.groups > len(result.slots) // 2:
+        match_error("invalid VM slot index")
+    if program.last_slot < 0 or program.last_slot >= len(result.slots):
+        match_error("invalid VM slot index")
     var raw = RawMatch()
     raw.start = start
     raw.end = result.end_pos

@@ -42,7 +42,7 @@ struct Match(Movable):
 
     def group_named(self, name: String) raises -> Optional[String]:
         for g in range(1, len(self.names)):
-            if self.names[g] == name:
+            if self.names[g].byte_length() > 0 and self.names[g] == name:
                 return self.group(g)
         value_error("no such group")
         return None

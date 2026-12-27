@@ -1,0 +1,33 @@
+{
+  "files": {
+    "captures.jsonl": 68,
+    "errors.jsonl": 109,
+    "flags.jsonl": 79,
+    "matching.jsonl": 210,
+    "patterns.jsonl": 47,
+    "replacement.jsonl": 109,
+    "splitting.jsonl": 50,
+    "unicode.jsonl": 611,
+    "unsupported.jsonl": 23
+  },
+  "format": "pyromojo-re-golden-v1",
+  "generator": "libraries/re/tests/python/golden/generate_golden.py",
+  "oracle": "CPython",
+  "oracle_python": "/usr/bin/python3.12",
+  "oracle_version": "3.12.3",
+  "re_version": "2.2.1",
+  "schema": {
+    "api": "pattern|top_level",
+    "category": "corpus file/category",
+    "expected": "adapted CPython 3.12.3 observable value or null on error",
+    "expected_error": "Mojo deterministic error category prefix (or null)",
+    "expected_error_contains": "required feature-reason substring for deferred/unsupported rejections",
+    "id": "stable unique case id",
+    "operation": "compile|search|match|match_prefix|fullmatch|findall|finditer|split|sub|subn|escape|expand|group_named|group_index",
+    "oracle_accepts": "whether CPython 3.12.3 accepted the inputs",
+    "oracle_error_type_or_message": "CPython exception detail when applicable",
+    "pattern_flags_string_args": "operation inputs"
+  },
+  "total_cases": 1306,
+  "unicode_version": "15.0.0"
+}

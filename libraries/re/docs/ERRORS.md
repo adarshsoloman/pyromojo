@@ -22,7 +22,7 @@ propagate to the public API caller.
 | `match:` | Runtime VM invariant violation (bad instruction pointer, class/repeat/assertion index, slot, backreference, match span, unknown opcode) or invalid internal match state. Defense in depth for malformed bytecode; parser/compiler outputs are validated. | `engine.mojo` |
 | `limit:` | Resource/limit guard exceeded: pattern length, groups, nesting depth, repetition numbers, lookbehind width, match step budget. | `tokens.mojo`, `parser.mojo`, `compiler.mojo`, `engine.mojo` |
 | `replacement:` | Malformed replacement template or invalid group reference in `sub`/`subn`/`Match.expand`. | `replacement.mojo` |
-| `value:` | Invalid API arguments, unsupported flags/modes, deferred constructs, invalid group index/name, negative checked-arithmetic input. | `common.mojo`, `parser.mojo`, `match_result.mojo`, `pattern.mojo`, `unicode.mojo` |
+| `value:` | Invalid API arguments, unsupported flags/modes, deferred constructs, invalid group index/name, negative checked-arithmetic input. | `common.mojo`, `parser.mojo`, `match_result.mojo` |
 | `size:` | Checked arithmetic overflow or 1 GiB logical working-memory/output budget exceeded. | `common.mojo`, `engine.mojo` |
 
 ## Validation order
@@ -126,15 +126,23 @@ Numeric `\12` that is not a valid octal escape is treated as group reference
 kind`, `compile: invalid jump target`, `compile: invalid repeat index`,
 `compile: invalid repeat stop target`, `compile: invalid assertion index`,
 `compile: invalid class index`, `compile: invalid capture slot`,
-`compile: invalid backreference index`.
+`compile: invalid backreference index`, and (Phase 4) `compile: invalid group
+count`, `compile: invalid capture slot layout`, `compile: invalid repeat
+slot`, `compile: invalid repeat bounds`, `compile: invalid assertion
+direction`, `compile: invalid assertion width`, `compile: invalid assertion
+subprogram`, `compile: invalid assertion continuation`, and `compile: invalid
+assertion termination`.
 
 `match:` messages cover VM runtime invariants: `match: invalid bytecode
 instruction pointer`, `match: unknown VM opcode`, `match: invalid class
 index`, `match: invalid repeat index`, `match: invalid assertion index`,
 `match: invalid VM slot index`, `match: invalid backreference index`,
-`match: invalid match span`. These are defense-in-depth checks; normal
+`match: invalid match span`, and (Phase 4) `match: invalid match region`,
+`match: invalid capture span`, `match: invalid assertion direction`, and
+`match: invalid assertion width`. These are defense-in-depth checks; normal
 compiled programs do not trigger them. They are covered by the native
-malformed-bytecode tests in `tests/native/test_security.mojo`.
+malformed-bytecode/metadata tests in `tests/native/test_security.mojo` and
+`tests/native/test_compiler.mojo`.
 
 ## Deferred-feature failures
 
@@ -152,3 +160,62 @@ behaving differently:
   rather than runtime errors.
 
 See [`API_SCOPE.md`](API_SCOPE.md) Section 7 for the full deferred matrix.
+
+## Phase 3 validation results
+
+The deterministic error contract above was validated against CPython 3.12.3 in
+Phase 3; no error-handling production code changes were required.
+
+- **Golden errors corpus:** 109 cases (`tests/python/golden/errors.jsonl`),
+  109/109 passed. Error expectations are compared by **category prefix**, not
+  CPython exception class or exact message text. Derived category counts:
+  `parse:` 84, `replacement:` 12, `value:` 9, `limit:` 2, plus 2 explicitly
+  documented contract/domain overrides (`parse: invalid Unicode code point`
+  for a lone surrogate, and `value: inline flags 'a' and 'u' cannot be turned
+  off`).
+- **Unsupported/deferred corpus:** 23 cases
+  (`tests/python/golden/unsupported.jsonl`), 23/23 correctly rejected with the
+  documented `value:` prefix and feature-reason substring. CPython accepted 17
+  of these input forms and rejected 6; Mojo's deterministic rejection is the
+  approved contract, not silent acceptance.
+- **Live differential API suite:** 392 operations, 392/392 passed, including
+  invalid-pattern/replacement/group-access/flag errors whose categories were
+  mapped from observed CPython exceptions to the documented Mojo categories.
+- **Adversarial suite:** 57/57 cases passed, including 27 malformed
+  pattern/class/template/group-access cases with deterministic categories.
+- **Randomized differential:** 4,134/4,134 operations passed with 0 oracle
+  errors and 0 mismatches.
+- **Documented category differences:**
+  - `\uD800` lone surrogate: CPython `str` accepts it; Mojo `String` is valid
+    UTF-8 and raises `parse: invalid Unicode code point`.
+  - `(?a-u:a)`: CPython raises `re.error`; Mojo raises the documented
+    `value: inline flags 'a' and 'u' cannot be turned off`.
+  - `a+++` and similar deferred possessive input: CPython parses possessive
+    then rejects trailing syntax; Mojo rejects the deferred possessive
+    construct first with `value: unsupported possessive quantifier`.
+  - Resource limits map CPython `OverflowError`/`RecursionError`/unbounded
+    execution to deterministic `limit:` errors.
+
+Detailed results: [`PHASE_3_COMPATIBILITY_REPORT.md`](PHASE_3_COMPATIBILITY_REPORT.md),
+[`PHASE_3_REPORT.md`](PHASE_3_REPORT.md), and
+[`../tests/reports/phase3_results.json`](../tests/reports/phase3_results.json).
+
+## Phase 4 review update
+
+Phase 4 review found one in-scope lookup defect: `Match.group_named("")`
+previously compared the empty name against unnamed groups' `""` sentinel and
+returned the first unnamed group. It now raises `value: no such group`, which
+matches the documented unknown-name contract and the CPython `IndexError`
+category. Regression tests were added in `tests/native/test_api.mojo` and
+`tests/python/test_phase4_regressions.py`.
+
+Defense-in-depth hardening added deterministic `compile:`/`match:` invariant
+messages listed above (malformed repeat/assertion metadata, slot layout,
+capture spans, match region, assertion direction/width). No error category,
+validation order, or public error contract changed; `size:` and `limit:`
+behavior is unchanged. The oracle tooling also enforces the pinned CPython
+3.12.3 interpreter before evaluating cases; that guard applies to test tooling,
+not library error behavior.
+
+See [`REVIEW_FINDINGS.md`](REVIEW_FINDINGS.md) for finding IDs and
+[`PHASE_4_REPORT.md`](PHASE_4_REPORT.md) for validation evidence.

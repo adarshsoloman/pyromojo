@@ -30,9 +30,7 @@ from mojo_re.ast import (
 from mojo_re.common import (
     ASCII,
     CAT_DIGIT,
-    CAT_LINEBREAK,
     CAT_NOT_DIGIT,
-    CAT_NOT_LINEBREAK,
     CAT_NOT_SPACE,
     CAT_NOT_WORD,
     CAT_SPACE,
@@ -41,6 +39,7 @@ from mojo_re.common import (
     IGNORECASE,
     MAX_GROUPS,
     MAX_NESTING_DEPTH,
+    MAX_PATTERN_CODEPOINTS,
     MAX_REPEAT,
     MAX_REPEAT_VALID,
     MULTILINE,
@@ -57,7 +56,6 @@ from mojo_re.tokens import (
     TOK_CHAR,
     TOK_END,
     TOK_ESCAPE,
-    Token,
     Tokenizer,
 )
 from mojo_re.unicode import (
@@ -997,6 +995,8 @@ def parse_pattern(pattern: String, flags: Int) raises -> ParsedPattern:
     var raw_flags = validate_raw_flags(flags)
     var cps = List[Int]()
     for cp in pattern.codepoints():
+        if len(cps) >= MAX_PATTERN_CODEPOINTS:
+            limit_error("pattern too long")
         cps.append(Int(cp))
     var parser = Parser(cps, raw_flags)
     var root = parser.parse_sub(0, raw_flags, (raw_flags & VERBOSE) != 0)

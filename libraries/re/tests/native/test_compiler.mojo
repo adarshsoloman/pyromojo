@@ -27,6 +27,7 @@ from mojo_re.compiler import (
     OP_BACKREF_ICASE_ASCII,
     OP_BACKREF_ICASE_UNI,
     OP_CLASS,
+    OP_FAIL,
     OP_JUMP,
     OP_LITERAL,
     OP_MATCH,
@@ -35,8 +36,11 @@ from mojo_re.compiler import (
     OP_REPEAT_MARK,
     OP_SAVE_END,
     OP_SAVE_START,
+    AssertInfo,
+    Compiler,
     Instruction,
     Program,
+    RepeatInfo,
     compile_pattern,
 )
 from mojo_re.parser import parse_pattern
@@ -194,6 +198,24 @@ def test_assert_indices_and_lookbehind() raises:
     var variable_alt = parse_pattern("(?<=a|ab)c", 0)
     with assert_raises(contains="parse: look-behind requires fixed-width pattern"):
         _ = compile_pattern(variable_alt)
+
+
+def test_malformed_metadata_validation() raises:
+    var parsed_repeat = parse_pattern("a", 0)
+    var repeat_compiler = Compiler(parsed_repeat)
+    repeat_compiler.instructions.append(Instruction(OP_MATCH, 0, 0))
+    repeat_compiler.repeats.append(RepeatInfo(9, 10, 0, 1, False))
+    with assert_raises(contains="compile: invalid repeat slot"):
+        repeat_compiler._validate()
+
+    var parsed_assert = parse_pattern("a", 0)
+    var assert_compiler = Compiler(parsed_assert)
+    assert_compiler.instructions.append(Instruction(OP_ASSERT, 0, 0))
+    assert_compiler.instructions.append(Instruction(OP_FAIL, 0, 0))
+    assert_compiler.instructions.append(Instruction(OP_MATCH, 0, 0))
+    assert_compiler.asserts.append(AssertInfo(1, 2, 1, True, 0))
+    with assert_raises(contains="compile: invalid assertion termination"):
+        assert_compiler._validate()
 
 
 def test_invalid_ast_handling() raises:

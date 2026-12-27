@@ -22,11 +22,16 @@ from mojo_re.compiler import (
     OP_CLASS,
     OP_FAIL,
     OP_JUMP,
+    OP_LITERAL,
+    OP_MATCH,
     OP_REPEAT_CHECK,
+    OP_REPEAT_MARK,
     OP_SAVE_START,
     OP_SPLIT,
+    AssertInfo,
     Instruction,
     Program,
+    RepeatInfo,
     compile_pattern,
 )
 from mojo_re.engine import (
@@ -246,6 +251,92 @@ def test_malformed_bytecode_protection() raises:
     var budget_assert = MatchBudget(100)
     with assert_raises(contains="match: invalid assertion index"):
         _ = match_at(bad_assert, decoded, 0, 1, False, budget_assert)
+
+
+def test_malformed_metadata_protection() raises:
+    var decoded = DecodedText("a")
+
+    var repeat_mark = Program()
+    var mark_instructions = List[Instruction]()
+    mark_instructions.append(Instruction(OP_REPEAT_MARK, 0, 0))
+    mark_instructions.append(Instruction(OP_MATCH, 0, 0))
+    repeat_mark.instructions = mark_instructions^
+    var bad_mark_infos = List[RepeatInfo]()
+    bad_mark_infos.append(RepeatInfo(9, 10, 0, 1, False))
+    repeat_mark.repeats = bad_mark_infos^
+    repeat_mark.num_slots = 1
+    repeat_mark.last_slot = 0
+    var mark_budget = MatchBudget(100)
+    with assert_raises(contains="match: invalid VM slot index"):
+        _ = match_at(repeat_mark, decoded, 0, 1, False, mark_budget)
+
+    var repeat_check = Program()
+    var check_instructions = List[Instruction]()
+    check_instructions.append(Instruction(OP_REPEAT_CHECK, 0, 2))
+    check_instructions.append(Instruction(OP_FAIL, 0, 0))
+    check_instructions.append(Instruction(OP_MATCH, 0, 0))
+    repeat_check.instructions = check_instructions^
+    var bad_check_infos = List[RepeatInfo]()
+    bad_check_infos.append(RepeatInfo(9, 10, 0, 1, False))
+    repeat_check.repeats = bad_check_infos^
+    repeat_check.num_slots = 1
+    repeat_check.last_slot = 0
+    var check_budget = MatchBudget(100)
+    with assert_raises(contains="match: invalid VM slot index"):
+        _ = match_at(repeat_check, decoded, 0, 1, False, check_budget)
+
+    var backref_slots = Program()
+    var backref_instructions = List[Instruction]()
+    backref_instructions.append(Instruction(OP_BACKREF, 2, 0))
+    backref_instructions.append(Instruction(OP_MATCH, 0, 0))
+    backref_slots.instructions = backref_instructions^
+    backref_slots.groups = 2
+    backref_slots.num_slots = 1
+    backref_slots.last_slot = 0
+    var backref_budget = MatchBudget(100)
+    with assert_raises(contains="match: invalid VM slot index"):
+        _ = match_at(backref_slots, decoded, 0, 1, False, backref_budget)
+
+    var bad_last = Program()
+    var last_instructions = List[Instruction]()
+    last_instructions.append(Instruction(OP_LITERAL, 97, 0))
+    last_instructions.append(Instruction(OP_MATCH, 0, 0))
+    bad_last.instructions = last_instructions^
+    bad_last.num_slots = 1
+    bad_last.last_slot = 5
+    var last_budget = MatchBudget(100)
+    with assert_raises(contains="match: invalid VM slot index"):
+        _ = match_at(bad_last, decoded, 0, 1, False, last_budget)
+
+    var bad_assert_width = Program()
+    var assert_instructions = List[Instruction]()
+    assert_instructions.append(Instruction(OP_ASSERT, 0, 0))
+    assert_instructions.append(Instruction(OP_MATCH, 0, 0))
+    assert_instructions.append(Instruction(OP_MATCH, 0, 0))
+    bad_assert_width.instructions = assert_instructions^
+    var assert_infos = List[AssertInfo]()
+    assert_infos.append(AssertInfo(1, 2, -1, True, -5))
+    bad_assert_width.asserts = assert_infos^
+    bad_assert_width.num_slots = 1
+    bad_assert_width.last_slot = 0
+    var width_budget = MatchBudget(100)
+    with assert_raises(contains="match: invalid assertion width"):
+        _ = match_at(bad_assert_width, decoded, 0, 1, False, width_budget)
+
+    var bad_assert_direction = Program()
+    var direction_instructions = List[Instruction]()
+    direction_instructions.append(Instruction(OP_ASSERT, 0, 0))
+    direction_instructions.append(Instruction(OP_MATCH, 0, 0))
+    direction_instructions.append(Instruction(OP_MATCH, 0, 0))
+    bad_assert_direction.instructions = direction_instructions^
+    var direction_infos = List[AssertInfo]()
+    direction_infos.append(AssertInfo(1, 2, 0, True, 0))
+    bad_assert_direction.asserts = direction_infos^
+    bad_assert_direction.num_slots = 1
+    bad_assert_direction.last_slot = 0
+    var direction_budget = MatchBudget(100)
+    with assert_raises(contains="match: invalid assertion direction"):
+        _ = match_at(bad_assert_direction, decoded, 0, 1, False, direction_budget)
 
 
 def main() raises:

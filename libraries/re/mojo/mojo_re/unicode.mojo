@@ -10,11 +10,8 @@ from std.collections import List
 from std.utils import StaticTuple
 
 from mojo_re.common import (
-    ASCII,
-    UNICODE,
     is_valid_scalar,
     parse_error,
-    value_error,
 )
 from mojo_re.unicode_tables import (
     DIGIT_RANGES,

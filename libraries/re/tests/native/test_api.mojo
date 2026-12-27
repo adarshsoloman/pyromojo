@@ -308,6 +308,18 @@ def test_match_accessors() raises:
     assert_equal(len(plain.value().regs()), 1)
 
 
+def test_group_named_empty_name_regression() raises:
+    var unnamed = search("(a)", "a")
+    assert_equal(unnamed.__bool__(), True)
+    with assert_raises(contains="value: no such group"):
+        _ = unnamed.value().group_named("")
+    var mixed = search("(?P<x>a)(b)", "ab")
+    assert_equal(mixed.__bool__(), True)
+    assert_equal(optional_text(mixed.value().group_named("x")), "a")
+    with assert_raises(contains="value: no such group"):
+        _ = mixed.value().group_named("")
+
+
 def test_escape_and_unicode() raises:
     var specials = "()[]{}?*+-|^$\\.&~# \t\n\r\v\f"
     var escaped = escape(specials)

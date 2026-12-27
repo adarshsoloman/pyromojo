@@ -2,7 +2,6 @@
 
 from std.collections import List, Dict
 
-from mojo_re.common import value_error
 from mojo_re.compiler import Program, compile_pattern
 from mojo_re.engine import (
     DecodedText,

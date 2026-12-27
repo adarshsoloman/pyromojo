@@ -1,12 +1,18 @@
 # Regular Expressions (`re`) — Mojo port
 
-**Status:** Phase 2 — Native Mojo Implementation **complete, pending Phase 3
-CPython differential compatibility validation**. This directory now contains a
-native, self-contained Mojo regex engine in `mojo/mojo_re/`, native Mojo tests,
-minimal Python smoke tests, and implementation documentation. The Phase 1
-reconnaissance documents and probes are preserved unchanged for reference.
-The library is **not released** yet; root test-runner integration, release
-notes, tags, and publication belong to later phases.
+**Status:** Phase 4 — Code Review & Documentation **complete, pending Phase 5
+performance benchmarking**. This directory contains a native, self-contained
+Mojo regex engine in `mojo/mojo_re/`, native Mojo tests, the Phase 3 CPython
+3.12.3 oracle/differential/golden/randomized/metamorphic/adversarial test
+suites and reports, Phase 4 review findings and regression tests, and
+implementation/review documentation. The Phase 1–3 reports and artifacts are
+preserved. The library is **not released** yet; benchmarking, root
+test-runner integration, release notes, tags, and publication belong to later
+phases.
+
+Validated compatibility claim: **validated compatibility with the tested
+CPython 3.12.3 behavior within the explicitly documented v0.1.0 scope.** It is
+not a claim of full Python standard-library `re` compatibility.
 
 - **Package:** `mojo_re` under `libraries/re/mojo/mojo_re/`.
 - **Version:** `v0.1.0` (development).
@@ -141,17 +147,52 @@ a\.b\ c
 
 ## Testing
 
-The local test runner uses the pinned Mojo compiler and CPython 3.12.3 oracle:
+The complete local test runner uses the pinned Mojo compiler and CPython
+3.12.3 oracle:
 
 ```bash
-.venv/bin/python libraries/re/tests/run_tests.py
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python libraries/re/tests/run_tests.py
 ```
 
-This compiles and runs the seven native Mojo test modules under
-`tests/native/` and then runs the minimal Python smoke tests under
-`tests/python/` with pytest. The smoke tests invoke the native package through
-a private development CLI (`tests/python/cli/re_cli.mojo`); they are not the
-Phase 3 differential campaign.
+It builds and runs the seven native Mojo test modules (44 tests), runs the
+Phase 3 differential suites and writes the machine-readable report at
+[`tests/reports/phase3_results.json`](tests/reports/phase3_results.json), and
+runs the Python pytest suite (16 tests: 5 smoke tests, 9 Phase 3 suite
+wrappers, and 2 Phase 4 regression tests). Phase 3's historical report records
+41 native and 14 pytest tests at Phase 3 close.
+
+The Phase 3 suites can also be run directly:
+
+```bash
+# All Phase 3 suites + machine report (driver Python 3.13 orchestrates;
+# CPython 3.12.3 is invoked as a separate oracle subprocess)
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python libraries/re/tests/python/run_phase3.py
+
+# Golden corpus drift check (must run under the pinned oracle)
+/usr/bin/python3.12 libraries/re/tests/python/golden/generate_golden.py --check
+
+# Python smoke + Phase 3 pytest wrappers
+.venv/bin/python -m pytest -q libraries/re/tests/python
+```
+
+Measured results (Phase 3 suites plus Phase 4 regressions; all passing):
+
+| Suite | Result |
+|---|---:|
+| Golden corpus (`tests/python/golden/`) | 1,306 / 1,306 cases across 9 files |
+| Live differential API validation | 392 / 392 operations |
+| Unicode matrix differential | 19,232 / 19,232 operations (2,709 boundary codepoints; all 1,433 lower pairs + 56 extra pairs) |
+| Randomized differential | 4,134 / 4,134 operations across 3 fixed seeds |
+| Metamorphic properties | 730 / 730 checks (1,131 CLI operations, 7 properties) |
+| Adversarial / resource limits | 57 / 57 cases |
+| Unicode table integrity | deterministic, byte-for-byte match (10 tables, 71,306 bytes) |
+| Native Mojo tests | 44 / 44 passed (7 modules) |
+| Python pytest tests | 16 / 16 passed (5 smoke + 9 Phase 3 + 2 Phase 4 regression tests) |
+
+The private development CLI (`tests/python/cli/re_cli.mojo`) uses binary request
+framing and strict JSON payloads; it is test infrastructure, not public API.
+See [`docs/PHASE_3_REPORT.md`](docs/PHASE_3_REPORT.md) and
+[`docs/PHASE_3_COMPATIBILITY_REPORT.md`](docs/PHASE_3_COMPATIBILITY_REPORT.md).
 
 Individual native tests can be built manually:
 
@@ -163,6 +204,22 @@ MODULAR_HOME="$PWD/.pixi/envs/default/share/max" \
 ```
 
 ## Documentation
+
+### Phase 4 review documents
+
+| Document | Contents |
+|---|---|
+| [`docs/CODE_REVIEW.md`](docs/CODE_REVIEW.md) | Scope, architecture/VM/capture/Unicode/security/testing/documentation assessments, finding summary |
+| [`docs/REVIEW_FINDINGS.md`](docs/REVIEW_FINDINGS.md) | Structured finding register with severity, evidence, fixes, and regression coverage |
+| [`docs/PHASE_4_REPORT.md`](docs/PHASE_4_REPORT.md) | Phase 4 completion report, fixes, validation results, and Phase 5 readiness |
+
+### Phase 3 validation documents
+
+| Document | Contents |
+|---|---|
+| [`docs/PHASE_3_COMPATIBILITY_REPORT.md`](docs/PHASE_3_COMPATIBILITY_REPORT.md) | Supported/verified, documented differences, unsupported/rejected, defects, untested areas, and measured compatibility matrix |
+| [`docs/PHASE_3_REPORT.md`](docs/PHASE_3_REPORT.md) | Phase 3 completion report, architecture, oracle details, corpus design, all suite results, files, and Phase 4 readiness |
+| [`tests/reports/phase3_results.json`](tests/reports/phase3_results.json) | Machine-readable Phase 3 suite results and environment metadata |
 
 ### Phase 2 implementation documents
 
@@ -219,12 +276,13 @@ compatibility oracle.
 ## Current development status
 
 - Phase 1 reconnaissance and design: complete; artifacts preserved.
-- Phase 2 native implementation: complete (this tree), pending Phase 3
-  compatibility validation.
-- Phase 3 differential testing: not started.
-- Phase 4 code review: not started.
+- Phase 2 native implementation: complete; artifacts preserved.
+- Phase 3 differential testing and compatibility validation: complete;
+  artifacts preserved.
+- Phase 4 code review and documentation: complete (this tree), pending Phase 5
+  benchmarking.
 - Phase 5 benchmarking: not started.
 - Phase 6 release: not started.
 
 No root test-runner/catalog integration or release artifacts exist yet.
-Approval is required before Phase 3 begins.
+Approval is required before Phase 5 begins.

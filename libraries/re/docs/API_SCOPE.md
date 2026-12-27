@@ -12,6 +12,12 @@ boundaries and deferrals are in
 Status: **Phase 1 — reconnaissance/design only.** No source modules under
 `libraries/re/mojo/` exist yet.
 
+> **Phase 4 implementation note:** this is the preserved Phase 1 design
+> proposal. The library is now implemented; authoritative current details are
+> in [`IMPLEMENTATION.md`](IMPLEMENTATION.md) and [`ERRORS.md`](ERRORS.md). See
+> the Phase 4 correction after the Section 6 error table (malformed replacement
+> templates use `replacement:`).
+
 ## 1. Design principles
 
 - **Native and independent:** pure Mojo 1.2.0 implementation; no Python
@@ -189,8 +195,9 @@ def expand(self, template: String) raises -> String
 
 - `group(0)` returns the whole match; unmatched groups return `None`;
   out-of-range indices raise `value:no such group`. `group_named(name)` looks
-  up a named group; unknown names raise `value:no such group` (or the
-  documented `value:` error; no Python `IndexError` class is promised).
+  up a named group; unknown names (including the empty string) raise
+  `value:no such group` (or the documented `value:` error; no Python
+  `IndexError` class is promised).
 - `groups()` returns groups `1..N` in order, with `None` for unmatched groups
   (no `default` argument in v0.1.0; callers can replace `None` themselves).
 - `groupdict()` returns named groups in group-index/insertion order with
@@ -307,10 +314,10 @@ include similar diagnostics and positions for usability).
 
 | Category | Meaning | Examples |
 |---|---|---|
-| `parse:` | Malformed regex pattern or malformed replacement template syntax | `parse: missing ), unterminated subpattern at position 0`; `parse: unterminated character set at position 0`; `parse: nothing to repeat at position 0`; `parse: bad character range z-a at position 1`; `parse: bad escape \q at position 0`; `parse: invalid group reference 2 at position 4`; `parse: look-behind requires fixed-width pattern`; replacement `parse: bad escape \x at position 0` |
+| `parse:` | Malformed regex pattern syntax (malformed replacement templates are reported as `replacement:` in the implementation; see [`ERRORS.md`](ERRORS.md)) | `parse: missing ), unterminated subpattern at position 0`; `parse: unterminated character set at position 0`; `parse: nothing to repeat at position 0`; `parse: bad character range z-a at position 1`; `parse: bad escape \q at position 0`; `parse: invalid group reference 2 at position 4`; `parse: look-behind requires fixed-width pattern` |
 | `value:` | Invalid API argument, unsupported flag/mode, deferred feature, or invalid group name/index | `value: LOCALE flag is not supported with String patterns`; `value: ASCII and UNICODE flags are incompatible`; `value: unsupported TEMPLATE flag`; `value: unsupported DEBUG flag`; `value: unsupported flag bits`; `value: unsupported atomic group`; `value: unsupported possessive quantifier`; `value: unsupported conditional group`; `value: unsupported \N escape`; `value: no such group`; `value: unknown group name` |
 | `limit:` | Resource/limit guard exceeded | `limit: pattern nesting depth exceeds 256`; `limit: too many groups (limit 65535)`; `limit: pattern too long`; `limit: repetition number too large`; `limit: match step budget exceeded` |
-| `size:` | Logical allocation/output budget exceeded (1 GiB guard) | `size: decoded input working memory exceeds 1073741824 bytes`; `size: substitution output exceeds 1073741824 bytes` |
+| `size:` | Logical allocation/output budget exceeded (1 GiB guard) | `size: decoded input working memory exceeds 1073741824 bytes`; `size: output exceeds 1073741824 bytes` |
 
 Ordering: argument/flag validation before pattern compilation; compile-time
 pattern validation before input decoding; input/limit checks before VM
@@ -318,6 +325,12 @@ execution; output guard checks before each output append. Unsupported modes
 never silently alias a supported mode. The `parse:` category is used for
 syntax; `value:` for unsupported features/flags and invalid API values;
 `limit:` for bounded resource limits; `size:` for allocation/output guards.
+
+**Phase 4 correction:** replacement-template failures (for example
+`bad escape \x`, unknown group names, invalid group references) are reported
+with the `replacement:` category in the implemented contract and golden
+corpus; the Phase 1 draft above listed `parse:` for those. The authoritative
+category summary and representative messages are in [`ERRORS.md`](ERRORS.md).
 
 ## 7. v0.1.0 scope, adaptations, and deferrals
 

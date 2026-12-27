@@ -1,4 +1,4 @@
-# Implementation — `mojo_re` v0.1.0 (Phase 2)
+# Implementation — `mojo_re` v0.1.0 (final; Phase 2 implementation, Phase 4 reviewed)
 
 This document describes the native Mojo implementation under
 `libraries/re/mojo/mojo_re/`. It is an implementation record; the frozen
@@ -9,7 +9,9 @@ The implementation is a native Mojo regex engine: tokenizer, recursive-descent
 parser over a flat AST arena, bytecode compiler, and a bounded backtracking
 virtual machine with explicit capture rollback. It has no Python runtime
 dependency, no CPython FFI, no external regex library, no unsafe pointers, and
-no mutable global state.
+no mutable global state. Phase 4 reviewed the implementation and test
+infrastructure; the review record is in [`CODE_REVIEW.md`](CODE_REVIEW.md) and
+[`REVIEW_FINDINGS.md`](REVIEW_FINDINGS.md).
 
 ## 1. Module map
 
@@ -97,6 +99,9 @@ flowchart LR
   position N`. Token positions are codepoint indices in the pattern.
 - `Tokenizer` constructor rejects patterns longer than
   `MAX_PATTERN_CODEPOINTS = 1,048,576` with `limit: pattern too long`.
+  `parse_pattern` also enforces the limit while collecting pattern codepoints
+  (Phase 4), so an over-limit pattern is rejected before a full codepoint list
+  is built; the tokenizer guard remains defense in depth.
 - The parser mirrors CPython's recursive-descent structure:
   `parse_sub` (alternation) → `parse_sequence` (concatenation/quantifiers) →
   group/class/escape handlers. Group metadata is recorded on discovery:
@@ -212,10 +217,13 @@ assertion captures are committed through the slot/undo machinery; negative
 assertion captures are discarded.
 
 The compiler validates every jump target, class/repeat/assertion index,
-capture slot bound, and backreference index before returning a `Program`, so
-malformed compiler output is rejected with `compile:` errors. The VM also
-checks instruction pointer, class, repeat, assertion, slot, and backreference
-bounds at runtime as defense in depth (`match:` errors).
+capture slot bound, and backreference index before returning a `Program`. In
+Phase 4 it was extended to validate capture-slot layout, repeat slot ranges and
+bounds, assertion direction/width, subprogram start, continuation bounds, and
+the required terminating `OP_MATCH`, so malformed compiler output is rejected
+with `compile:` errors. The VM also checks instruction pointer, region bounds,
+class, repeat, assertion, slot, capture-span, and backreference bounds at
+runtime as defense in depth (`match:` errors).
 
 ## 5. VM execution and capture rollback
 
@@ -224,8 +232,14 @@ bounds at runtime as defense in depth (`match:` errors).
 - State: `pc`, input `pos`, `slots: List[Int]` (initialized to `-1`), explicit
   backtrack stacks `frames_pc`, `frames_pos`, `frames_undo`, and the undo log
   `undo_idx`/`undo_val`.
-- Every slot mutation goes through `_set_slot`, which appends the previous
-  value to the undo log before changing the slot.
+- Every slot mutation goes through `_set_slot`, which validates the slot
+  index and appends the previous value to the undo log before changing it.
+- Phase 4 hardening: `_run_vm` validates the initial `start_pos`/`endpos`
+  region, repeat/backreference slot reads go through `_require_slot`, capture
+  spans are bounded against `DecodedText.length`, and `_raw_from_result`
+  validates group/last-slot layout. Assertion direction and non-negative width
+  are checked at runtime. These guards protect against malformed internal
+  `Program` values; compiler-generated programs satisfy the invariants.
 - `OP_SPLIT`, greedy/lazy `REPEAT_CHECK` branches push `(pc, pos, undo_mark)`
   frames.
 - On any failure, the VM pops the most recent frame and calls `_restore_slots`
@@ -293,8 +307,10 @@ Lookup behavior:
 
 Known Unicode compatibility boundary: this is CPython's simple case-fold model
 for `str`, not full Unicode `casefold()` multi-character folding; `\N{...}`
-named escapes and locale-aware behavior are deferred. Exact matches beyond
-covered tables/behavior are a Phase 3 differential-testing subject.
+named escapes and locale-aware behavior are deferred. The covered tables and
+behavior were validated in Phase 3 (611 golden Unicode cases and 19,232 matrix
+operations); Phase 4 re-verified generator determinism and table provenance.
+Root `THIRD_PARTY_NOTICES.md` integration remains Phase 6 work.
 
 ## 7. Replacement processing
 
@@ -318,11 +334,11 @@ owned `TemplatePart` entries:
 
 | Limit | Value | Enforced in |
 |---|---:|---|
-| `MAX_PATTERN_CODEPOINTS` | 1,048,576 | `Tokenizer.__init__` |
+| `MAX_PATTERN_CODEPOINTS` | 1,048,576 | `Tokenizer.__init__`, `parse_pattern` codepoint collection |
 | `MAX_GROUPS` | 65,535 | `Parser._open_group` |
 | `MAX_NESTING_DEPTH` | 256 | `Parser.parse_sub` |
 | `MAX_MATCH_STEPS` | 100,000,000 | `MatchBudget` shared across each operation |
-| `MAX_OUTPUT_BYTES` | 1,073,741,824 | `checked_output_add/mul`, `append_output`, `DecodedText` working/offset guards |
+| `MAX_OUTPUT_BYTES` | 1,073,741,824 | `checked_output_add` (`append_output`), `checked_working_add` (`DecodedText`); related checked helpers unit-tested |
 | Repeat bound | `< MAX_REPEAT` (`4,294,967,295`) | parser quantifier validation |
 
 All calculations that could grow with user input use checked arithmetic or
@@ -365,3 +381,24 @@ more.
    state from iteration 2. `OP_MATCH` succeeds.
 5. **Result**: whole match `(0,3)` `"abc"`; group 1 `"c"` at `(2,3)`;
    `lastindex=1`, `lastgroup="w"`; owned by `Match` independent of the input.
+
+## 10. Phase 4 review updates
+
+Phase 4 fixed one in-scope public-API defect and hardened internal invariants
+without changing the approved v0.1.0 scope or compatibility boundary:
+
+- `Match.group_named("")` now raises `value: no such group` instead of
+  matching the first unnamed group (unnamed slots store `""` as a name
+  sentinel). See finding CR-001.
+- Compiler validation and VM runtime guards cover malformed repeat/assertion
+  metadata, slot bounds, capture spans, and match regions (CR-002).
+- `parse_pattern` enforces the pattern codepoint limit during codepoint
+  collection (CR-003).
+- Oracle tooling enforces the pinned CPython 3.12.3 interpreter (CR-004).
+- Unused imports/dead helper cleanup and documentation corrections (CR-005 to
+  CR-007).
+
+No bytecode format change, parser grammar change, or public API addition was
+made. Detailed findings and regression coverage are in
+[`REVIEW_FINDINGS.md`](REVIEW_FINDINGS.md); validation results are in
+[`PHASE_4_REPORT.md`](PHASE_4_REPORT.md).

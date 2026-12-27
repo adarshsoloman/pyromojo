@@ -1,14 +1,17 @@
-"""Minimal Phase 2 smoke tests for the native mojo_re package.
+"""Minimal Phase 2/3 smoke tests for the native mojo_re package.
 
 These tests invoke the private development CLI built from the native Mojo
-package. They check a handful of representative operations with hardcoded
-expectations observed from CPython 3.12.3. They are not the Phase 3
-differential campaign and do not establish full CPython compatibility.
+package and check a handful of representative operations against hardcoded
+expectations observed from CPython 3.12.3. They are not the full Phase 3
+differential suite (see differential/, golden/, randomized/, metamorphic/,
+adversarial/).
 """
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
+from typing import Any
 
 from re_smoke_support import (
     FLAG_ASCII,
@@ -33,15 +36,40 @@ from re_smoke_support import (
 )
 
 
-def _assert_ok(responses: list[tuple[int, str]], expected: list[str]) -> None:
+def _match(
+    span: list[int],
+    group: str,
+    *,
+    groups: list[str | None],
+    groupdict: dict[str, str | None],
+    lastindex: int,
+    lastgroup: str | None,
+    pos: int,
+    endpos: int,
+    regs: list[list[int]],
+) -> dict[str, Any]:
+    return {
+        "span": span,
+        "group": group,
+        "groups": groups,
+        "groupdict": groupdict,
+        "lastindex": lastindex,
+        "lastgroup": lastgroup,
+        "pos": pos,
+        "endpos": endpos,
+        "regs": regs,
+    }
+
+
+def _assert_ok(responses: list[tuple[int, str]], expected: list[Any]) -> None:
     assert len(responses) == len(expected)
     for index, ((status, payload), want) in enumerate(zip(responses, expected, strict=True)):
         assert status == STATUS_OK, f"case {index} failed: {payload}"
-        assert payload == want, f"case {index} mismatch"
+        assert json.loads(payload) == want, f"case {index} mismatch: {payload!r} != {want!r}"
 
 
 def test_search_match_fullmatch_smoke(re_cli: Path) -> None:
-    cases = [
+    cases: list[tuple[bytes, Any]] = [
         (
             encode_request(
                 OP_SEARCH,
@@ -49,35 +77,88 @@ def test_search_match_fullmatch_smoke(re_cli: Path) -> None:
                 flags=FLAG_IGNORECASE,
                 string="AAAbb",
             ),
-            'Match{span=(0,4), group="AAAb", groups=["AAA", "b"], '
-            'groupdict={"x": "AAA"}, lastindex=2, lastgroup=None, pos=0, '
-            "endpos=5, regs=[(0,4), (0,3), (3,4)]}",
+            _match(
+                [0, 4],
+                "AAAb",
+                groups=["AAA", "b"],
+                groupdict={"x": "AAA"},
+                lastindex=2,
+                lastgroup=None,
+                pos=0,
+                endpos=5,
+                regs=[[0, 4], [0, 3], [3, 4]],
+            ),
         ),
         (
             encode_request(OP_SEARCH, "abc", string="xabc"),
-            'Match{span=(1,4), group="abc", groups=[], groupdict={}, '
-            "lastindex=-1, lastgroup=None, pos=0, endpos=4, regs=[(1,4)]}",
+            _match(
+                [1, 4],
+                "abc",
+                groups=[],
+                groupdict={},
+                lastindex=-1,
+                lastgroup=None,
+                pos=0,
+                endpos=4,
+                regs=[[1, 4]],
+            ),
         ),
         (
             encode_request(OP_MATCH, "abc", string="abcx"),
-            'Match{span=(0,3), group="abc", groups=[], groupdict={}, '
-            "lastindex=-1, lastgroup=None, pos=0, endpos=4, regs=[(0,3)]}",
+            _match(
+                [0, 3],
+                "abc",
+                groups=[],
+                groupdict={},
+                lastindex=-1,
+                lastgroup=None,
+                pos=0,
+                endpos=4,
+                regs=[[0, 3]],
+            ),
         ),
-        (encode_request(OP_FULLMATCH, "a+", string="aaab"), "None"),
+        (encode_request(OP_FULLMATCH, "a+", string="aaab"), None),
         (
             encode_request(OP_FULLMATCH, "a+", string="aaa"),
-            'Match{span=(0,3), group="aaa", groups=[], groupdict={}, '
-            "lastindex=-1, lastgroup=None, pos=0, endpos=3, regs=[(0,3)]}",
+            _match(
+                [0, 3],
+                "aaa",
+                groups=[],
+                groupdict={},
+                lastindex=-1,
+                lastgroup=None,
+                pos=0,
+                endpos=3,
+                regs=[[0, 3]],
+            ),
         ),
         (
             encode_request(OP_SEARCH, r"(?<=a(?=b))b", string="ab"),
-            'Match{span=(1,2), group="b", groups=[], groupdict={}, '
-            "lastindex=-1, lastgroup=None, pos=0, endpos=2, regs=[(1,2)]}",
+            _match(
+                [1, 2],
+                "b",
+                groups=[],
+                groupdict={},
+                lastindex=-1,
+                lastgroup=None,
+                pos=0,
+                endpos=2,
+                regs=[[1, 2]],
+            ),
         ),
         (
             encode_request(OP_SEARCH, r"(?m)^b", string="a\nb"),
-            'Match{span=(2,3), group="b", groups=[], groupdict={}, '
-            "lastindex=-1, lastgroup=None, pos=0, endpos=3, regs=[(2,3)]}",
+            _match(
+                [2, 3],
+                "b",
+                groups=[],
+                groupdict={},
+                lastindex=-1,
+                lastgroup=None,
+                pos=0,
+                endpos=3,
+                regs=[[2, 3]],
+            ),
         ),
     ]
     responses = run_cli(re_cli, [frame for frame, _ in cases])
@@ -85,16 +166,24 @@ def test_search_match_fullmatch_smoke(re_cli: Path) -> None:
 
 
 def test_groups_named_accessors_and_expand_smoke(re_cli: Path) -> None:
-    cases = [
+    cases: list[tuple[bytes, Any]] = [
         (
             encode_request(OP_SEARCH, r"(?P<x>a+)(b)?", string="aa"),
-            'Match{span=(0,2), group="aa", groups=["aa", None], '
-            'groupdict={"x": "aa"}, lastindex=1, lastgroup="x", pos=0, '
-            "endpos=2, regs=[(0,2), (0,2), (-1,-1)]}",
+            _match(
+                [0, 2],
+                "aa",
+                groups=["aa", None],
+                groupdict={"x": "aa"},
+                lastindex=1,
+                lastgroup="x",
+                pos=0,
+                endpos=2,
+                regs=[[0, 2], [0, 2], [-1, -1]],
+            ),
         ),
         (
             encode_request(OP_COMPILE, "abc"),
-            "Pattern{groups=0, flags=32}",
+            {"pattern": "abc", "flags": 32, "groups": 0, "groupindex": {}},
         ),
         (
             encode_request(
@@ -103,7 +192,7 @@ def test_groups_named_accessors_and_expand_smoke(re_cli: Path) -> None:
                 string="aab",
                 repl=r"[\g<x>|\g<0>]",
             ),
-            '"[aa|aab]"',
+            "[aa|aab]",
         ),
         (
             encode_request(
@@ -112,16 +201,22 @@ def test_groups_named_accessors_and_expand_smoke(re_cli: Path) -> None:
                 string="aab",
                 repl="x",
             ),
-            '"aa"',
+            "aa",
         ),
-        (
-            encode_request(OP_GROUP_INDEX, "(a)", string="a", arg1=1),
-            '"a"',
-        ),
+        (encode_request(OP_GROUP_INDEX, "(a)", string="a", arg1=1), "a"),
         (
             encode_request(OP_SEARCH, r"é+", string="aé😀é"),
-            'Match{span=(1,2), group="é", groups=[], groupdict={}, '
-            "lastindex=-1, lastgroup=None, pos=0, endpos=4, regs=[(1,2)]}",
+            _match(
+                [1, 2],
+                "é",
+                groups=[],
+                groupdict={},
+                lastindex=-1,
+                lastgroup=None,
+                pos=0,
+                endpos=4,
+                regs=[[1, 2]],
+            ),
         ),
     ]
     responses = run_cli(re_cli, [frame for frame, _ in cases])
@@ -129,22 +224,49 @@ def test_groups_named_accessors_and_expand_smoke(re_cli: Path) -> None:
 
 
 def test_findall_split_finditer_smoke(re_cli: Path) -> None:
-    finditer_expected = (
-        '[Match{span=(0,0), group="", groups=[], groupdict={}, lastindex=-1, '
-        "lastgroup=None, pos=0, endpos=1, regs=[(0,0)]}, "
-        'Match{span=(0,1), group="a", groups=[], groupdict={}, lastindex=-1, '
-        "lastgroup=None, pos=0, endpos=1, regs=[(0,1)]}, "
-        'Match{span=(1,1), group="", groups=[], groupdict={}, lastindex=-1, '
-        "lastgroup=None, pos=0, endpos=1, regs=[(1,1)]}]"
-    )
-    cases = [
+    finditer_expected = [
+        _match(
+            [0, 0],
+            "",
+            groups=[],
+            groupdict={},
+            lastindex=-1,
+            lastgroup=None,
+            pos=0,
+            endpos=1,
+            regs=[[0, 0]],
+        ),
+        _match(
+            [0, 1],
+            "a",
+            groups=[],
+            groupdict={},
+            lastindex=-1,
+            lastgroup=None,
+            pos=0,
+            endpos=1,
+            regs=[[0, 1]],
+        ),
+        _match(
+            [1, 1],
+            "",
+            groups=[],
+            groupdict={},
+            lastindex=-1,
+            lastgroup=None,
+            pos=0,
+            endpos=1,
+            regs=[[1, 1]],
+        ),
+    ]
+    cases: list[tuple[bytes, Any]] = [
         (
             encode_request(OP_FINDALL, r"(a)(b)?", string="a ab"),
-            '[["a", ""], ["a", "b"]]',
+            [["a", ""], ["a", "b"]],
         ),
         (
             encode_request(OP_SPLIT, r"(a)(b)?", string="a"),
-            '["", "a", None, ""]',
+            ["", "a", None, ""],
         ),
         (
             encode_request(OP_FINDITER, "|a", string="a"),
@@ -156,7 +278,7 @@ def test_findall_split_finditer_smoke(re_cli: Path) -> None:
 
 
 def test_sub_escape_and_unicode_smoke(re_cli: Path) -> None:
-    cases = [
+    cases: list[tuple[bytes, Any]] = [
         (
             encode_request(
                 OP_SUB,
@@ -164,15 +286,15 @@ def test_sub_escape_and_unicode_smoke(re_cli: Path) -> None:
                 string="ab a",
                 repl=r"<\1|\2>",
             ),
-            '"<a|b> <a|>"',
+            "<a|b> <a|>",
         ),
         (
             encode_request(OP_SUBN, "a", string="banana", arg1=2, repl="X"),
-            '("bXnXna", 2)',
+            ["bXnXna", 2],
         ),
         (
             encode_request(OP_ESCAPE, "a.b c"),
-            '"a\\\\.b\\\\ c"',
+            "a\\.b\\ c",
         ),
         (
             encode_request(
@@ -181,11 +303,11 @@ def test_sub_escape_and_unicode_smoke(re_cli: Path) -> None:
                 string="a",
                 repl=r"\g<α>😀",
             ),
-            '"a😀"',
+            "a😀",
         ),
         (
             encode_request(OP_SUB, "a", string="a", repl=r"\&"),
-            '"\\\\&"',
+            "\\&",
         ),
         (
             encode_request(
@@ -193,8 +315,17 @@ def test_sub_escape_and_unicode_smoke(re_cli: Path) -> None:
                 r"(?i)[a-z]+",
                 string="İıſKk",
             ),
-            'Match{span=(0,5), group="İıſKk", groups=[], groupdict={}, '
-            "lastindex=-1, lastgroup=None, pos=0, endpos=5, regs=[(0,5)]}",
+            _match(
+                [0, 5],
+                "İıſKk",
+                groups=[],
+                groupdict={},
+                lastindex=-1,
+                lastgroup=None,
+                pos=0,
+                endpos=5,
+                regs=[[0, 5]],
+            ),
         ),
         (
             encode_request(
@@ -203,7 +334,7 @@ def test_sub_escape_and_unicode_smoke(re_cli: Path) -> None:
                 flags=FLAG_ASCII,
                 string="é",
             ),
-            "None",
+            None,
         ),
     ]
     responses = run_cli(re_cli, [frame for frame, _ in cases])

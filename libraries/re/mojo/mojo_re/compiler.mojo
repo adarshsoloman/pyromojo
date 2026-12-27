@@ -400,6 +400,12 @@ struct Compiler(Movable):
         compile_error("unsupported AST node kind")
 
     def _validate(self) raises:
+        if self.groups < 0:
+            compile_error("invalid group count")
+        if self.last_slot != 2 * self.groups:
+            compile_error("invalid capture slot layout")
+        if self.next_slot <= self.last_slot:
+            compile_error("invalid capture slot layout")
         var count = len(self.instructions)
         for i in range(count):
             var ins = self.instructions[i].copy()
@@ -426,6 +432,36 @@ struct Compiler(Movable):
             elif ins.op == OP_BACKREF or ins.op == OP_BACKREF_ICASE_UNI or ins.op == OP_BACKREF_ICASE_ASCII:
                 if ins.arg1 < 1 or ins.arg1 > self.groups:
                     compile_error("invalid backreference index")
+        for r in range(len(self.repeats)):
+            var info = self.repeats[r].copy()
+            if (
+                info.count_slot <= self.last_slot
+                or info.count_slot >= self.next_slot
+                or info.start_slot <= self.last_slot
+                or info.start_slot >= self.next_slot
+                or info.count_slot == info.start_slot
+            ):
+                compile_error("invalid repeat slot")
+            if (
+                info.min_rep < 0
+                or info.max_rep < info.min_rep
+                or info.max_rep > MAX_REPEAT
+            ):
+                compile_error("invalid repeat bounds")
+        for a in range(len(self.asserts)):
+            var info = self.asserts[a].copy()
+            if info.direction != 1 and info.direction != -1:
+                compile_error("invalid assertion direction")
+            if info.width < 0 or info.width > 100000000:
+                compile_error("invalid assertion width")
+            if info.direction == 1 and info.width != 0:
+                compile_error("invalid assertion width")
+            if info.sub_start < 0 or info.sub_start >= count:
+                compile_error("invalid assertion subprogram")
+            if info.continue_pc <= info.sub_start or info.continue_pc > count:
+                compile_error("invalid assertion continuation")
+            if self.instructions[info.continue_pc - 1].op != OP_MATCH:
+                compile_error("invalid assertion termination")
 
 
 def compile_pattern(parsed: ParsedPattern) raises -> Program:

@@ -6,6 +6,13 @@ in [`API_SCOPE.md`](API_SCOPE.md); engine research and trade-offs are in
 [`ENGINE_RESEARCH.md`](ENGINE_RESEARCH.md); security limits are in
 [`SECURITY_ANALYSIS.md`](SECURITY_ANALYSIS.md).
 
+> **Phase 4 implementation note:** this Phase 1 proposal is preserved as design
+> history. The implemented module for `Match` is `match_result.mojo` (not
+> `match.mojo`), the generated extra-case table has 56 pairs (not 50), and final
+> source-level architecture/validation is documented in
+> [`IMPLEMENTATION.md`](IMPLEMENTATION.md); review results are in
+> [`CODE_REVIEW.md`](CODE_REVIEW.md) and [`REVIEW_FINDINGS.md`](REVIEW_FINDINGS.md).
+
 ## 1. Module structure
 
 ```text
@@ -120,7 +127,7 @@ No borrowed input slice or pointer escapes the call.
     (748), `\s` whitespace ranges (10), linebreak ranges (4).
   - ASCII ranges/predicates (`0-9`, `A-Z`, `a-z`, `_`, ASCII whitespace).
   - Simple lowercase mapping table (1,433 differences from
-    `_sre.unicode_tolower`) and 50 extra-case entries (`_EXTRA_CASES`).
+    `_sre.unicode_tolower`) and 56 extra-case pairs (`_EXTRA_CASES`).
   - Identifier start/continue ranges for group-name validation (667/775
     ranges).
 - Predicates: `is_decimal`, `is_word`, `is_space`, `is_linebreak`,

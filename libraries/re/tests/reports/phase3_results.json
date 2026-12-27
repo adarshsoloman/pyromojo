@@ -1,0 +1,316 @@
+{
+  "environment": {
+    "driver_python": "3.13.14",
+    "mojo_version": "Mojo 1.2.0 (2016d0cd)",
+    "oracle_python": "/usr/bin/python3.12",
+    "oracle_version": "3.12.3",
+    "unicode_version": "15.0.0"
+  },
+  "format": "pyromojo-re-phase3-results-v1",
+  "suites": {
+    "adversarial": {
+      "budget_cases": 11,
+      "by_group": {
+        "budget": {
+          "cases": 11,
+          "failed": 0,
+          "passed": 11
+        },
+        "limits": {
+          "cases": 10,
+          "failed": 0,
+          "passed": 10
+        },
+        "long_input": {
+          "cases": 2,
+          "failed": 0,
+          "passed": 2
+        },
+        "malformed": {
+          "cases": 27,
+          "failed": 0,
+          "passed": 27
+        },
+        "nested_assertions": {
+          "cases": 2,
+          "failed": 0,
+          "passed": 2
+        },
+        "output_guard": {
+          "cases": 5,
+          "failed": 0,
+          "passed": 5
+        }
+      },
+      "cases": 57,
+      "failed": 0,
+      "failure_count": 0,
+      "failures": [],
+      "limit_cases": 10,
+      "output_guard_cases": 5,
+      "passed": 57,
+      "suite": "adversarial"
+    },
+    "differential_api": {
+      "by_operation": {
+        "compile": {
+          "cases": 44,
+          "failed": 0,
+          "passed": 44
+        },
+        "escape": {
+          "cases": 6,
+          "failed": 0,
+          "passed": 6
+        },
+        "expand": {
+          "cases": 11,
+          "failed": 0,
+          "passed": 11
+        },
+        "findall": {
+          "cases": 42,
+          "failed": 0,
+          "passed": 42
+        },
+        "finditer": {
+          "cases": 42,
+          "failed": 0,
+          "passed": 42
+        },
+        "fullmatch": {
+          "cases": 41,
+          "failed": 0,
+          "passed": 41
+        },
+        "group_index": {
+          "cases": 8,
+          "failed": 0,
+          "passed": 8
+        },
+        "group_named": {
+          "cases": 6,
+          "failed": 0,
+          "passed": 6
+        },
+        "match": {
+          "cases": 21,
+          "failed": 0,
+          "passed": 21
+        },
+        "match_prefix": {
+          "cases": 20,
+          "failed": 0,
+          "passed": 20
+        },
+        "search": {
+          "cases": 43,
+          "failed": 0,
+          "passed": 43
+        },
+        "split": {
+          "cases": 34,
+          "failed": 0,
+          "passed": 34
+        },
+        "sub": {
+          "cases": 37,
+          "failed": 0,
+          "passed": 37
+        },
+        "subn": {
+          "cases": 37,
+          "failed": 0,
+          "passed": 37
+        }
+      },
+      "cases": 392,
+      "failed": 0,
+      "mismatch_count": 0,
+      "mismatches": [],
+      "oracle_operations": 392,
+      "passed": 392,
+      "suite": "differential_api"
+    },
+    "golden": {
+      "by_file": {
+        "captures": {
+          "cases": 68,
+          "failed": 0,
+          "passed": 68
+        },
+        "errors": {
+          "cases": 109,
+          "failed": 0,
+          "passed": 109
+        },
+        "flags": {
+          "cases": 79,
+          "failed": 0,
+          "passed": 79
+        },
+        "matching": {
+          "cases": 210,
+          "failed": 0,
+          "passed": 210
+        },
+        "patterns": {
+          "cases": 47,
+          "failed": 0,
+          "passed": 47
+        },
+        "replacement": {
+          "cases": 109,
+          "failed": 0,
+          "passed": 109
+        },
+        "splitting": {
+          "cases": 50,
+          "failed": 0,
+          "passed": 50
+        },
+        "unicode": {
+          "cases": 611,
+          "failed": 0,
+          "passed": 611
+        },
+        "unsupported": {
+          "cases": 23,
+          "failed": 0,
+          "passed": 23
+        }
+      },
+      "cases": 1306,
+      "failed": 0,
+      "files": {
+        "captures.jsonl": 68,
+        "errors.jsonl": 109,
+        "flags.jsonl": 79,
+        "matching.jsonl": 210,
+        "patterns.jsonl": 47,
+        "replacement.jsonl": 109,
+        "splitting.jsonl": 50,
+        "unicode.jsonl": 611,
+        "unsupported.jsonl": 23
+      },
+      "format": "pyromojo-re-golden-v1",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "oracle_version": "3.12.3",
+      "passed": 1306,
+      "re_version": "2.2.1",
+      "suite": "golden",
+      "unicode_version": "15.0.0"
+    },
+    "metamorphic": {
+      "checks": 730,
+      "failed": 0,
+      "failure_count": 0,
+      "failures": [],
+      "operations": 1131,
+      "passed": 730,
+      "properties": 7,
+      "suite": "metamorphic"
+    },
+    "randomized": {
+      "accepted_cases": 4134,
+      "accepted_matched": 4134,
+      "by_operation": {
+        "compile": 216,
+        "escape": 30,
+        "findall": 476,
+        "finditer": 510,
+        "fullmatch": 501,
+        "match": 236,
+        "match_prefix": 236,
+        "search": 488,
+        "split": 493,
+        "sub": 470,
+        "subn": 478
+      },
+      "cases": 4134,
+      "failed": 0,
+      "input_strings": 114,
+      "mismatch_count": 0,
+      "mismatches": [],
+      "oracle_errors": [],
+      "passed": 4134,
+      "patterns": 216,
+      "per_seed": [
+        {
+          "input_strings": 38,
+          "operations": 1378,
+          "patterns": 72,
+          "seed": 20261227
+        },
+        {
+          "input_strings": 38,
+          "operations": 1378,
+          "patterns": 72,
+          "seed": 20261228
+        },
+        {
+          "input_strings": 38,
+          "operations": 1378,
+          "patterns": 72,
+          "seed": 20261229
+        }
+      ],
+      "rejected_cases": 0,
+      "rejected_matched": 0,
+      "seeds": [
+        20261227,
+        20261228,
+        20261229
+      ],
+      "suite": "randomized"
+    },
+    "unicode_matrix": {
+      "boundary_codepoints": 2709,
+      "cases": 19232,
+      "extra_pairs": 56,
+      "failed": 0,
+      "lower_pairs": 1433,
+      "mismatch_count": 0,
+      "mismatches": [],
+      "passed": 19232,
+      "skipped_literal_specials": 0,
+      "suite": "unicode_matrix"
+    },
+    "unicode_tables": {
+      "cpython_oracle_version": "3.12.3",
+      "generated_bytes": 71306,
+      "passed": true,
+      "problems": [],
+      "suite": "unicode_tables",
+      "tables": 10,
+      "unicode_version": "15.0.0"
+    }
+  },
+  "summary": {
+    "adversarial_cases": 57,
+    "adversarial_failed": 0,
+    "differential_failed": 0,
+    "differential_operations": 392,
+    "differential_total_failed": 0,
+    "differential_total_operations": 19624,
+    "failed_suites": [],
+    "golden_cases": 1306,
+    "golden_failed": 0,
+    "golden_passed": 1306,
+    "metamorphic_checks": 730,
+    "metamorphic_failed": 0,
+    "metamorphic_operations": 1131,
+    "randomized_failed": 0,
+    "randomized_operations": 4134,
+    "randomized_seeds": [
+      20261227,
+      20261228,
+      20261229
+    ],
+    "unicode_matrix_failed": 0,
+    "unicode_matrix_operations": 19232,
+    "unsupported_cases": 23,
+    "unsupported_passed": 23
+  }
+}

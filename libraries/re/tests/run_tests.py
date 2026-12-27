@@ -1,4 +1,4 @@
-"""Run native mojo_re tests and Python smoke tests with pinned tools."""
+"""Run native mojo_re tests, Phase 3 suites/report, and Python tests."""
 
 from __future__ import annotations
 
@@ -98,15 +98,22 @@ def main() -> int:
     if not python.is_file():
         candidate = shutil.which(sys.executable)
         if candidate is None:
-            raise SystemExit("Python interpreter for pytest smoke tests not found")
+            raise SystemExit("Python interpreter for pytest tests not found")
         python = Path(candidate)
-    smoke = subprocess.run(
+
+    _run(
+        [str(python), "libraries/re/tests/python/run_phase3.py"],
+        label="Phase 3 differential suites and report",
+        env=env,
+    )
+
+    tests = subprocess.run(
         [str(python), "-m", "pytest", "-q", "libraries/re/tests/python"],
         cwd=ROOT,
         env=env,
     )
-    if smoke.returncode != 0:
-        return smoke.returncode
+    if tests.returncode != 0:
+        return tests.returncode
     print("re: all tests passed", flush=True)
     return 0
 

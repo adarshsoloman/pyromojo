@@ -1,11 +1,11 @@
-# Testing strategy — `mojo_re` v0.1.0 (Phase 1 plan)
+# Testing strategy — `mojo_re` v0.1.0 (Phase 1 plan + Phase 3 implementation)
 
-This is the Phase 1 testing plan for the native Mojo `re` port. It defines
-how Phase 2 native tests and Phase 3 CPython 3.12.3 differential validation
-will be built. **No production tests or golden corpus exist yet; Phase 1
-created only reconnaissance probes under [`../probes/`](../probes/).** The
-pinned oracle is `/usr/bin/python3.12` (3.12.3); the Python driver
-`.venv/bin/python` (3.13.14) orchestrates but is never the oracle.
+Sections 1–8 preserve the Phase 1 testing plan. Phase 2 and Phase 3 have now
+implemented the test layers and executed the differential campaigns; **Section
+9 records the actual Phase 3 implementation, commands, and measured results.**
+The pinned oracle is `/usr/bin/python3.12` (3.12.3); the Python driver
+`.venv/bin/python` (3.13.14) orchestrates but is never the oracle. Phase 1
+reconnaissance probes remain under [`../probes/`](../probes/).
 
 ## 1. Testing layers
 
@@ -311,3 +311,141 @@ deferred to Phase 2/6 per repository conventions; Pixi CLI is unavailable, so
 no Pixi validation is claimed. Report actual test counts and exit statuses in
 Phase 2/3; do not claim full CPython compatibility or Phase 3 campaigns
 completed before they run.
+
+## 9. Phase 3 implementation and measured results
+
+### Implemented layout
+
+```text
+libraries/re/tests/
+├── native/                      # 7 TestSuite modules + test_support.mojo (41 tests)
+├── python/
+│   ├── cli/re_cli.mojo          # private binary-framed JSON test CLI
+│   ├── differential/
+│   │   ├── re_oracle_model.py   # CPython 3.12.3 adapters + error classification
+│   │   ├── oracle_cli.py        # JSONL oracle subprocess (run under 3.12.3)
+│   │   ├── re_diff_support.py   # driver-side CLI bridge/comparison
+│   │   ├── api_cases.py         # live API validation cases
+│   │   ├── test_differential.py
+│   │   └── test_unicode_matrix.py
+│   ├── golden/
+│   │   ├── case_definitions.py  # curated corpus definitions (no expected values)
+│   │   ├── generate_golden.py   # CPython 3.12.3 generator + --check drift mode
+│   │   ├── metadata.json        # format/oracle/version/counts
+│   │   ├── patterns.jsonl ... unsupported.jsonl  # 9 corpus files (1,306 cases)
+│   │   ├── checks.py
+│   │   └── test_golden.py
+│   ├── randomized/random_cases.py + test_randomized.py
+│   ├── metamorphic/test_metamorphic.py
+│   ├── adversarial/test_adversarial.py
+│   ├── test_unicode_tables.py
+│   ├── test_smoke.py + re_smoke_support.py + conftest.py
+│   └── run_phase3.py            # all Phase 3 suites + reports/phase3_results.json
+├── run_tests.py                 # native tests + Phase 3 runner + pytest
+└── reports/phase3_results.json  # machine-readable Phase 3 results
+```
+
+### Oracle isolation and adapters
+
+- All CPython behavior is evaluated by `/usr/bin/python3.12` through
+  `oracle_cli.py`/`generate_golden.py` subprocesses. The driver Python 3.13
+  never determines regex behavior; it only serializes cases and compares JSON.
+- Documented adapters are centralized in `differential/re_oracle_model.py`:
+  `endpos=-1` sentinel and pos/endpos clamping, `lastindex=None -> -1`,
+  uniform `findall` rows, eager `finditer` list, `match_prefix` ↔ `re.match`,
+  and error-category mapping. No spans, groups, text, counts, splits,
+  substitutions, or other observable values are normalized away.
+- Golden expected values are generated only from CPython 3.12.3; explicit
+  deferred/unsupported cases record the scope-mandated `value:` rejection and
+  retain CPython's `oracle_accepts`/error details.
+- Oracle stdout/stderr is captured around evaluation (including DEBUG flag
+  bytecode prints) and warnings are suppressed for deterministic output.
+
+### Commands and results (executed 2026-12-27)
+
+| Command | Result |
+|---|---|
+| `PYTHONDONTWRITEBYTECODE=1 .venv/bin/python libraries/re/tests/run_tests.py` | exit 0; 41 native + all Phase 3 suites + 14 pytest tests pass |
+| `PYTHONDONTWRITEBYTECODE=1 .venv/bin/python libraries/re/tests/python/run_phase3.py` | exit 0; report written; `failed_suites=[]` |
+| `/usr/bin/python3.12 libraries/re/tests/python/golden/generate_golden.py --check` | exit 0; 1,306 golden cases across 9 files, no drift |
+| `.venv/bin/python -m pytest -q libraries/re/tests/python` | exit 0; 14 passed |
+| `.venv/bin/ruff check libraries/re` | exit 0; all checks passed |
+| `.venv/bin/ruff format --check libraries/re` | exit 0; 45 files already formatted |
+| `/usr/bin/python3.12 -m py_compile ...` (cache prefix outside repo) | exit 0 |
+
+Measured counts:
+
+- Golden corpus: **1,306 cases** (patterns 47, matching 210, captures 68,
+  unicode 611, replacement 109, splitting 50, flags 79, errors 109,
+  unsupported 23); **1,306 passed, 0 failed**.
+- Live differential API: **392 operations** across every public operation
+  (compile 44, search 43, match 21, match_prefix 20, fullmatch 41, findall 42,
+  finditer 42, split 34, sub 37, subn 37, escape 6, expand 11, group_named 6,
+  group_index 8); **392 passed, 0 failed**.
+- Unicode matrix differential: **19,232 operations** (2,709 boundary
+  codepoints × 6 class/ASCII patterns; all 1,433 `LOWER_PAIRS` and 56
+  `EXTRA_FWD_PAIRS` pairs in both directions; 0 skipped specials); **all
+  passed**.
+- Randomized differential: seeds **20261227, 20261228, 20261229**; 72 generated
+  patterns and 38 inputs per seed (216 patterns, 114 seed-input sets, 1,378
+  operations per seed) = **4,134 operations**; **4,134 passed, 0 failed,
+  4,134 oracle-accepted, 0 oracle-rejected, 0 oracle errors**.
+- Metamorphic: **7 properties**, **1,131 CLI operations**, **730 checks**,
+  **730 passed, 0 failed**.
+- Adversarial: **57 cases** — limits 10, budget 11, output guard 5, malformed
+  27, long input 2, nested assertions 2 — **57 passed, 0 failed**.
+- Unicode table integrity: generator deterministic across runs; 71,306 bytes,
+  10 tables, byte-for-byte match with checked-in `unicode_tables.mojo`;
+  metadata Unicode 15.0.0 / CPython 3.12.3.
+
+Mismatches encountered during initial golden generation (3) were classified as
+intentional v0.1.0 contract/domain differences and explicitly recorded in the
+corpus (lone surrogate rejection due to valid-UTF-8 `String`, inline `a`/`u`
+removal `value:` category, and deferred possessive rejection precedence). No
+in-scope production defects remained and no production implementation files
+were changed in Phase 3.
+
+See [`PHASE_3_COMPATIBILITY_REPORT.md`](PHASE_3_COMPATIBILITY_REPORT.md),
+[`PHASE_3_REPORT.md`](PHASE_3_REPORT.md), and
+[`../tests/reports/phase3_results.json`](../tests/reports/phase3_results.json).
+
+## 10. Phase 4 review regression tests and validation
+
+Phase 4 added targeted regression coverage for the review fixes without
+changing the Phase 3 corpus or its measured counts:
+
+- Native tests (44 total across 7 modules):
+  - `test_api.mojo::test_group_named_empty_name_regression` — the fixed empty
+    group-name lookup (CR-001).
+  - `test_compiler.mojo::test_malformed_metadata_validation` — new compiler
+    metadata validation (CR-002).
+  - `test_security.mojo::test_malformed_metadata_protection` — new VM
+    malformed-program guards (CR-002).
+- Python tests (16 total: 5 smoke + 9 Phase 3 wrappers + 2 Phase 4 tests):
+  - `test_phase4_regressions.py::test_group_named_empty_name_regression` —
+    live CPython 3.12.3 differential regression for CR-001 (4 cases).
+  - `test_phase4_regressions.py::test_oracle_tools_reject_non_oracle_python` —
+    verifies `oracle_cli.py`, `generate_golden.py`, and
+    `tools/gen_unicode_tables.py` refuse a non-3.12.3 driver (skipped only if
+    the pytest driver itself is 3.12.3).
+
+The Phase 3 report's historical counts (41 native, 14 pytest) are preserved;
+Phase 3 suite results remain unchanged (1,306 golden; 392 live API; 19,232
+Unicode matrix; 4,134 randomized; 730 metamorphic checks; 57 adversarial).
+
+Final Phase 4 validation (executed 2026-12-27 with the pinned toolchain; all
+exit 0):
+
+| Command | Result |
+|---|---|
+| `PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3.12 libraries/re/tests/python/golden/generate_golden.py --check` | golden drift check OK: 1,306 cases across 9 files |
+| `PYTHONDONTWRITEBYTECODE=1 .venv/bin/python libraries/re/tests/run_tests.py` | 44 native tests passed; all Phase 3 suites passed; 16 pytest tests passed; `re: all tests passed` |
+| `.venv/bin/ruff check libraries/re` | all checks passed |
+| `.venv/bin/ruff format --check libraries/re` | all files formatted |
+| `/usr/bin/python3.12` `py_compile` over `libraries/re/**/*.py` | 28 files compiled |
+| `tomllib.load` of `libraries/re/pixi.toml` | parsed; tasks `test`, `test-python` |
+| Local Markdown link scan over `libraries/re/**/*.md` | 0 broken links |
+| `git diff --check` | no whitespace errors |
+
+See [`PHASE_4_REPORT.md`](PHASE_4_REPORT.md) and
+[`REVIEW_FINDINGS.md`](REVIEW_FINDINGS.md).

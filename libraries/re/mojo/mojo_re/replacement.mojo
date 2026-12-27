@@ -44,11 +44,6 @@ def _is_oct(cp: Int) -> Bool:
     return cp >= 48 and cp <= 55
 
 
-def _cp_to_string(cp: Int) raises -> String:
-    var out = String("")
-    append_codepoint(out, cp)
-    return out^
-
 
 def _append_literal_part(mut parts: List[TemplatePart], mut literal: String):
     if literal.byte_length() == 0:

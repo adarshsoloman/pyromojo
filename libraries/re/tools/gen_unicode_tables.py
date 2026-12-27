@@ -75,6 +75,9 @@ def emit_table(name: str, values: list[int]) -> str:
 
 
 def main() -> int:
+    if sys.version_info[:3] != (3, 12, 3):
+        version = ".".join(map(str, sys.version_info[:3]))
+        raise SystemExit("mojo_re Unicode table generator requires CPython 3.12.3, got " + version)
     out_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("unicode_tables.mojo")
     word = flatten_ranges(ranges(lambda c: chr(c).isalnum() or c == 0x5F))
     digit = flatten_ranges(ranges(lambda c: chr(c).isdecimal()))

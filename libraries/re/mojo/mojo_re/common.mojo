@@ -33,7 +33,7 @@ comptime MAX_REPEAT_VALID: Int = 4294967294
 comptime SUPPORTED_FLAGS: Int = (
     IGNORECASE | MULTILINE | DOTALL | UNICODE | VERBOSE | ASCII
 )
-comptime TYPE_FLAGS: Int = ASCII | LOCALE | UNICODE
+
 
 # Character-class category bits.
 comptime CAT_DIGIT: Int = 1

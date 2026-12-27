@@ -1,11 +1,16 @@
-"""Session fixtures for mojo_re smoke tests."""
+"""Session fixtures for mojo_re tests (smoke and Phase 3 suites)."""
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 import pytest
 from re_smoke_support import build_cli, check_oracle_python, check_pinned_toolchain
+
+PYTHON_ROOT = Path(__file__).resolve().parent
+if str(PYTHON_ROOT) not in sys.path:
+    sys.path.insert(0, str(PYTHON_ROOT))
 
 
 @pytest.fixture(scope="session", autouse=True)
