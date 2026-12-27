@@ -1,0 +1,560 @@
+{
+  "cases": [
+    {
+      "category": "memory",
+      "cpython": {
+        "guard_checksum": 100,
+        "incremental_peak_rss_kib": 236,
+        "operation_peak_rss_kib": 22168,
+        "operation_peak_rss_kib_samples": [
+          22168,
+          21924,
+          22188
+        ],
+        "prepare_peak_rss_kib": 21932,
+        "prepare_peak_rss_kib_samples": [
+          21932,
+          21788,
+          22196
+        ]
+      },
+      "guard_checksum": 100,
+      "id": "mem_compile_small",
+      "input_bytes": null,
+      "input_codepoints": null,
+      "mojo": {
+        "guard_checksum": 100,
+        "incremental_peak_rss_kib": 72,
+        "operation_peak_rss_kib": 21748,
+        "operation_peak_rss_kib_samples": [
+          21920,
+          21676,
+          21748
+        ],
+        "prepare_peak_rss_kib": 21676,
+        "prepare_peak_rss_kib_samples": [
+          22092,
+          21676,
+          21676
+        ]
+      },
+      "notes": "compile 100-codepoint literal",
+      "operation": "compile",
+      "pattern_bytes": 100,
+      "pattern_codepoints": 100,
+      "pattern_groups": 0,
+      "reps": 1
+    },
+    {
+      "category": "memory",
+      "cpython": {
+        "guard_checksum": 65536,
+        "incremental_peak_rss_kib": 4456,
+        "operation_peak_rss_kib": 26492,
+        "operation_peak_rss_kib_samples": [
+          26496,
+          26416,
+          26492
+        ],
+        "prepare_peak_rss_kib": 22036,
+        "prepare_peak_rss_kib_samples": [
+          21976,
+          22036,
+          22268
+        ]
+      },
+      "guard_checksum": 65536,
+      "id": "mem_compile_large",
+      "input_bytes": null,
+      "input_codepoints": null,
+      "mojo": {
+        "guard_checksum": 65536,
+        "incremental_peak_rss_kib": 14068,
+        "operation_peak_rss_kib": 36212,
+        "operation_peak_rss_kib_samples": [
+          35676,
+          36352,
+          36212
+        ],
+        "prepare_peak_rss_kib": 22144,
+        "prepare_peak_rss_kib_samples": [
+          22016,
+          22164,
+          22144
+        ]
+      },
+      "notes": "compile 65536-codepoint literal",
+      "operation": "compile",
+      "pattern_bytes": 65536,
+      "pattern_codepoints": 65536,
+      "pattern_groups": 0,
+      "reps": 1
+    },
+    {
+      "category": "memory",
+      "cpython": {
+        "guard_checksum": 6000019,
+        "incremental_peak_rss_kib": -108,
+        "operation_peak_rss_kib": 21944,
+        "operation_peak_rss_kib_samples": [
+          21820,
+          21944,
+          22268
+        ],
+        "prepare_peak_rss_kib": 22052,
+        "prepare_peak_rss_kib_samples": [
+          22196,
+          21900,
+          22052
+        ]
+      },
+      "guard_checksum": 6000019,
+      "id": "mem_single_match_10k",
+      "input_bytes": 10000,
+      "input_codepoints": 10000,
+      "mojo": {
+        "guard_checksum": 6000019,
+        "incremental_peak_rss_kib": -12,
+        "operation_peak_rss_kib": 22004,
+        "operation_peak_rss_kib_samples": [
+          21816,
+          22004,
+          22108
+        ],
+        "prepare_peak_rss_kib": 22016,
+        "prepare_peak_rss_kib_samples": [
+          22172,
+          22016,
+          21988
+        ]
+      },
+      "notes": "",
+      "operation": "search",
+      "pattern_bytes": 6,
+      "pattern_codepoints": 6,
+      "pattern_groups": 0,
+      "reps": 1
+    },
+    {
+      "category": "memory",
+      "cpython": {
+        "guard_checksum": 6000019,
+        "incremental_peak_rss_kib": -176,
+        "operation_peak_rss_kib": 21968,
+        "operation_peak_rss_kib_samples": [
+          21968,
+          21944,
+          22268
+        ],
+        "prepare_peak_rss_kib": 22144,
+        "prepare_peak_rss_kib_samples": [
+          22268,
+          22144,
+          22084
+        ]
+      },
+      "guard_checksum": 6000019,
+      "id": "mem_single_match_1m",
+      "input_bytes": 1000000,
+      "input_codepoints": 1000000,
+      "mojo": {
+        "guard_checksum": 6000019,
+        "incremental_peak_rss_kib": 19204,
+        "operation_peak_rss_kib": 41252,
+        "operation_peak_rss_kib_samples": [
+          41252,
+          41144,
+          41336
+        ],
+        "prepare_peak_rss_kib": 22048,
+        "prepare_peak_rss_kib_samples": [
+          22048,
+          21980,
+          22236
+        ]
+      },
+      "notes": "",
+      "operation": "search",
+      "pattern_bytes": 6,
+      "pattern_codepoints": 6,
+      "pattern_groups": 0,
+      "reps": 1
+    },
+    {
+      "category": "memory",
+      "cpython": {
+        "guard_checksum": 6000019000,
+        "incremental_peak_rss_kib": -152,
+        "operation_peak_rss_kib": 21948,
+        "operation_peak_rss_kib_samples": [
+          22064,
+          21948,
+          21888
+        ],
+        "prepare_peak_rss_kib": 22100,
+        "prepare_peak_rss_kib_samples": [
+          22100,
+          21868,
+          22120
+        ]
+      },
+      "guard_checksum": 6000019000,
+      "id": "mem_repeated_match_1k",
+      "input_bytes": 1000,
+      "input_codepoints": 1000,
+      "mojo": {
+        "guard_checksum": 6000019000,
+        "incremental_peak_rss_kib": -192,
+        "operation_peak_rss_kib": 22012,
+        "operation_peak_rss_kib_samples": [
+          21916,
+          22012,
+          22256
+        ],
+        "prepare_peak_rss_kib": 22204,
+        "prepare_peak_rss_kib_samples": [
+          22336,
+          22204,
+          22160
+        ]
+      },
+      "notes": "1000 repeated search operations in one process",
+      "operation": "search",
+      "pattern_bytes": 6,
+      "pattern_codepoints": 6,
+      "pattern_groups": 0,
+      "reps": 1000
+    },
+    {
+      "category": "memory",
+      "cpython": {
+        "guard_checksum": 285715,
+        "incremental_peak_rss_kib": 11240,
+        "operation_peak_rss_kib": 33348,
+        "operation_peak_rss_kib_samples": [
+          33316,
+          33348,
+          33564
+        ],
+        "prepare_peak_rss_kib": 22108,
+        "prepare_peak_rss_kib_samples": [
+          21916,
+          22108,
+          22344
+        ]
+      },
+      "guard_checksum": 285715,
+      "id": "mem_findall_1m",
+      "input_bytes": 1000000,
+      "input_codepoints": 1000000,
+      "mojo": {
+        "guard_checksum": 285715,
+        "incremental_peak_rss_kib": 34124,
+        "operation_peak_rss_kib": 56332,
+        "operation_peak_rss_kib_samples": [
+          56440,
+          56332,
+          56116
+        ],
+        "prepare_peak_rss_kib": 22208,
+        "prepare_peak_rss_kib_samples": [
+          21972,
+          22248,
+          22208
+        ]
+      },
+      "notes": "",
+      "operation": "findall",
+      "pattern_bytes": 3,
+      "pattern_codepoints": 3,
+      "pattern_groups": 0,
+      "reps": 1
+    },
+    {
+      "category": "memory",
+      "cpython": {
+        "guard_checksum": 285715,
+        "incremental_peak_rss_kib": 36372,
+        "operation_peak_rss_kib": 58412,
+        "operation_peak_rss_kib_samples": [
+          58412,
+          58464,
+          58380
+        ],
+        "prepare_peak_rss_kib": 22040,
+        "prepare_peak_rss_kib_samples": [
+          22040,
+          21792,
+          22156
+        ]
+      },
+      "guard_checksum": 285715,
+      "id": "mem_finditer_1m",
+      "input_bytes": 1000000,
+      "input_codepoints": 1000000,
+      "mojo": {
+        "guard_checksum": 285715,
+        "incremental_peak_rss_kib": 107180,
+        "operation_peak_rss_kib": 129368,
+        "operation_peak_rss_kib_samples": [
+          129316,
+          129380,
+          129368
+        ],
+        "prepare_peak_rss_kib": 22188,
+        "prepare_peak_rss_kib_samples": [
+          22112,
+          22188,
+          22236
+        ]
+      },
+      "notes": "",
+      "operation": "finditer",
+      "pattern_bytes": 3,
+      "pattern_codepoints": 3,
+      "pattern_groups": 0,
+      "reps": 1
+    },
+    {
+      "category": "memory",
+      "cpython": {
+        "guard_checksum": 1000003000003,
+        "incremental_peak_rss_kib": -16,
+        "operation_peak_rss_kib": 22160,
+        "operation_peak_rss_kib_samples": [
+          22380,
+          21820,
+          22160
+        ],
+        "prepare_peak_rss_kib": 22176,
+        "prepare_peak_rss_kib_samples": [
+          22248,
+          22176,
+          21856
+        ]
+      },
+      "guard_checksum": 1000003000003,
+      "id": "mem_capture_heavy_1m",
+      "input_bytes": 1000000,
+      "input_codepoints": 1000000,
+      "mojo": {
+        "guard_checksum": 1000003000003,
+        "incremental_peak_rss_kib": 75520,
+        "operation_peak_rss_kib": 97460,
+        "operation_peak_rss_kib_samples": [
+          103480,
+          95720,
+          97460
+        ],
+        "prepare_peak_rss_kib": 21940,
+        "prepare_peak_rss_kib_samples": [
+          22192,
+          21940,
+          21940
+        ]
+      },
+      "notes": "four nested groups capturing a 1M input",
+      "operation": "search",
+      "pattern_bytes": 10,
+      "pattern_codepoints": 10,
+      "pattern_groups": 4,
+      "reps": 1
+    },
+    {
+      "category": "memory",
+      "cpython": {
+        "guard_checksum": 2000000,
+        "incremental_peak_rss_kib": 8108,
+        "operation_peak_rss_kib": 30160,
+        "operation_peak_rss_kib_samples": [
+          30160,
+          30220,
+          30156
+        ],
+        "prepare_peak_rss_kib": 22052,
+        "prepare_peak_rss_kib_samples": [
+          22052,
+          22036,
+          22400
+        ]
+      },
+      "guard_checksum": 2000000,
+      "id": "mem_replacement_1m",
+      "input_bytes": 1000000,
+      "input_codepoints": 1000000,
+      "mojo": {
+        "guard_checksum": 2000000,
+        "incremental_peak_rss_kib": 19280,
+        "operation_peak_rss_kib": 41316,
+        "operation_peak_rss_kib_samples": [
+          41316,
+          41288,
+          41464
+        ],
+        "prepare_peak_rss_kib": 22036,
+        "prepare_peak_rss_kib_samples": [
+          21864,
+          22112,
+          22036
+        ]
+      },
+      "notes": "output 2M bytes",
+      "operation": "sub",
+      "output_bytes": 2000000,
+      "pattern_bytes": 1,
+      "pattern_codepoints": 1,
+      "pattern_groups": 0,
+      "reps": 1
+    },
+    {
+      "category": "memory",
+      "cpython": {
+        "guard_checksum": 166667,
+        "incremental_peak_rss_kib": 5404,
+        "operation_peak_rss_kib": 27672,
+        "operation_peak_rss_kib_samples": [
+          27784,
+          27672,
+          27448
+        ],
+        "prepare_peak_rss_kib": 22268,
+        "prepare_peak_rss_kib_samples": [
+          22292,
+          22268,
+          22184
+        ]
+      },
+      "guard_checksum": 166667,
+      "id": "mem_split_1m",
+      "input_bytes": 1000000,
+      "input_codepoints": 1000000,
+      "mojo": {
+        "guard_checksum": 166667,
+        "incremental_peak_rss_kib": 24632,
+        "operation_peak_rss_kib": 46564,
+        "operation_peak_rss_kib_samples": [
+          46260,
+          46832,
+          46564
+        ],
+        "prepare_peak_rss_kib": 21932,
+        "prepare_peak_rss_kib_samples": [
+          21932,
+          21760,
+          22064
+        ]
+      },
+      "notes": "",
+      "operation": "split",
+      "pattern_bytes": 1,
+      "pattern_codepoints": 1,
+      "pattern_groups": 0,
+      "reps": 1
+    },
+    {
+      "category": "memory",
+      "cpython": {
+        "guard_checksum": 0,
+        "incremental_peak_rss_kib": -96,
+        "operation_peak_rss_kib": 22196,
+        "operation_peak_rss_kib_samples": [
+          22096,
+          22196,
+          22216
+        ],
+        "prepare_peak_rss_kib": 22292,
+        "prepare_peak_rss_kib_samples": [
+          22292,
+          22208,
+          22344
+        ]
+      },
+      "guard_checksum": 0,
+      "id": "mem_large_input_1m_nomatch",
+      "input_bytes": 1000000,
+      "input_codepoints": 1000000,
+      "mojo": {
+        "guard_checksum": 0,
+        "incremental_peak_rss_kib": 19304,
+        "operation_peak_rss_kib": 41440,
+        "operation_peak_rss_kib_samples": [
+          41440,
+          41576,
+          41400
+        ],
+        "prepare_peak_rss_kib": 22136,
+        "prepare_peak_rss_kib_samples": [
+          22128,
+          22136,
+          22252
+        ]
+      },
+      "notes": "",
+      "operation": "search",
+      "pattern_bytes": 6,
+      "pattern_codepoints": 6,
+      "pattern_groups": 0,
+      "reps": 1
+    }
+  ],
+  "created_utc": "2026-12-27T18:05:54+00:00",
+  "dataset": {
+    "bytes": 5077682,
+    "set": "memory",
+    "sha256": "50afe3e0248f8d8802eadc93350e935cb277a8a0210911e44ee82c8b6ec91bf8",
+    "validation": {
+      "bytes": 48566823,
+      "matched": true,
+      "sha256": "0dddea5d6efd54f6dd48446c1e9cc8b9f3545fecee7cf702776bd0202a05c950"
+    },
+    "workload_count": 11
+  },
+  "empty_process_baseline": {
+    "cpython": {
+      "peak_rss_kib": 22204,
+      "peak_rss_kib_samples": [
+        22204,
+        22180,
+        22212
+      ]
+    },
+    "mojo": {
+      "peak_rss_kib": 21984,
+      "peak_rss_kib_samples": [
+        22052,
+        21884,
+        21984
+      ]
+    }
+  },
+  "environment": {
+    "architecture": "x86_64",
+    "available_ram_bytes_at_start": 6359568384,
+    "benchmark_runner_version": "1.0",
+    "cpu_model": "AMD Ryzen 7 6800H with Radeon Graphics",
+    "cpython_executable": "/usr/bin/python3.12",
+    "cpython_version": "3.12.3",
+    "driver_python_version": "3.13.14",
+    "kernel": "7.0.0-28-generic",
+    "logical_cores": 16,
+    "modular_home": "$PWD/.pixi/envs/default/share/max",
+    "mojo_executable": ".pixi/envs/default/bin/mojo",
+    "mojo_version": "Mojo 1.2.0 (2016d0cd)",
+    "os": "Ubuntu 24.04.5 LTS",
+    "os_version": "24.04",
+    "physical_cores": 8,
+    "platform": "Linux-7.0.0-28-generic-x86_64-with-glibc2.39",
+    "ruff_version": "ruff 0.17.4",
+    "sockets": "1",
+    "threads_per_core": "2",
+    "total_ram_bytes": 15901642752
+  },
+  "format": "pyromojo-re-bench-memory-v1",
+  "label": "baseline",
+  "methodology": {
+    "incremental": "operation_peak_rss_kib - prepare_peak_rss_kib for the same implementation.",
+    "limitations": "Raw peaks include each runtime's process baseline (Python interpreter or native binary) and dataset loading; raw Mojo and CPython peaks are not directly interchangeable. Incremental peaks are approximate high-water differences from fresh processes and can be slightly negative for small allocations because of process RSS noise; they are not internal allocation counts. MAX_OUTPUT_BYTES is a logical guard, not an RSS ceiling.",
+    "measurement": "Linux resource.getrusage(RUSAGE_CHILDREN).ru_maxrss in a fresh helper process with exactly one driver child per sample; units KiB. Each peak is the median of repeated fresh-process measurements (default 3); all samples are recorded.",
+    "prepare_baseline": "prepare_only driver workload loads the input string and pattern record but does not compile or execute; pattern strings are already present in the parsed dataset for both drivers."
+  }
+}

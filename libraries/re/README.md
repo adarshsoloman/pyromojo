@@ -1,14 +1,14 @@
 # Regular Expressions (`re`) — Mojo port
 
-**Status:** Phase 4 — Code Review & Documentation **complete, pending Phase 5
-performance benchmarking**. This directory contains a native, self-contained
+**Status:** Phase 5 — Performance Benchmarking & Analysis **complete, pending
+Phase 6 release preparation**. This directory contains a native, self-contained
 Mojo regex engine in `mojo/mojo_re/`, native Mojo tests, the Phase 3 CPython
 3.12.3 oracle/differential/golden/randomized/metamorphic/adversarial test
-suites and reports, Phase 4 review findings and regression tests, and
-implementation/review documentation. The Phase 1–3 reports and artifacts are
-preserved. The library is **not released** yet; benchmarking, root
-test-runner integration, release notes, tags, and publication belong to later
-phases.
+suites and reports, Phase 4 review findings and regression tests, the Phase 5
+reproducible benchmark harness and results under `benchmarks/`, and
+implementation/review/performance documentation. The Phase 1–4 reports and
+artifacts are preserved. The library is **not released** yet; root test-runner
+integration, release notes, tags, and publication belong to later phases.
 
 Validated compatibility claim: **validated compatibility with the tested
 CPython 3.12.3 behavior within the explicitly documented v0.1.0 scope.** It is
@@ -203,7 +203,79 @@ MODULAR_HOME="$PWD/.pixi/envs/default/share/max" \
 /tmp/test_api
 ```
 
+## Performance benchmarks
+
+Phase 5 added a reproducible benchmark harness under
+[`benchmarks/`](benchmarks/README.md) comparing the native Mojo engine with
+CPython 3.12.3 on 185 timing workloads (12 categories, 100–1,000,000
+codepoint inputs) and 11 fresh-process memory cases. Timing is accepted only
+when both implementations produce byte-for-byte identical canonical results
+on all 185 workloads (14,079,561 bytes).
+
+Recorded high-level results (single host, Mojo 1.2.0 vs CPython 3.12.3):
+
+- Compilation: 31/34 compile workloads favor Mojo, 6.21x–20.11x faster
+  (e.g. 131,072-codepoint literal: 13.522 ms vs 84.026 ms; 512 groups:
+  101.68 us vs 2.045 ms).
+- Matching/features: 37 Mojo-faster / 148 CPython-faster / 0 similar; the
+  native intentional backtracking VM is currently slower than CPython's C
+  engine on most input-scaling and decode-heavy workloads, while `escape`
+  (8.2x–10.5x) and long `(a+)\1` backreference scaling (up to 108.7x on
+  100k input) favor Mojo.
+- A focused VM scratch-buffer reuse optimization (no semantic change) reduced
+  the 3-run Mojo benchmark campaign wall time from 20.13–20.62 s to
+  12.28–12.79 s; 74 workloads improved >1.05x and 44 regressed <0.95x (worst
+  0.80x on a bounded ambiguous-alternation backtracking case).
+- Eager full-input decoding (`DecodedText`) and eager owned `Match` results
+  are measured memory/CPU bottlenecks (1M single match: ~18.9 MB incremental
+  RSS; eager `finditer` 1M: ~107.5 MB).
+
+These results are environment-specific and not a universal performance claim;
+some timing workloads remain slower than CPython and are reported explicitly.
+See [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) and
+[`docs/PHASE_5_REPORT.md`](docs/PHASE_5_REPORT.md).
+
+Reproduce (pinned toolchain, from the repository root):
+
+```bash
+# Timing campaign + correctness gate (3 driver processes per implementation)
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python \
+  libraries/re/benchmarks/runners/run_benchmarks.py \
+  --runs 3 --label baseline \
+  --output libraries/re/benchmarks/results/baseline.json --overwrite
+
+# Validate result document and render tables
+/usr/bin/python3.12 libraries/re/benchmarks/runners/validate_results.py \
+  libraries/re/benchmarks/results/baseline.json
+/usr/bin/python3.12 libraries/re/benchmarks/runners/compare_results.py \
+  libraries/re/benchmarks/results/baseline.json \
+  --memory libraries/re/benchmarks/results/memory_optimized.json \
+  --output libraries/re/benchmarks/results/optimized_tables.md
+
+# Fresh-process peak RSS measurement (default 3 repeats)
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python \
+  libraries/re/benchmarks/runners/measure_memory.py \
+  --label optimized \
+  --output libraries/re/benchmarks/results/memory_optimized.json --overwrite
+
+# Before/after optimization comparison
+/usr/bin/python3.12 libraries/re/benchmarks/runners/compare_optimizations.py \
+  libraries/re/benchmarks/results/baseline.json \
+  libraries/re/benchmarks/results/optimized.json \
+  --output libraries/re/benchmarks/results/optimized_vs_baseline_tables.md
+```
+
 ## Documentation
+
+### Phase 5 performance documents
+
+| Document | Contents |
+|---|---|
+| [`benchmarks/README.md`](benchmarks/README.md) | Harness layout, prerequisites, reproduction commands, workload inventory, formats, measurement conventions, limitations |
+| [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) | Environment, methodology, compilation/matching/feature/scaling/backtracking/memory results, bottlenecks, optimization experiment, limitations |
+| [`docs/PHASE_5_REPORT.md`](docs/PHASE_5_REPORT.md) | Phase 5 completion report, before/after results, production changes, validation, files, git status, Phase 6 readiness |
+| [`benchmarks/results/optimized_tables.md`](benchmarks/results/optimized_tables.md) | Final CPython vs Mojo workload tables and memory section |
+| [`benchmarks/results/optimized_vs_baseline_tables.md`](benchmarks/results/optimized_vs_baseline_tables.md) | Before/after optimization comparison |
 
 ### Phase 4 review documents
 
@@ -279,10 +351,10 @@ compatibility oracle.
 - Phase 2 native implementation: complete; artifacts preserved.
 - Phase 3 differential testing and compatibility validation: complete;
   artifacts preserved.
-- Phase 4 code review and documentation: complete (this tree), pending Phase 5
-  benchmarking.
-- Phase 5 benchmarking: not started.
+- Phase 4 code review and documentation: complete; artifacts preserved.
+- Phase 5 performance benchmarking and analysis: complete (this tree),
+  pending Phase 6 release preparation.
 - Phase 6 release: not started.
 
 No root test-runner/catalog integration or release artifacts exist yet.
-Approval is required before Phase 5 begins.
+Approval is required before Phase 6 begins.

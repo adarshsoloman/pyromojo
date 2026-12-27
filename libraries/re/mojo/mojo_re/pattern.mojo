@@ -7,8 +7,9 @@ from mojo_re.engine import (
     DecodedText,
     MatchBudget,
     RawMatch,
-    match_at,
-    search_first,
+    VMScratch,
+    match_at_scratch,
+    search_first_scratch,
 )
 from mojo_re.match_result import Match
 from mojo_re.parser import parse_pattern
@@ -101,8 +102,9 @@ struct Pattern(Movable):
         if bounds[1] < bounds[0]:
             return None
         var budget = MatchBudget()
-        var raw = search_first(
-            self._program, decoded, bounds[0], bounds[1], False, budget
+        var scratch = VMScratch()
+        var raw = search_first_scratch(
+            self._program, decoded, bounds[0], bounds[1], False, scratch, budget
         )
         if raw.__bool__():
             var m = self._make_match(
@@ -119,8 +121,9 @@ struct Pattern(Movable):
         if bounds[1] < bounds[0]:
             return None
         var budget = MatchBudget()
-        var raw = match_at(
-            self._program, decoded, bounds[0], bounds[1], False, budget
+        var scratch = VMScratch()
+        var raw = match_at_scratch(
+            self._program, decoded, bounds[0], bounds[1], False, scratch, budget
         )
         if raw.__bool__():
             var m = self._make_match(
@@ -137,8 +140,9 @@ struct Pattern(Movable):
         if bounds[1] < bounds[0]:
             return None
         var budget = MatchBudget()
-        var raw = match_at(
-            self._program, decoded, bounds[0], bounds[1], True, budget
+        var scratch = VMScratch()
+        var raw = match_at_scratch(
+            self._program, decoded, bounds[0], bounds[1], True, scratch, budget
         )
         if raw.__bool__():
             var m = self._make_match(
@@ -156,11 +160,18 @@ struct Pattern(Movable):
         if bounds[1] < bounds[0]:
             return results^
         var budget = MatchBudget()
+        var scratch = VMScratch()
         var search_pos = bounds[0]
         var must_advance = False
         while search_pos <= bounds[1]:
-            var raw = search_first(
-                self._program, decoded, search_pos, bounds[1], must_advance, budget
+            var raw = search_first_scratch(
+                self._program,
+                decoded,
+                search_pos,
+                bounds[1],
+                must_advance,
+                scratch,
+                budget,
             )
             if not raw.__bool__():
                 break
@@ -183,11 +194,18 @@ struct Pattern(Movable):
         if bounds[1] < bounds[0]:
             return rows^
         var budget = MatchBudget()
+        var scratch = VMScratch()
         var search_pos = bounds[0]
         var must_advance = False
         while search_pos <= bounds[1]:
-            var raw = search_first(
-                self._program, decoded, search_pos, bounds[1], must_advance, budget
+            var raw = search_first_scratch(
+                self._program,
+                decoded,
+                search_pos,
+                bounds[1],
+                must_advance,
+                scratch,
+                budget,
             )
             if not raw.__bool__():
                 break
@@ -220,13 +238,14 @@ struct Pattern(Movable):
         var decoded = DecodedText(string)
         var end = decoded.length
         var budget = MatchBudget()
+        var scratch = VMScratch()
         var search_pos = 0
         var must_advance = False
         var last_end = 0
         var splits = 0
         while search_pos <= end:
-            var raw = search_first(
-                self._program, decoded, search_pos, end, must_advance, budget
+            var raw = search_first_scratch(
+                self._program, decoded, search_pos, end, must_advance, scratch, budget
             )
             if not raw.__bool__():
                 break
@@ -259,6 +278,7 @@ struct Pattern(Movable):
         var decoded = DecodedText(string)
         var end = decoded.length
         var budget = MatchBudget()
+        var scratch = VMScratch()
         var out = String("")
         var out_bytes = 0
         var search_pos = 0
@@ -266,8 +286,8 @@ struct Pattern(Movable):
         var last_end = 0
         var subs = 0
         while search_pos <= end:
-            var raw = search_first(
-                self._program, decoded, search_pos, end, must_advance, budget
+            var raw = search_first_scratch(
+                self._program, decoded, search_pos, end, must_advance, scratch, budget
             )
             if not raw.__bool__():
                 break

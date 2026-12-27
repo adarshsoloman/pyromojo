@@ -25,7 +25,7 @@ infrastructure; the review record is in [`CODE_REVIEW.md`](CODE_REVIEW.md) and
 | `ast.mojo` | Flat AST arena `Node` with integer child/sibling links, `ClassDesc`, `ParsedPattern`, node/anchor tags (`NK_*`, `AK_*`), capped width arithmetic (`WIDTH_INFINITY = 1_000_000_000`). |
 | `parser.mojo` | Recursive-descent parser mirroring CPython 3.12.3 behavior for the approved syntax; produces `ParsedPattern` with groups, names, `groupindex`, flags, widths; validates nesting/group/repeat/identifier limits; rejects deferred syntax deterministically. |
 | `compiler.mojo` | Lowers `ParsedPattern` to `Program`: flat `Instruction` list, `CharClass` table, `RepeatInfo` table, `AssertInfo` table; validates jump/class/repeat/assert/slot/backref indices; validates fixed-width lookbehind. |
-| `engine.mojo` | `DecodedText` (owned codepoint list + byte offsets), `MatchBudget`, `_run_vm` iterative backtracking VM, anchor/boundary/class/backref/assert execution, `match_at`, `search_first`, capture undo log, slice-to-`String`. |
+| `engine.mojo` | `DecodedText` (owned codepoint list + byte offsets), `MatchBudget`, `VMScratch` reusable VM buffers, `_run_vm` iterative backtracking VM, anchor/boundary/class/backref/assert execution, `match_at_scratch`/`search_first_scratch`, `match_at`/`search_first` compatibility wrappers, capture undo log, slice-to-`String`. |
 | `match_result.mojo` | Owned `Match` value type and accessors (`group`, `group_named`, `groups`, `groupdict`, `start`, `end`, `span`, `regs`, `expand`). |
 | `pattern.mojo` | Reusable `Pattern` value and operations (`search`, `match`, `fullmatch`, `finditer`, `findall`, `split`, `sub`, `subn`), position clamping, iteration progression, match construction, output accounting. |
 | `replacement.mojo` | Replacement-template parser (`\g<name>`, `\g<number>`, `\g<0>`, numeric refs, octal, standard escapes, preserved unknown escapes), `Template`, guarded output append/expansion. |
@@ -231,7 +231,9 @@ runtime as defense in depth (`match:` errors).
 
 - State: `pc`, input `pos`, `slots: List[Int]` (initialized to `-1`), explicit
   backtrack stacks `frames_pc`, `frames_pos`, `frames_undo`, and the undo log
-  `undo_idx`/`undo_val`.
+  `undo_idx`/`undo_val`. Since Phase 5, these buffers live in a per-operation
+  `VMScratch` value created by `Pattern` and reused across search positions and
+  repeated matches; `_run_vm` resets them in place.
 - Every slot mutation goes through `_set_slot`, which validates the slot
   index and appends the previous value to the undo log before changing it.
 - Phase 4 hardening: `_run_vm` validates the initial `start_pos`/`endpos`
@@ -249,14 +251,22 @@ runtime as defense in depth (`match:` errors).
   represented entirely by branch frame order.
 - `OP_ASSERT` runs `_run_vm` recursively on the assertion subprogram with the
   shared `MatchBudget`. Recursion depth is bounded by parser nesting depth
-  (<= 256). Positive assertion replaces changed slots through `_set_slot`
+  - Positive assertion replaces changed slots through `_set_slot`
   (recorded in the outer undo log); negative assertions never commit slots.
+  Nested assertion subprograms use their own local buffers and read the
+  subprogram's final slots on success; the shared `MatchBudget` bounds them.
+- On success, capture slots remain in the `VMScratch` buffers; `VMRunResult`
+  carries only `end_pos`, and `_raw_from_result` reads spans/lastindex from
+  the scratch slots. Phase 5 removed the per-success slot-vector copy this way.
 - `OP_AT` honors `MULTILINE`, `DOTALL`-independent anchor rules, ASCII vs
   Unicode word-boundary membership, and end-position region semantics.
 - `search_first` tries start positions from `search_start` through `endpos`.
   For `must_advance` (CPython empty-match iteration rule), it first requires a
   non-empty match at the current position, then advances one codepoint and
-  resumes normal searching.
+  resumes normal searching. The scratch-taking entry points are
+  `search_first_scratch`/`match_at_scratch`; `search_first`/`match_at` remain
+  thin wrappers allocating a local `VMScratch` for internal/native-test
+  compatibility.
 - `MatchBudget` ticks at every instruction and on failure; every match attempt,
   search position, iteration, and assertion shares the operation's budget.
   Exhaustion raises `limit: match step budget exceeded`; it never returns a
@@ -402,3 +412,31 @@ No bytecode format change, parser grammar change, or public API addition was
 made. Detailed findings and regression coverage are in
 [`REVIEW_FINDINGS.md`](REVIEW_FINDINGS.md); validation results are in
 [`PHASE_4_REPORT.md`](PHASE_4_REPORT.md).
+
+## 11. Phase 5 performance updates
+
+Phase 5 measured the engine against CPython 3.12.3 and made one focused,
+correctness-preserving production optimization based on measured per-position
+allocation overhead in search/scaling workloads:
+
+- Added `VMScratch` (reusable `slots`, `frames_pc`, `frames_pos`,
+  `frames_undo`, `undo_idx`, `undo_val`, `initial_slots`) and
+  `_prepare_scratch` in `engine.mojo`. One scratch is created per `Pattern`
+  operation and passed to `match_at_scratch`/`search_first_scratch`.
+- `_run_vm` resets buffers in place (slot index overwrite; `List.clear()` for
+  non-empty frame/undo buffers), returns `VMRunResult` with only `end_pos`,
+  and leaves capture slots in the scratch for `_raw_from_result` to read. No
+  slot-vector copy is performed on success.
+- `match_at`/`search_first` keep their previous signatures as wrappers that
+  allocate a local `VMScratch`, preserving the internal contract used by
+  native tests; `Pattern` methods use the scratch-taking entry points.
+- Nested lookaround execution uses local buffers and the shared `MatchBudget`;
+  capture rollback and matching semantics are unchanged.
+- No bytecode, parser, compiler, Unicode, replacement, public API, or
+  resource-limit changes were made. The full Phase 3 compatibility suite and
+  native tests were rerun after the change and passed.
+
+Measured results, the rejected buffer-reallocation attempt, before/after
+tables, and bottleneck limitations are documented in
+[`PERFORMANCE.md`](PERFORMANCE.md) and
+[`PHASE_5_REPORT.md`](PHASE_5_REPORT.md).

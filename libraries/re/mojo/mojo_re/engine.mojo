@@ -120,12 +120,40 @@ struct MatchBudget(Movable):
 
 
 struct VMRunResult(Movable):
+    """Successful VM outcome; capture slots stay in VMScratch."""
+
     var end_pos: Int
-    var slots: List[Int]
 
     def __init__(out self):
         self.end_pos = 0
+
+
+struct VMScratch(Movable):
+    """Reusable VM buffers owned by one Pattern operation."""
+
+    var slots: List[Int]
+    var frames_pc: List[Int]
+    var frames_pos: List[Int]
+    var frames_undo: List[Int]
+    var undo_idx: List[Int]
+    var undo_val: List[Int]
+    var initial_slots: List[Int]
+
+    def __init__(out self):
         self.slots = List[Int]()
+        self.frames_pc = List[Int]()
+        self.frames_pos = List[Int]()
+        self.frames_undo = List[Int]()
+        self.undo_idx = List[Int]()
+        self.undo_val = List[Int]()
+        self.initial_slots = List[Int]()
+
+
+def _prepare_scratch(mut scratch: VMScratch, program: Program):
+    if len(scratch.initial_slots) != program.num_slots:
+        scratch.initial_slots.clear()
+        for _ in range(program.num_slots):
+            scratch.initial_slots.append(-1)
 
 
 struct RawMatch(Movable):
@@ -242,13 +270,6 @@ def _restore_slots(
         slots[idx] = value
 
 
-def _initial_slots(program: Program) -> List[Int]:
-    var slots = List[Int]()
-    for _ in range(program.num_slots):
-        slots.append(-1)
-    return slots^
-
-
 def _run_vm(
     program: Program,
     decoded: DecodedText,
@@ -259,6 +280,12 @@ def _run_vm(
     require_end: Int,
     require_nonempty: Bool,
     initial_slots: List[Int],
+    mut slots: List[Int],
+    mut frames_pc: List[Int],
+    mut frames_pos: List[Int],
+    mut frames_undo: List[Int],
+    mut undo_idx: List[Int],
+    mut undo_val: List[Int],
     mut budget: MatchBudget,
 ) raises -> Optional[VMRunResult]:
     if (
@@ -268,12 +295,23 @@ def _run_vm(
         or start_pos > endpos
     ):
         match_error("invalid match region")
-    var slots = initial_slots.copy()
-    var frames_pc = List[Int]()
-    var frames_pos = List[Int]()
-    var frames_undo = List[Int]()
-    var undo_idx = List[Int]()
-    var undo_val = List[Int]()
+    if len(slots) != len(initial_slots):
+        slots.clear()
+        for i in range(len(initial_slots)):
+            slots.append(initial_slots[i])
+    else:
+        for i in range(len(initial_slots)):
+            slots[i] = initial_slots[i]
+    if len(frames_pc) > 0:
+        frames_pc.clear()
+    if len(frames_pos) > 0:
+        frames_pos.clear()
+    if len(frames_undo) > 0:
+        frames_undo.clear()
+    if len(undo_idx) > 0:
+        undo_idx.clear()
+    if len(undo_val) > 0:
+        undo_val.clear()
     var pc = start_pc
     var pos = start_pos
     while True:
@@ -293,7 +331,6 @@ def _run_vm(
             else:
                 var result = VMRunResult()
                 result.end_pos = pos
-                result.slots = slots^
                 return result^
         elif op == OP_FAIL:
             failed = True
@@ -473,6 +510,12 @@ def _run_vm(
                     sub_pos = pos - info.width
                     req_end = pos
             if runnable:
+                var sub_slots = List[Int]()
+                var sub_frames_pc = List[Int]()
+                var sub_frames_pos = List[Int]()
+                var sub_frames_undo = List[Int]()
+                var sub_undo_idx = List[Int]()
+                var sub_undo_val = List[Int]()
                 var sub_res = _run_vm(
                     program,
                     decoded,
@@ -483,12 +526,17 @@ def _run_vm(
                     req_end,
                     False,
                     slots,
+                    sub_slots,
+                    sub_frames_pc,
+                    sub_frames_pos,
+                    sub_frames_undo,
+                    sub_undo_idx,
+                    sub_undo_val,
                     budget,
                 )
                 if sub_res.__bool__():
                     sub_success = True
                     if info.positive:
-                        var sub_slots = sub_res.value().slots.copy()
                         for i in range(len(slots)):
                             var nv = sub_slots[i]
                             if nv != slots[i]:
@@ -518,35 +566,36 @@ def _run_vm(
 
 
 def _raw_from_result(
-    program: Program, start: Int, result: VMRunResult
+    program: Program, start: Int, end_pos: Int, slots: List[Int]
 ) raises -> RawMatch:
-    if program.groups < 0 or program.groups > len(result.slots) // 2:
+    if program.groups < 0 or program.groups > len(slots) // 2:
         match_error("invalid VM slot index")
-    if program.last_slot < 0 or program.last_slot >= len(result.slots):
+    if program.last_slot < 0 or program.last_slot >= len(slots):
         match_error("invalid VM slot index")
     var raw = RawMatch()
     raw.start = start
-    raw.end = result.end_pos
+    raw.end = end_pos
     var spans = List[Int]()
     for g in range(1, program.groups + 1):
-        spans.append(result.slots[2 * (g - 1)])
-        spans.append(result.slots[2 * (g - 1) + 1])
+        spans.append(slots[2 * (g - 1)])
+        spans.append(slots[2 * (g - 1) + 1])
     raw.capture_spans = spans^
-    raw.lastindex = result.slots[program.last_slot]
+    raw.lastindex = slots[program.last_slot]
     return raw^
 
 
-def match_at(
+def match_at_scratch(
     program: Program,
     decoded: DecodedText,
     pos: Int,
     endpos: Int,
     require_full: Bool,
+    mut scratch: VMScratch,
     mut budget: MatchBudget,
 ) raises -> Optional[RawMatch]:
     if pos < 0 or pos > endpos or endpos > decoded.length:
         return None
-    var initial = _initial_slots(program)
+    _prepare_scratch(scratch, program)
     var result = _run_vm(
         program,
         decoded,
@@ -556,20 +605,27 @@ def match_at(
         require_full,
         -1,
         False,
-        initial,
+        scratch.initial_slots,
+        scratch.slots,
+        scratch.frames_pc,
+        scratch.frames_pos,
+        scratch.frames_undo,
+        scratch.undo_idx,
+        scratch.undo_val,
         budget,
     )
     if result.__bool__():
-        return _raw_from_result(program, pos, result.value())
+        return _raw_from_result(program, pos, result.value().end_pos, scratch.slots)
     return None
 
 
-def search_first(
+def search_first_scratch(
     program: Program,
     decoded: DecodedText,
     search_start: Int,
     endpos: Int,
     must_advance: Bool,
+    mut scratch: VMScratch,
     mut budget: MatchBudget,
 ) raises -> Optional[RawMatch]:
     var start = search_start
@@ -580,8 +636,8 @@ def search_first(
         end = decoded.length
     if start > end:
         return None
+    _prepare_scratch(scratch, program)
     if must_advance:
-        var initial = _initial_slots(program)
         var result = _run_vm(
             program,
             decoded,
@@ -591,14 +647,21 @@ def search_first(
             False,
             -1,
             True,
-            initial,
+            scratch.initial_slots,
+            scratch.slots,
+            scratch.frames_pc,
+            scratch.frames_pos,
+            scratch.frames_undo,
+            scratch.undo_idx,
+            scratch.undo_val,
             budget,
         )
         if result.__bool__():
-            return _raw_from_result(program, start, result.value())
+            return _raw_from_result(
+                program, start, result.value().end_pos, scratch.slots
+            )
         start += 1
     while start <= end:
-        var initial = _initial_slots(program)
         var result = _run_vm(
             program,
             decoded,
@@ -608,10 +671,46 @@ def search_first(
             False,
             -1,
             False,
-            initial,
+            scratch.initial_slots,
+            scratch.slots,
+            scratch.frames_pc,
+            scratch.frames_pos,
+            scratch.frames_undo,
+            scratch.undo_idx,
+            scratch.undo_val,
             budget,
         )
         if result.__bool__():
-            return _raw_from_result(program, start, result.value())
+            return _raw_from_result(
+                program, start, result.value().end_pos, scratch.slots
+            )
         start += 1
     return None
+
+
+def match_at(
+    program: Program,
+    decoded: DecodedText,
+    pos: Int,
+    endpos: Int,
+    require_full: Bool,
+    mut budget: MatchBudget,
+) raises -> Optional[RawMatch]:
+    var scratch = VMScratch()
+    return match_at_scratch(
+        program, decoded, pos, endpos, require_full, scratch, budget
+    )
+
+
+def search_first(
+    program: Program,
+    decoded: DecodedText,
+    search_start: Int,
+    endpos: Int,
+    must_advance: Bool,
+    mut budget: MatchBudget,
+) raises -> Optional[RawMatch]:
+    var scratch = VMScratch()
+    return search_first_scratch(
+        program, decoded, search_start, endpos, must_advance, scratch, budget
+    )
