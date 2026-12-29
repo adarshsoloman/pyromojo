@@ -202,6 +202,23 @@ MOJO_SUITES = [
         ],
     },
     {
+        "tests_dir": "libraries/binascii/tests/mojo",
+        "includes": [
+            "libraries/binascii/mojo",
+            "libraries/binascii/tests/mojo",
+        ],
+        "prefix": "binascii_",
+        "tests": [
+            "test_hex",
+            "test_base64",
+            "test_uu",
+            "test_quoted_printable",
+            "test_checksum",
+            "test_errors",
+            "test_safety",
+        ],
+    },
+    {
         "tests_dir": "libraries/resampy/tests/mojo",
         "includes": [
             "libraries/resampy/mojo",
@@ -294,6 +311,22 @@ def _re_reference_python() -> list[str]:
     sys.exit("run_all_tests: re golden cases need exact CPython 3.12.3 at /usr/bin/python3.12")
 
 
+def _binascii_reference_python() -> list[str]:
+    """Require the exact CPython 3.12.3 interpreter for binascii golden checks."""
+    candidate = "/usr/bin/python3.12"
+    check = subprocess.run(
+        [candidate, "-c", "import sys; print('.'.join(map(str, sys.version_info[:3])))"],
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    if check.returncode == 0 and check.stdout.strip() == "3.12.3":
+        return [candidate]
+    sys.exit(
+        "run_all_tests: binascii golden cases need exact CPython 3.12.3 at /usr/bin/python3.12"
+    )
+
+
 def _check_mojo(mojo: list[str]) -> None:
     result = subprocess.run([*mojo, "--version"], capture_output=True, text=True, cwd=ROOT)
     version = (result.stdout + result.stderr).strip()
@@ -377,6 +410,14 @@ def main() -> int:
         [
             *_re_reference_python(),
             "libraries/re/tests/python/golden/generate_golden.py",
+            "--check",
+        ],
+    )
+    _run(
+        "binascii golden corpus drift check",
+        [
+            *_binascii_reference_python(),
+            "libraries/binascii/tests/python/generate_golden.py",
             "--check",
         ],
     )

@@ -327,3 +327,34 @@ Using the pinned `Mojo 1.2.0 (2016d0cd)` compiler:
   optimization (slice-by-N/hardware) rather than Phase 5.
 - No streaming/public append APIs or SIMD paths in v0.1.0.
 - No root integration, release artifacts, or commits in Phase 2.
+
+## 13. Release metadata and publication (Phase 6)
+
+- **Version:** `binascii` v0.1.0 (`mojo_binascii`), directory
+  `libraries/binascii/`.
+- **Release form:** source release inside the PyroMojo monorepo; no standalone
+  wheel/Conda/`.mojopkg` artifact.
+- **Planned source tag:** `binascii-v0.1.0` (annotated); planned release title:
+  `PyroMojo binascii v0.1.0` (source-only, no assets).
+- **Release documentation:** [`../CHANGELOG.md`](../CHANGELOG.md),
+  [`../RELEASE_NOTES.md`](../RELEASE_NOTES.md),
+  [`GITHUB_RELEASE_DRAFT.md`](GITHUB_RELEASE_DRAFT.md),
+  [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md), and
+  [`PHASE_6_REPORT.md`](PHASE_6_REPORT.md).
+- **Root integration:** root `README.md` library row/counts/benchmark/license
+  attribution/repository structure, `THIRD_PARTY_NOTICES.md` binascii notice,
+  root `pixi.toml` `test-binascii`, `scripts/run_all_tests.py` `binascii_`
+  native suite and exact CPython 3.12.3 golden drift check,
+  `scripts/run_library_tests.py` `binascii` vector/pytest integration, and
+  library `pixi.toml` `test = "python ../../scripts/run_library_tests.py binascii"`.
+- **Release preparation status:** validation passed on 2026-12-29 — 35 native
+  tests, 5 pytest smoke tests, complete Phase 3 suite (0 mismatches; full
+  16.7M three-byte space not exhausted), direct root library-runner pass, and
+  benchmark validation 152/152 exact. Publication results (commit, tag object,
+  GitHub Release URL, UTC timestamp) are tracked in
+  [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md) and
+  [`PHASE_6_REPORT.md`](PHASE_6_REPORT.md).
+- **Environment limitation:** Pixi CLI unavailable (`pixi: not found`); no
+  Pixi solve/install/lock or task execution validation claimed. Root
+  `scripts/run_all_tests.py` exits at the existing Fractions/Pixi prerequisite;
+  direct `scripts/run_library_tests.py binascii` passes.

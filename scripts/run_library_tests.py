@@ -34,6 +34,7 @@ VECTOR_COMMANDS = {
     "base64": ["libraries/base64/tests/vectors/generate_vectors.py", "--check"],
     "csv": ["libraries/csv/tests/vectors/generate_vectors.py", "--check"],
     "re": ["libraries/re/tests/python/golden/generate_golden.py", "--check"],
+    "binascii": ["libraries/binascii/tests/python/generate_golden.py", "--check"],
 }
 
 
@@ -93,6 +94,20 @@ def _re_reference_python() -> list[str]:
     raise SystemExit("re golden cases need exact CPython 3.12.3 at /usr/bin/python3.12")
 
 
+def _binascii_reference_python() -> list[str]:
+    """Require the exact CPython 3.12.3 interpreter for binascii golden cases."""
+    candidate = "/usr/bin/python3.12"
+    check = subprocess.run(
+        [candidate, "-c", "import sys; print('.'.join(map(str, sys.version_info[:3])))"],
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    if check.returncode == 0 and check.stdout.strip() == "3.12.3":
+        return [candidate]
+    raise SystemExit("binascii golden cases need exact CPython 3.12.3 at /usr/bin/python3.12")
+
+
 def _difflib_reference_python() -> list[str]:
     """Require an exact CPython 3.12.3 interpreter for Difflib vectors."""
     candidates = [
@@ -131,7 +146,7 @@ def main() -> int:
     if len(sys.argv) != 2:
         raise SystemExit(
             "usage: run_library_tests.py "
-            "<msgpack|levenshtein|bitarray|audioop|heapq|bisect|statistics|resampy|fractions|difflib|struct|base64|csv|re>"
+            "<msgpack|levenshtein|bitarray|audioop|heapq|bisect|statistics|resampy|fractions|difflib|struct|base64|csv|re|binascii>"
         )
 
     library = sys.argv[1]
@@ -172,6 +187,8 @@ def main() -> int:
             vector_python = _csv_reference_python()
         elif library == "re":
             vector_python = _re_reference_python()
+        elif library == "binascii":
+            vector_python = _binascii_reference_python()
         else:
             vector_python = [sys.executable]
         run(
@@ -179,15 +196,11 @@ def main() -> int:
             [*vector_python, *VECTOR_COMMANDS[library]],
         )
 
-    python_tests = (
-        "libraries/csv/tests/python"
-        if library == "csv"
-        else (
-            "libraries/re/tests/python"
-            if library == "re"
-            else f"libraries/{library}/tests/python_compat"
-        )
-    )
+    python_tests = {
+        "csv": "libraries/csv/tests/python",
+        "re": "libraries/re/tests/python",
+        "binascii": "libraries/binascii/tests/python",
+    }.get(library, f"libraries/{library}/tests/python_compat")
     run(
         f"{library} pytest",
         [

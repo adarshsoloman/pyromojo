@@ -1,14 +1,19 @@
 # binascii (Mojo port)
 
-**Status:** Phase 5 — Performance Benchmarking & Analysis — complete. The native
-`mojo_binascii` package implements the approved CPython 3.12.3 `binascii`
-surface under `libraries/binascii/mojo/mojo_binascii/`, passed the formal Phase
-3 differential, golden, exhaustive, randomized, metamorphic, and adversarial
+**Status:** Phase 6 — Release Preparation & Publication — release prepared for
+v0.1.0 (2026-12-29). The native `mojo_binascii` package implements the approved
+CPython 3.12.3 `binascii` surface under
+`libraries/binascii/mojo/mojo_binascii/`, passed the formal Phase 3
+differential, golden, exhaustive, randomized, metamorphic, and adversarial
 suites with zero mismatches, passed the Phase 4 independent engineering review,
-and completed Phase 5 correctness-gated benchmarking against CPython 3.12.3
-(152 workloads, 5 runs; see [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md),
+completed Phase 5 correctness-gated benchmarking against CPython 3.12.3 (152
+workloads, 5 runs), and completed Phase 6 release preparation and root
+integration. Publication verification is recorded in
+[`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) and
+[`docs/PHASE_6_REPORT.md`](docs/PHASE_6_REPORT.md). See also
+[`docs/PERFORMANCE.md`](docs/PERFORMANCE.md),
 [`docs/OPTIMIZATION_REPORT.md`](docs/OPTIMIZATION_REPORT.md), and
-[`docs/PHASE_5_REPORT.md`](docs/PHASE_5_REPORT.md)).
+[`docs/PHASE_5_REPORT.md`](docs/PHASE_5_REPORT.md).
 
 - **Target library:** CPython 3.12.3 `binascii` (`/usr/bin/python3.12`)
 - **Package:** `mojo_binascii` under
@@ -18,6 +23,23 @@ and completed Phase 5 correctness-gated benchmarking against CPython 3.12.3
 - **Target release:** `binascii-v0.1.0`
 - **License:** Apache-2.0 for PyroMojo code; CPython is a PSF-2.0 behavioral
   oracle only (no CPython source copied or vendored)
+
+## Release and workspace usage
+
+- **Release form:** v0.1.0 is a source release inside the PyroMojo monorepo
+  (`libraries/binascii/`), published as source tag `binascii-v0.1.0` plus a
+  source-only GitHub Release. No standalone wheel/Conda/`.mojopkg` artifact is
+  produced. See [`RELEASE_NOTES.md`](RELEASE_NOTES.md),
+  [`CHANGELOG.md`](CHANGELOG.md), and
+  [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md).
+- **Using the package:** add `-I libraries/binascii/mojo` to the pinned Mojo
+  1.2.0 compiler invocation (see [Quick start](#quick-start-verified-with-pinned-mojo-120)).
+- **Workspace manifest:** `libraries/binascii/pixi.toml` (workspace
+  `pyromojo-binascii`, version `0.1.0`); its `test` task delegates to
+  `scripts/run_library_tests.py binascii`, and the root `pixi.toml` exposes
+  `test-binascii` plus includes it in the root `test` task graph. The Pixi CLI
+  is unavailable in this environment, so no Pixi solve/install/lock or task
+  execution validation is claimed.
 
 ## Implemented v0.1.0 surface
 
@@ -152,6 +174,17 @@ baseline/optimized workflow, tables, and limitations. Raw results are under
 
 ## Documentation
 
+Release v0.1.0:
+
+- [CHANGELOG.md](CHANGELOG.md) — Keep a Changelog entry for `binascii-v0.1.0`.
+- [RELEASE_NOTES.md](RELEASE_NOTES.md) — v0.1.0 release notes (API,
+  compatibility scope, limitations, performance, toolchain, validation).
+- [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) — release-readiness
+  audit, validation results, and publication checkpoints.
+- [docs/GITHUB_RELEASE_DRAFT.md](docs/GITHUB_RELEASE_DRAFT.md) — source-only
+  GitHub Release body.
+- [docs/PHASE_6_REPORT.md](docs/PHASE_6_REPORT.md) — Phase 6 completion report.
+
 Phase 5 performance:
 
 - [docs/PERFORMANCE.md](docs/PERFORMANCE.md) — environment, methodology,
@@ -237,12 +270,14 @@ Phase 1 design artifacts (preserved):
 
 ## Repository state
 
-Phase 5 added the `benchmarks/` harness, deterministic dataset generator,
-baseline/optimized result documents/tables, and Phase 5 documentation, and
-changed one production file (`crc.mojo`) to use an immutable precomputed
-CRC-32 table. All earlier tests, golden drift, and the full Phase 3 suite were
-re-run clean after that change. No root files, released libraries, or Phase
-1–4 artifacts were removed or rewritten. No Git commit was created; the working
-tree contains `?? libraries/binascii/` as uncommitted work (generated
-`benchmarks/datasets/workloads.bin` is gitignored). Pixi is unavailable, and no
-Pixi validation is claimed.
+Phase 6 completed release preparation and root integration: added the library
+row, benchmark paragraph, license attribution, and repository-structure entry
+to root `README.md`; added the `binascii` notice to
+`THIRD_PARTY_NOTICES.md`; added `test-binascii` to root `pixi.toml` and the
+`binascii` entry to root `scripts/run_all_tests.py` and
+`scripts/run_library_tests.py`; updated the library `pixi.toml` test task; and
+created the v0.1.0 release documentation under this directory. Production Mojo
+modules, tests, golden corpus, probes, and benchmark results were not modified.
+No historical Phase 1–5 artifacts were removed or rewritten. The generated
+`benchmarks/datasets/workloads.bin` remains gitignored and is not published.
+Pixi is unavailable (`pixi: not found`), and no Pixi validation is claimed.

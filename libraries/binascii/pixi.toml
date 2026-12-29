@@ -11,5 +11,5 @@ pytest = ">=8,<10"
 mojo = { version = "==1.2.0", channel = "https://conda.modular.com/max/" }
 
 [tasks]
-test = "python tests/run_tests.py"
+test = "python ../../scripts/run_library_tests.py binascii"
 test-python = "python -m pytest -q tests/python"

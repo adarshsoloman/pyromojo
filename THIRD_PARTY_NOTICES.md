@@ -257,3 +257,21 @@ entry to this file.
   CPython 3.12.3 behavior or from tests against the pinned toolchain; generated
   benchmark datasets are produced deterministically at run time and are not
   committed.
+
+## binascii (native Mojo port)
+
+- Reference: CPython 3.12.3 standard-library `binascii`, licensed under
+  PSF-2.0. It is used only for tests and behavioral/differential comparison,
+  not as a runtime dependency.
+- No CPython source code was vendored or copied into the Mojo implementation.
+  The hexadecimal, Base64, UU, quoted-printable, CRC-32, and CRC-HQX routines
+  are independently implemented from the relevant public specifications and
+  observed CPython 3.12.3 behavior (RFC 4648, RFC 2045, and standard CRC
+  definitions), verified against local reference probes.
+- No third-party Mojo implementation is copied, imported, or used as a
+  dependency. Golden corpus files in `libraries/binascii/tests/python/golden/`,
+  probe results in `libraries/binascii/probes/`, and benchmark results in
+  `libraries/binascii/benchmarks/results/` are derived data recorded from
+  observed CPython 3.12.3 behavior or pinned-toolchain test runs; the generated
+  benchmark dataset `libraries/binascii/benchmarks/datasets/workloads.bin` is
+  gitignored and regenerated deterministically.

@@ -89,8 +89,9 @@ copy-paste are intentionally not reproduced.
 ### Checksums (`crc32`, `crc_hqx`)
 
 - Total functions for typed `Span[UInt8,_]`, `UInt32`/`UInt16` inputs: no
-  error path and no allocation (CRC-32 table is a local list; CRC-HQX uses
-  scalar bit operations). Results are unsigned 32/16-bit values.
+  error path and no allocation (CRC-32 uses an immutable `comptime
+  StaticTuple[UInt32, 256]` lookup table; CRC-HQX uses scalar bit operations).
+  Results are unsigned 32/16-bit values.
 
 ## 3. Bounds and checked arithmetic behavior
 
