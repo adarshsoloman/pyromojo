@@ -1,0 +1,8502 @@
+{
+  "case_count": 684,
+  "cases": [
+    {
+      "data_hex": "3030",
+      "expected": {
+        "ok": true,
+        "output_hex": "00"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_00",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "30664630",
+      "expected": {
+        "ok": true,
+        "output_hex": "0ff0"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_0fF0",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "4646",
+      "expected": {
+        "ok": true,
+        "output_hex": "ff"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_FF",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3030303130323033303430353036303730383039306130623063306430653066313031313132313331343135313631373138313931613162316331643165316632303231323232333234323532363237323832393261326232633264326532663330333133323333333433353336333733383339336133623363336433653366343034313432343334343435343634373438343934613462346334643465346635303531353235333534353535363537353835393561356235633564356535663630363136323633363436353636363736383639366136623663366436653666373037313732373337343735373637373738373937613762376337643765376638303831383238333834383538363837383838393861386238633864386538663930393139323933393439353936393739383939396139623963396439653966613061316132613361346135613661376138613961616162616361646165616662306231623262336234623562366237623862396261626262636264626562666330633163326333633463356336633763386339636163626363636463656366643064316432643364346435643664376438643964616462646364646465646665306531653265336534653565366537653865396561656265636564656565666630663166326633663466356636663766386639666166626663666466656666",
+      "expected": {
+        "ok": true,
+        "output_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_all_bytes_lower",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3030303130323033303430353036303730383039304130423043304430453046313031313132313331343135313631373138313931413142314331443145314632303231323232333234323532363237323832393241324232433244324532463330333133323333333433353336333733383339334133423343334433453346343034313432343334343435343634373438343934413442344334443445344635303531353235333534353535363537353835393541354235433544354535463630363136323633363436353636363736383639364136423643364436453646373037313732373337343735373637373738373937413742374337443745374638303831383238333834383538363837383838393841384238433844384538463930393139323933393439353936393739383939394139423943394439453946413041314132413341344135413641374138413941414142414341444145414642304231423242334234423542364237423842394241424242434244424542464330433143324333433443354336433743384339434143424343434443454346443044314432443344344435443644374438443944414442444344444445444645304531453245334534453545364537453845394541454245434544454545464630463146324633463446354636463746384639464146424643464446454646",
+      "expected": {
+        "ok": true,
+        "output_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_all_bytes_upper",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3631003632",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_embedded_nul",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "",
+      "expected": {
+        "ok": true,
+        "output_hex": ""
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_empty",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6666",
+      "expected": {
+        "ok": true,
+        "output_hex": "ff"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_ff",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3067",
+      "expected": {
+        "cpython_error": "Error: Non-hexadecimal digit found",
+        "error_category": "alphabet",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_invalid_0g",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "302031",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_invalid_embedded_space",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6730",
+      "expected": {
+        "cpython_error": "Error: Non-hexadecimal digit found",
+        "error_category": "alphabet",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_invalid_g0",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "80",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_invalid_high_80",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "ffff",
+      "expected": {
+        "cpython_error": "Error: Non-hexadecimal digit found",
+        "error_category": "alphabet",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_invalid_high_ff",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "2d31",
+      "expected": {
+        "cpython_error": "Error: Non-hexadecimal digit found",
+        "error_category": "alphabet",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_invalid_minus",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "30300a3131",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_invalid_newline",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "0000",
+      "expected": {
+        "cpython_error": "Error: Non-hexadecimal digit found",
+        "error_category": "alphabet",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_invalid_nul_byte",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "2b31",
+      "expected": {
+        "cpython_error": "Error: Non-hexadecimal digit found",
+        "error_category": "alphabet",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_invalid_plus",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3030203131",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_invalid_space",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3030093131",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_invalid_tab",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "7a7a",
+      "expected": {
+        "cpython_error": "Error: Non-hexadecimal digit found",
+        "error_category": "alphabet",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_invalid_zz",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "614162426343",
+      "expected": {
+        "ok": true,
+        "output_hex": "aabbcc"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_mixed",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "306730",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_odd_odd_0g0",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "67",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_odd_odd_g",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "300a",
+      "expected": {
+        "cpython_error": "Error: Non-hexadecimal digit found",
+        "error_category": "alphabet",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_odd_odd_newline",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "2031",
+      "expected": {
+        "cpython_error": "Error: Non-hexadecimal digit found",
+        "error_category": "alphabet",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_odd_odd_space",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "303020",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_odd_odd_trailing_space",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "30",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_odd_one_digit",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "616263",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_odd_three_digits",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "303030",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_odd_three_zeros",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "00",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_00",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "01",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_01",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "02",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_02",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "03",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_03",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "04",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_04",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "05",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_05",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "06",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_06",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "07",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_07",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "08",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_08",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "09",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_09",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "0a",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_0a",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "0b",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_0b",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "0c",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_0c",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "0d",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_0d",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "0e",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_0e",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "0f",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_0f",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "10",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_10",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "11",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_11",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "12",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_12",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "13",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_13",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "14",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_14",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "15",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_15",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "16",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_16",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "17",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_17",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "18",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_18",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "19",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_19",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "1a",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_1a",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "1b",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_1b",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "1c",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_1c",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "1d",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_1d",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "1e",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_1e",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "1f",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_1f",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "20",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_20",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "21",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_21",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "22",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_22",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "23",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_23",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "24",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_24",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "25",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_25",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "26",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_26",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "27",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_27",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "28",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_28",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "29",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_29",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "2a",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_2a",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "2b",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_2b",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "2c",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_2c",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "2d",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_2d",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "2e",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_2e",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "2f",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_2f",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "30",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_30",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "31",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_31",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "32",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_32",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "33",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_33",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "34",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_34",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "35",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_35",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "36",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_36",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "37",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_37",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "38",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_38",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "39",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_39",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3a",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_3a",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3b",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_3b",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3c",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_3c",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3d",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_3d",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3e",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_3e",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3f",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_3f",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "40",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_40",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "41",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_41",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "42",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_42",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "43",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_43",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "44",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_44",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "45",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_45",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "46",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_46",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "47",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_47",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "48",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_48",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "49",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_49",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "4a",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_4a",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "4b",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_4b",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "4c",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_4c",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "4d",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_4d",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "4e",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_4e",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "4f",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_4f",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "50",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_50",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "51",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_51",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "52",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_52",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "53",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_53",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "54",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_54",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "55",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_55",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "56",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_56",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "57",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_57",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "58",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_58",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "59",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_59",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "5a",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_5a",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "5b",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_5b",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "5c",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_5c",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "5d",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_5d",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "5e",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_5e",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "5f",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_5f",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "60",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_60",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "61",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_61",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "62",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_62",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "63",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_63",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "64",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_64",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "65",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_65",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "66",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_66",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "67",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_67",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "68",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_68",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "69",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_69",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6a",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_6a",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6b",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_6b",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6c",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_6c",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6d",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_6d",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6e",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_6e",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6f",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_6f",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "70",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_70",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "71",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_71",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "72",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_72",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "73",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_73",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "74",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_74",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "75",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_75",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "76",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_76",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "77",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_77",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "78",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_78",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "79",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_79",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "7a",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_7a",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "7b",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_7b",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "7c",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_7c",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "7d",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_7d",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "7e",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_7e",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "7f",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_7f",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "80",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_80",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "81",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_81",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "82",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_82",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "83",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_83",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "84",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_84",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "85",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_85",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "86",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_86",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "87",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_87",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "88",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_88",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "89",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_89",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "8a",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_8a",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "8b",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_8b",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "8c",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_8c",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "8d",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_8d",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "8e",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_8e",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "8f",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_8f",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "90",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_90",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "91",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_91",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "92",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_92",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "93",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_93",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "94",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_94",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "95",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_95",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "96",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_96",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "97",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_97",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "98",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_98",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "99",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_99",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "9a",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_9a",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "9b",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_9b",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "9c",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_9c",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "9d",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_9d",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "9e",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_9e",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "9f",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_9f",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "a0",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_a0",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "a1",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_a1",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "a2",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_a2",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "a3",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_a3",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "a4",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_a4",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "a5",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_a5",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "a6",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_a6",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "a7",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_a7",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "a8",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_a8",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "a9",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_a9",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "aa",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_aa",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "ab",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_ab",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "ac",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_ac",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "ad",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_ad",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "ae",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_ae",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "af",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_af",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "b0",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_b0",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "b1",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_b1",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "b2",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_b2",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "b3",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_b3",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "b4",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_b4",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "b5",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_b5",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "b6",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_b6",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "b7",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_b7",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "b8",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_b8",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "b9",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_b9",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "ba",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_ba",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "bb",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_bb",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "bc",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_bc",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "bd",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_bd",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "be",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_be",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "bf",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_bf",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "c0",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_c0",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "c1",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_c1",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "c2",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_c2",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "c3",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_c3",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "c4",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_c4",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "c5",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_c5",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "c6",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_c6",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "c7",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_c7",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "c8",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_c8",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "c9",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_c9",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "ca",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_ca",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "cb",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_cb",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "cc",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_cc",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "cd",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_cd",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "ce",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_ce",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "cf",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_cf",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "d0",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_d0",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "d1",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_d1",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "d2",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_d2",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "d3",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_d3",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "d4",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_d4",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "d5",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_d5",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "d6",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_d6",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "d7",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_d7",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "d8",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_d8",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "d9",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_d9",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "da",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_da",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "db",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_db",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "dc",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_dc",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "dd",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_dd",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "de",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_de",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "df",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_df",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "e0",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_e0",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "e1",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_e1",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "e2",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_e2",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "e3",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_e3",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "e4",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_e4",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "e5",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_e5",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "e6",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_e6",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "e7",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_e7",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "e8",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_e8",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "e9",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_e9",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "ea",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_ea",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "eb",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_eb",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "ec",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_ec",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "ed",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_ed",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "ee",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_ee",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "ef",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_ef",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "f0",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_f0",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "f1",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_f1",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "f2",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_f2",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "f3",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_f3",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "f4",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_f4",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "f5",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_f5",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "f6",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_f6",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "f7",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_f7",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "f8",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_f8",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "f9",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_f9",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "fa",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_fa",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "fb",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_fb",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "fc",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_fc",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "fd",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_fd",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "fe",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_fe",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "ff",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_single_ff",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3030",
+      "expected": {
+        "ok": true,
+        "output_hex": "00"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_upper_00",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3130",
+      "expected": {
+        "ok": true,
+        "output_hex": "10"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_upper_10",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3230",
+      "expected": {
+        "ok": true,
+        "output_hex": "20"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_upper_20",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3330",
+      "expected": {
+        "ok": true,
+        "output_hex": "30"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_upper_30",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3430",
+      "expected": {
+        "ok": true,
+        "output_hex": "40"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_upper_40",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3530",
+      "expected": {
+        "ok": true,
+        "output_hex": "50"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_upper_50",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3630",
+      "expected": {
+        "ok": true,
+        "output_hex": "60"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_upper_60",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3730",
+      "expected": {
+        "ok": true,
+        "output_hex": "70"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_upper_70",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3830",
+      "expected": {
+        "ok": true,
+        "output_hex": "80"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_upper_80",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3930",
+      "expected": {
+        "ok": true,
+        "output_hex": "90"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_upper_90",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "4130",
+      "expected": {
+        "ok": true,
+        "output_hex": "a0"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_upper_a0",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "4230",
+      "expected": {
+        "ok": true,
+        "output_hex": "b0"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_upper_b0",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "4330",
+      "expected": {
+        "ok": true,
+        "output_hex": "c0"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_upper_c0",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "4430",
+      "expected": {
+        "ok": true,
+        "output_hex": "d0"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_upper_d0",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "4530",
+      "expected": {
+        "ok": true,
+        "output_hex": "e0"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_upper_e0",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "4630",
+      "expected": {
+        "ok": true,
+        "output_hex": "f0"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_upper_f0",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3030",
+      "expected": {
+        "ok": true,
+        "output_hex": "00"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_00",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3031",
+      "expected": {
+        "ok": true,
+        "output_hex": "01"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_01",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3032",
+      "expected": {
+        "ok": true,
+        "output_hex": "02"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_02",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3033",
+      "expected": {
+        "ok": true,
+        "output_hex": "03"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_03",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3034",
+      "expected": {
+        "ok": true,
+        "output_hex": "04"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_04",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3035",
+      "expected": {
+        "ok": true,
+        "output_hex": "05"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_05",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3036",
+      "expected": {
+        "ok": true,
+        "output_hex": "06"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_06",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3037",
+      "expected": {
+        "ok": true,
+        "output_hex": "07"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_07",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3038",
+      "expected": {
+        "ok": true,
+        "output_hex": "08"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_08",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3039",
+      "expected": {
+        "ok": true,
+        "output_hex": "09"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_09",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3061",
+      "expected": {
+        "ok": true,
+        "output_hex": "0a"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_0a",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3062",
+      "expected": {
+        "ok": true,
+        "output_hex": "0b"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_0b",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3063",
+      "expected": {
+        "ok": true,
+        "output_hex": "0c"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_0c",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3064",
+      "expected": {
+        "ok": true,
+        "output_hex": "0d"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_0d",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3065",
+      "expected": {
+        "ok": true,
+        "output_hex": "0e"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_0e",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3066",
+      "expected": {
+        "ok": true,
+        "output_hex": "0f"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_0f",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3130",
+      "expected": {
+        "ok": true,
+        "output_hex": "10"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_10",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3131",
+      "expected": {
+        "ok": true,
+        "output_hex": "11"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_11",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3132",
+      "expected": {
+        "ok": true,
+        "output_hex": "12"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_12",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3133",
+      "expected": {
+        "ok": true,
+        "output_hex": "13"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_13",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3134",
+      "expected": {
+        "ok": true,
+        "output_hex": "14"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_14",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3135",
+      "expected": {
+        "ok": true,
+        "output_hex": "15"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_15",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3136",
+      "expected": {
+        "ok": true,
+        "output_hex": "16"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_16",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3137",
+      "expected": {
+        "ok": true,
+        "output_hex": "17"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_17",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3138",
+      "expected": {
+        "ok": true,
+        "output_hex": "18"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_18",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3139",
+      "expected": {
+        "ok": true,
+        "output_hex": "19"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_19",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3161",
+      "expected": {
+        "ok": true,
+        "output_hex": "1a"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_1a",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3162",
+      "expected": {
+        "ok": true,
+        "output_hex": "1b"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_1b",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3163",
+      "expected": {
+        "ok": true,
+        "output_hex": "1c"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_1c",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3164",
+      "expected": {
+        "ok": true,
+        "output_hex": "1d"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_1d",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3165",
+      "expected": {
+        "ok": true,
+        "output_hex": "1e"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_1e",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3166",
+      "expected": {
+        "ok": true,
+        "output_hex": "1f"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_1f",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3230",
+      "expected": {
+        "ok": true,
+        "output_hex": "20"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_20",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3231",
+      "expected": {
+        "ok": true,
+        "output_hex": "21"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_21",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3232",
+      "expected": {
+        "ok": true,
+        "output_hex": "22"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_22",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3233",
+      "expected": {
+        "ok": true,
+        "output_hex": "23"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_23",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3234",
+      "expected": {
+        "ok": true,
+        "output_hex": "24"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_24",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3235",
+      "expected": {
+        "ok": true,
+        "output_hex": "25"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_25",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3236",
+      "expected": {
+        "ok": true,
+        "output_hex": "26"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_26",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3237",
+      "expected": {
+        "ok": true,
+        "output_hex": "27"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_27",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3238",
+      "expected": {
+        "ok": true,
+        "output_hex": "28"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_28",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3239",
+      "expected": {
+        "ok": true,
+        "output_hex": "29"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_29",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3261",
+      "expected": {
+        "ok": true,
+        "output_hex": "2a"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_2a",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3262",
+      "expected": {
+        "ok": true,
+        "output_hex": "2b"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_2b",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3263",
+      "expected": {
+        "ok": true,
+        "output_hex": "2c"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_2c",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3264",
+      "expected": {
+        "ok": true,
+        "output_hex": "2d"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_2d",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3265",
+      "expected": {
+        "ok": true,
+        "output_hex": "2e"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_2e",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3266",
+      "expected": {
+        "ok": true,
+        "output_hex": "2f"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_2f",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3330",
+      "expected": {
+        "ok": true,
+        "output_hex": "30"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_30",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3331",
+      "expected": {
+        "ok": true,
+        "output_hex": "31"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_31",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3332",
+      "expected": {
+        "ok": true,
+        "output_hex": "32"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_32",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3333",
+      "expected": {
+        "ok": true,
+        "output_hex": "33"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_33",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3334",
+      "expected": {
+        "ok": true,
+        "output_hex": "34"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_34",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3335",
+      "expected": {
+        "ok": true,
+        "output_hex": "35"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_35",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3336",
+      "expected": {
+        "ok": true,
+        "output_hex": "36"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_36",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3337",
+      "expected": {
+        "ok": true,
+        "output_hex": "37"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_37",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3338",
+      "expected": {
+        "ok": true,
+        "output_hex": "38"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_38",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3339",
+      "expected": {
+        "ok": true,
+        "output_hex": "39"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_39",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3361",
+      "expected": {
+        "ok": true,
+        "output_hex": "3a"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_3a",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3362",
+      "expected": {
+        "ok": true,
+        "output_hex": "3b"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_3b",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3363",
+      "expected": {
+        "ok": true,
+        "output_hex": "3c"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_3c",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3364",
+      "expected": {
+        "ok": true,
+        "output_hex": "3d"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_3d",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3365",
+      "expected": {
+        "ok": true,
+        "output_hex": "3e"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_3e",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3366",
+      "expected": {
+        "ok": true,
+        "output_hex": "3f"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_3f",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3430",
+      "expected": {
+        "ok": true,
+        "output_hex": "40"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_40",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3431",
+      "expected": {
+        "ok": true,
+        "output_hex": "41"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_41",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3432",
+      "expected": {
+        "ok": true,
+        "output_hex": "42"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_42",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3433",
+      "expected": {
+        "ok": true,
+        "output_hex": "43"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_43",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3434",
+      "expected": {
+        "ok": true,
+        "output_hex": "44"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_44",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3435",
+      "expected": {
+        "ok": true,
+        "output_hex": "45"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_45",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3436",
+      "expected": {
+        "ok": true,
+        "output_hex": "46"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_46",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3437",
+      "expected": {
+        "ok": true,
+        "output_hex": "47"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_47",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3438",
+      "expected": {
+        "ok": true,
+        "output_hex": "48"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_48",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3439",
+      "expected": {
+        "ok": true,
+        "output_hex": "49"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_49",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3461",
+      "expected": {
+        "ok": true,
+        "output_hex": "4a"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_4a",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3462",
+      "expected": {
+        "ok": true,
+        "output_hex": "4b"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_4b",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3463",
+      "expected": {
+        "ok": true,
+        "output_hex": "4c"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_4c",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3464",
+      "expected": {
+        "ok": true,
+        "output_hex": "4d"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_4d",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3465",
+      "expected": {
+        "ok": true,
+        "output_hex": "4e"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_4e",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3466",
+      "expected": {
+        "ok": true,
+        "output_hex": "4f"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_4f",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3530",
+      "expected": {
+        "ok": true,
+        "output_hex": "50"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_50",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3531",
+      "expected": {
+        "ok": true,
+        "output_hex": "51"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_51",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3532",
+      "expected": {
+        "ok": true,
+        "output_hex": "52"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_52",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3533",
+      "expected": {
+        "ok": true,
+        "output_hex": "53"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_53",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3534",
+      "expected": {
+        "ok": true,
+        "output_hex": "54"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_54",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3535",
+      "expected": {
+        "ok": true,
+        "output_hex": "55"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_55",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3536",
+      "expected": {
+        "ok": true,
+        "output_hex": "56"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_56",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3537",
+      "expected": {
+        "ok": true,
+        "output_hex": "57"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_57",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3538",
+      "expected": {
+        "ok": true,
+        "output_hex": "58"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_58",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3539",
+      "expected": {
+        "ok": true,
+        "output_hex": "59"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_59",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3561",
+      "expected": {
+        "ok": true,
+        "output_hex": "5a"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_5a",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3562",
+      "expected": {
+        "ok": true,
+        "output_hex": "5b"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_5b",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3563",
+      "expected": {
+        "ok": true,
+        "output_hex": "5c"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_5c",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3564",
+      "expected": {
+        "ok": true,
+        "output_hex": "5d"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_5d",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3565",
+      "expected": {
+        "ok": true,
+        "output_hex": "5e"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_5e",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3566",
+      "expected": {
+        "ok": true,
+        "output_hex": "5f"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_5f",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3630",
+      "expected": {
+        "ok": true,
+        "output_hex": "60"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_60",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3631",
+      "expected": {
+        "ok": true,
+        "output_hex": "61"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_61",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3632",
+      "expected": {
+        "ok": true,
+        "output_hex": "62"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_62",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3633",
+      "expected": {
+        "ok": true,
+        "output_hex": "63"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_63",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3634",
+      "expected": {
+        "ok": true,
+        "output_hex": "64"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_64",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3635",
+      "expected": {
+        "ok": true,
+        "output_hex": "65"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_65",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3636",
+      "expected": {
+        "ok": true,
+        "output_hex": "66"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_66",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3637",
+      "expected": {
+        "ok": true,
+        "output_hex": "67"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_67",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3638",
+      "expected": {
+        "ok": true,
+        "output_hex": "68"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_68",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3639",
+      "expected": {
+        "ok": true,
+        "output_hex": "69"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_69",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3661",
+      "expected": {
+        "ok": true,
+        "output_hex": "6a"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_6a",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3662",
+      "expected": {
+        "ok": true,
+        "output_hex": "6b"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_6b",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3663",
+      "expected": {
+        "ok": true,
+        "output_hex": "6c"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_6c",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3664",
+      "expected": {
+        "ok": true,
+        "output_hex": "6d"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_6d",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3665",
+      "expected": {
+        "ok": true,
+        "output_hex": "6e"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_6e",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3666",
+      "expected": {
+        "ok": true,
+        "output_hex": "6f"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_6f",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3730",
+      "expected": {
+        "ok": true,
+        "output_hex": "70"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_70",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3731",
+      "expected": {
+        "ok": true,
+        "output_hex": "71"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_71",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3732",
+      "expected": {
+        "ok": true,
+        "output_hex": "72"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_72",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3733",
+      "expected": {
+        "ok": true,
+        "output_hex": "73"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_73",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3734",
+      "expected": {
+        "ok": true,
+        "output_hex": "74"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_74",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3735",
+      "expected": {
+        "ok": true,
+        "output_hex": "75"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_75",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3736",
+      "expected": {
+        "ok": true,
+        "output_hex": "76"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_76",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3737",
+      "expected": {
+        "ok": true,
+        "output_hex": "77"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_77",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3738",
+      "expected": {
+        "ok": true,
+        "output_hex": "78"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_78",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3739",
+      "expected": {
+        "ok": true,
+        "output_hex": "79"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_79",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3761",
+      "expected": {
+        "ok": true,
+        "output_hex": "7a"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_7a",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3762",
+      "expected": {
+        "ok": true,
+        "output_hex": "7b"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_7b",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3763",
+      "expected": {
+        "ok": true,
+        "output_hex": "7c"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_7c",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3764",
+      "expected": {
+        "ok": true,
+        "output_hex": "7d"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_7d",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3765",
+      "expected": {
+        "ok": true,
+        "output_hex": "7e"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_7e",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3766",
+      "expected": {
+        "ok": true,
+        "output_hex": "7f"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_7f",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3830",
+      "expected": {
+        "ok": true,
+        "output_hex": "80"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_80",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3831",
+      "expected": {
+        "ok": true,
+        "output_hex": "81"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_81",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3832",
+      "expected": {
+        "ok": true,
+        "output_hex": "82"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_82",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3833",
+      "expected": {
+        "ok": true,
+        "output_hex": "83"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_83",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3834",
+      "expected": {
+        "ok": true,
+        "output_hex": "84"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_84",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3835",
+      "expected": {
+        "ok": true,
+        "output_hex": "85"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_85",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3836",
+      "expected": {
+        "ok": true,
+        "output_hex": "86"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_86",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3837",
+      "expected": {
+        "ok": true,
+        "output_hex": "87"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_87",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3838",
+      "expected": {
+        "ok": true,
+        "output_hex": "88"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_88",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3839",
+      "expected": {
+        "ok": true,
+        "output_hex": "89"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_89",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3861",
+      "expected": {
+        "ok": true,
+        "output_hex": "8a"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_8a",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3862",
+      "expected": {
+        "ok": true,
+        "output_hex": "8b"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_8b",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3863",
+      "expected": {
+        "ok": true,
+        "output_hex": "8c"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_8c",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3864",
+      "expected": {
+        "ok": true,
+        "output_hex": "8d"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_8d",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3865",
+      "expected": {
+        "ok": true,
+        "output_hex": "8e"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_8e",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3866",
+      "expected": {
+        "ok": true,
+        "output_hex": "8f"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_8f",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3930",
+      "expected": {
+        "ok": true,
+        "output_hex": "90"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_90",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3931",
+      "expected": {
+        "ok": true,
+        "output_hex": "91"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_91",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3932",
+      "expected": {
+        "ok": true,
+        "output_hex": "92"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_92",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3933",
+      "expected": {
+        "ok": true,
+        "output_hex": "93"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_93",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3934",
+      "expected": {
+        "ok": true,
+        "output_hex": "94"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_94",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3935",
+      "expected": {
+        "ok": true,
+        "output_hex": "95"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_95",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3936",
+      "expected": {
+        "ok": true,
+        "output_hex": "96"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_96",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3937",
+      "expected": {
+        "ok": true,
+        "output_hex": "97"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_97",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3938",
+      "expected": {
+        "ok": true,
+        "output_hex": "98"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_98",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3939",
+      "expected": {
+        "ok": true,
+        "output_hex": "99"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_99",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3961",
+      "expected": {
+        "ok": true,
+        "output_hex": "9a"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_9a",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3962",
+      "expected": {
+        "ok": true,
+        "output_hex": "9b"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_9b",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3963",
+      "expected": {
+        "ok": true,
+        "output_hex": "9c"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_9c",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3964",
+      "expected": {
+        "ok": true,
+        "output_hex": "9d"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_9d",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3965",
+      "expected": {
+        "ok": true,
+        "output_hex": "9e"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_9e",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3966",
+      "expected": {
+        "ok": true,
+        "output_hex": "9f"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_9f",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6130",
+      "expected": {
+        "ok": true,
+        "output_hex": "a0"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_a0",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6131",
+      "expected": {
+        "ok": true,
+        "output_hex": "a1"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_a1",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6132",
+      "expected": {
+        "ok": true,
+        "output_hex": "a2"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_a2",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6133",
+      "expected": {
+        "ok": true,
+        "output_hex": "a3"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_a3",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6134",
+      "expected": {
+        "ok": true,
+        "output_hex": "a4"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_a4",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6135",
+      "expected": {
+        "ok": true,
+        "output_hex": "a5"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_a5",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6136",
+      "expected": {
+        "ok": true,
+        "output_hex": "a6"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_a6",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6137",
+      "expected": {
+        "ok": true,
+        "output_hex": "a7"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_a7",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6138",
+      "expected": {
+        "ok": true,
+        "output_hex": "a8"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_a8",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6139",
+      "expected": {
+        "ok": true,
+        "output_hex": "a9"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_a9",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6161",
+      "expected": {
+        "ok": true,
+        "output_hex": "aa"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_aa",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6162",
+      "expected": {
+        "ok": true,
+        "output_hex": "ab"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_ab",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6163",
+      "expected": {
+        "ok": true,
+        "output_hex": "ac"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_ac",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6164",
+      "expected": {
+        "ok": true,
+        "output_hex": "ad"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_ad",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6165",
+      "expected": {
+        "ok": true,
+        "output_hex": "ae"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_ae",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6166",
+      "expected": {
+        "ok": true,
+        "output_hex": "af"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_af",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6230",
+      "expected": {
+        "ok": true,
+        "output_hex": "b0"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_b0",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6231",
+      "expected": {
+        "ok": true,
+        "output_hex": "b1"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_b1",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6232",
+      "expected": {
+        "ok": true,
+        "output_hex": "b2"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_b2",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6233",
+      "expected": {
+        "ok": true,
+        "output_hex": "b3"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_b3",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6234",
+      "expected": {
+        "ok": true,
+        "output_hex": "b4"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_b4",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6235",
+      "expected": {
+        "ok": true,
+        "output_hex": "b5"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_b5",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6236",
+      "expected": {
+        "ok": true,
+        "output_hex": "b6"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_b6",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6237",
+      "expected": {
+        "ok": true,
+        "output_hex": "b7"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_b7",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6238",
+      "expected": {
+        "ok": true,
+        "output_hex": "b8"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_b8",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6239",
+      "expected": {
+        "ok": true,
+        "output_hex": "b9"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_b9",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6261",
+      "expected": {
+        "ok": true,
+        "output_hex": "ba"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_ba",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6262",
+      "expected": {
+        "ok": true,
+        "output_hex": "bb"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_bb",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6263",
+      "expected": {
+        "ok": true,
+        "output_hex": "bc"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_bc",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6264",
+      "expected": {
+        "ok": true,
+        "output_hex": "bd"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_bd",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6265",
+      "expected": {
+        "ok": true,
+        "output_hex": "be"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_be",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6266",
+      "expected": {
+        "ok": true,
+        "output_hex": "bf"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_bf",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6330",
+      "expected": {
+        "ok": true,
+        "output_hex": "c0"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_c0",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6331",
+      "expected": {
+        "ok": true,
+        "output_hex": "c1"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_c1",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6332",
+      "expected": {
+        "ok": true,
+        "output_hex": "c2"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_c2",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6333",
+      "expected": {
+        "ok": true,
+        "output_hex": "c3"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_c3",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6334",
+      "expected": {
+        "ok": true,
+        "output_hex": "c4"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_c4",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6335",
+      "expected": {
+        "ok": true,
+        "output_hex": "c5"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_c5",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6336",
+      "expected": {
+        "ok": true,
+        "output_hex": "c6"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_c6",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6337",
+      "expected": {
+        "ok": true,
+        "output_hex": "c7"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_c7",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6338",
+      "expected": {
+        "ok": true,
+        "output_hex": "c8"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_c8",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6339",
+      "expected": {
+        "ok": true,
+        "output_hex": "c9"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_c9",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6361",
+      "expected": {
+        "ok": true,
+        "output_hex": "ca"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_ca",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6362",
+      "expected": {
+        "ok": true,
+        "output_hex": "cb"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_cb",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6363",
+      "expected": {
+        "ok": true,
+        "output_hex": "cc"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_cc",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6364",
+      "expected": {
+        "ok": true,
+        "output_hex": "cd"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_cd",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6365",
+      "expected": {
+        "ok": true,
+        "output_hex": "ce"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_ce",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6366",
+      "expected": {
+        "ok": true,
+        "output_hex": "cf"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_cf",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6430",
+      "expected": {
+        "ok": true,
+        "output_hex": "d0"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_d0",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6431",
+      "expected": {
+        "ok": true,
+        "output_hex": "d1"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_d1",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6432",
+      "expected": {
+        "ok": true,
+        "output_hex": "d2"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_d2",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6433",
+      "expected": {
+        "ok": true,
+        "output_hex": "d3"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_d3",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6434",
+      "expected": {
+        "ok": true,
+        "output_hex": "d4"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_d4",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6435",
+      "expected": {
+        "ok": true,
+        "output_hex": "d5"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_d5",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6436",
+      "expected": {
+        "ok": true,
+        "output_hex": "d6"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_d6",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6437",
+      "expected": {
+        "ok": true,
+        "output_hex": "d7"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_d7",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6438",
+      "expected": {
+        "ok": true,
+        "output_hex": "d8"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_d8",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6439",
+      "expected": {
+        "ok": true,
+        "output_hex": "d9"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_d9",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6461",
+      "expected": {
+        "ok": true,
+        "output_hex": "da"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_da",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6462",
+      "expected": {
+        "ok": true,
+        "output_hex": "db"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_db",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6463",
+      "expected": {
+        "ok": true,
+        "output_hex": "dc"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_dc",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6464",
+      "expected": {
+        "ok": true,
+        "output_hex": "dd"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_dd",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6465",
+      "expected": {
+        "ok": true,
+        "output_hex": "de"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_de",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6466",
+      "expected": {
+        "ok": true,
+        "output_hex": "df"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_df",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6530",
+      "expected": {
+        "ok": true,
+        "output_hex": "e0"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_e0",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6531",
+      "expected": {
+        "ok": true,
+        "output_hex": "e1"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_e1",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6532",
+      "expected": {
+        "ok": true,
+        "output_hex": "e2"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_e2",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6533",
+      "expected": {
+        "ok": true,
+        "output_hex": "e3"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_e3",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6534",
+      "expected": {
+        "ok": true,
+        "output_hex": "e4"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_e4",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6535",
+      "expected": {
+        "ok": true,
+        "output_hex": "e5"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_e5",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6536",
+      "expected": {
+        "ok": true,
+        "output_hex": "e6"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_e6",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6537",
+      "expected": {
+        "ok": true,
+        "output_hex": "e7"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_e7",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6538",
+      "expected": {
+        "ok": true,
+        "output_hex": "e8"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_e8",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6539",
+      "expected": {
+        "ok": true,
+        "output_hex": "e9"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_e9",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6561",
+      "expected": {
+        "ok": true,
+        "output_hex": "ea"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_ea",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6562",
+      "expected": {
+        "ok": true,
+        "output_hex": "eb"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_eb",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6563",
+      "expected": {
+        "ok": true,
+        "output_hex": "ec"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_ec",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6564",
+      "expected": {
+        "ok": true,
+        "output_hex": "ed"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_ed",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6565",
+      "expected": {
+        "ok": true,
+        "output_hex": "ee"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_ee",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6566",
+      "expected": {
+        "ok": true,
+        "output_hex": "ef"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_ef",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6630",
+      "expected": {
+        "ok": true,
+        "output_hex": "f0"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_f0",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6631",
+      "expected": {
+        "ok": true,
+        "output_hex": "f1"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_f1",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6632",
+      "expected": {
+        "ok": true,
+        "output_hex": "f2"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_f2",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6633",
+      "expected": {
+        "ok": true,
+        "output_hex": "f3"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_f3",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6634",
+      "expected": {
+        "ok": true,
+        "output_hex": "f4"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_f4",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6635",
+      "expected": {
+        "ok": true,
+        "output_hex": "f5"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_f5",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6636",
+      "expected": {
+        "ok": true,
+        "output_hex": "f6"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_f6",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6637",
+      "expected": {
+        "ok": true,
+        "output_hex": "f7"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_f7",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6638",
+      "expected": {
+        "ok": true,
+        "output_hex": "f8"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_f8",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6639",
+      "expected": {
+        "ok": true,
+        "output_hex": "f9"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_f9",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6661",
+      "expected": {
+        "ok": true,
+        "output_hex": "fa"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_fa",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6662",
+      "expected": {
+        "ok": true,
+        "output_hex": "fb"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_fb",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6663",
+      "expected": {
+        "ok": true,
+        "output_hex": "fc"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_fc",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6664",
+      "expected": {
+        "ok": true,
+        "output_hex": "fd"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_fd",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6665",
+      "expected": {
+        "ok": true,
+        "output_hex": "fe"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_fe",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "6666",
+      "expected": {
+        "ok": true,
+        "output_hex": "ff"
+      },
+      "flags": 0,
+      "id": "hex/a2b_hex_valid_ff",
+      "op": "a2b_hex",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "616263",
+      "expected": {
+        "ok": true,
+        "output_hex": "363136323633"
+      },
+      "flags": 0,
+      "id": "hex/b2a_hex_abc",
+      "op": "b2a_hex",
+      "option1": 1,
+      "option2": 0
+    },
+    {
+      "data_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030303130323033303430353036303730383039306130623063306430653066313031313132313331343135313631373138313931613162316331643165316632303231323232333234323532363237323832393261326232633264326532663330333133323333333433353336333733383339336133623363336433653366343034313432343334343435343634373438343934613462346334643465346635303531353235333534353535363537353835393561356235633564356535663630363136323633363436353636363736383639366136623663366436653666373037313732373337343735373637373738373937613762376337643765376638303831383238333834383538363837383838393861386238633864386538663930393139323933393439353936393739383939396139623963396439653966613061316132613361346135613661376138613961616162616361646165616662306231623262336234623562366237623862396261626262636264626562666330633163326333633463356336633763386339636163626363636463656366643064316432643364346435643664376438643964616462646364646465646665306531653265336534653565366537653865396561656265636564656565666630663166326633663466356636663766386639666166626663666466656666"
+      },
+      "flags": 0,
+      "id": "hex/b2a_hex_all_bytes",
+      "op": "b2a_hex",
+      "option1": 1,
+      "option2": 0
+    },
+    {
+      "data_hex": "",
+      "expected": {
+        "ok": true,
+        "output_hex": ""
+      },
+      "flags": 0,
+      "id": "hex/b2a_hex_empty",
+      "op": "b2a_hex",
+      "option1": 1,
+      "option2": 0
+    },
+    {
+      "data_hex": "ff",
+      "expected": {
+        "ok": true,
+        "output_hex": "6666"
+      },
+      "flags": 0,
+      "id": "hex/b2a_hex_ff",
+      "op": "b2a_hex",
+      "option1": 1,
+      "option2": 0
+    },
+    {
+      "data_hex": "ffffffffffffffffffffffffffffffff",
+      "expected": {
+        "ok": true,
+        "output_hex": "6666666666666666666666666666666666666666666666666666666666666666"
+      },
+      "flags": 0,
+      "id": "hex/b2a_hex_ffs16",
+      "op": "b2a_hex",
+      "option1": 1,
+      "option2": 0
+    },
+    {
+      "data_hex": "",
+      "expected": {
+        "ok": true,
+        "output_hex": ""
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len0_bps-1",
+      "op": "b2a_hex",
+      "option1": -1,
+      "option2": 58
+    },
+    {
+      "data_hex": "",
+      "expected": {
+        "ok": true,
+        "output_hex": ""
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len0_bps-2",
+      "op": "b2a_hex",
+      "option1": -2,
+      "option2": 58
+    },
+    {
+      "data_hex": "",
+      "expected": {
+        "ok": true,
+        "output_hex": ""
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len0_bps-2147483648",
+      "op": "b2a_hex",
+      "option1": -2147483648,
+      "option2": 58
+    },
+    {
+      "data_hex": "",
+      "expected": {
+        "ok": true,
+        "output_hex": ""
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len0_bps-3",
+      "op": "b2a_hex",
+      "option1": -3,
+      "option2": 58
+    },
+    {
+      "data_hex": "",
+      "expected": {
+        "ok": true,
+        "output_hex": ""
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len0_bps-4",
+      "op": "b2a_hex",
+      "option1": -4,
+      "option2": 58
+    },
+    {
+      "data_hex": "",
+      "expected": {
+        "ok": true,
+        "output_hex": ""
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len0_bps-5",
+      "op": "b2a_hex",
+      "option1": -5,
+      "option2": 58
+    },
+    {
+      "data_hex": "",
+      "expected": {
+        "ok": true,
+        "output_hex": ""
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len0_bps0",
+      "op": "b2a_hex",
+      "option1": 0,
+      "option2": 58
+    },
+    {
+      "data_hex": "",
+      "expected": {
+        "ok": true,
+        "output_hex": ""
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len0_bps1",
+      "op": "b2a_hex",
+      "option1": 1,
+      "option2": 58
+    },
+    {
+      "data_hex": "",
+      "expected": {
+        "ok": true,
+        "output_hex": ""
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len0_bps2",
+      "op": "b2a_hex",
+      "option1": 2,
+      "option2": 58
+    },
+    {
+      "data_hex": "",
+      "expected": {
+        "ok": true,
+        "output_hex": ""
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len0_bps2147483647",
+      "op": "b2a_hex",
+      "option1": 2147483647,
+      "option2": 58
+    },
+    {
+      "data_hex": "",
+      "expected": {
+        "ok": true,
+        "output_hex": ""
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len0_bps3",
+      "op": "b2a_hex",
+      "option1": 3,
+      "option2": 58
+    },
+    {
+      "data_hex": "",
+      "expected": {
+        "ok": true,
+        "output_hex": ""
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len0_bps4",
+      "op": "b2a_hex",
+      "option1": 4,
+      "option2": 58
+    },
+    {
+      "data_hex": "",
+      "expected": {
+        "ok": true,
+        "output_hex": ""
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len0_bps5",
+      "op": "b2a_hex",
+      "option1": 5,
+      "option2": 58
+    },
+    {
+      "data_hex": "00",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len1_bps-1",
+      "op": "b2a_hex",
+      "option1": -1,
+      "option2": 58
+    },
+    {
+      "data_hex": "00",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len1_bps-2",
+      "op": "b2a_hex",
+      "option1": -2,
+      "option2": 58
+    },
+    {
+      "data_hex": "00",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len1_bps-2147483648",
+      "op": "b2a_hex",
+      "option1": -2147483648,
+      "option2": 58
+    },
+    {
+      "data_hex": "00",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len1_bps-3",
+      "op": "b2a_hex",
+      "option1": -3,
+      "option2": 58
+    },
+    {
+      "data_hex": "00",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len1_bps-4",
+      "op": "b2a_hex",
+      "option1": -4,
+      "option2": 58
+    },
+    {
+      "data_hex": "00",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len1_bps-5",
+      "op": "b2a_hex",
+      "option1": -5,
+      "option2": 58
+    },
+    {
+      "data_hex": "00",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len1_bps0",
+      "op": "b2a_hex",
+      "option1": 0,
+      "option2": 58
+    },
+    {
+      "data_hex": "00",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len1_bps1",
+      "op": "b2a_hex",
+      "option1": 1,
+      "option2": 58
+    },
+    {
+      "data_hex": "00",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len1_bps2",
+      "op": "b2a_hex",
+      "option1": 2,
+      "option2": 58
+    },
+    {
+      "data_hex": "00",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len1_bps2147483647",
+      "op": "b2a_hex",
+      "option1": 2147483647,
+      "option2": 58
+    },
+    {
+      "data_hex": "00",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len1_bps3",
+      "op": "b2a_hex",
+      "option1": 3,
+      "option2": 58
+    },
+    {
+      "data_hex": "00",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len1_bps4",
+      "op": "b2a_hex",
+      "option1": 4,
+      "option2": 58
+    },
+    {
+      "data_hex": "00",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len1_bps5",
+      "op": "b2a_hex",
+      "option1": 5,
+      "option2": 58
+    },
+    {
+      "data_hex": "0001",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303a3031"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len2_bps-1",
+      "op": "b2a_hex",
+      "option1": -1,
+      "option2": 58
+    },
+    {
+      "data_hex": "0001",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303031"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len2_bps-2",
+      "op": "b2a_hex",
+      "option1": -2,
+      "option2": 58
+    },
+    {
+      "data_hex": "0001",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303031"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len2_bps-2147483648",
+      "op": "b2a_hex",
+      "option1": -2147483648,
+      "option2": 58
+    },
+    {
+      "data_hex": "0001",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303031"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len2_bps-3",
+      "op": "b2a_hex",
+      "option1": -3,
+      "option2": 58
+    },
+    {
+      "data_hex": "0001",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303031"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len2_bps-4",
+      "op": "b2a_hex",
+      "option1": -4,
+      "option2": 58
+    },
+    {
+      "data_hex": "0001",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303031"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len2_bps-5",
+      "op": "b2a_hex",
+      "option1": -5,
+      "option2": 58
+    },
+    {
+      "data_hex": "0001",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303031"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len2_bps0",
+      "op": "b2a_hex",
+      "option1": 0,
+      "option2": 58
+    },
+    {
+      "data_hex": "0001",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303a3031"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len2_bps1",
+      "op": "b2a_hex",
+      "option1": 1,
+      "option2": 58
+    },
+    {
+      "data_hex": "0001",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303031"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len2_bps2",
+      "op": "b2a_hex",
+      "option1": 2,
+      "option2": 58
+    },
+    {
+      "data_hex": "0001",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303031"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len2_bps2147483647",
+      "op": "b2a_hex",
+      "option1": 2147483647,
+      "option2": 58
+    },
+    {
+      "data_hex": "0001",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303031"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len2_bps3",
+      "op": "b2a_hex",
+      "option1": 3,
+      "option2": 58
+    },
+    {
+      "data_hex": "0001",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303031"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len2_bps4",
+      "op": "b2a_hex",
+      "option1": 4,
+      "option2": 58
+    },
+    {
+      "data_hex": "0001",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303031"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len2_bps5",
+      "op": "b2a_hex",
+      "option1": 5,
+      "option2": 58
+    },
+    {
+      "data_hex": "000102",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303a30313a3032"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len3_bps-1",
+      "op": "b2a_hex",
+      "option1": -1,
+      "option2": 58
+    },
+    {
+      "data_hex": "000102",
+      "expected": {
+        "ok": true,
+        "output_hex": "303030313a3032"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len3_bps-2",
+      "op": "b2a_hex",
+      "option1": -2,
+      "option2": 58
+    },
+    {
+      "data_hex": "000102",
+      "expected": {
+        "ok": true,
+        "output_hex": "303030313032"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len3_bps-2147483648",
+      "op": "b2a_hex",
+      "option1": -2147483648,
+      "option2": 58
+    },
+    {
+      "data_hex": "000102",
+      "expected": {
+        "ok": true,
+        "output_hex": "303030313032"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len3_bps-3",
+      "op": "b2a_hex",
+      "option1": -3,
+      "option2": 58
+    },
+    {
+      "data_hex": "000102",
+      "expected": {
+        "ok": true,
+        "output_hex": "303030313032"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len3_bps-4",
+      "op": "b2a_hex",
+      "option1": -4,
+      "option2": 58
+    },
+    {
+      "data_hex": "000102",
+      "expected": {
+        "ok": true,
+        "output_hex": "303030313032"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len3_bps-5",
+      "op": "b2a_hex",
+      "option1": -5,
+      "option2": 58
+    },
+    {
+      "data_hex": "000102",
+      "expected": {
+        "ok": true,
+        "output_hex": "303030313032"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len3_bps0",
+      "op": "b2a_hex",
+      "option1": 0,
+      "option2": 58
+    },
+    {
+      "data_hex": "000102",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303a30313a3032"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len3_bps1",
+      "op": "b2a_hex",
+      "option1": 1,
+      "option2": 58
+    },
+    {
+      "data_hex": "000102",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303a30313032"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len3_bps2",
+      "op": "b2a_hex",
+      "option1": 2,
+      "option2": 58
+    },
+    {
+      "data_hex": "000102",
+      "expected": {
+        "ok": true,
+        "output_hex": "303030313032"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len3_bps2147483647",
+      "op": "b2a_hex",
+      "option1": 2147483647,
+      "option2": 58
+    },
+    {
+      "data_hex": "000102",
+      "expected": {
+        "ok": true,
+        "output_hex": "303030313032"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len3_bps3",
+      "op": "b2a_hex",
+      "option1": 3,
+      "option2": 58
+    },
+    {
+      "data_hex": "000102",
+      "expected": {
+        "ok": true,
+        "output_hex": "303030313032"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len3_bps4",
+      "op": "b2a_hex",
+      "option1": 4,
+      "option2": 58
+    },
+    {
+      "data_hex": "000102",
+      "expected": {
+        "ok": true,
+        "output_hex": "303030313032"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len3_bps5",
+      "op": "b2a_hex",
+      "option1": 5,
+      "option2": 58
+    },
+    {
+      "data_hex": "00010203",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303a30313a30323a3033"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len4_bps-1",
+      "op": "b2a_hex",
+      "option1": -1,
+      "option2": 58
+    },
+    {
+      "data_hex": "00010203",
+      "expected": {
+        "ok": true,
+        "output_hex": "303030313a30323033"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len4_bps-2",
+      "op": "b2a_hex",
+      "option1": -2,
+      "option2": 58
+    },
+    {
+      "data_hex": "00010203",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030303130323033"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len4_bps-2147483648",
+      "op": "b2a_hex",
+      "option1": -2147483648,
+      "option2": 58
+    },
+    {
+      "data_hex": "00010203",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030303130323a3033"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len4_bps-3",
+      "op": "b2a_hex",
+      "option1": -3,
+      "option2": 58
+    },
+    {
+      "data_hex": "00010203",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030303130323033"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len4_bps-4",
+      "op": "b2a_hex",
+      "option1": -4,
+      "option2": 58
+    },
+    {
+      "data_hex": "00010203",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030303130323033"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len4_bps-5",
+      "op": "b2a_hex",
+      "option1": -5,
+      "option2": 58
+    },
+    {
+      "data_hex": "00010203",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030303130323033"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len4_bps0",
+      "op": "b2a_hex",
+      "option1": 0,
+      "option2": 58
+    },
+    {
+      "data_hex": "00010203",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303a30313a30323a3033"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len4_bps1",
+      "op": "b2a_hex",
+      "option1": 1,
+      "option2": 58
+    },
+    {
+      "data_hex": "00010203",
+      "expected": {
+        "ok": true,
+        "output_hex": "303030313a30323033"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len4_bps2",
+      "op": "b2a_hex",
+      "option1": 2,
+      "option2": 58
+    },
+    {
+      "data_hex": "00010203",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030303130323033"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len4_bps2147483647",
+      "op": "b2a_hex",
+      "option1": 2147483647,
+      "option2": 58
+    },
+    {
+      "data_hex": "00010203",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303a303130323033"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len4_bps3",
+      "op": "b2a_hex",
+      "option1": 3,
+      "option2": 58
+    },
+    {
+      "data_hex": "00010203",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030303130323033"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len4_bps4",
+      "op": "b2a_hex",
+      "option1": 4,
+      "option2": 58
+    },
+    {
+      "data_hex": "00010203",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030303130323033"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len4_bps5",
+      "op": "b2a_hex",
+      "option1": 5,
+      "option2": 58
+    },
+    {
+      "data_hex": "0001020304",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303a30313a30323a30333a3034"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len5_bps-1",
+      "op": "b2a_hex",
+      "option1": -1,
+      "option2": 58
+    },
+    {
+      "data_hex": "0001020304",
+      "expected": {
+        "ok": true,
+        "output_hex": "303030313a303230333a3034"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len5_bps-2",
+      "op": "b2a_hex",
+      "option1": -2,
+      "option2": 58
+    },
+    {
+      "data_hex": "0001020304",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303031303230333034"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len5_bps-2147483648",
+      "op": "b2a_hex",
+      "option1": -2147483648,
+      "option2": 58
+    },
+    {
+      "data_hex": "0001020304",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030303130323a30333034"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len5_bps-3",
+      "op": "b2a_hex",
+      "option1": -3,
+      "option2": 58
+    },
+    {
+      "data_hex": "0001020304",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303031303230333a3034"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len5_bps-4",
+      "op": "b2a_hex",
+      "option1": -4,
+      "option2": 58
+    },
+    {
+      "data_hex": "0001020304",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303031303230333034"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len5_bps-5",
+      "op": "b2a_hex",
+      "option1": -5,
+      "option2": 58
+    },
+    {
+      "data_hex": "0001020304",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303031303230333034"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len5_bps0",
+      "op": "b2a_hex",
+      "option1": 0,
+      "option2": 58
+    },
+    {
+      "data_hex": "0001020304",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303a30313a30323a30333a3034"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len5_bps1",
+      "op": "b2a_hex",
+      "option1": 1,
+      "option2": 58
+    },
+    {
+      "data_hex": "0001020304",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303a303130323a30333034"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len5_bps2",
+      "op": "b2a_hex",
+      "option1": 2,
+      "option2": 58
+    },
+    {
+      "data_hex": "0001020304",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303031303230333034"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len5_bps2147483647",
+      "op": "b2a_hex",
+      "option1": 2147483647,
+      "option2": 58
+    },
+    {
+      "data_hex": "0001020304",
+      "expected": {
+        "ok": true,
+        "output_hex": "303030313a303230333034"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len5_bps3",
+      "op": "b2a_hex",
+      "option1": 3,
+      "option2": 58
+    },
+    {
+      "data_hex": "0001020304",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303a3031303230333034"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len5_bps4",
+      "op": "b2a_hex",
+      "option1": 4,
+      "option2": 58
+    },
+    {
+      "data_hex": "0001020304",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303031303230333034"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len5_bps5",
+      "op": "b2a_hex",
+      "option1": 5,
+      "option2": 58
+    },
+    {
+      "data_hex": "000102030405",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303a30313a30323a30333a30343a3035"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len6_bps-1",
+      "op": "b2a_hex",
+      "option1": -1,
+      "option2": 58
+    },
+    {
+      "data_hex": "000102030405",
+      "expected": {
+        "ok": true,
+        "output_hex": "303030313a303230333a30343035"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len6_bps-2",
+      "op": "b2a_hex",
+      "option1": -2,
+      "option2": 58
+    },
+    {
+      "data_hex": "000102030405",
+      "expected": {
+        "ok": true,
+        "output_hex": "303030313032303330343035"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len6_bps-2147483648",
+      "op": "b2a_hex",
+      "option1": -2147483648,
+      "option2": 58
+    },
+    {
+      "data_hex": "000102030405",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030303130323a303330343035"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len6_bps-3",
+      "op": "b2a_hex",
+      "option1": -3,
+      "option2": 58
+    },
+    {
+      "data_hex": "000102030405",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303031303230333a30343035"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len6_bps-4",
+      "op": "b2a_hex",
+      "option1": -4,
+      "option2": 58
+    },
+    {
+      "data_hex": "000102030405",
+      "expected": {
+        "ok": true,
+        "output_hex": "303030313032303330343a3035"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len6_bps-5",
+      "op": "b2a_hex",
+      "option1": -5,
+      "option2": 58
+    },
+    {
+      "data_hex": "000102030405",
+      "expected": {
+        "ok": true,
+        "output_hex": "303030313032303330343035"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len6_bps0",
+      "op": "b2a_hex",
+      "option1": 0,
+      "option2": 58
+    },
+    {
+      "data_hex": "000102030405",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303a30313a30323a30333a30343a3035"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len6_bps1",
+      "op": "b2a_hex",
+      "option1": 1,
+      "option2": 58
+    },
+    {
+      "data_hex": "000102030405",
+      "expected": {
+        "ok": true,
+        "output_hex": "303030313a303230333a30343035"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len6_bps2",
+      "op": "b2a_hex",
+      "option1": 2,
+      "option2": 58
+    },
+    {
+      "data_hex": "000102030405",
+      "expected": {
+        "ok": true,
+        "output_hex": "303030313032303330343035"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len6_bps2147483647",
+      "op": "b2a_hex",
+      "option1": 2147483647,
+      "option2": 58
+    },
+    {
+      "data_hex": "000102030405",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030303130323a303330343035"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len6_bps3",
+      "op": "b2a_hex",
+      "option1": 3,
+      "option2": 58
+    },
+    {
+      "data_hex": "000102030405",
+      "expected": {
+        "ok": true,
+        "output_hex": "303030313a3032303330343035"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len6_bps4",
+      "op": "b2a_hex",
+      "option1": 4,
+      "option2": 58
+    },
+    {
+      "data_hex": "000102030405",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303a30313032303330343035"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len6_bps5",
+      "op": "b2a_hex",
+      "option1": 5,
+      "option2": 58
+    },
+    {
+      "data_hex": "00010203040506",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303a30313a30323a30333a30343a30353a3036"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len7_bps-1",
+      "op": "b2a_hex",
+      "option1": -1,
+      "option2": 58
+    },
+    {
+      "data_hex": "00010203040506",
+      "expected": {
+        "ok": true,
+        "output_hex": "303030313a303230333a303430353a3036"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len7_bps-2",
+      "op": "b2a_hex",
+      "option1": -2,
+      "option2": 58
+    },
+    {
+      "data_hex": "00010203040506",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030303130323033303430353036"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len7_bps-2147483648",
+      "op": "b2a_hex",
+      "option1": -2147483648,
+      "option2": 58
+    },
+    {
+      "data_hex": "00010203040506",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030303130323a3033303430353a3036"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len7_bps-3",
+      "op": "b2a_hex",
+      "option1": -3,
+      "option2": 58
+    },
+    {
+      "data_hex": "00010203040506",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303031303230333a303430353036"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len7_bps-4",
+      "op": "b2a_hex",
+      "option1": -4,
+      "option2": 58
+    },
+    {
+      "data_hex": "00010203040506",
+      "expected": {
+        "ok": true,
+        "output_hex": "303030313032303330343a30353036"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len7_bps-5",
+      "op": "b2a_hex",
+      "option1": -5,
+      "option2": 58
+    },
+    {
+      "data_hex": "00010203040506",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030303130323033303430353036"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len7_bps0",
+      "op": "b2a_hex",
+      "option1": 0,
+      "option2": 58
+    },
+    {
+      "data_hex": "00010203040506",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303a30313a30323a30333a30343a30353a3036"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len7_bps1",
+      "op": "b2a_hex",
+      "option1": 1,
+      "option2": 58
+    },
+    {
+      "data_hex": "00010203040506",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303a303130323a303330343a30353036"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len7_bps2",
+      "op": "b2a_hex",
+      "option1": 2,
+      "option2": 58
+    },
+    {
+      "data_hex": "00010203040506",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030303130323033303430353036"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len7_bps2147483647",
+      "op": "b2a_hex",
+      "option1": 2147483647,
+      "option2": 58
+    },
+    {
+      "data_hex": "00010203040506",
+      "expected": {
+        "ok": true,
+        "output_hex": "30303a3031303230333a303430353036"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len7_bps3",
+      "op": "b2a_hex",
+      "option1": 3,
+      "option2": 58
+    },
+    {
+      "data_hex": "00010203040506",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030303130323a3033303430353036"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len7_bps4",
+      "op": "b2a_hex",
+      "option1": 4,
+      "option2": 58
+    },
+    {
+      "data_hex": "00010203040506",
+      "expected": {
+        "ok": true,
+        "output_hex": "303030313a30323033303430353036"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_len7_bps5",
+      "op": "b2a_hex",
+      "option1": 5,
+      "option2": 58
+    },
+    {
+      "data_hex": "0f10f0ff",
+      "expected": {
+        "ok": true,
+        "output_hex": "3066313066306666"
+      },
+      "flags": 0,
+      "id": "hex/b2a_hex_mixed",
+      "op": "b2a_hex",
+      "option1": 1,
+      "option2": 0
+    },
+    {
+      "data_hex": "616263",
+      "expected": {
+        "ok": true,
+        "output_hex": "363136323633"
+      },
+      "flags": 0,
+      "id": "hex/b2a_hex_no_sep_bps2",
+      "op": "b2a_hex",
+      "option1": 2,
+      "option2": 0
+    },
+    {
+      "data_hex": "00",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030"
+      },
+      "flags": 0,
+      "id": "hex/b2a_hex_nul",
+      "op": "b2a_hex",
+      "option1": 1,
+      "option2": 0
+    },
+    {
+      "data_hex": "616263",
+      "expected": {
+        "cpython_error": "OverflowError: Python int too large to convert to C int",
+        "error_category": "overflow",
+        "ok": false
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_overflow_neg",
+      "op": "b2a_hex",
+      "option1": -2147483649,
+      "option2": 58
+    },
+    {
+      "data_hex": "616263",
+      "expected": {
+        "cpython_error": "OverflowError: Python int too large to convert to C int",
+        "error_category": "overflow",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/b2a_hex_overflow_no_sep",
+      "op": "b2a_hex",
+      "option1": 2147483648,
+      "option2": 0
+    },
+    {
+      "data_hex": "616263",
+      "expected": {
+        "cpython_error": "OverflowError: Python int too large to convert to C int",
+        "error_category": "overflow",
+        "ok": false
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_overflow_pos",
+      "op": "b2a_hex",
+      "option1": 2147483648,
+      "option2": 58
+    },
+    {
+      "data_hex": "6162636465",
+      "expected": {
+        "ok": true,
+        "output_hex": "363100363236330036343635"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_sep_0_len5_bps2",
+      "op": "b2a_hex",
+      "option1": 2,
+      "option2": 0
+    },
+    {
+      "data_hex": "6162636465",
+      "expected": {
+        "ok": true,
+        "output_hex": "3631ff36323633ff36343635"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_sep_255_len5_bps2",
+      "op": "b2a_hex",
+      "option1": 2,
+      "option2": 255
+    },
+    {
+      "data_hex": "6162636465",
+      "expected": {
+        "ok": true,
+        "output_hex": "36312d363236332d36343635"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_sep_45_len5_bps2",
+      "op": "b2a_hex",
+      "option1": 2,
+      "option2": 45
+    },
+    {
+      "data_hex": "6162636465",
+      "expected": {
+        "ok": true,
+        "output_hex": "36313a363236333a36343635"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_sep_58_len5_bps2",
+      "op": "b2a_hex",
+      "option1": 2,
+      "option2": 58
+    },
+    {
+      "data_hex": "6162636465",
+      "expected": {
+        "ok": true,
+        "output_hex": "36315f363236335f36343635"
+      },
+      "flags": 32,
+      "id": "hex/b2a_hex_sep_95_len5_bps2",
+      "op": "b2a_hex",
+      "option1": 2,
+      "option2": 95
+    },
+    {
+      "data_hex": "00000000000000000000000000000000",
+      "expected": {
+        "ok": true,
+        "output_hex": "3030303030303030303030303030303030303030303030303030303030303030"
+      },
+      "flags": 0,
+      "id": "hex/b2a_hex_zeros16",
+      "op": "b2a_hex",
+      "option1": 1,
+      "option2": 0
+    },
+    {
+      "data_hex": "616263646566",
+      "expected": {
+        "ok": true,
+        "output_hex": "363136323633363436353636"
+      },
+      "flags": 0,
+      "id": "hex/hexlify_nosep",
+      "op": "hexlify",
+      "option1": 1,
+      "option2": 0
+    },
+    {
+      "data_hex": "616263",
+      "expected": {
+        "cpython_error": "OverflowError: Python int too large to convert to C int",
+        "error_category": "overflow",
+        "ok": false
+      },
+      "flags": 32,
+      "id": "hex/hexlify_overflow",
+      "op": "hexlify",
+      "option1": 2147483648,
+      "option2": 58
+    },
+    {
+      "data_hex": "616263646566",
+      "expected": {
+        "ok": true,
+        "output_hex": "363136323a363336343a36353636"
+      },
+      "flags": 32,
+      "id": "hex/hexlify_sep",
+      "op": "hexlify",
+      "option1": 2,
+      "option2": 58
+    },
+    {
+      "data_hex": "36317a7a",
+      "expected": {
+        "cpython_error": "Error: Non-hexadecimal digit found",
+        "error_category": "alphabet",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/unhexlify_invalid",
+      "op": "unhexlify",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "3631363236",
+      "expected": {
+        "cpython_error": "Error: Odd-length string",
+        "error_category": "length",
+        "ok": false
+      },
+      "flags": 0,
+      "id": "hex/unhexlify_odd",
+      "op": "unhexlify",
+      "option1": 0,
+      "option2": 0
+    },
+    {
+      "data_hex": "363136323633",
+      "expected": {
+        "ok": true,
+        "output_hex": "616263"
+      },
+      "flags": 0,
+      "id": "hex/unhexlify_valid",
+      "op": "unhexlify",
+      "option1": 0,
+      "option2": 0
+    }
+  ],
+  "category": "hex",
+  "oracle": {
+    "implementation": "cpython",
+    "version": "3.12.3"
+  },
+  "schema_version": 1
+}
