@@ -6,7 +6,10 @@ now run** with the pinned Mojo 1.2.0 (`2016d0cd`) compiler; the statuses below
 record the verified v0.1.0 scope. Phase 5 changed only the internal CRC-32
 lookup-table representation (immutable `comptime StaticTuple`, preserving CRC
 semantics); Phase 6 release preparation made no behavioral or compatibility
-changes and preserved the tested contract below. Evidence:
+changes and preserved the tested contract below. v0.1.0 was published
+2026-12-29 as source tag `binascii-v0.1.0` plus source-only GitHub Release
+(<https://github.com/adarshsoloman/pyromojo/releases/tag/binascii-v0.1.0>).
+Evidence:
 
 - Phase 1 oracle probes:
   [`../probes/cpython_behavior_results.json`](../probes/cpython_behavior_results.json)

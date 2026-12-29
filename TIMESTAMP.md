@@ -646,3 +646,164 @@ Added shared sift-up and early-stop sift-down helpers, a private framed CLI for 
 - No standalone packaged distribution artifact (wheel/Conda/`.mojopkg`) exists;
   v0.1.0 is a source release inside the PyroMojo monorepo, published as source
   tag `re-v0.1.0` plus source-only GitHub Release on 2026-12-28.
+
+# Work Log — 2026-12-29
+
+## PyroMojo binascii v0.1.0 — Phases 1–6 and Release
+
+### Release
+
+- Published the native Mojo `binascii` v0.1.0 source release covering the
+  approved CPython 3.12.3 `binascii` v0.1.0 scope: native package
+  `mojo_binascii` under `libraries/binascii/mojo/mojo_binascii/` with
+  `a2b_uu`, `b2a_uu`, `a2b_base64`, `b2a_base64`, `a2b_qp`, `b2a_qp`,
+  `a2b_hex`, `b2a_hex`, `hexlify`, `unhexlify`, `crc32`, `crc_hqx`,
+  `MAX_OUTPUT_BYTES = 1073741824`, `MAX_UU_BYTES = 45`, borrowed
+  `Span[UInt8, _]` inputs, owned `List[UInt8]` outputs, `UInt32`/`UInt16`
+  checksums, and deterministic Mojo error categories. Python
+  `Error`/`Incomplete` classes are not exported (matching the Phase 4
+  decision; `Incomplete` had no raise path in probed CPython 3.12.3 behavior).
+- Phases 1–5 implementation, validation, review, and benchmarking were
+  committed in **`783e267`** (`feat(binascii): implement native Mojo binascii
+  v0.1.0`).
+- Release commit: **`8064ceab67169ca8fe014d22d20ec1cd752d8280`**
+  (`release(binascii): prepare v0.1.0`).
+- Created and pushed annotated tag **`binascii-v0.1.0`** (tag object
+  `b2f0dde8b3eaece30dfa739368b02388b424d573`), pointing to release commit
+  `8064ceab67169ca8fe014d22d20ec1cd752d8280`.
+- Published GitHub release: **[PyroMojo binascii v0.1.0](https://github.com/adarshsoloman/pyromojo/releases/tag/binascii-v0.1.0)**
+  (published `2026-12-29T18:16:09Z` UTC / 2026-12-29 local; not draft or
+  prerelease; source-only release with 0 assets; release body synchronized to
+  `libraries/binascii/docs/GITHUB_RELEASE_DRAFT.md`).
+- Published-status documentation follow-up committed and pushed to
+  `origin/main` after the release commit. No existing commit was amended or
+  rewritten.
+
+### Phase history in this release
+
+- **Phase 1:** lightweight reconnaissance and design under
+  `libraries/binascii/` — CPython 3.12.3 `binascii` behavior probes, API
+  scope, compatibility matrix, Mojo feasibility probes, algorithm research,
+  architecture, security analysis, testing strategy, implementation plan,
+  licensing/provenance, and Phase 1 report.
+- **Phase 2:** native Mojo implementation of the seven modules
+  (`__init__`, `common`, `hex`, `base64`, `uu`, `qp`, `crc`), native Mojo
+  tests (7 executables / 35 tests), Python smoke tests (5) and framed CLI,
+  and implementation/error documentation. Preserved CPython quirks including
+  UU empty input → 32 NUL bytes, the UU length formula, Base64
+  permissive/strict behavior and unchecked pad bits, quoted-printable option
+  combinations, hex odd-length precedence and signed separator grouping, and
+  CRC vectors/incremental semantics.
+- **Phase 3:** CPython 3.12.3 differential validation — golden corpus 6,920,
+  curated live differential 6,920, exhaustive single-byte 5,888, exhaustive
+  ordered two-byte 1,507,328, deterministic three-byte partition 62,192
+  (full 16.7M space not exhausted), randomized 4,800 (4 seeds), metamorphic
+  960, adversarial 1,242 plus 10 CLI framing checks; 0 mismatches.
+- **Phase 4:** independent code review and documentation — production
+  re-review, 232,279 additional edge-case probes (0 mismatches), added decode
+  output-independence/input-immutability regression test (native suite 34 → 35
+  tests), and `CODE_REVIEW.md` / `REVIEW_FINDINGS.md` / Phase 4 report.
+- **Phase 5:** correctness-gated performance benchmarking and analysis — 152
+  deterministic workloads (5,679,002-byte dataset, SHA-256
+  `070c8992e22d891eba347bef265a0077f0aa181341f340fc392df5f9e5a627f0`), 5 runs,
+  152/152 exact byte validation; replaced per-call CRC-32 table construction
+  with an immutable `comptime StaticTuple[UInt32, 256]` table (16 B batch
+  latency 160.81 → 12.92 ns; 12.44× Mojo; vs CPython 0.56× → 6.91×). Family
+  medians (CPython/Mojo): hex 0.33×, base64 0.31×, UU 3.20×,
+  quoted-printable 0.78×, checksum 1.00×; results are single-host,
+  workload-scoped, not universal speedup claims.
+- **Phase 6:** release preparation and publication — root `README.md` catalog
+  row 15 / counts / benchmark paragraph / license attribution / repository
+  structure, `THIRD_PARTY_NOTICES.md` binascii notice, root `pixi.toml`
+  `test-binascii`, `scripts/run_all_tests.py` `binascii_` native suite +
+  exact CPython 3.12.3 golden drift check, `scripts/run_library_tests.py`
+  binascii vector/pytest integration, library `pixi.toml` test delegation,
+  release-ready library README, `CHANGELOG.md`, `RELEASE_NOTES.md`,
+  `docs/GITHUB_RELEASE_DRAFT.md`, `docs/RELEASE_CHECKLIST.md`, and
+  `docs/PHASE_6_REPORT.md`; release commit, annotated tag, push, and
+  source-only GitHub Release.
+
+### Verification
+
+- Confirmed pinned toolchain: Mojo **1.2.0 (`2016d0cd`)** at
+  `.pixi/envs/default/bin/mojo` with
+  `MODULAR_HOME=$PWD/.pixi/envs/default/share/max`; exact CPython **3.12.3** at
+  `/usr/bin/python3.12`; Python **3.13.14** at `.venv/bin/python` for tests and
+  orchestration only; Ruff **0.17.4**. Pixi CLI remains unavailable
+  (`pixi: not found`), so no `pixi.lock`, solve, install, Pixi task, or full
+  root `scripts/run_all_tests.py` validation is claimed.
+- Native/smoke tests:
+  `PYTHONDONTWRITEBYTECODE=1 .venv/bin/python libraries/binascii/tests/run_tests.py`
+  exited 0 — **35 native tests** across 7 executables and **5 pytest smoke
+  tests**.
+- Phase 3 suite:
+  `PYTHONDONTWRITEBYTECODE=1 .venv/bin/python libraries/binascii/tests/python/run_phase3.py`
+  exited 0 — golden 6,920; drift 5/5; differential 6,920; single-byte 5,888;
+  two-byte 1,507,328; three-byte partition 62,192; randomized 4,800;
+  metamorphic 960; adversarial 1,242 + framing 10; 0 mismatches.
+- Golden drift check via exact CPython 3.12.3 and via driver Python both
+  exited 0 (`golden corpus matches CPython 3.12.3 oracle (no drift)`).
+- Root integration: `scripts/run_library_tests.py binascii` (pinned Mojo on
+  `PATH`, `MODULAR_HOME` set) exited 0 — golden drift pass, 5 pytest pass,
+  7 native executables / 35 tests pass, `binascii: all tests passed`. Root
+  `scripts/run_all_tests.py` exits 1 at the existing Fractions/Pixi
+  prerequisite (`run_all_tests: Fractions tests require Pixi and its isolated
+  workspace`).
+- Benchmark integrity: `validate_results.py` passed for baseline and optimized
+  results (152 workloads, 5 families, 5 runs); fresh `run_benchmarks.py --runs 1`
+  correctness validation exited 0 with 152 workloads exact byte match against
+  CPython 3.12.3 (temporary output `/tmp/binascii_release_validation.json`, not
+  committed).
+- Static checks: Ruff check `All checks passed!`; Ruff format check `496 files
+  already formatted`; 16 binascii Python files byte-compile; 11 JSON files
+  parse; both Pixi TOMLs parse with `tomllib`; Markdown local links 267 checked
+  across 37 files, 0 missing; `git diff --check` clean.
+- Publication verified: `git ls-remote origin refs/heads/main
+  refs/tags/binascii-v0.1.0` confirmed release commit `8064cea` on `main` and
+  annotated tag `binascii-v0.1.0` object
+  `b2f0dde8b3eaece30dfa739368b02388b424d573` pointing to
+  `8064ceab67169ca8fe014d22d20ec1cd752d8280`; GitHub Release `PyroMojo
+  binascii v0.1.0` is visible, `draft=false`, `prerelease=false`, 0 assets,
+  published `2026-12-29T18:16:09Z` UTC
+  (<https://github.com/adarshsoloman/pyromojo/releases/tag/binascii-v0.1.0>),
+  with body matching `libraries/binascii/docs/GITHUB_RELEASE_DRAFT.md`.
+  Working tree clean and `main` synchronized with `origin/main` after the
+  status/documentation follow-up commit.
+
+### Files changed
+
+- Release commit `8064cea` added `libraries/binascii/CHANGELOG.md`,
+  `libraries/binascii/RELEASE_NOTES.md`,
+  `libraries/binascii/docs/GITHUB_RELEASE_DRAFT.md`,
+  `libraries/binascii/docs/RELEASE_CHECKLIST.md`, and
+  `libraries/binascii/docs/PHASE_6_REPORT.md`; updated
+  `libraries/binascii/README.md`, `docs/IMPLEMENTATION.md`, `docs/ERRORS.md`,
+  `docs/COMPATIBILITY_MATRIX.md`, `libraries/binascii/pixi.toml`, root
+  `README.md`, `THIRD_PARTY_NOTICES.md`, `pixi.toml`,
+  `scripts/run_all_tests.py`, and `scripts/run_library_tests.py`.
+- Published-status follow-up updated root `README.md`,
+  `libraries/binascii/README.md`, `CHANGELOG.md`, `RELEASE_NOTES.md`,
+  `docs/GITHUB_RELEASE_DRAFT.md`, `docs/RELEASE_CHECKLIST.md`,
+  `docs/PHASE_6_REPORT.md`, `docs/IMPLEMENTATION.md`,
+  `docs/COMPATIBILITY_MATRIX.md`, and this `TIMESTAMP.md` work log.
+
+### Notes and documented limitations
+
+- Compatibility is scoped to tested CPython 3.12.3 behavior within the
+  documented typed v0.1.0 API; it is not full CPython `binascii` compatibility
+  or a drop-in replacement. The complete 16,777,216-input three-byte space was
+  not exhausted (deterministic 2,704-input partition only).
+- Documented typed deviations remain: no Python `str`/buffer protocol/
+  non-contiguous memoryview inputs; no Python exception classes or exact
+  messages (deterministic Mojo categories instead); no Latin-1 `str`
+  separator; no arbitrary-int CRC masking/coercion; historical HQX functions
+  absent from CPython 3.12.3 and not implemented.
+- Bulk performance trails CPython for hex, Base64, CRC-32 at ≥256 B, and most
+  quoted-printable workloads; measurements are single-host and
+  workload-scoped. `MAX_OUTPUT_BYTES` is a logical output guard, not a process
+  RSS ceiling or complete DoS immunity claim.
+- Pixi CLI was unavailable; no Pixi lockfile, solve/install, or task
+  validation is claimed. No standalone distribution artifact
+  (wheel/Conda/`.mojopkg`) exists; v0.1.0 is a source release inside the
+  PyroMojo monorepo, published as source tag `binascii-v0.1.0` plus
+  source-only GitHub Release on 2026-12-29.

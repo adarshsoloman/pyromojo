@@ -2,20 +2,26 @@
 
 Date: 2026-12-29
 Repository: `/mnt/games/ADARSH/7_Programming Files/4. my_projects/1_pyromojo`
-Branch: `main` · Entry HEAD: `783e267`
-(`feat(binascii): implement native Mojo binascii v0.1.0`)
+Branch: `main` · Release commit:
+`8064ceab67169ca8fe014d22d20ec1cd752d8280`
+(`release(binascii): prepare v0.1.0`)
 
 ## 1. Release readiness verdict
 
-**Prepared release candidate — commit, tag, and publication execution pending.**
+**Published — binascii v0.1.0 released on 2026-12-29.**
 
 All correctness, compatibility, documentation, licensing, benchmark-integrity,
-and direct repository-integration gates passed for the prepared source tree.
-This checklist initially recorded preparation status; after publication the
-verified commit hash, tag object, GitHub Release URL, and UTC timestamp are
-recorded below and in [`PHASE_6_REPORT.md`](PHASE_6_REPORT.md). The Pixi CLI is
-unavailable in this environment (`pixi: not found`), so no Pixi task execution,
-lockfile, or full root `scripts/run_all_tests.py` validation is claimed.
+and direct repository-integration gates passed for the release source tree.
+After the scoped release commit, the annotated source tag `binascii-v0.1.0`
+(tag object `b2f0dde8b3eaece30dfa739368b02388b424d573`), and the source-only
+GitHub Release (`PyroMojo binascii v0.1.0`,
+<https://github.com/adarshsoloman/pyromojo/releases/tag/binascii-v0.1.0>) were
+created, pushed, and verified (`draft=false`, `prerelease=false`, 0 assets;
+published `2026-12-29T18:16:09Z` UTC). The tag points to release commit
+`8064ceab67169ca8fe014d22d20ec1cd752d8280`
+(`release(binascii): prepare v0.1.0`). The Pixi CLI is unavailable in this
+environment (`pixi: not found`), so no Pixi task execution, lockfile, or full
+root `scripts/run_all_tests.py` validation is claimed.
 
 ## 2. Environment verification — Passed
 
@@ -194,8 +200,8 @@ benchmark result files, and production/test source behavior.
 
 ## 10. Version and metadata consistency — Passed
 
-- Version: **binascii v0.1.0**; planned tag `binascii-v0.1.0`; planned
-  source-only GitHub Release title `PyroMojo binascii v0.1.0`.
+- Version and release: **binascii v0.1.0**, released 2026-12-29 as source tag
+  `binascii-v0.1.0` plus source-only GitHub Release `PyroMojo binascii v0.1.0`.
 - `libraries/binascii/pixi.toml`: workspace name `pyromojo-binascii`,
   `version = "0.1.0"`, description
   `"PyroMojo native Mojo binascii port (v0.1.0 source release)."`, dependencies
@@ -208,10 +214,10 @@ benchmark result files, and production/test source behavior.
   CPython 3.12.3 golden drift check, and helper.
 - Root `scripts/run_library_tests.py`: added `binascii` vector command, pinned
   reference Python helper, pytest path, and usage entry.
-- Root `README.md`: added library row 15, updated counts (13 published source
-  tags at preparation time / 15 implemented / 15,649 golden cases / 679 native
-  + 918 pytest cases), benchmark paragraph/link, reference-license row, Pixi
-  notes, and repository structure entry.
+- Root `README.md`: added library row 15 (`Source tag + GitHub Release`),
+  updated counts (14 published source tags / 15 implemented / 15,649 golden
+  cases / 679 native + 918 pytest cases), benchmark paragraph/link,
+  reference-license row, Pixi notes, and repository structure entry.
 
 ## 11. Repository integration and static validation — Passed (direct; Pixi unavailable)
 
@@ -222,25 +228,31 @@ benchmark result files, and production/test source behavior.
 | Python byte-compilation (`libraries/binascii/**/*.py`) | exit 0 — 16 files |
 | JSON parsing (`libraries/binascii/**/*.json`) | exit 0 — 11 files |
 | TOML parsing (root `pixi.toml`, `libraries/binascii/pixi.toml`) | exit 0 — 2 files |
-| Markdown local-link validation (root changed docs + `libraries/binascii/**/*.md`) | exit 0 — **270 local links checked in 37 files, 0 missing** |
+| Markdown local-link validation (root changed docs + `libraries/binascii/**/*.md`) | exit 0 — **267 local links checked in 37 files, 0 missing** |
 | `git diff --check` | exit 0 — clean |
 
-## 12. Git hygiene and publication checkpoints — Pending execution
+## 12. Git hygiene and publication checkpoints — Completed and verified
 
-Initial state: branch `main`, HEAD `783e267`, clean working tree. Phase 6
-preparation changes are currently unstaged/uncommitted; no commits, pushes,
-tags, or GitHub Releases have been created at this checklist snapshot.
+Initial Phase 6 state: branch `main`, HEAD `783e267`, clean working tree. The
+scoped release preparation changes were committed as
+`8064ceab67169ca8fe014d22d20ec1cd752d8280`
+(`release(binascii): prepare v0.1.0`) and pushed to `origin/main`; the
+published-status documentation follow-up is committed on `main`. No unrelated
+changes were staged, no existing commit was amended, and the working tree is
+clean after the follow-up.
 
 | Checkpoint | Action | Status |
 |---|---|---|
-| A | Commit scoped release preparation changes on `main` and push | **Pending execution** |
-| B | Create and push annotated tag `binascii-v0.1.0` pointing to release commit | **Pending execution** |
-| C | Publish source-only GitHub Release `PyroMojo binascii v0.1.0` | **Pending execution** |
+| A | Commit scoped release preparation changes on `main` and push | **Completed** — `8064cea` on `origin/main` |
+| B | Create and push annotated tag `binascii-v0.1.0` pointing to release commit | **Completed** — tag object `b2f0dde8b3eaece30dfa739368b02388b424d573` points to `8064cea` |
+| C | Publish source-only GitHub Release `PyroMojo binascii v0.1.0` | **Completed and verified** — `draft=false`, `prerelease=false`, 0 assets, <https://github.com/adarshsoloman/pyromojo/releases/tag/binascii-v0.1.0> |
 
-Intended commit message: `release(binascii): prepare v0.1.0`. Intended tag:
-`binascii-v0.1.0` (annotated). Intended release title:
-`PyroMojo binascii v0.1.0`; release type: initial stable source-only; body:
-`libraries/binascii/docs/GITHUB_RELEASE_DRAFT.md`.
+Actual commit message: `release(binascii): prepare v0.1.0`. Actual tag:
+`binascii-v0.1.0`. Actual release title: `PyroMojo binascii v0.1.0`; release
+type: initial stable source-only; body:
+`libraries/binascii/docs/GITHUB_RELEASE_DRAFT.md` (updated to match the
+published release body). Verification performed with local Git,
+`git ls-remote`, and `gh release view`.
 
 ## 13. Known limitations and residual risks
 
@@ -256,3 +268,5 @@ Intended commit message: `release(binascii): prepare v0.1.0`. Intended tag:
   quoted-printable workloads; measurements are single-host and workload-scoped.
 - `MAX_OUTPUT_BYTES` is a logical output-size guard, not a process RSS ceiling
   or complete DoS immunity claim.
+
+**Decision: PHASE 6 COMPLETE — BINASCII V0.1.0 PUBLISHED**

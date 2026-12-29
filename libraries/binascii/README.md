@@ -1,14 +1,16 @@
 # binascii (Mojo port)
 
-**Status:** Phase 6 — Release Preparation & Publication — release prepared for
-v0.1.0 (2026-12-29). The native `mojo_binascii` package implements the approved
-CPython 3.12.3 `binascii` surface under
+**Status:** Phase 6 — Release Preparation & Publication — **v0.1.0 published
+2026-12-29** as source tag `binascii-v0.1.0` plus source-only GitHub Release
+(<https://github.com/adarshsoloman/pyromojo/releases/tag/binascii-v0.1.0>;
+published 2026-12-29T18:16:09Z UTC). The native `mojo_binascii` package
+implements the approved CPython 3.12.3 `binascii` surface under
 `libraries/binascii/mojo/mojo_binascii/`, passed the formal Phase 3
 differential, golden, exhaustive, randomized, metamorphic, and adversarial
 suites with zero mismatches, passed the Phase 4 independent engineering review,
 completed Phase 5 correctness-gated benchmarking against CPython 3.12.3 (152
-workloads, 5 runs), and completed Phase 6 release preparation and root
-integration. Publication verification is recorded in
+workloads, 5 runs), and completed Phase 6 release preparation, root
+integration, and publication. Publication verification is recorded in
 [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) and
 [`docs/PHASE_6_REPORT.md`](docs/PHASE_6_REPORT.md). See also
 [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md),
@@ -281,3 +283,12 @@ modules, tests, golden corpus, probes, and benchmark results were not modified.
 No historical Phase 1–5 artifacts were removed or rewritten. The generated
 `benchmarks/datasets/workloads.bin` remains gitignored and is not published.
 Pixi is unavailable (`pixi: not found`), and no Pixi validation is claimed.
+
+Publication verified: release commit
+`8064ceab67169ca8fe014d22d20ec1cd752d8280`
+(`release(binascii): prepare v0.1.0`); annotated source tag `binascii-v0.1.0`
+(tag object `b2f0dde8b3eaece30dfa739368b02388b424d573`) pointing to that
+commit; source-only GitHub Release `PyroMojo binascii v0.1.0`
+(<https://github.com/adarshsoloman/pyromojo/releases/tag/binascii-v0.1.0>,
+published `2026-12-29T18:16:09Z` UTC, `draft=false`, `prerelease=false`,
+0 assets). Post-publication status documentation is committed on `main`.

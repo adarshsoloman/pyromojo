@@ -4,14 +4,14 @@ All notable changes to the `binascii` native Mojo port will be documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and
 [Semantic Versioning](https://semver.org/).
 
-## [binascii-v0.1.0] — 2026-12-29 (release candidate)
+## [binascii-v0.1.0] — 2026-12-29 (released)
 
 Initial native Mojo implementation of the approved v0.1.0 surface of CPython
 3.12.3's `binascii` module, verified differentially against the exact CPython
-3.12.3 oracle and benchmarked on 152 workloads. Release preparation completed
-2026-12-29; publication status is recorded in
-[`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) and
-[`README.md`](README.md).
+3.12.3 oracle and benchmarked on 152 workloads. Released 2026-12-29 as source
+tag `binascii-v0.1.0` plus source-only GitHub Release
+(<https://github.com/adarshsoloman/pyromojo/releases/tag/binascii-v0.1.0>;
+published 2026-12-29T18:16:09Z UTC).
 
 ### Added
 

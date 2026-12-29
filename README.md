@@ -13,7 +13,7 @@ Verified against the originals. Benchmarked honestly.
 [![Tests](https://github.com/adarshsoloman/pyromojo/actions/workflows/tests.yml/badge.svg)](https://github.com/adarshsoloman/pyromojo/actions/workflows/tests.yml)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%99%A5-ea4aaa.svg?style=flat-square)](https://github.com/sponsors/adarshsoloman)
 
-<sub>13 published source tags &nbsp;·&nbsp; 15 implemented &nbsp;·&nbsp; 15,649 golden cases &nbsp;·&nbsp; 679 native test functions + 918 pytest cases &nbsp;·&nbsp; every number below is measured, not claimed</sub>
+<sub>14 published source tags &nbsp;·&nbsp; 15 implemented &nbsp;·&nbsp; 15,649 golden cases &nbsp;·&nbsp; 679 native test functions + 918 pytest cases &nbsp;·&nbsp; every number below is measured, not claimed</sub>
 
 </div>
 
@@ -69,9 +69,9 @@ A Mojo port is **not assumed to be faster** than an optimized native implementat
 | 12 | [Base64](libraries/base64/) | `v0.1.0` | Source tag + GitHub Release | Native Base16, Base32/Base32hex, Base64, multiline, Base85, and Ascii85 byte codecs | 4,125 golden vectors · 24 native + 46 pytest cases · 200 benchmark workloads |
 | 13 | [CSV](libraries/csv/) | `v0.1.0` | Source tag + GitHub Release | Native CSV parsing/writing (`Dialect`, `ReaderOptions`, `parse_csv`, `write_csv`, built-in dialects) | 874 golden cases · 4,654 differential requests · 24 native + 23 pytest cases · 50 benchmark workloads |
 | 14 | [Regex](libraries/re/) | `v0.1.0` | Source tag + GitHub Release | Native regular-expression engine (`compile`, `search`, `match_prefix`, `fullmatch`, `findall`, `finditer`, `split`, `sub`, `subn`, `escape`, `Pattern`, `Match`) | 1,306 golden cases · 392 differential + 19,232 Unicode matrix · 44 native + 16 pytest cases · 185 benchmark workloads |
-| 15 | [binascii](libraries/binascii/) | `v0.1.0` | Release candidate — awaiting publication | Native CPython 3.12.3 `binascii` byte codecs and checksums (UU, Base64, quoted-printable, hex, CRC-32, CRC-HQX) | 6,920 golden cases · 35 native + 5 pytest cases · 152 benchmark workloads |
+| 15 | [binascii](libraries/binascii/) | `v0.1.0` | Source tag + GitHub Release | Native CPython 3.12.3 `binascii` byte codecs and checksums (UU, Base64, quoted-printable, hex, CRC-32, CRC-HQX) | 6,920 golden cases · 35 native + 5 pytest cases · 152 benchmark workloads |
 
-<sub>01–04, Heapq (06), Bisect (07), Statistics (08), Fractions (09), Difflib (10), Struct (11), Base64 (12), CSV (13), and Regex (14) have published `v0.1.0` source tags; Bitarray, Audioop, Bisect, Statistics, Fractions, Difflib, Struct, Base64, CSV, and Regex also have GitHub Releases. binascii (15) is prepared for v0.1.0 and awaiting publication authorization; it is not yet tagged or released. Heapq has no separate GitHub Release page or package artifacts. Resampy (05) is technically complete and benchmarked, but its public release is blocked pending written clearance to redistribute the production coefficient table; see [release readiness](libraries/resampy/RELEASE_READINESS.md).</sub>
+<sub>01–04, Heapq (06), Bisect (07), Statistics (08), Fractions (09), Difflib (10), Struct (11), Base64 (12), CSV (13), Regex (14), and binascii (15) have published `v0.1.0` source tags; Bitarray, Audioop, Bisect, Statistics, Fractions, Difflib, Struct, Base64, CSV, Regex, and binascii also have GitHub Releases. Heapq has no separate GitHub Release page or package artifacts. Resampy (05) is technically complete and benchmarked, but its public release is blocked pending written clearance to redistribute the production coefficient table; see [release readiness](libraries/resampy/RELEASE_READINESS.md).</sub>
 
 ### Resampy (05) — technically complete, not released
 
@@ -238,7 +238,7 @@ pyromojo/
 │   ├── base64/                                         # v0.1.0 source release
 │   ├── csv/                                            # v0.1.0 source release
 │   ├── re/                                             # v0.1.0 source release
-│   ├── binascii/                                       # v0.1.0 release candidate; publication pending
+│   ├── binascii/                                       # v0.1.0 source release
 │   └── resampy/                                        # v0.1.0 target; licensing blocked
 │       └── (port-specific) mojo/ · python_reference/ · tests/ · benchmarks/ · docs/
 ├── shared/

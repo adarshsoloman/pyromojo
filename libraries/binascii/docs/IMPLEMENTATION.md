@@ -334,8 +334,14 @@ Using the pinned `Mojo 1.2.0 (2016d0cd)` compiler:
   `libraries/binascii/`.
 - **Release form:** source release inside the PyroMojo monorepo; no standalone
   wheel/Conda/`.mojopkg` artifact.
-- **Planned source tag:** `binascii-v0.1.0` (annotated); planned release title:
-  `PyroMojo binascii v0.1.0` (source-only, no assets).
+- **Published release:** source tag `binascii-v0.1.0` (annotated, tag object
+  `b2f0dde8b3eaece30dfa739368b02388b424d573`, pointing to release commit
+  `8064ceab67169ca8fe014d22d20ec1cd752d8280`
+  `release(binascii): prepare v0.1.0`); GitHub Release
+  `PyroMojo binascii v0.1.0`
+  (<https://github.com/adarshsoloman/pyromojo/releases/tag/binascii-v0.1.0>),
+  source-only with 0 assets, published `2026-12-29T18:16:09Z` UTC
+  (`draft=false`, `prerelease=false`).
 - **Release documentation:** [`../CHANGELOG.md`](../CHANGELOG.md),
   [`../RELEASE_NOTES.md`](../RELEASE_NOTES.md),
   [`GITHUB_RELEASE_DRAFT.md`](GITHUB_RELEASE_DRAFT.md),
@@ -347,11 +353,10 @@ Using the pinned `Mojo 1.2.0 (2016d0cd)` compiler:
   native suite and exact CPython 3.12.3 golden drift check,
   `scripts/run_library_tests.py` `binascii` vector/pytest integration, and
   library `pixi.toml` `test = "python ../../scripts/run_library_tests.py binascii"`.
-- **Release preparation status:** validation passed on 2026-12-29 — 35 native
-  tests, 5 pytest smoke tests, complete Phase 3 suite (0 mismatches; full
-  16.7M three-byte space not exhausted), direct root library-runner pass, and
-  benchmark validation 152/152 exact. Publication results (commit, tag object,
-  GitHub Release URL, UTC timestamp) are tracked in
+- **Release status:** validation passed on 2026-12-29 — 35 native tests,
+  5 pytest smoke tests, complete Phase 3 suite (0 mismatches; full 16.7M
+  three-byte space not exhausted), direct root library-runner pass, and
+  benchmark validation 152/152 exact. Publication verified in
   [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md) and
   [`PHASE_6_REPORT.md`](PHASE_6_REPORT.md).
 - **Environment limitation:** Pixi CLI unavailable (`pixi: not found`); no

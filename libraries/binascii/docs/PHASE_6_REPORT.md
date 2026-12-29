@@ -4,9 +4,9 @@
 **Phase:** 6 — Release Preparation & Publication
 **Target compiler:** Mojo 1.2.0 (`2016d0cd`)
 **Compatibility oracle:** CPython 3.12.3 (`/usr/bin/python3.12`)
-**Status:** Release preparation complete 2026-12-29; commit, tag, and GitHub
-Release publication execution recorded after preparation in the publication
-follow-up.
+**Status:** Published 2026-12-29 (2026-12-29T18:16:09Z UTC) as source tag
+`binascii-v0.1.0` plus source-only GitHub Release
+(<https://github.com/adarshsoloman/pyromojo/releases/tag/binascii-v0.1.0>).
 
 ## 1. Release-readiness audit outcome
 
@@ -41,9 +41,17 @@ Verification of the prepared tree:
   Fractions/Pixi prerequisite because `pixi` is unavailable (`pixi: not found`);
   no Pixi task/lockfile or full root-runner validation is claimed.
 
-**Publication execution:** see Section 7 for the actual commit hash, tag
-object/target, GitHub Release URL, UTC timestamp, and final Git status after
-the release commit, tag, push, and posted release are carried out.
+**Release published and verified.** The scoped release changes were committed
+as `8064ceab67169ca8fe014d22d20ec1cd752d8280`
+(`release(binascii): prepare v0.1.0`) and pushed to `origin/main`; annotated
+tag `binascii-v0.1.0` (tag object
+`b2f0dde8b3eaece30dfa739368b02388b424d573`) was created and pushed, pointing
+to the release commit. GitHub Release `PyroMojo binascii v0.1.0` was published
+at <https://github.com/adarshsoloman/pyromojo/releases/tag/binascii-v0.1.0> on
+2026-12-29 (2026-12-29T18:16:09Z UTC), source-only with 0 assets,
+`draft=false`, `prerelease=false`, verified via `gh release view`. The
+published-status documentation follow-up and TIMESTAMP work log are committed
+on `main`; working tree clean.
 
 ## 2. Environment verification
 
@@ -113,10 +121,10 @@ compatibility oracle.
   (`generate_golden.py --check`), `_binascii_reference_python()` helper,
   `binascii` pytest path (`libraries/binascii/tests/python`), and usage-list
   entry.
-- **Root `README.md`:** added library row 15 (`binascii`, v0.1.0), updated
-  catalog counts to 15 implemented / 15,649 golden cases / 679 native test
-  functions + 918 pytest cases (13 published source tags at preparation time;
-  updated after publication), added honest benchmark paragraph and full-table
+- **Root `README.md`:** added library row 15 (`binascii`, v0.1.0, `Source tag
+  + GitHub Release`), updated catalog counts to 14 published source tags / 15
+  implemented / 15,649 golden cases / 679 native test functions + 918 pytest
+  cases, added honest benchmark paragraph and full-table
   link, added reference-license attribution row, added binascii to Pixi
   no-lockfile notes and the 15-project task-graph note, and added the
   repository-structure entry.
@@ -176,16 +184,31 @@ corpus, benchmark result documents, and tests.
 
 ## 7. Commit, tag, and publication execution
 
-This section is recorded by the publication follow-up after the release commit,
-annotated tag, push, and GitHub Release are executed:
-
-- **Release prepared locally:** Yes — Phase 6 documentation and root
-  integration complete.
-- **Commit created locally:** Pending execution at preparation snapshot.
-- **Annotated tag created locally:** Pending execution at preparation snapshot.
-- **Pushed remotely:** Pending execution at preparation snapshot.
-- **GitHub Release published and verified:** Pending execution at preparation
-  snapshot.
+- **Release prepared locally:** Complete — Phase 6 documentation and root
+  integration completed and validated on 2026-12-29.
+- **Commit created locally:** `8064ceab67169ca8fe014d22d20ec1cd752d8280`
+  (`release(binascii): prepare v0.1.0`), scoped to the intended binascii and
+  root integration files (15 files; no generated dataset, caches, or unrelated
+  changes staged).
+- **Annotated tag created locally:** `binascii-v0.1.0`, tag object
+  `b2f0dde8b3eaece30dfa739368b02388b424d573`, tag message
+  `PyroMojo binascii v0.1.0`, pointing to
+  `8064ceab67169ca8fe014d22d20ec1cd752d8280`.
+- **Pushed remotely:** `origin/main` and `origin/binascii-v0.1.0` verified via
+  `git ls-remote origin refs/heads/main refs/tags/binascii-v0.1.0` and peeled
+  tag ref `refs/tags/binascii-v0.1.0^{}` → release commit.
+- **GitHub Release published and verified:** `PyroMojo binascii v0.1.0`,
+  <https://github.com/adarshsoloman/pyromojo/releases/tag/binascii-v0.1.0>,
+  published `2026-12-29T18:16:09Z` UTC, `draft=false`, `prerelease=false`,
+  0 assets, tag `binascii-v0.1.0`, target commitish `main`; verified with
+  `gh release view --json` including assets, body, tagName, isDraft,
+  isPrerelease, url, and publishedAt.
+- **Post-publication documentation:** published status, tag/commit/URL/time
+  recorded in this report, `RELEASE_CHECKLIST.md`, `IMPLEMENTATION.md`,
+  `README.md`, `CHANGELOG.md`, `RELEASE_NOTES.md`,
+  `GITHUB_RELEASE_DRAFT.md` (and GitHub release body synchronized to match),
+  `COMPATIBILITY_MATRIX.md`, root `README.md`, and `TIMESTAMP.md`; committed
+  and pushed on `main`.
 
 ## 8. Test and validation results
 
@@ -204,7 +227,7 @@ All executed on the prepared tree after Phase 6 integration edits:
 | Python byte-compilation (`libraries/binascii/**/*.py`) | exit 0 — 16 files |
 | JSON parsing (`libraries/binascii/**/*.json`) | exit 0 — 11 files |
 | TOML parsing (root `pixi.toml`, `libraries/binascii/pixi.toml`) | exit 0 — 2 files |
-| Markdown local-link validation (root changed docs + `libraries/binascii/**/*.md`) | exit 0 — **270 local links checked in 37 files, 0 missing** |
+| Markdown local-link validation (root changed docs + `libraries/binascii/**/*.md`) | exit 0 — **267 local links checked in 37 files, 0 missing** |
 | `git diff --check` | exit 0 — clean |
 | `scripts/run_all_tests.py` | exit 1 — existing Fractions/Pixi prerequisite (`pixi: not found`); not a binascii failure |
 
@@ -244,17 +267,24 @@ All executed on the prepared tree after Phase 6 integration edits:
 
 ## 11. Static checks and final Git status
 
-Recorded at preparation before commit/tag/publication; updated in the
-publication follow-up:
+Final state after publication and the published-status documentation
+follow-up:
 
 - `git diff --check`: clean.
-- Working tree contained only intended Phase 6 changes (modified root
-  `README.md`, `THIRD_PARTY_NOTICES.md`, `pixi.toml`,
-  `scripts/run_all_tests.py`, `scripts/run_library_tests.py`,
-  `libraries/binascii/pixi.toml`; new release docs under `libraries/binascii/`).
+- Release commit `8064ceab67169ca8fe014d22d20ec1cd752d8280` contains only the
+  intended Phase 6 changes (modified root `README.md`,
+  `THIRD_PARTY_NOTICES.md`, `pixi.toml`, `scripts/run_all_tests.py`,
+  `scripts/run_library_tests.py`, `libraries/binascii/pixi.toml`,
+  `libraries/binascii/README.md`, and living library docs; new release docs
+  under `libraries/binascii/`).
+- Publication follow-up commit updates the published status and publication
+  metadata (including `TIMESTAMP.md` and root `README.md`); pushed to
+  `origin/main`.
 - Generated `benchmarks/datasets/workloads.bin` remained gitignored and
-  unstaged.
-- No unrelated files or existing library implementations were modified.
+  unstaged; no caches or temporary artifacts were committed.
+- Working tree clean after the follow-up; `main` synchronized with
+  `origin/main`; no unrelated files or existing library implementations were
+  modified.
 
 ## 12. Files created or modified in Phase 6
 
@@ -288,8 +318,4 @@ verified publication details.
 
 ## 13. Phase 6 decision
 
-**PHASE 6 IN PROGRESS — awaiting commit, tag, push, and GitHub Release
-publication execution.**
-
-Publication follow-up replaces this section with the completed decision after
-actual verification.
+**PHASE 6 COMPLETE — BINASCII V0.1.0 PUBLISHED**

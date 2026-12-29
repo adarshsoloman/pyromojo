@@ -1,9 +1,10 @@
 # PyroMojo binascii v0.1.0
 
-**Release status:** v0.1.0 release prepared on 2026-12-29 as source tag
-`binascii-v0.1.0` plus source-only GitHub Release. See
-[`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) for verified
-publication details.
+**Release status:** Published 2026-12-29 (2026-12-29T18:16:09Z UTC) as source
+tag `binascii-v0.1.0` plus source-only GitHub Release
+(<https://github.com/adarshsoloman/pyromojo/releases/tag/binascii-v0.1.0>; no
+assets uploaded). See [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md)
+for verified publication details.
 
 ## Overview
 
