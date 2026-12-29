@@ -651,6 +651,11 @@ Added shared sift-up and early-stop sift-down helpers, a private framed CLI for 
 
 ## PyroMojo binascii v0.1.0 — Phases 1–6 and Release
 
+**Timestamp:** GitHub Release published `2026-12-29T18:16:09Z` UTC; release
+commit `8064ceab67169ca8fe014d22d20ec1cd752d8280`; published-status follow-up
+`6d992dc21ab3bad32ece0421d0363ca12a80ce81`; final timestamp update
+`2026-12-29T18:24:10Z` UTC.
+
 ### Release
 
 - Published the native Mojo `binascii` v0.1.0 source release covering the
@@ -675,9 +680,11 @@ Added shared sift-up and early-stop sift-down helpers, a private framed CLI for 
   (published `2026-12-29T18:16:09Z` UTC / 2026-12-29 local; not draft or
   prerelease; source-only release with 0 assets; release body synchronized to
   `libraries/binascii/docs/GITHUB_RELEASE_DRAFT.md`).
-- Published-status documentation follow-up committed and pushed to
-  `origin/main` after the release commit. No existing commit was amended or
-  rewritten.
+- Published-status documentation follow-up
+  **`6d992dc21ab3bad32ece0421d0363ca12a80ce81`**
+  (`docs(binascii): mark v0.1.0 release as published`) committed and pushed to
+  `origin/main` after the release commit; this work log timestamp update records
+  the final release state. No existing commit was amended or rewritten.
 
 ### Phase history in this release
 
