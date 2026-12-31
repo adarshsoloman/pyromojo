@@ -1,6 +1,6 @@
 {
   "schema": "pyromojo-hashlib-regression-checks-v1",
-  "generated_utc": "2026-12-31T09:16:16+00:00",
+  "generated_utc": "2026-12-31T09:18:20+00:00",
   "all_passed": true,
   "checks": [
     {
@@ -9,7 +9,7 @@
       "returncode": 0,
       "passed": true,
       "skipped": false,
-      "output_tail": "--- build test_safety\nRunning 4 tests for /mnt/games/ADARSH/7_Programming Files/4. my_projects/1_pyromojo/libraries/hashlib/tests/mojo/test_safety.mojo \n    PASS [ 0.250 ] test_input_mutation_and_output_independence\n    PASS [ 0.299 ] test_copy_independence_all_families\n    PASS [ 21.729 ] test_single_byte_all_values\n    PASS [ 0.041 ] test_update_after_digest_and_repeated_updates\n--------\nSummary [ 22.321 ] 4 tests run: 4 passed , 0 failed , 0 skipped \n--- run test_safety passed\n....                                                                     [100%]\n4 passed in 1.76s\nhashlib: all tests passed",
+      "output_tail": "--- build test_safety\nRunning 4 tests for /mnt/games/ADARSH/7_Programming Files/4. my_projects/1_pyromojo/libraries/hashlib/tests/mojo/test_safety.mojo \n    PASS [ 0.246 ] test_input_mutation_and_output_independence\n    PASS [ 0.297 ] test_copy_independence_all_families\n    PASS [ 22.675 ] test_single_byte_all_values\n    PASS [ 0.041 ] test_update_after_digest_and_repeated_updates\n--------\nSummary [ 23.260 ] 4 tests run: 4 passed , 0 failed , 0 skipped \n--- run test_safety passed\n....                                                                     [100%]\n4 passed in 1.81s\nhashlib: all tests passed",
       "details": {
         "native_mojo_tests_passed": 44,
         "native_mojo_tests_failed": 0,
@@ -98,7 +98,7 @@
       "returncode": 0,
       "passed": true,
       "skipped": false,
-      "output_tail": "json ok: libraries/hashlib/benchmarks/results/raw_results.json\njson ok: libraries/hashlib/benchmarks/results/regression_checks.json\njson ok: libraries/hashlib/benchmarks/results/summary.json\njson ok: libraries/hashlib/probes/results/mojo_probe_results.json\njson ok: libraries/hashlib/python_reference/results/hashlib_behavior_results.json\njson ok: libraries/hashlib/tests/python/differential/results.json\njson ok: libraries/hashlib/tests/python/vectors/official_vectors.json\njson ok: libraries/hashlib/tests/python/vectors/results.json\ntoml ok: pixi.toml\ntoml ok: libraries/binascii/pixi.toml\nmarkdown local links ok: 84",
+      "output_tail": "json ok: libraries/hashlib/benchmarks/results/raw_results.json\njson ok: libraries/hashlib/benchmarks/results/regression_checks.json\njson ok: libraries/hashlib/benchmarks/results/summary.json\njson ok: libraries/hashlib/probes/results/mojo_probe_results.json\njson ok: libraries/hashlib/python_reference/results/hashlib_behavior_results.json\njson ok: libraries/hashlib/tests/python/differential/results.json\njson ok: libraries/hashlib/tests/python/vectors/official_vectors.json\njson ok: libraries/hashlib/tests/python/vectors/results.json\ntoml ok: pixi.toml\ntoml ok: libraries/binascii/pixi.toml\nmarkdown local links ok: 83",
       "details": null
     },
     {

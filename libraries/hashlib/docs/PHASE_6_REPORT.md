@@ -5,8 +5,12 @@
 <https://github.com/adarshsoloman/pyromojo> · **License:** Apache-2.0
 **Reference:** CPython 3.12.3 · **Compiler:** Mojo 1.2.0 (`2016d0cd`)
 
-**Status:** Release gate passed. Git commit, annotated tag, remote branch, and
-GitHub Release verification are recorded in sections 8–12 after publication.
+**Status:** Published 2026-12-31 (2026-12-31T09:17:00Z UTC) as source tag
+`hashlib-v0.1.0` plus source-only GitHub Release
+(<https://github.com/adarshsoloman/pyromojo/releases/tag/hashlib-v0.1.0>).
+Release commit: `7d4cd405096d124591ee8e30b9cca0acb3de6f99`. Annotated tag
+object: `010c08d3c0c9a9028107be5c393d38a6cabe4f25` (target commit
+`7d4cd405096d124591ee8e30b9cca0acb3de6f99`).
 
 ## 1. Environment
 
@@ -188,23 +192,68 @@ unavailable and not claimed.
 
 ## 8. Git commit
 
-Pending publication record — release commit to be recorded here.
+- **Commit message:** `feat(hashlib): add native Mojo hashing library v0.1.0`
+- **Release commit:** `7d4cd405096d124591ee8e30b9cca0acb3de6f99`
+- **Staged files:** exactly 79 files, all under `libraries/hashlib/`; no root
+  files, other libraries, or unrelated work were staged.
+- `git --no-pager diff --cached --check` passed before commit.
+- A documentation follow-up commit
+  (`docs(hashlib): mark v0.1.0 release as published`) on `main` records the
+  verified commit/tag/release identifiers in README, CHANGELOG,
+  RELEASE_NOTES, RELEASE_CHECKLIST, and this report; the release tag remains
+  on the release commit `7d4cd405096d124591ee8e30b9cca0acb3de6f99`.
 
 ## 9. Annotated tag
 
-Pending publication record — annotated tag `hashlib-v0.1.0` to be recorded.
+- **Tag name:** `hashlib-v0.1.0`
+- **Tag object ID:** `010c08d3c0c9a9028107be5c393d38a6cabe4f25`
+- **Target commit:** `7d4cd405096d124591ee8e30b9cca0acb3de6f99`
+- **Annotation:** `PyroMojo hashlib v0.1.0 — initial native Mojo implementation`
+- Created locally only after confirming no local or remote `hashlib-v0.1.0`
+  tag existed; not overwritten or force-moved.
 
 ## 10. Remote publication
 
-Pending publication record.
+- **Remote:** `origin` = `https://github.com/adarshsoloman/pyromojo.git`
+  (verified before push; no credentials or tokens recorded).
+- **Branch push:** `git push origin main` advanced `origin/main` from
+  `424b868` to release commit `7d4cd40` (non-force).
+- **Tag push:** `git push origin hashlib-v0.1.0` created the new remote tag
+  (non-force).
+- **Remote verification (`git ls-remote`):**
+  - `refs/heads/main` → `7d4cd405096d124591ee8e30b9cca0acb3de6f99` at push
+    verification time (a documentation follow-up commit follows on `main`;
+    the release tag remains at the release commit).
+  - `refs/tags/hashlib-v0.1.0` →
+    `010c08d3c0c9a9028107be5c393d38a6cabe4f25`
+  - `refs/tags/hashlib-v0.1.0^{}` →
+    `7d4cd405096d124591ee8e30b9cca0acb3de6f99`
 
 ## 11. GitHub release
 
-Pending publication record.
+- **Release URL:**
+  <https://github.com/adarshsoloman/pyromojo/releases/tag/hashlib-v0.1.0>
+- **Title:** `PyroMojo hashlib v0.1.0`
+- **Tag:** `hashlib-v0.1.0`
+- **Published:** `2026-12-31T09:17:00Z`
+- **Configuration:** `draft=false`, `prerelease=false`, source release with
+  0 assets (no fabricated binaries/packages).
+- **Description:** prepared `RELEASE_NOTES.md` content.
+- **Verification:** `gh release view hashlib-v0.1.0 --repo
+  adarshsoloman/pyromojo` confirmed tag name, title, URL, publication
+  timestamp, `draft=false`, `prerelease=false`, and asset count 0.
 
 ## 12. Final repository status
 
-Pending publication record.
+- Release files were committed only from `libraries/hashlib/`; the release
+  commit is `7d4cd405096d124591ee8e30b9cca0acb3de6f99`.
+- Working tree is clean after the post-publication documentation follow-up
+  commit on `main`; `origin/main` is synchronized with the local branch and
+  the `hashlib-v0.1.0` tag points to the release commit.
+- Other PyroMojo libraries/root files were not modified by the release commit
+  (the follow-up documentation commit also touches only `libraries/hashlib/`).
+- No unintended files (binary executable, bytecode, caches, secrets) were
+  included.
 
 ## 13. Distribution limitations
 
@@ -224,9 +273,13 @@ Pending publication record.
 
 ## 14. Final assessment
 
-The release gate passed for the approved v0.1.0 scope. Publication status and
-verified commit/tag/release identifiers are recorded in sections 8–12 after
-the authorized Git and GitHub operations complete. This library is a
-correctness-validated, documented, benchmarked source release; it is not
-claimed to be full CPython `hashlib` compatibility and makes no universal
-performance or constant-time security claim.
+The `mojo_hashlib` v0.1.0 source release was **fully published and verified**:
+release commit `7d4cd405096d124591ee8e30b9cca0acb3de6f99` is on `origin/main`,
+annotated tag `hashlib-v0.1.0` (object
+`010c08d3c0c9a9028107be5c393d38a6cabe4f25`) targets it, and source-only GitHub
+Release `PyroMojo hashlib v0.1.0` is public at
+<https://github.com/adarshsoloman/pyromojo/releases/tag/hashlib-v0.1.0> with
+`draft=false`, `prerelease=false`, and 0 assets. All release gates passed. This
+library is a correctness-validated, documented, benchmarked source release; it
+is not claimed to be full CPython `hashlib` compatibility and makes no
+universal performance or constant-time security claim.

@@ -1,10 +1,12 @@
 # hashlib (Mojo port)
 
-**Status:** v0.1.0 — Phase 6 release preparation complete; source release tag
-`hashlib-v0.1.0`. `mojo_hashlib` implements the approved v0.1.0 digest/XOF API
-natively in Mojo, has passed the Phase 3 CPython 3.12.3 differential suite,
-completed the Phase 4 review, completed the Phase 5 benchmark suite, and is
-prepared for source publication inside the PyroMojo monorepository.
+**Status:** v0.1.0 — published 2026-12-31 as source tag `hashlib-v0.1.0` plus
+source-only GitHub Release
+(<https://github.com/adarshsoloman/pyromojo/releases/tag/hashlib-v0.1.0>).
+`mojo_hashlib` implements the approved v0.1.0 digest/XOF API natively in Mojo,
+has passed the Phase 3 CPython 3.12.3 differential suite, completed the Phase 4
+review, completed the Phase 5 benchmark suite, and completed Phase 6 release
+verification.
 
 This directory contains the native Mojo port of CPython 3.12.3 `hashlib` digest
 operations:
@@ -15,8 +17,9 @@ operations:
 - **Target compiler:** Mojo 1.2.0 (`2016d0cd`) at
   `.pixi/envs/default/bin/mojo`.
 - **Release:** `v0.1.0` (`hashlib-v0.1.0`) — source release in the PyroMojo
-  monorepository. No standalone wheel, Conda package, or `.mojopkg` artifact is
-  published.
+  monorepository, published 2026-12-31 as a source-only GitHub Release
+  (<https://github.com/adarshsoloman/pyromojo/releases/tag/hashlib-v0.1.0>).
+  No standalone wheel, Conda package, or `.mojopkg` artifact is published.
 - **License:** Apache-2.0 for PyroMojo code; CPython is a PSF-2.0 behavioral
   reference only. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 

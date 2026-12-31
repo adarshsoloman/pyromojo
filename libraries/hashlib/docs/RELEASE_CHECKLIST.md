@@ -6,9 +6,12 @@ Branch: `main` · Release tag: `hashlib-v0.1.0`
 Library: `libraries/hashlib/` · Package: `mojo_hashlib`
 License: Apache-2.0 · Reference: CPython 3.12.3
 
-**Status:** Release gate passed; publication pending at time of the release
-commit. See [`PHASE_6_REPORT.md`](PHASE_6_REPORT.md) for the final publication
-record and verified hashes/URLs.
+**Status:** Published 2026-12-31 (2026-12-31T09:17:00Z UTC) as source tag
+`hashlib-v0.1.0` plus source-only GitHub Release
+(<https://github.com/adarshsoloman/pyromojo/releases/tag/hashlib-v0.1.0>).
+Release commit `7d4cd405096d124591ee8e30b9cca0acb3de6f99`; annotated tag object
+`010c08d3c0c9a9028107be5c393d38a6cabe4f25`. See
+[`PHASE_6_REPORT.md`](PHASE_6_REPORT.md) for the full publication record.
 
 ## 1. Environment
 
@@ -94,6 +97,22 @@ Pixi CLI validation remains explicitly unavailable.
 
 ## 6. Publication verification
 
-Filled in after the push and GitHub Release verification; see
-[`PHASE_6_REPORT.md`](PHASE_6_REPORT.md) sections 8–12 for commit hash, tag
-object, remote branch, and release URL.
+- **Release commit:** `7d4cd405096d124591ee8e30b9cca0acb3de6f99`
+  (`feat(hashlib): add native Mojo hashing library v0.1.0`), 79 files under
+  `libraries/hashlib/`, pushed to `origin/main` (non-force).
+- **Annotated tag:** `hashlib-v0.1.0` — tag object
+  `010c08d3c0c9a9028107be5c393d38a6cabe4f25`, target commit
+  `7d4cd405096d124591ee8e30b9cca0acb3de6f99`
+  (`PyroMojo hashlib v0.1.0 — initial native Mojo implementation`), pushed to
+  `origin` as a new tag and verified via `git ls-remote` (tag object and
+  peeled commit match).
+- **Remote branch:** `origin/main` advanced `424b868..7d4cd40`; a documentation
+  follow-up commit (`docs(hashlib): mark v0.1.0 release as published`) on
+  `main` records these verified release identifiers; the tag remains on the
+  release commit.
+- **GitHub Release:** `PyroMojo hashlib v0.1.0` at
+  <https://github.com/adarshsoloman/pyromojo/releases/tag/hashlib-v0.1.0>,
+  tag `hashlib-v0.1.0`, published `2026-12-31T09:17:00Z`, `draft=false`,
+  `prerelease=false`, 0 assets, source release only. Verified with
+  `gh release view`.
+- **Pixi CLI:** unavailable (`pixi: not found`); no Pixi validation claimed.

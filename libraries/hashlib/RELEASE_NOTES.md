@@ -1,6 +1,12 @@
 # PyroMojo hashlib v0.1.0
 
-**Release:** `hashlib-v0.1.0` — 2026-12-31.
+**Release:** `hashlib-v0.1.0` — published 2026-12-31
+(2026-12-31T09:17:00Z UTC) as source tag `hashlib-v0.1.0` plus source-only
+GitHub Release
+(<https://github.com/adarshsoloman/pyromojo/releases/tag/hashlib-v0.1.0>;
+0 assets attached). Release commit:
+`7d4cd405096d124591ee8e30b9cca0acb3de6f99`; annotated tag object:
+`010c08d3c0c9a9028107be5c393d38a6cabe4f25`.
 **Repository:** <https://github.com/adarshsoloman/pyromojo>.
 **Library directory:** `libraries/hashlib/` · **Mojo package:** `mojo_hashlib`.
 **License:** Apache-2.0 (implementation); CPython 3.12.3 is a PSF-2.0

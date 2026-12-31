@@ -9,7 +9,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and
 Initial native Mojo implementation of the approved v0.1.0 surface of CPython
 3.12.3's `hashlib` digest/XOF module, verified differentially against the exact
 CPython 3.12.3 oracle and benchmarked on 584 workloads. Released 2026-12-31 as
-source tag `hashlib-v0.1.0` in the PyroMojo monorepository.
+source tag `hashlib-v0.1.0` (tag object
+`010c08d3c0c9a9028107be5c393d38a6cabe4f25`, release commit
+`7d4cd405096d124591ee8e30b9cca0acb3de6f99`) plus source-only GitHub Release
+(<https://github.com/adarshsoloman/pyromojo/releases/tag/hashlib-v0.1.0>;
+published 2026-12-31T09:17:00Z UTC, 0 assets).
 
 ### Added
 
