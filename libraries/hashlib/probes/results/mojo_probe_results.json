@@ -1,0 +1,101 @@
+{
+  "notes": "Deterministic feasibility probes only. The dynamic OpenSSL probe uses the host x86-64 path /lib/x86_64-linux-gnu/libcrypto.so.3; the static OpenSSL probe requires -Xlinker -lcrypto and the host OpenSSL 3 development library.",
+  "probes": [
+    {
+      "build_exit": 0,
+      "build_output": "",
+      "linker_flags": [],
+      "name": "probe_fixed_state_copy",
+      "output_lines": [
+        "original_length: 1 clone_length: 2 original_state0: 1732584193 clone_state0: 3735928559 original_buf0: 65 clone_buf0: 65 original_buf1: 40 clone_buf1: 66"
+      ],
+      "purpose": "StaticTuple fixed state/buffer fields and copy isolation",
+      "run_exit": 0,
+      "source": "libraries/hashlib/probes/probe_fixed_state_copy.mojo"
+    },
+    {
+      "build_exit": 0,
+      "build_output": "",
+      "linker_flags": [],
+      "name": "probe_bit_ops_endian",
+      "output_lines": [
+        "loaded: 305419896 roundtrip_equal: True out0: 18 rotr32: 2014458966 rotr64: 17222085231038278605 hi: 19088743 lo: 2309737967 wrap_mul: 2289644728 mask16: 22136"
+      ],
+      "purpose": "32/64-bit shifts, masks, wrapping multiply, big-endian load/store",
+      "run_exit": 0,
+      "source": "libraries/hashlib/probes/probe_bit_ops_endian.mojo"
+    },
+    {
+      "build_exit": 0,
+      "build_output": "",
+      "linker_flags": [],
+      "name": "probe_hash_api_shape",
+      "output_lines": [
+        "name: sha256 digest_size: 32 block_size: 64 length: 3 copy_length: 4 digest_len: 32 hex_len: 64",
+        "xof_digest_len: 7 xof_hex: 00000000",
+        "xof_missing_length_error: length: digest length required for XOF",
+        "xof_missing_length_rejected: True"
+      ],
+      "purpose": "Typed Hash struct fields, mutating update, default Int arg, copy, raises",
+      "run_exit": 0,
+      "source": "libraries/hashlib/probes/probe_hash_api_shape.mojo"
+    },
+    {
+      "build_exit": 0,
+      "build_output": "",
+      "linker_flags": [],
+      "name": "probe_api_calling_conventions",
+      "output_lines": [
+        "overload_empty: 0 overload_data: 35 keyword_size: 19 keyword_bool: 36 lower: sha256 byte_length: 6 as_bytes_len: 6"
+      ],
+      "purpose": "Overloads by arity, keyword-only defaults, String.lower/byte_length",
+      "run_exit": 0,
+      "source": "libraries/hashlib/probes/probe_api_calling_conventions.mojo"
+    },
+    {
+      "build_exit": 0,
+      "build_output": "",
+      "linker_flags": [],
+      "name": "probe_std_hash_surface",
+      "output_lines": [
+        "std_hash_callable: True number_hash_nonzero: True string_hash_nonzero: True"
+      ],
+      "purpose": "std.hash exposes generic hash only (no cryptographic digest API)",
+      "run_exit": 0,
+      "source": "libraries/hashlib/probes/probe_std_hash_surface.mojo"
+    },
+    {
+      "build_exit": 0,
+      "build_output": "",
+      "linker_flags": [],
+      "name": "probe_ffi_dynamic_openSSL",
+      "output_lines": [
+        "dlopen_ok: True version_num_nonzero: True evp_sha256_nonnull: True evp_md_ctx_new_nonnull: True"
+      ],
+      "purpose": "OwnedDLHandle dynamic libcrypto loading and EVP symbol resolution",
+      "run_exit": 0,
+      "source": "libraries/hashlib/probes/probe_ffi_dynamic_openSSL.mojo"
+    },
+    {
+      "build_exit": 0,
+      "build_output": "",
+      "linker_flags": [
+        "-Xlinker",
+        "-lcrypto"
+      ],
+      "name": "probe_ffi_static_openSSL",
+      "output_lines": [
+        "linked_crypto: True version_num_nonzero: True evp_sha256_nonnull: True evp_md_ctx_new_nonnull: True"
+      ],
+      "purpose": "external_call static link against libcrypto via -Xlinker -lcrypto",
+      "run_exit": 0,
+      "source": "libraries/hashlib/probes/probe_ffi_static_openSSL.mojo"
+    }
+  ],
+  "schema_version": 1,
+  "toolchain": {
+    "modular_home": "$PWD/.pixi/envs/default/share/max",
+    "mojo_path": ".pixi/envs/default/bin/mojo",
+    "mojo_version": "Mojo 1.2.0 (2016d0cd)"
+  }
+}
