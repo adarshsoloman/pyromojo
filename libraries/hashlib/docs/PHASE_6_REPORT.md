@@ -153,9 +153,9 @@ results:
 | CPython oracle probes | `/usr/bin/python3.12 libraries/hashlib/python_reference/cpython_behavior_probes.py --check` | passed (matches stored result) |
 | Mojo probes | `.venv/bin/python libraries/hashlib/probes/run_probes.py --check` | passed (matches stored result) |
 | Ruff lint | `.venv/bin/ruff check libraries/hashlib` | all checks passed |
-| Ruff format | `.venv/bin/ruff format --check libraries/hashlib` | 32 files already formatted |
+| Ruff format | `.venv/bin/ruff format --check libraries/hashlib` | 37 files already formatted |
 | Python byte-compilation | `.venv/bin/python -m compileall -q libraries/hashlib` | passed |
-| Artifact validation | `.venv/bin/python libraries/hashlib/scripts/validate_artifacts.py` | JSON/TOML/Markdown links OK (52 links) |
+| Artifact validation | `.venv/bin/python libraries/hashlib/scripts/validate_artifacts.py` | JSON/TOML/Markdown links OK (83 links) |
 | Whitespace check | `git --no-pager diff --check`; `git --no-pager diff --cached --check` | clean |
 
 Deterministic randomized differential cases: **300** (included in the 5,190
