@@ -17,7 +17,7 @@ mojo-version = "mojo --version"
 lint = "ruff check libraries shared scripts"
 format-check = "ruff format --check libraries shared scripts"
 test-uv = "uv run --locked python scripts/run_all_tests.py"
-test = { depends-on = ["test-msgpack", "test-levenshtein", "test-bitarray", "test-audioop", "test-heapq", "test-bisect", "test-statistics", "test-resampy", "test-fractions", "test-difflib", "test-struct", "test-base64", "test-csv", "test-re", "test-binascii"] }
+test = { depends-on = ["test-msgpack", "test-levenshtein", "test-bitarray", "test-audioop", "test-heapq", "test-bisect", "test-statistics", "test-resampy", "test-fractions", "test-difflib", "test-struct", "test-base64", "test-csv", "test-re", "test-binascii", "test-hashlib"] }
 test-msgpack = "pixi run --manifest-path libraries/msgpack/pixi.toml test"
 test-levenshtein = "pixi run --manifest-path libraries/levenshtein/pixi.toml test"
 test-bitarray = "pixi run --manifest-path libraries/bitarray/pixi.toml test"
@@ -33,3 +33,4 @@ test-base64 = "pixi run --manifest-path libraries/base64/pixi.toml test"
 test-csv = "pixi run --manifest-path libraries/csv/pixi.toml test"
 test-re = "pixi run --manifest-path libraries/re/pixi.toml test"
 test-binascii = "pixi run --manifest-path libraries/binascii/pixi.toml test"
+test-hashlib = "pixi run --manifest-path libraries/hashlib/pixi.toml test"

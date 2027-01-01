@@ -13,7 +13,7 @@ Verified against the originals. Benchmarked honestly.
 [![Tests](https://github.com/adarshsoloman/pyromojo/actions/workflows/tests.yml/badge.svg)](https://github.com/adarshsoloman/pyromojo/actions/workflows/tests.yml)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%99%A5-ea4aaa.svg?style=flat-square)](https://github.com/sponsors/adarshsoloman)
 
-<sub>14 published source tags &nbsp;·&nbsp; 15 implemented &nbsp;·&nbsp; 15,649 golden cases &nbsp;·&nbsp; 679 native test functions + 918 pytest cases &nbsp;·&nbsp; every number below is measured, not claimed</sub>
+<sub>15 published source tags &nbsp;·&nbsp; 16 implemented &nbsp;·&nbsp; 15,708 golden cases &nbsp;·&nbsp; 723 native test functions + 922 pytest cases &nbsp;·&nbsp; every number below is measured, not claimed</sub>
 
 </div>
 
@@ -70,8 +70,9 @@ A Mojo port is **not assumed to be faster** than an optimized native implementat
 | 13 | [CSV](libraries/csv/) | `v0.1.0` | Source tag + GitHub Release | Native CSV parsing/writing (`Dialect`, `ReaderOptions`, `parse_csv`, `write_csv`, built-in dialects) | 874 golden cases · 4,654 differential requests · 24 native + 23 pytest cases · 50 benchmark workloads |
 | 14 | [Regex](libraries/re/) | `v0.1.0` | Source tag + GitHub Release | Native regular-expression engine (`compile`, `search`, `match_prefix`, `fullmatch`, `findall`, `finditer`, `split`, `sub`, `subn`, `escape`, `Pattern`, `Match`) | 1,306 golden cases · 392 differential + 19,232 Unicode matrix · 44 native + 16 pytest cases · 185 benchmark workloads |
 | 15 | [binascii](libraries/binascii/) | `v0.1.0` | Source tag + GitHub Release | Native CPython 3.12.3 `binascii` byte codecs and checksums (UU, Base64, quoted-printable, hex, CRC-32, CRC-HQX) | 6,920 golden cases · 35 native + 5 pytest cases · 152 benchmark workloads |
+| 16 | [hashlib](libraries/hashlib/) | `v0.1.0` | Source tag + GitHub Release | Native CPython 3.12.3 `hashlib` digests and XOFs (MD5, SHA-1, SHA-2, SHA-3, SHAKE, BLAKE2; 16 algorithms) | 59 official vectors · 5,190 differential cases · 44 native + 4 pytest cases · 584 benchmark workloads |
 
-<sub>01–04, Heapq (06), Bisect (07), Statistics (08), Fractions (09), Difflib (10), Struct (11), Base64 (12), CSV (13), Regex (14), and binascii (15) have published `v0.1.0` source tags; Bitarray, Audioop, Bisect, Statistics, Fractions, Difflib, Struct, Base64, CSV, Regex, and binascii also have GitHub Releases. Heapq has no separate GitHub Release page or package artifacts. Resampy (05) is technically complete and benchmarked, but its public release is blocked pending written clearance to redistribute the production coefficient table; see [release readiness](libraries/resampy/RELEASE_READINESS.md).</sub>
+<sub>01–04, Heapq (06), Bisect (07), Statistics (08), Fractions (09), Difflib (10), Struct (11), Base64 (12), CSV (13), Regex (14), binascii (15), and hashlib (16) have published `v0.1.0` source tags; Bitarray, Audioop, Bisect, Statistics, Fractions, Difflib, Struct, Base64, CSV, Regex, binascii, and hashlib also have GitHub Releases. Heapq has no separate GitHub Release page or package artifacts. Resampy (05) is technically complete and benchmarked, but its public release is blocked pending written clearance to redistribute the production coefficient table; see [release readiness](libraries/resampy/RELEASE_READINESS.md).</sub>
 
 ### Resampy (05) — technically complete, not released
 
@@ -110,11 +111,13 @@ Regex (14) is benchmarked against CPython 3.12.3's standard-library `re` over 18
 
 binascii (15) is benchmarked against CPython 3.12.3's standard-library `binascii` (C implementation) over 152 validated workloads spanning all 12 approved functions/aliases, five operand sizes (16 B–1 MiB; UU payloads capped at 45 B per call), and five deterministic data patterns. Family medians (CPython/Mojo): hex 0.33×, base64 0.31×, UU 3.20×, quoted-printable 0.78×, checksum 1.00×. CPython's C paths remained faster in bulk for hex, Base64, CRC-32 at ≥256 B, and most QP workloads, while Mojo was faster for UU encoding (3.2–4.3×), most 16-byte small-input workloads, CRC-HQX at ≥4 KiB (~1.00× parity), and large QP encoding near parity (0.95–0.99×). A Phase 5 optimization replaced per-call CRC-32 table construction with an immutable `comptime StaticTuple` table, improving 16 B batch latency from 160.81 ns to 12.92 ns (12.44× Mojo; vs CPython 0.56× → 6.91×). See the [binascii performance report](libraries/binascii/docs/PERFORMANCE.md); these results are single-host, workload-scoped, and not universal speedup claims.
 
+hashlib (16) is benchmarked against CPython 3.12.3's standard-library `hashlib` (OpenSSL-backed `_hashlib` for MD5/SHA-1/SHA-2/SHA-3/SHAKE and built-in `_blake2` for BLAKE2) over 584 validated workloads covering all 16 algorithms, input sizes 0 B–16 MiB, incremental chunk sizes 1 B–64 KiB, SHAKE output lengths 0 B–1 MiB, five BLAKE2 configurations, construction, copy, and repeated hashing (three runs per implementation). CPython's OpenSSL-backed implementation was faster for all 16 algorithms at 1 MiB one-shot hashing (median CPython/Mojo latency ratio 0.04×, range 0.02×–0.17×), while Mojo was faster for empty hash construction (2.52×–6.70×), `copy()` (30 ns vs 156–185 ns), small-input MD5/SHA-1/SHA-224/SHA-256 cases at 0 B and 16 B, and 1-byte incremental updates for 14/16 algorithms. No production optimization was applied. See the [hashlib performance report](libraries/hashlib/docs/PHASE_5_REPORT.md); these results are single-host, workload-scoped, and not universal speedup claims.
+
 Neither side is universally faster, and Mojo is **not assumed to be faster** than an optimized native implementation. Where it trails, the gaps have identified causes (per-call allocation, byte-serial loops, scalar arithmetic) and are the subject of the next phase: **profile first, then optimize.**
 
 Timings measure steady-state execution after warmup, over repeated samples reported as medians. Cold compilation and per-request process/CLI overhead are measured and reported separately, never folded into kernel numbers. Workloads are deterministic, each report records its environment and toolchain versions, and raw data is retained so results can be reproduced.
 
-<sub>Full tables and methodology: [Audioop](libraries/audioop/benchmarks/reports/BENCHMARK_REPORT.md) · [Bitarray](libraries/bitarray/benchmarks/README.md) · [Levenshtein](docs/benchmarks/releases/levenshtein-v0.1.md) · [MessagePack](docs/benchmarks/releases/msgpack-v0.1.md) · [Resampy](libraries/resampy/benchmarks/reports/BENCHMARK_REPORT.md) · [Heapq](libraries/heapq/benchmarks/README.md) · [Difflib](libraries/difflib/benchmarks/PERFORMANCE_REPORT.md) · [Struct](libraries/struct/benchmarks/PERFORMANCE_REPORT.md) · [Base64](libraries/base64/docs/PERFORMANCE_REPORT.md) · [CSV](libraries/csv/docs/BENCHMARK_RESULTS.md) · [Regex](libraries/re/benchmarks/results/optimized_tables.md) · [binascii](libraries/binascii/benchmarks/results/optimized_tables.md)</sub>
+<sub>Full tables and methodology: [Audioop](libraries/audioop/benchmarks/reports/BENCHMARK_REPORT.md) · [Bitarray](libraries/bitarray/benchmarks/README.md) · [Levenshtein](docs/benchmarks/releases/levenshtein-v0.1.md) · [MessagePack](docs/benchmarks/releases/msgpack-v0.1.md) · [Resampy](libraries/resampy/benchmarks/reports/BENCHMARK_REPORT.md) · [Heapq](libraries/heapq/benchmarks/README.md) · [Difflib](libraries/difflib/benchmarks/PERFORMANCE_REPORT.md) · [Struct](libraries/struct/benchmarks/PERFORMANCE_REPORT.md) · [Base64](libraries/base64/docs/PERFORMANCE_REPORT.md) · [CSV](libraries/csv/docs/BENCHMARK_RESULTS.md) · [Regex](libraries/re/benchmarks/results/optimized_tables.md) · [binascii](libraries/binascii/benchmarks/results/optimized_tables.md) · [hashlib](libraries/hashlib/docs/PHASE_5_REPORT.md)</sub>
 
 <br>
 
@@ -153,6 +156,7 @@ reference audit → toolchain probes → native port → golden vectors
 | CSV | CPython 3.12.3 standard-library `csv` | PSF-2.0; behavioral reference only |
 | Regex | CPython 3.12.3 standard-library `re` | PSF-2.0; behavioral reference only; generated Unicode 15.0.0 tables under Unicode License |
 | binascii | CPython 3.12.3 standard-library `binascii` | PSF-2.0; behavioral reference only |
+| hashlib | CPython 3.12.3 standard-library `hashlib` | PSF-2.0; behavioral reference only |
 | Resampy | `resampy==0.4.3` | ISC; production coefficient-table redistribution unresolved |
 
 The GPL-licensed `Levenshtein` wrapper package is used only for black-box observation and never enters the code, tests, or dependencies. Resampy ships only a synthetic coefficient resource; the production table is not redistributed. Third-party notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
@@ -191,7 +195,7 @@ pixi run mojo-version
 pixi run --manifest-path pixi.toml test-heapq
 ```
 
-Each library is an independent Pixi workspace with its own `pixi.toml`; the other ten libraries have committed `pixi.lock` files. Struct's, Base64's, CSV's, Regex's, and binascii's lockfiles are not committed because the Pixi CLI was unavailable in their development environments; see their READMEs ([Struct](libraries/struct/README.md), [Base64](libraries/base64/README.md), [CSV](libraries/csv/README.md), [Regex](libraries/re/README.md), [binascii](libraries/binascii/README.md)) for the documented limitation. Install and test Heapq, for example:
+Each library is an independent Pixi workspace with its own `pixi.toml`; the other ten libraries have committed `pixi.lock` files. Struct's, Base64's, CSV's, Regex's, binascii's, and hashlib's lockfiles are not committed because the Pixi CLI was unavailable in their development environments; see their READMEs ([Struct](libraries/struct/README.md), [Base64](libraries/base64/README.md), [CSV](libraries/csv/README.md), [Regex](libraries/re/README.md), [binascii](libraries/binascii/README.md), [hashlib](libraries/hashlib/README.md)) for the documented limitation. Install and test Heapq, for example:
 
 ```bash
 pixi install --manifest-path libraries/heapq/pixi.toml
@@ -199,7 +203,7 @@ pixi run --manifest-path libraries/heapq/pixi.toml test
 pixi run --manifest-path libraries/heapq/pixi.toml build-cli
 ```
 
-The same manifest-path form addresses the other library projects. The root task `test-heapq` delegates to Heapq’s project task. Pixi’s stable manifest does not provide root membership for separately locked nested workspaces; the root task graph explicitly addresses all fifteen library projects, including Fractions' isolated Decimo workspace and Difflib's, Struct's, Base64's, CSV's, Regex's, and binascii's exact-CPython-3.12.3 differential workspaces. Pixi’s documented multi-package build flow requires the `pixi-build` preview feature; PyroMojo does not enable it or create Conda/`.mojopkg` release artifacts. Mojo is pinned to `1.2.0` from the official Modular channel; the lockfile records the selected packages for Linux x86-64, Linux ARM64, and macOS ARM64. Only Linux x86-64 has been installed and executed in this checkout.
+The same manifest-path form addresses the other library projects. The root task `test-heapq` delegates to Heapq’s project task. Pixi’s stable manifest does not provide root membership for separately locked nested workspaces; the root task graph explicitly addresses all sixteen library projects, including Fractions' isolated Decimo workspace and Difflib's, Struct's, Base64's, CSV's, Regex's, binascii's, and hashlib's exact-CPython-3.12.3 differential workspaces. Pixi’s documented multi-package build flow requires the `pixi-build` preview feature; PyroMojo does not enable it or create Conda/`.mojopkg` release artifacts. Mojo is pinned to `1.2.0` from the official Modular channel; the lockfile records the selected packages for Linux x86-64, Linux ARM64, and macOS ARM64. Only Linux x86-64 has been installed and executed in this checkout.
 
 Audioop’s test task retains its existing isolated CPython 3.12 reference-environment requirement; see [its setup instructions](libraries/audioop/README.md) before running that project’s tests.
 
@@ -239,6 +243,7 @@ pyromojo/
 │   ├── csv/                                            # v0.1.0 source release
 │   ├── re/                                             # v0.1.0 source release
 │   ├── binascii/                                       # v0.1.0 source release
+│   ├── hashlib/                                        # v0.1.0 source release
 │   └── resampy/                                        # v0.1.0 target; licensing blocked
 │       └── (port-specific) mojo/ · python_reference/ · tests/ · benchmarks/ · docs/
 ├── shared/

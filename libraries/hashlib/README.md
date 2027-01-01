@@ -40,8 +40,9 @@ MODULAR_HOME="$PWD/.pixi/envs/default/share/max" \
 Tests and benchmarks are orchestrated with `.venv/bin/python` and never use
 Python 3.13 as the compatibility oracle; CPython 3.12.3 at
 `/usr/bin/python3.12` is the behavioral reference only and is not a runtime
-dependency of `mojo_hashlib`. The Pixi CLI was unavailable in the development
-environment; no standalone hashlib Pixi manifest or lockfile is claimed.
+dependency of `mojo_hashlib`. `libraries/hashlib/pixi.toml` defines the
+library test tasks; the Pixi CLI was unavailable in the development
+environment, so no `pixi.lock` is committed or claimed.
 
 ## Implemented v0.1.0 scope
 
@@ -129,6 +130,7 @@ libraries/hashlib/
 ├── CHANGELOG.md
 ├── RELEASE_NOTES.md
 ├── THIRD_PARTY_NOTICES.md
+├── pixi.toml             # library test tasks (no committed lockfile)
 ├── docs/                 # Phase 1-6 design, implementation, and release reports
 ├── mojo/mojo_hashlib/
 │   ├── __init__.mojo

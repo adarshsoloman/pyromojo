@@ -92,8 +92,11 @@ Pixi CLI validation remains explicitly unavailable.
 - Source release only: `libraries/hashlib/` in the PyroMojo monorepository.
 - No standalone wheel, Conda package, `.mojopkg`, or binary artifact is
   published.
-- No unrelated libraries, root files, manifests, or lockfiles are modified by
-  this release.
+- The Phase 6 release commit modified only `libraries/hashlib/`; a
+  post-publication repository-integration follow-up updated root `README.md`,
+  root `THIRD_PARTY_NOTICES.md`, root `pixi.toml` task graph, and test wiring,
+  and added `libraries/hashlib/pixi.toml`. No other libraries or lockfiles were
+  modified.
 
 ## 6. Publication verification
 

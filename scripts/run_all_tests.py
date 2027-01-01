@@ -219,6 +219,23 @@ MOJO_SUITES = [
         ],
     },
     {
+        "tests_dir": "libraries/hashlib/tests/mojo",
+        "includes": [
+            "libraries/hashlib/mojo",
+            "libraries/hashlib/tests/mojo",
+        ],
+        "prefix": "hashlib_",
+        "tests": [
+            "test_md5",
+            "test_sha1",
+            "test_sha2",
+            "test_sha3",
+            "test_blake2",
+            "test_api",
+            "test_safety",
+        ],
+    },
+    {
         "tests_dir": "libraries/resampy/tests/mojo",
         "includes": [
             "libraries/resampy/mojo",
@@ -420,6 +437,14 @@ def main() -> int:
             "libraries/binascii/tests/python/generate_golden.py",
             "--check",
         ],
+    )
+    _run(
+        "hashlib official known-answer vectors",
+        [*python, "libraries/hashlib/scripts/run_official_vectors.py"],
+    )
+    _run(
+        "hashlib differential suite",
+        [*python, "libraries/hashlib/scripts/run_differential.py"],
     )
     _run("pytest", [*pytest, "-q"])
 

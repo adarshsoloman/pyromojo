@@ -275,3 +275,26 @@ entry to this file.
   observed CPython 3.12.3 behavior or pinned-toolchain test runs; the generated
   benchmark dataset `libraries/binascii/benchmarks/datasets/workloads.bin` is
   gitignored and regenerated deterministically.
+
+## hashlib (native Mojo port)
+
+- Reference: CPython 3.12.3 standard-library `hashlib`, licensed under
+  PSF-2.0. It is used only for tests and behavioral/differential comparison,
+  not as a runtime dependency.
+- No CPython source code was vendored or copied into the Mojo implementation.
+  MD5, SHA-1, SHA-2 (including SHA-512/224 and SHA-512/256), SHA-3/SHAKE, and
+  BLAKE2b/BLAKE2s are independently implemented from the relevant public
+  specifications (RFC 1321, FIPS 180-4, FIPS 202, and RFC 7693) and observed
+  CPython 3.12.3 behavior, verified against local reference probes and
+  published known-answer vectors.
+- No third-party Mojo cryptographic implementation is copied, imported, or
+  used as a dependency. No OpenSSL FFI binding or external runtime
+  cryptographic library is used by `mojo_hashlib`.
+- Official vector fixtures in `libraries/hashlib/tests/python/vectors/`, probe
+  results in `libraries/hashlib/probes/` and
+  `libraries/hashlib/python_reference/`, differential/vector test results, and
+  benchmark results in `libraries/hashlib/benchmarks/results/` are derived data
+  recorded from observed CPython 3.12.3 behavior or pinned-toolchain
+  test/benchmark runs. `libraries/hashlib/benchmarks/results/workloads.bin` is
+  produced deterministically by `benchmarks/scripts/generate_dataset.py`; the
+  generated `benchmarks/results/bin/` executable directory is gitignored.

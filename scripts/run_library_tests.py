@@ -35,6 +35,7 @@ VECTOR_COMMANDS = {
     "csv": ["libraries/csv/tests/vectors/generate_vectors.py", "--check"],
     "re": ["libraries/re/tests/python/golden/generate_golden.py", "--check"],
     "binascii": ["libraries/binascii/tests/python/generate_golden.py", "--check"],
+    "hashlib": ["libraries/hashlib/scripts/run_official_vectors.py"],
 }
 
 
@@ -146,7 +147,7 @@ def main() -> int:
     if len(sys.argv) != 2:
         raise SystemExit(
             "usage: run_library_tests.py "
-            "<msgpack|levenshtein|bitarray|audioop|heapq|bisect|statistics|resampy|fractions|difflib|struct|base64|csv|re|binascii>"
+            "<msgpack|levenshtein|bitarray|audioop|heapq|bisect|statistics|resampy|fractions|difflib|struct|base64|csv|re|binascii|hashlib>"
         )
 
     library = sys.argv[1]
@@ -196,10 +197,17 @@ def main() -> int:
             [*vector_python, *VECTOR_COMMANDS[library]],
         )
 
+    if library == "hashlib":
+        run(
+            "hashlib differential suite",
+            [sys.executable, "libraries/hashlib/scripts/run_differential.py"],
+        )
+
     python_tests = {
         "csv": "libraries/csv/tests/python",
         "re": "libraries/re/tests/python",
         "binascii": "libraries/binascii/tests/python",
+        "hashlib": "libraries/hashlib/tests/python",
     }.get(library, f"libraries/{library}/tests/python_compat")
     run(
         f"{library} pytest",

@@ -251,7 +251,11 @@ unavailable and not claimed.
   commit on `main`; `origin/main` is synchronized with the local branch and
   the `hashlib-v0.1.0` tag points to the release commit.
 - Other PyroMojo libraries/root files were not modified by the release commit
-  (the follow-up documentation commit also touches only `libraries/hashlib/`).
+  (the follow-up documentation commits also touch only `libraries/hashlib/`).
+  A post-publication repository-integration follow-up updated the root
+  registry files (`README.md`, `THIRD_PARTY_NOTICES.md`, root `pixi.toml` task
+  graph, and test wiring scripts) and added `libraries/hashlib/pixi.toml`; no
+  other libraries were modified and no lockfiles were changed.
 - No unintended files (binary executable, bytecode, caches, secrets) were
   included.
 
@@ -265,11 +269,14 @@ unavailable and not claimed.
 - No binary benchmark executable is distributed; it is rebuilt by the
   benchmark runner.
 - The Pixi CLI was unavailable; no Pixi environment/lockfile distribution is
-  claimed for hashlib.
-- Root-level repository registry files (root README library table, root
-  `THIRD_PARTY_NOTICES.md`, root Pixi tasks/scripts) were not modified because
-  Phase 6 staging is strictly limited to `libraries/hashlib/`; the
-  library-local notice records hashlib attribution.
+  claimed for hashlib. `libraries/hashlib/pixi.toml` provides the standard
+  library test tasks, but its lockfile is not committed and Pixi task execution
+  has not been validated in this environment.
+- The Phase 6 release commit did not modify root-level repository registry
+  files because staging was strictly limited to `libraries/hashlib/`; a later
+  post-publication integration follow-up updated root README, root
+  `THIRD_PARTY_NOTICES.md`, root Pixi task graph, and test wiring for hashlib,
+  while retaining the library-local notice.
 
 ## 14. Final assessment
 
