@@ -1,9 +1,10 @@
-# Security and robustness analysis — `mojo_ipaddress` v0.1.0 (Phase 1 design)
+# Security and robustness analysis — `mojo_ipaddress` v0.1.0 (implemented in Phase 2)
 
-Phase 1 design document. No production Mojo code exists yet. This analysis is
-based on the recorded CPython 3.12.3 probes
+Updated in Phase 2 to describe the implemented library. This analysis is based
+on the recorded CPython 3.12.3 probes
 ([`../probes/`](../probes/errors.json)) and the Mojo 1.2.0 capability probes
 ([`../probes/results/mojo_probe_results.json`](../probes/results/mojo_probe_results.json)).
+See [`PHASE_2_REPORT.md`](PHASE_2_REPORT.md).
 
 ## 1. Scope and non-claims
 
@@ -43,13 +44,19 @@ It is **not**:
 **not zero** and **varies between runs** (`140734719170536` and
 `140724155712248` in two runs). The implementation policy is therefore:
 
-- every shift amount is bounded at the call site;
-- a shared guarded helper (`shr128(value, count)`) returns `value` for
-  `count <= 0`, `0` for `count >= 128`, else `value >> UInt128(count)`;
-- prefix-mask construction only shifts by `1..width` (never `0` or `>= width`),
-  because `prefix == 0` is special-cased to mask `0`;
-- variable shifts in `hosts()`/`subnets()` step arithmetic use the guarded
-  helper.
+- every variable shift goes through guarded helpers in `common.mojo`:
+  `shr32`, `shl32`, `shr128`, `shl128`, `shl256` return `value` for
+  `count <= 0`, `0` for `count >= width`, else the shift;
+- prefix-mask construction (`v4_mask`, `v6_mask`) special-cases `prefix <= 0`
+  (mask `0`) and `prefix >= width` (all ones) and otherwise shifts by
+  `1..width-1`, never `0` or `>= width`;
+- `hosts()`/`subnets()` cursor arithmetic uses `UInt256` counters for IPv6 and
+  `UInt64` for IPv4, so `/0` ranges cannot wrap;
+- `parse_ipv6` assembles groups with `shl128(result, 16 * parts_skipped)` so the
+  `::` all-zero case (shift by 128) is guarded to `0`.
+
+Boundary tests in `tests/mojo/test_safety.mojo` cover shifts by 0, 31/32,
+64, 127, 128 and negative counts for both `UInt32` and `UInt128`.
 
 ### 2.3 Overflow in parsing
 
@@ -78,6 +85,10 @@ or count arithmetic.
   handling untrusted text should apply their own length limit before parsing if
   they need a hard bound on work; the library does not impose an arbitrary
   string-length cap (consistent with CPython).
+- Formatted output is built in ASCII-only `List[UInt8]` buffers and converted
+  with `String(unsafe_from_utf8=Span(buffer))`; only ASCII digits, hex letters,
+  `.`, `:`, `/`, `%`, `-` and `_` are ever written, so the conversion cannot
+  produce invalid UTF-8.
 
 ### 3.2 Packed inputs
 
@@ -112,7 +123,7 @@ or count arithmetic.
 |---|---|---|
 | `IPv4Address` / `IPv6Address` parsing | O(input length), O(1) extra | single pass, no recursion |
 | `packed()` / `to_string()` / `exploded()` | O(1) (≤ 16 bytes / ≤ 45 chars) | fixed-size buffers |
-| `hosts()` | up to `2^32 - 2` (v4) / `2^128` (v6) items | **lazy cursor**; no allocation per step; caller drives iteration |
+| `hosts()` | up to `2^32 - 2` (v4) / `2^128` (v6) items | **lazy cursor** (`UInt64`/`UInt256` counters); no allocation per step; caller drives iteration |
 | `subnets()` | up to `2^difference` items | **lazy cursor**; prefix validation at cursor creation |
 | `address_exclude()` | ≤ `2 × bits` (≤ 64 v4, ≤ 256 v6) networks | bounded `List` |
 | `summarize_address_range()` | ≤ `2 × bits` networks | bounded `List`; validates order first |
@@ -199,8 +210,13 @@ should bound iteration or check `prefixlen()` first.
    `mojo_ipaddress` will continue to match 3.12.3 until deliberately updated.
    Any such update should add new recorded oracle cases.
 5. **Mojo toolchain stability** — the unguarded `>= width` shift hazard in
-   Mojo 1.2.0 is mitigated by the guarded-shift policy; Phase 2 must keep all
-   shifts guarded and add regression tests around prefix 0 and prefix 128/32.
+   Mojo 1.2.0 is mitigated by the guarded-shift helpers and boundary tests
+   (`test_safety.mojo`). Any future change touching masks, cursor steps, or
+   prefix arithmetic must keep all shifts guarded.
+6. **`unsafe_from_utf8` usage** — string formatting uses
+   `String(unsafe_from_utf8=Span(buffer))` because `String(from_utf8=...)`
+   raises. This is safe only while buffers contain ASCII; any future formatting
+   change that could emit non-ASCII must revisit this helper.
 
 No claim of complete DoS protection, constant-time behaviour, secure erasure,
 or security suitability is made.

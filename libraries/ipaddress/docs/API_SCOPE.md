@@ -1,4 +1,4 @@
-# API scope — `mojo_ipaddress` v0.1.0 (Phase 1 design)
+# API scope — `mojo_ipaddress` v0.1.0 (implemented in Phase 2)
 
 Reference implementation: **CPython 3.12.3** `/usr/lib/python3.12/ipaddress.py`
 recorded with `/usr/bin/python3.12`. Evidence artifacts:
@@ -14,8 +14,12 @@ recorded with `/usr/bin/python3.12`. Evidence artifacts:
 - [`../probes/results/mojo_probe_results.json`](../probes/results/mojo_probe_results.json)
   — Mojo 1.2.0 capability probes.
 
-**No production Mojo code exists in Phase 1.** This document defines the
-implementation contract for Phase 2.
+**Implementation status (Phase 2):** all `Required` items in §2 are implemented
+in `mojo/mojo_ipaddress/` and covered by the native test suite and Python smoke
+tests. Deferred and excluded items remain unimplemented; nothing in those lists
+is stubbed. See [`PHASE_2_REPORT.md`](PHASE_2_REPORT.md) for the implementation
+record and [`PHASE_1_REPORT.md`](PHASE_1_REPORT.md) for the Phase 1 design
+record.
 
 ## 1. CPython 3.12.3 public API inventory
 
@@ -62,7 +66,7 @@ Public instance attributes (`properties` / `methods`) recorded per class are in
 
 ## 2. Scope classification for v0.1.0
 
-| Feature | CPython 3.12.3 | Mojo v0.1.0 | Status |
+| Feature | CPython 3.12.3 | Mojo v0.1.0 (implemented) | Status |
 |---|---|---|---|
 | IPv4 address text parsing | strict dotted-quad, no leading zeros | same rules, deterministic errors | **Required** |
 | IPv6 address text parsing | groups, `::`, embedded IPv4, `%scope` | same rules, deterministic errors | **Required** |
@@ -94,7 +98,13 @@ Public instance attributes (`properties` / `methods`) recorded per class are in
 | Python dynamic input coercion | `str()`, `bytes`, `int`, tuples | typed overloads only | **Typed deviation** |
 | `ipaddress` subclassing / `_Base*` internals | private | not exposed | **Excluded** (internal) |
 
-## 3. Proposed Mojo public API
+## 3. Mojo public API (implemented)
+
+Every type conforms to `Copyable`, `Movable`, `Equatable`, `Comparable`,
+`Hashable` and `Writable`. Mojo 1.2.0 has no `@property` (verified in
+`probe_type_overloads`), so CPython properties are methods here. Non-raising
+string methods build owned ASCII buffers and use
+`String(unsafe_from_utf8=Span(buffer))` internally; only ASCII is ever written.
 
 Package `mojo_ipaddress`, imported as:
 
@@ -210,8 +220,12 @@ Scope semantics (documented deviation, see §5):
 ```mojo
 struct IPv4Network(Copyable, Movable, Equatable, Comparable, Hashable, Writable):
     def __init__(out self, text: String, strict: Bool = True) raises
-    def __init__(out self, address: IPv4Address, prefix: Int, strict: Bool = True) raises
-    def __init__(out self, address: IPv4Address)          # /32
+    def __init__(
+        out self,
+        address: IPv4Address,
+        prefix: Int = 32,
+        strict: Bool = True,
+    ) raises
 
     def network_address(self) -> IPv4Address
     def broadcast_address(self) -> IPv4Address
@@ -250,34 +264,42 @@ struct IPv4Network(Copyable, Movable, Equatable, Comparable, Hashable, Writable)
     def is_unspecified(self) -> Bool
 ```
 
-`IPv6Network` has the same surface with `UInt128` addresses,
-`num_addresses() -> UInt256`, and additionally `is_site_local() -> Bool`.
+`IPv6Network` has the same surface with `UInt128` addresses, `prefix`
+defaulting to 128, `num_addresses() -> UInt256`, and additionally
+`is_site_local() -> Bool`.
 (`UInt256` is required because `2**128` at IPv6 `/0` does not fit in
 `UInt128`; `UInt256` was verified in `probe_int_widths` as
 `u256_two_pow_128: 340282366920938463463374607431768211456`.)
 `compare_networks` is **not** part of the public API (the `Comparable`
 implementation uses the same ordering). The `is_*` network predicates follow
 CPython: a property is true when it holds for both `network_address` and
-`broadcast_address` (except `is_global`, `is_private`, `is_reserved` which
-CPython implements with family-specific network containment rules; see
+`broadcast_address`, except `is_private`/`is_global`, which CPython implements
+by checking both endpoints against the family tables (see
 `classification_tables` in `cpython_api.json` and the recorded results in
 `network_results.json`).
 
 `__contains__` is also implemented so `address in network` compiles. A network
 object passed to `in` is not accepted by the type system; use `subnet_of()`.
 
+`reverse_pointer()` formats the network address value and ignores the prefix
+(CPython 3.12.3 embeds the prefix inside the first label; documented
+deviation). `IPv4Network(IPv4Address("..."))` and
+`IPv4Network(IPv4Address("..."), 24, False)` are the typed constructor forms;
+IPv4 dotted netmask/hostmask strings are accepted only through the CIDR text
+constructor (`"192.168.1.0/255.255.255.0"`).
+
 `IPv4HostCursor` / `IPv4SubnetCursor` (and IPv6 equivalents) are iterable
 (`__iter__` returns a copy, `__next__` raises `StopIteration` at the end), which
 probe `probe_iteration_contains` verified works with Mojo 1.2.0 `for` loops.
-Cursors hold no borrowed state.
+Cursors hold no borrowed state. IPv6 cursors use `UInt256` counters so `/0`
+ranges cannot overflow.
 
 ### 3.5 `IPv4Interface` / `IPv6Interface`
 
 ```mojo
 struct IPv4Interface(Copyable, Movable, Equatable, Comparable, Hashable, Writable):
     def __init__(out self, text: String) raises
-    def __init__(out self, address: IPv4Address, prefix: Int) raises
-    def __init__(out self, address: IPv4Address)          # /32
+    def __init__(out self, address: IPv4Address, prefix: Int = 32) raises
 
     def ip(self) -> IPv4Address
     def network(self) -> IPv4Network
@@ -301,8 +323,15 @@ struct IPv4Interface(Copyable, Movable, Equatable, Comparable, Hashable, Writabl
 ```
 
 `IPv6Interface` additionally has `scope_id()`, `ipv4_mapped()`, `sixtofour()`,
-`teredo()`, `is_site_local()`. CPython's `IPv6Interface` equality compares both
-the address (including scope) and the network; PyroMojo does the same.
+and `is_site_local()`. CPython's `IPv6Interface` equality compares both the
+address (including scope) and the network; PyroMojo does the same.
+
+Scope handling for `IPv6Interface`: `to_string()`, `compressed()`,
+`with_prefixlen()`, `with_netmask()`, `with_hostmask()` and `ip()` retain the
+scope; `network()`, `exploded()` and `reverse_pointer()` drop it. See §5.
+The IPv4 interface constructors also accept dotted netmask/hostmask text and
+bare addresses (`/32`); the IPv6 constructors accept CIDR text with an optional
+`%scope` and bare addresses (`/128`).
 
 ### 3.6 Family-tagged wrappers
 
@@ -310,40 +339,71 @@ the address (including scope) and the network; PyroMojo does the same.
 struct IPAddress(Copyable, Movable, Equatable, Comparable, Hashable, Writable):
     def version(self) -> Int
     def to_string(self) -> String
+    def compressed(self) -> String
+    def exploded(self) -> String
+    def reverse_pointer(self) -> String
     def packed(self) -> List[UInt8]
     def is_private(self) -> Bool
-    # ... classification surface
+    # ... full classification surface incl. is_site_local()
     def as_ipv4(self) -> Optional[IPv4Address]
     def as_ipv6(self) -> Optional[IPv6Address]
 
 struct IPNetwork(...):
     def version(self) -> Int
     def to_string(self) -> String
+    def compressed(self) -> String
+    def exploded(self) -> String
+    def reverse_pointer(self) -> String
+    def with_prefixlen(self) -> String
+    def with_netmask(self) -> String
+    def with_hostmask(self) -> String
     def network_address(self) -> IPAddress
     def broadcast_address(self) -> IPAddress
+    def netmask(self) -> IPAddress
+    def hostmask(self) -> IPAddress
     def prefixlen(self) -> Int
     def num_addresses(self) -> UInt256
+    def is_private(self) -> Bool
+    # ... full classification surface
     def as_ipv4(self) -> Optional[IPv4Network]
     def as_ipv6(self) -> Optional[IPv6Network]
-    # ...
 
 struct IPInterface(...):
     def version(self) -> Int
     def to_string(self) -> String
+    def ip(self) -> IPAddress
+    def network(self) -> IPNetwork
+    def netmask(self) -> IPAddress
+    def hostmask(self) -> IPAddress
+    def prefixlen(self) -> Int
+    def with_prefixlen(self) -> String
+    def with_netmask(self) -> String
+    def with_hostmask(self) -> String
+    def compressed(self) -> String
+    def exploded(self) -> String
+    def reverse_pointer(self) -> String
+    def is_private(self) -> Bool
+    # ... full classification surface
     def as_ipv4(self) -> Optional[IPv4Interface]
     def as_ipv6(self) -> Optional[IPv6Interface]
-    # ...
 ```
 
 Ordering of tagged wrappers matches CPython's `get_mixed_type_key` ordering:
-IPv4 before IPv6, then value, then scope/prefix as appropriate.
+IPv4 before IPv6, then value, then scope/prefix as appropriate. Cross-family
+comparison never raises in the tagged wrappers; it orders family-first.
 
 ### 3.7 Module-level functions and constructors
 
 ```mojo
 def ip_address(text: String) raises -> IPAddress
+def ip_address(address: IPv4Address) -> IPAddress
+def ip_address(address: IPv6Address) -> IPAddress
 def ip_network(text: String, strict: Bool = True) raises -> IPNetwork
+def ip_network(network: IPv4Network) -> IPNetwork
+def ip_network(network: IPv6Network) -> IPNetwork
 def ip_interface(text: String) raises -> IPInterface
+def ip_interface(interface: IPv4Interface) -> IPInterface
+def ip_interface(interface: IPv6Interface) -> IPInterface
 
 def summarize_address_range(
     first: IPv4Address, last: IPv4Address
@@ -360,9 +420,11 @@ def v6_int_to_packed(value: UInt128) -> List[UInt8]
 ```
 
 `ip_address` / `ip_network` / `ip_interface` try IPv4 first and then IPv6, the
-same order CPython uses. Typed `IPv4Address`/`IPv6Address` constructors are the
-non-text entry points; the tagged factories accept text only (documented typed
-deviation).
+same order CPython uses. The text overloads raise
+`value: '<text>' does not appear to be an IPv4 or IPv6 address|network|interface`
+when both families fail; `ip_network` preserves host-bits errors
+(`value: <cidr> has host bits set`) instead of swallowing them, matching
+CPython. Typed overloads wrap already-parsed values without raising.
 
 `v4_int_to_packed` / `v6_int_to_packed` are non-raising in Mojo because the
 typed arguments make negative and out-of-range integers unrepresentable;
@@ -401,7 +463,7 @@ wrong-shaped inputs are rejected by parsing with deterministic errors.
 | # | Area | CPython 3.12.3 | PyroMojo v0.1.0 | Rationale |
 |---|---|---|---|---|
 | 1 | Input coercion | `str(anything)`, `bytes`, `int`, tuple, `IPv4Address` objects | typed overloads only | Mojo static typing; matches `hashlib` policy |
-| 2 | Exception types | `AddressValueError`, `NetmaskValueError`, `ValueError`, `TypeError` | `Error` with deterministic prefixes (`value:`, `prefix:`, `length:`, `family:`, `range:`) | No Python exception classes; see [`ERROR_MODEL.md`](ERROR_MODEL.md) |
+| 2 | Exception types | `AddressValueError`, `NetmaskValueError`, `ValueError`, `TypeError` | `Error` with deterministic prefixes (`value:`, `prefix:`, `length:`, `range:`; `family:` and `size:` reserved but unused) | No Python exception classes; see [`ERROR_MODEL.md`](ERROR_MODEL.md) |
 | 3 | Integer range errors | `IPv4Address(2**32)` raises | unrepresentable in `UInt32` | typed constructor |
 | 4 | `v4_int_to_packed` / `v6_int_to_packed` bounds | raises `ValueError` outside range | unrepresentable in `UInt32` / `UInt128` | typed input |
 | 5 | Scoped IPv6 `exploded` / `reverse_pointer` | raises `AddressValueError` (internal re-parse quirk) | format value and ignore scope | CPython defect; deterministic useful result |
@@ -419,6 +481,10 @@ wrong-shaped inputs are rejected by parsing with deterministic errors.
 | 17 | Network `__iter__` / `net[i]` | supported | deferred | not needed for v0.1.0; derive manually |
 | 18 | `is_private` / `is_global` caching | `lru_cache` per object | computed per call | Mojo value semantics; no cached mutable state |
 | 19 | `usedforsecurity`-style hints | n/a | not applicable | not part of `ipaddress` |
+| 20 | Scoped `IPv6Interface` accessors | `.ip`, `with_prefixlen`, `with_netmask`, `with_hostmask` drop the scope | `ip()`, `with_prefixlen()`, `with_netmask()`, `with_hostmask()` retain the scope; `network()`, `exploded()`, `reverse_pointer()` drop it | do not silently discard scope information |
+| 21 | Network/interface `reverse_pointer` | network/interface forms embed the prefix in the first label (`0/24.1.168.192.in-addr.arpa`) and scoped addresses raise | formats the address value only, ignoring prefix and scope | deterministic standard RFC 3596 form; documented CPython 3.12.3 quirk not reproduced |
+| 22 | Error message text | CPython wording with Python reprs | deterministic ASCII messages that mirror CPython wording where practical, not a byte-for-byte contract | typed API; categories are the contract |
+| 23 | `family:` / `size:` error prefixes | n/a | reserved but unused in v0.1.0 (no runtime cross-family operation exists except tagged ordering, which is defined; no allocation-based guard is reachable) | avoid inventing errors that cannot occur |
 
 ## 6. CPython behaviour worth calling out (recorded facts)
 

@@ -1,18 +1,18 @@
-# Error model — `mojo_ipaddress` v0.1.0 (Phase 1 design)
+# Error model — `mojo_ipaddress` v0.1.0 (implemented in Phase 2)
 
-Phase 1 design document. No production Mojo code exists yet. Evidence:
-[`../probes/errors.json`](../probes/errors.json) (53 recorded CPython 3.12.3
-error cases across 15 categories) and
+Updated in Phase 2 to match the implemented error messages and prefix usage.
+Evidence: [`../probes/errors.json`](../probes/errors.json) (53 recorded CPython
+3.12.3 error cases across 15 categories) and
 [`../probes/results/mojo_probe_results.json`](../probes/results/mojo_probe_results.json)
 (`probe_struct_api` verified `raise Error("prefix: message")` is catchable and
-stringifies with the prefix intact).
+stringifies with the prefix intact). See [`PHASE_2_REPORT.md`](PHASE_2_REPORT.md).
 
 ## 1. Principles
 
 1. **Deterministic categories, not exception classes.** `mojo_ipaddress` uses
    Mojo's `Error` with a lowercase category prefix followed by `": "`, matching
-   the `mojo_hashlib` convention (`value:`, `prefix:`, `length:`, `family:`,
-   `range:`).
+   `mojo_hashlib` convention (`value:`, `prefix:`, `length:`, `range:`;
+   `family:` and `size:` are reserved).
 2. **Validate before doing work.** Text parsing, prefix validation, range
    checks and packed-length checks happen before any allocation or
    computation that depends on the result.
@@ -24,19 +24,19 @@ stringifies with the prefix intact).
 5. **No implementation-specific failures leak.** Bounds and shift guards are
    explicit; no index-out-of-range, divide-by-zero or shifted-UB paths are
    reachable from validated inputs.
-6. **Internal invariants are not user errors.** Cases CPython guards with
-   `AssertionError` (e.g. the "bug somewhere" branches of `address_exclude`) are
-   proven impossible by construction in Phase 2 rather than turned into
-   user-facing raises.
+6. **Internal invariants are not user errors.** The only defensive branch is the
+   unreachable "not contained" fallback inside `address_exclude`, which raises
+   `range: error performing address exclusion` if an invariant were ever
+   violated; no other internal assertion is exposed.
 
 ## 2. Error taxonomy
 
 | Prefix | Meaning | Typical triggers | CPython 3.12.3 analogue |
 |---|---|---|---|
-| `value:` | Invalid value / malformed text or semantically invalid address/network | bad octet, wrong octet count, leading-zero octet, bad IPv6 groups/`::`/hex, empty input, unexpected `/`, invalid `%scope`, host bits set with `strict=True`, invalid excluded network containment | `AddressValueError`, `ValueError` for host bits |
+| `value:` | Invalid value / malformed text or semantically invalid address/network | bad octet, wrong octet count, leading-zero octet, bad IPv6 groups/`::`/hex, empty input, unexpected `/`, invalid `%scope`, host bits set with `strict=True`, factory "does not appear" errors | `AddressValueError`, `ValueError` for host bits, factory `ValueError` |
 | `prefix:` | Invalid prefix length, netmask or hostmask | non-numeric prefix, `> 32` / `> 128`, negative, non-contiguous mask, empty mask, `subnets`/`supernet` target prefix out of bounds | `NetmaskValueError`, `ValueError` from `subnets`/`supernet` |
 | `length:` | Fixed-size length mismatch | packed address span length not 4 (IPv4) or 16 (IPv6) | `AddressValueError` from packed checks |
-| `family:` | IPv4/IPv6 mismatch in a mixed operation | ordering or relations between tagged `IPAddress`/`IPNetwork` of different families, mixed-family `summarize`/`collapse` on tagged wrappers | `TypeError: X and Y are not of the same version` |
+| `family:` | Reserved — **not raised in v0.1.0** | concrete families are incompatible at compile time; family-tagged wrappers order family-first and never raise | `TypeError: X and Y are not of the same version` |
 | `range:` | Semantically invalid range operation | `summarize_address_range` with `first > last`; `address_exclude` target not contained in the network | `ValueError: last IP address must be greater than first`; `ValueError: X not contained in Y` |
 
 A sixth prefix, `size:`, is **reserved but unused** in v0.1.0: `hosts()` and
@@ -112,7 +112,7 @@ it will use `size:`.
 | prefix out of range | `NetmaskValueError: '33' is not a valid netmask` | `prefix: '33' is not a valid netmask` |
 | non-contiguous IPv4 mask | `NetmaskValueError: '255.0.255.0' is not a valid netmask` | `prefix: '255.0.255.0' is not a valid netmask` |
 | IPv6 mask string | `NetmaskValueError: 'ffff:ffff::' is not a valid netmask` | `prefix: 'ffff:ffff::' is not a valid netmask` |
-| more than one `/` | `AddressValueError: Only one '/' permitted in '...'` | `value: only one '/' permitted` |
+| more than one `/` | `AddressValueError: Only one '/' permitted in '...'` | `value: only one '/' permitted in '<text>'` |
 | interface with non-contiguous mask / bad prefix | `NetmaskValueError` | `prefix: ...` |
 | typed `prefix: Int` out of range | `NetmaskValueError` | `prefix: prefix length must be between 0 and 32` (or 128) |
 
@@ -127,21 +127,25 @@ it will use `size:`.
 | `address_exclude` target outside network | `ValueError: 10.0.0.0/24 not contained in 192.168.1.0/24` | `range: 10.0.0.0/24 not contained in 192.168.1.0/24` |
 | `address_exclude` self | yields nothing | yields empty `List` (no error) |
 
-### 4.6 Mixed-family operations
+### 4.6 Mixed-family and factory operations
 
 | Condition | CPython 3.12.3 | Mojo error |
 |---|---|---|
-| `IPv4Address < IPv6Address` | `TypeError: 1.2.3.4 and ::1 are not of the same version` | not expressible for concrete types; for tagged `IPAddress`/`IPNetwork` ordering: defined family-first order (no error) |
+| `IPv4Address < IPv6Address` | `TypeError: 1.2.3.4 and ::1 are not of the same version` | not expressible for concrete types; tagged `IPAddress`/`IPNetwork`/`IPInterface` order IPv4 before IPv6 (no error) |
 | `IPv4Network < IPv6Network` | `TypeError` | same as above |
-| `collapse_addresses([v4net, v6net])` | `TypeError` | not expressible: overloads take homogeneous `List`; if a tagged `List[IPNetwork]` entry point is added later → `family:` |
+| `collapse_addresses([v4net, v6net])` | `TypeError` | not expressible: overloads take homogeneous `List`; a list is family-checked by its overload type |
 | `summarize_address_range(v4, v6)` | `TypeError` | overloads require same family |
-| `subnet_of` across families | `TypeError` | not expressible for concrete types; tagged wrapper → `family:` |
+| `subnet_of` across families | `TypeError` | not expressible for concrete types |
+| `ip_address('nonsense')` | `ValueError: 'nonsense' does not appear to be an IPv4 or IPv6 address` | `value: 'nonsense' does not appear to be an IPv4 or IPv6 address` |
+| `ip_network('nonsense')` | `ValueError: 'nonsense' does not appear to be an IPv4 or IPv6 network` | `value: 'nonsense' does not appear to be an IPv4 or IPv6 network` |
+| `ip_interface('nonsense')` | `ValueError: 'nonsense' does not appear to be an IPv4 or IPv6 interface` | `value: 'nonsense' does not appear to be an IPv4 or IPv6 interface` |
+| `ip_network('192.168.1.10/24')` | `ValueError: 192.168.1.10/24 has host bits set` | `value: 192.168.1.10/24 has host bits set` (propagated, not swallowed) |
+| `ip_network('192.168.1.0/33')` | `ValueError: ... does not appear ...` (netmask error swallowed by factory) | same: `value: '192.168.1.0/33' does not appear to be an IPv4 or IPv6 network` |
 
 Because concrete IPv4/IPv6 types are distinct Mojo structs, most cross-family
 errors that CPython raises at runtime are **compile-time** rejections in
-`mojo_ipaddress`. The `family:` prefix is reserved for the family-tagged
-wrappers (`IPAddress`, `IPNetwork`, `IPInterface`) where a runtime check is
-possible.
+`mojo_ipaddress`. The `family:` prefix is therefore reserved but unused in
+v0.1.0; the family-tagged wrappers order family-first instead of raising.
 
 ## 5. Overflow and checked arithmetic
 
@@ -150,10 +154,12 @@ possible.
 - IPv6 address value: `UInt128`. Assembly `(acc << 16) | hextet` stays in range
   because each hextet is validated ≤ 0xFFFF.
 - Prefix masks: `mask = ~0 << (bits - prefix)` for `prefix > 0`, `0` for
-  `prefix == 0`. The shift amount is in `1..bits`, always `< bits`, so it never
-  reaches the unstable `>= width` shift range (see
-  [`ARCHITECTURE.md`](ARCHITECTURE.md) §2.2). `mask` is never computed with a
-  negative shift because `prefix <= bits` is validated first.
+  `prefix == 0`, all-ones for `prefix >= bits`. The shift amount is in
+  `1..bits-1`, always `< width`, so it never reaches the unstable `>= width`
+  shift range (see [`ARCHITECTURE.md`](ARCHITECTURE.md) §2.2). `mask` is never
+  computed with a negative shift because `prefix <= bits` is validated first.
+  Variable shifts elsewhere use the guarded helpers in `common.mojo`
+  (`shr32`, `shl32`, `shr128`, `shl128`, `shl256`).
 - `num_addresses = 1 << (bits - prefix)`: for IPv4 the result fits `UInt64`
   (max `2^32`); for IPv6 it fits `UInt256` (including `/0` = `2^128`, verified
   in `probe_int_widths`: `u256_two_pow_128: 340282366920938463463374607431768211456`).

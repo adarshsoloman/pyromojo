@@ -1,11 +1,12 @@
-# Compatibility matrix — `mojo_ipaddress` v0.1.0 (Phase 1 design)
+# Compatibility matrix — `mojo_ipaddress` v0.1.0 (implemented in Phase 2)
 
 Oracle: CPython 3.12.3 (`/usr/bin/python3.12`, `/usr/lib/python3.12/ipaddress.py`).
 All "CPython behaviour" entries below are recorded facts from
 [`../probes/`](../probes/cpython_api.json) (`cpython_api.json`,
 `ipv4_results.json`, `ipv6_results.json`, `network_results.json`,
 `interface_results.json`, `utility_results.json`, `errors.json`), not
-assumptions. "Proposed Mojo behaviour" is the Phase 2 implementation contract.
+assumptions. The "Implemented Mojo v0.1.0" column describes the Phase 2
+implementation; see [`PHASE_2_REPORT.md`](PHASE_2_REPORT.md).
 
 Status legend: **Match** — intended to reproduce CPython output/behaviour;
 **Typed deviation** — intentional API-shape difference documented in
@@ -15,7 +16,7 @@ does not reproduce.
 
 ## 1. Core features
 
-| Feature | CPython 3.12.3 behaviour (recorded) | Proposed Mojo v0.1.0 | Status |
+| Feature | CPython 3.12.3 behaviour (recorded) | Implemented Mojo v0.1.0 | Status |
 |---|---|---|---|
 | IPv4 parsing | strict dotted-quad; leading-zero octets rejected (`192.168.001.010` → `AddressValueError`); exactly 4 non-empty decimal octets; no whitespace/sign/hex | `IPv4Address(text: String) raises`, same accept/reject rules; `value:` errors | Match |
 | IPv6 parsing | 8 groups, `::` at most once, leading-zero omission, case-insensitive hex, embedded IPv4 suffix, `%scope`; rejects `1::2::3`, `:::`, `1:2:3:4:5:6:7`, `:1:2:3:4:5:6:7`, `2001:db8::g`, whitespace | `IPv6Address(text: String) raises`, same algorithm and accept/reject set; `value:` errors | Match |
@@ -34,18 +35,19 @@ does not reproduce.
 | Supernet calculation | `supernet()` → previous prefix; `/0` returns self; `new_prefix > prefixlen` → `ValueError: new prefix must be shorter` | `supernet()` / `supernet(new_prefix)`; same results | Match |
 | Address exclusion | yields remaining networks in CPython order; not-contained → `ValueError: ... not contained in ...`; excluding self → empty | `address_exclude(other) raises -> List[...]` same order and `range:` error | Match |
 | Overlap detection | `overlaps()` true when either endpoint of one lies in the other; mixed family returns `False` | `overlaps(other)` same for same-family typed networks | Match |
-| Subnet/supernet relations | `subnet_of`/`supernet_of`; mixed family raises `TypeError` | typed same-family `subnet_of`/`supernet_of` returning `Bool`; `IPNetwork` cross-family raises `family:` | Match (typed) |
+| Subnet/supernet relations | `subnet_of`/`supernet_of`; mixed family raises `TypeError` | typed same-family `subnet_of`/`supernet_of` returning `Bool`; cross-family concrete types are not comparable at compile time | Match (typed) |
 | Network comparison | ordering by `(network_address, netmask)`; `==` by version/network/netmask; mixed family `<` raises `TypeError` | `Comparable`/`Equatable` on typed networks; `IPNetwork` orders family-first | Match (typed) |
-| Interface construction | address + prefix/netmask/hostmask; bare address → `/32` or `/128`; non-contiguous mask raises `NetmaskValueError` | `IPv4Interface(text)` / `IPv4Interface(address, prefix)`; bare address → `/32` | Match |
+| Interface construction | address + prefix/netmask/hostmask; bare address → `/32` or `/128`; non-contiguous mask raises `NetmaskValueError` | `IPv4Interface(text)` / `IPv4Interface(address, prefix)`; same for IPv6 with `%scope`; bare address → `/32` or `/128` | Match |
+| Scoped interface accessors | `IPv6Interface("fe80::1%eth0/64")`: `str`/`compressed` keep scope; `ip`, `with_prefixlen`, `with_netmask`, `with_hostmask`, `network`, `exploded` drop it | `to_string()`, `compressed()`, `with_prefixlen()`, `with_netmask()`, `with_hostmask()`, `ip()` retain scope; `network()`, `exploded()`, `reverse_pointer()` drop it | Typed deviation |
 | Interface fields | `ip`, `network`, `netmask`, `hostmask`, `with_prefixlen`, `with_netmask`, `with_hostmask`, `compressed`, `exploded` | methods with same values (scope retained in strings per §4 note) | Match |
-| Reverse DNS | IPv4 `4.3.2.1.in-addr.arpa`; IPv6 32-nibble `.ip6.arpa`; network/interface variants append the prefix to the first label (3.12.3 quirk) | address forms match; network/interface `reverse_pointer()` formats the network/interface value (see §4) | Match/CPython quirk |
+| Reverse DNS | IPv4 `4.3.2.1.in-addr.arpa`; IPv6 32-nibble `.ip6.arpa`; network/interface variants append the prefix to the first label (3.12.3 quirk) | address forms match; network/interface `reverse_pointer()` formats the address value and ignores prefix/scope | CPython quirk (documented deviation) |
 | Address summarization | `summarize_address_range(first, last)` yields minimal CIDR blocks; reversed → `ValueError: last IP address must be greater than first`; mixed family → `TypeError` | per-family overloads returning `List[...]`; same output and `range:` error | Match |
 | Network collapsing | sorts input, deduplicates, merges adjacent/overlapping; mixed IPv4+IPv6 → `TypeError`; empty → empty | per-family overloads returning sorted `List[...]`; same output | Match |
 | Mixed-type sorting | `get_mixed_type_key` returns `(version, ...)` tuples | not provided; `IPAddress`/`IPNetwork`/`IPInterface` order family-first | Deferred |
 | Address iteration / indexing | `for addr in net`, `net[n]` | not implemented; derive from `network_address()` + `num_addresses()` | Deferred |
 | `compare_networks` | −1/0/1 method | not provided; use `Comparable` | Excluded |
 | Python `repr()` | `IPv4Address('1.2.3.4')` etc. | `Writable`/`to_string()`; no Python-style repr | Excluded |
-| Python exceptions | `AddressValueError`, `NetmaskValueError`, `ValueError`, `TypeError` | `Error` with prefixes (`value`, `prefix`, `length`, `family`, `range`) | Typed deviation |
+| Python exceptions | `AddressValueError`, `NetmaskValueError`, `ValueError`, `TypeError` | `Error` with prefixes (`value`, `prefix`, `length`, `range`; `family` and `size` reserved unused) | Typed deviation |
 
 ## 2. Recorded IPv4 / IPv6 behaviour baseline
 
@@ -166,12 +168,12 @@ teredo `(0.0.0.0, 255.255.254)`.
   mixed → `TypeError`, empty → empty); `v4_int_to_packed`/`v6_int_to_packed`
   endianness and out-of-range errors.
 - `IPv6Interface("fe80::1%eth0/64")`: `str` includes scope
-  (`fe80::1%eth0/64`), `with_prefixlen` drops it (`fe80::1/64`), `network` drops
-  it (`fe80::/64`), `compressed` includes scope (`fe80::1%eth0/64`), `exploded`
-  uses the unscoped address. PyroMojo keeps scope in `to_string()`,
-  `compressed()`, and `with_prefixlen()` consistently, and drops it in
-  `exploded()`, `reverse_pointer()`, and `network()`; see
-  [`API_SCOPE.md`](API_SCOPE.md) §5.
+  (`fe80::1%eth0/64`), `with_prefixlen` drops it (`fe80::1/64`), `ip` drops it
+  (`fe80::1`), `network` drops it (`fe80::/64`), `compressed` includes scope
+  (`fe80::1%eth0/64`), `exploded` uses the unscoped address. PyroMojo keeps
+  scope in `to_string()`, `compressed()`, `with_prefixlen()`, `with_netmask()`,
+  `with_hostmask()` and `ip()`, and drops it in `network()`, `exploded()` and
+  `reverse_pointer()`; see [`API_SCOPE.md`](API_SCOPE.md) §5.
 
 ## 5. Error behaviour comparison
 
@@ -183,7 +185,7 @@ teredo `(0.0.0.0, 255.255.254)`.
 | Host bits set (strict) | `ValueError: <cidr> has host bits set` | `Error("value: <cidr> has host bits set")` |
 | Invalid prefix length / netmask / hostmask | `NetmaskValueError` (subnets/supernet use `ValueError`) | `Error("prefix: ...")` |
 | Wrong packed length | `AddressValueError` (length in message) | `Error("length: packed IPv4 address must be 4 bytes")` / 16 for IPv6 |
-| Mixed address families | `TypeError: X and Y are not of the same version` | `Error("family: IPv4 and IPv6 values are not comparable")` (only reachable through tagged wrappers or collection helpers) |
+| Mixed address families | `TypeError: X and Y are not of the same version` | compile-time rejection for concrete types; tagged wrappers order family-first and never raise (the `family:` prefix is reserved but unused) |
 | Reversed summarize range | `ValueError: last IP address must be greater than first` | `Error("range: last IP address must be greater than first")` |
 | Excluded network not contained | `ValueError: X not contained in Y` | `Error("range: X not contained in Y")` |
 | Subnet/supernet invalid prefix | `ValueError` | `Error("prefix: ...")` |
@@ -203,3 +205,15 @@ All 53 recorded error cases are in
   Python buffer protocol and `__int__`/`__index__`; Python exception classes;
   `functools`-style helpers; internal `_Base*` classes; host-dependent
   behaviour (none exists in `ipaddress`).
+
+## 7. Phase 2 verification status
+
+- Native Mojo tests: 61 test functions across 9 executables, all passing;
+  they embed expectations recorded from CPython 3.12.3.
+- Python smoke tests: 7 tests passing through the framed native CLI.
+- Development-time fixture sanity check (not the Phase 3 differential suite):
+  126 checks replaying recorded CPython fixture values through the native CLI
+  matched 124 exactly; the 2 differences are the documented
+  `IPv6Interface.with_netmask`/`with_hostmask` scope-retention deviations.
+- Full CPython differential validation, randomized testing, and official
+  vector suites are Phase 3 work and have not been run or claimed here.

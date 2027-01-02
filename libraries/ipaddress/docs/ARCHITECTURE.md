@@ -1,8 +1,9 @@
-# Architecture — `mojo_ipaddress` v0.1.0 (Phase 1 design)
+# Architecture — `mojo_ipaddress` v0.1.0 (implemented in Phase 2)
 
-Phase 1 design document. **No production Mojo code exists yet.** This document
-records the proposed native architecture and the Mojo 1.2.0 (`2016d0cd`)
-capability evidence that supports it. Capability evidence is in
+Architecture document updated in Phase 2 to match the implemented native
+package. The Phase 1 design record remains in [`PHASE_1_REPORT.md`](PHASE_1_REPORT.md);
+the implementation record is in [`PHASE_2_REPORT.md`](PHASE_2_REPORT.md).
+Capability evidence is in
 [`../probes/results/mojo_probe_results.json`](../probes/results/mojo_probe_results.json).
 
 ## 1. Design principles
@@ -97,10 +98,10 @@ IPAddress     { _version: Int, _v4: IPv4Address, _v6: IPv6Address }
 IPNetwork     { _version: Int, _v4: IPv4Network, _v6: IPv6Network }
 IPInterface   { _version: Int, _v4: IPv4Interface, _v6: IPv6Interface }
 
-IPv4HostCursor   { _current: UInt64, _count: UInt64 }   iterable
-IPv4SubnetCursor { _current: UInt64, _step: UInt64, _count: UInt64, _prefix: Int }
-IPv6HostCursor   { _current: UInt128, _count: UInt128 }
-IPv6SubnetCursor { _current: UInt128, _step: UInt128, _count: UInt128, _prefix: Int }
+IPv4HostCursor   { _current: UInt64, _end: UInt64, _done: Bool }
+IPv4SubnetCursor { _current: UInt64, _step: UInt64, _remaining: UInt64, _prefix: Int }
+IPv6HostCursor   { _current: UInt256, _end: UInt256, _done: Bool }
+IPv6SubnetCursor { _current: UInt256, _step: UInt256, _remaining: UInt256, _prefix: Int }
 ```
 
 Notes:
@@ -148,16 +149,45 @@ created in later phases; the directories exist as Phase 1 scaffolds only.
 
 | Module | Responsibility | Depends on |
 |---|---|---|
-| `common.mojo` | `IPV4LENGTH`, `IPV6LENGTH`, family tags, prefix mask builders (`v4_mask`, `v6_mask`), guarded shifts, hex digit tables, byte packing/unpacking helpers, checked size helpers, error-prefix helpers | std only |
-| `parsing.mojo` | `parse_ipv4(text) -> UInt32`, `parse_ipv6(text) -> ParsedIPv6` (value + scope), CIDR splitting into `(address_text, optional_mask_text)`, prefix-string validation (`0..32`/`0..128`), IPv4 netmask/hostmask → prefix; never touches address structs | `common` |
-| `classification.mojo` | Tables and predicates `ipv4_is_private/is_global/...` on `UInt32`, `ipv6_is_private/is_global/...` on `UInt128`; IPv4-mapped delegation rule; reserved/link-local/multicast/site-local ranges | `common` |
-| `ipv4.mojo` | `IPv4Address`: constructors, `to_int`, `packed`, string forms, `reverse_pointer`, classification delegation, ordering/hashing | `common`, `parsing`, `classification` |
-| `ipv6.mojo` | `IPv6Address`: constructors (scope aware), compression/explosion, `reverse_pointer`, embedded-IPv4 accessors, classification delegation, scope-aware equality/order/hash | `common`, `parsing`, `classification`, `ipv4` |
+| `common.mojo` | `IPV4LENGTH`, `IPV6LENGTH`, family tags, prefix mask builders (`v4_mask`, `v6_mask`, host masks, `v4_mask_to_prefix`), guarded shifts (`shr32`, `shl32`, `shr128`, `shl128`, `shl256`), ASCII/hex/decimal formatting helpers, byte packing/unpacking helpers, prefix validators, string slice/copy helpers | std only |
+| `parsing.mojo` | `ParsedIPv6` (value + scope), `CidrParts`, `parse_ipv4(text) -> UInt32`, `parse_ipv6(text) -> ParsedIPv6`, `split_cidr`, `parse_prefix_length`, `parse_ipv4_mask_prefix`, `parse_ipv6_mask_prefix`; never touches address structs | `common` |
+| `classification.mojo` | Parallel `StaticTuple` value/prefix tables from CPython 3.12.3; predicates `ipv4_is_*` on `UInt32`, `ipv6_is_*` on `UInt128`; network-level `ipv4_network_is_private/is_global`, `ipv6_network_is_private/is_global`; IPv4-mapped delegation rule | `common` |
+| `ipv4.mojo` | `IPv4Address`: constructors, `to_int`, `packed`, string forms, `reverse_pointer`, classification delegation, ordering/hashing, `Writable` | `common`, `parsing`, `classification` |
+| `ipv6.mojo` | `IPv6Address`, `TeredoInfo`: constructors (scope aware), compression/explosion, `reverse_pointer`, embedded-IPv4 accessors, classification delegation, scope-aware equality/order/hash, `Writable` | `common`, `parsing`, `classification`, `ipv4` |
 | `address.mojo` | `IPAddress` family-tagged wrapper and dispatch for the `ip_address()` factory | `common`, `ipv4`, `ipv6` |
-| `network.mojo` | `IPv4Network`, `IPv6Network` (construction with `strict`/mask rules, fields, `hosts()`, `subnets()`, `supernet()`, `address_exclude()`, `overlaps()`, `subnet_of()`, `supernet_of()`, `contains()`/`__contains__`, classification, formatting) plus cursors and `IPNetwork` | `common`, `parsing`, `classification`, `ipv4`, `ipv6` |
-| `interface.mojo` | `IPv4Interface`, `IPv6Interface` (address + prefix, network derivation, fields, formatting, comparison) and `IPInterface` | `common`, `parsing`, `ipv4`, `ipv6`, `network` |
-| `utilities.mojo` | `summarize_address_range`, `collapse_addresses`, `v4_int_to_packed`, `v6_int_to_packed`, sorting helper | `common`, `ipv4`, `ipv6`, `network` |
-| `__init__.mojo` | Re-exports; `ip_address`, `ip_network`, `ip_interface` | all of the above |
+| `network.mojo` | `IPv4Network`, `IPv6Network` (construction with `strict`/mask rules, fields, `hosts()`, `subnets()`, `supernet()`, `address_exclude()`, `overlaps()`, `subnet_of()`, `supernet_of()`, `contains()`/`__contains__`, classification, formatting), host/subnet cursors, `IPNetwork` | `common`, `parsing`, `classification`, `ipv4`, `ipv6`, `address` |
+| `interface.mojo` | `IPv4Interface`, `IPv6Interface` (address + prefix, network derivation, fields, formatting, comparison) and `IPInterface` | `common`, `parsing`, `ipv4`, `ipv6`, `network`, `address` |
+| `utilities.mojo` | `summarize_address_range`, `collapse_addresses`, `v4_int_to_packed`, `v6_int_to_packed`, iterative bottom-up merge sort helpers | `common`, `ipv4`, `ipv6`, `network` |
+| `__init__.mojo` | Re-exports; `ip_address`, `ip_network`, `ip_interface` (text and typed overloads) | all of the above |
+
+### 4.3 Implementation notes (Phase 2)
+
+- **Tables as parallel `StaticTuple`s.** Mojo 1.2.0 `StaticTuple` elements must
+  be `RegisterPassable & ImplicitlyCopyable & Deinitable`, so a struct element
+  type is rejected. `classification.mojo` therefore stores each table as a pair
+  of primitive tuples (`StaticTuple[UInt32, N]` values + `StaticTuple[Int, N]`
+  prefixes, and the `UInt128` equivalents).
+- **Non-raising string formatting.** `String(from_utf8=Span(...))` is `raises`
+  in Mojo 1.2.0. All formatting methods build ASCII-only `List[UInt8]` buffers
+  and convert with the non-raising `String(unsafe_from_utf8=Span(buffer))`, so
+  `to_string`/`compressed`/`exploded`/`reverse_pointer`/`with_*` are
+  non-raising. Only ASCII digits, hex letters, `.`, `:`, `/`, `%`, `-` and `_`
+  are ever appended.
+- **Non-implicitly-copyable structs.** Public types conform to
+  `Copyable, Movable` but not `ImplicitlyCopyable` (IPv6 types own an
+  `Optional[String]` scope), so value copies are explicit `.copy()` / move `^`.
+- **Internal validated constructors.** `IPv4Network`/`IPv6Network` expose a
+  keyword-only `_raw_value`/`_raw_prefix` constructor used by module helpers
+  (`_make_v4_network`, `_make_v6_network`) after validation; public constructors
+  route through `_build_v4_network`/`_build_v6_network`.
+- **Cursors.** `IPv4HostCursor`/`IPv6HostCursor` iterate inclusive
+  `[start, end]` ranges; IPv6 cursors use `UInt256` so `/0` ranges cannot
+  overflow. Subnet cursors carry `current`, `step`, `remaining`, `prefix`.
+  `__iter__` returns a copy and `__next__` raises `StopIteration`.
+- **Sorting.** `collapse_addresses` uses an iterative bottom-up merge sort (no
+  recursion), then nested-network removal and repeated adjacent-sibling merge
+  passes.
+- **No `@property`.** Mojo 1.2.0 has no `@property`; accessors are methods.
 
 ### 4.2 Dependency direction
 
@@ -291,20 +321,20 @@ results are in [`../probes/ipv6_results.json`](../probes/ipv6_results.json).
   IPv6 scope is ignored.
 - **CIDR**: `"<network_address>/<prefix>"`, `with_netmask` =
   `"<network_address>/<netmask>"`, `with_hostmask` likewise. Interface strings
-  use the interface address, retaining scope: `"fe80::1%eth0/64"` (CPython's
-  `str(IPv6Interface)` includes scope, while `with_prefixlen` drops it —
-  PyroMojo keeps scope consistently in `to_string()` and `with_prefixlen()` for
-  interfaces; recorded in `interface_results.json`).
+  use the interface address, retaining scope: `"fe80::1%eth0/64"`. CPython's
+  `str(IPv6Interface)` includes scope while its `with_*` drop it; PyroMojo keeps
+  scope consistently in `to_string()`, `compressed()`, `with_prefixlen()`,
+  `with_netmask()` and `with_hostmask()` for interfaces, and drops it in
+  `network()`, `exploded()` and `reverse_pointer()` (documented deviations; see
+  `interface_results.json`).
+- **Network/interface `reverse_pointer()`** formats the address value and
+  ignores prefix/scope (CPython 3.12.3 embeds the prefix in the first label).
 - **`Writable.write_to`** delegates to the same formatting helpers, so
   `String(x)` and `print(x)` match `to_string()`.
 
 Formatting strings are assembled into owned `List[UInt8]` buffers and converted
-with `String(from_utf8=Span(buffer))` (requires `raises`; all formatting methods
-in the public API are design-required to be non-raising only where UTF-8 is
-provably ASCII — if `String(from_utf8=...)` raises in Mojo 1.2.0, methods that
-call it must either be `raises` or use a non-raising ASCII constructor; this is
-a Phase 2 implementation detail to resolve in favour of non-raising API where
-possible, see `PHASE_1_REPORT.md` risks).
+with the non-raising `String(unsafe_from_utf8=Span(buffer))` (`common.ascii_from_buffer`).
+Buffers only ever contain ASCII.
 
 ## 7. Network operations architecture
 
@@ -360,8 +390,9 @@ order. Output size is bounded by `2 * bits`.
 
 ## 8. Classification architecture
 
-`classification.mojo` encodes CPython 3.12.3's tables as fixed arrays of
-`(network_value, prefixlen)` pairs per family (no network objects, no cycle):
+`classification.mojo` encodes CPython 3.12.3's tables as parallel primitive
+`StaticTuple` arrays of `(network_value, prefixlen)` pairs per family (no
+network objects, no cycle, no struct tuple elements):
 
 - IPv4: `_private_networks` (14 entries), `_private_networks_exceptions` (2),
   `_public_network` (`100.64.0.0/10`), `_reserved_network` (`240.0.0.0/4`),
@@ -409,10 +440,12 @@ Network-level predicates:
   `last`, advancing; output length bounded by `2 * bits`. Produces CPython's
   recorded results (`utility_results.json`).
 - `collapse_addresses(networks) -> List[Network]`: copy input list, sort using
-  the network ordering (network address, then netmask), drop duplicates, merge
-  overlapping/adjacent blocks; output sorted. Mojo 1.2.0 has **no `List.sort`**
-  (`probe_storage_types` compile error confirmed); a local merge/insertion sort
-  helper is implemented in `utilities.mojo`.
+  copy input list, sort using
+  the network ordering (network address, then netmask) with an iterative
+  bottom-up merge sort helper in `utilities.mojo`, remove nested/duplicate
+  networks, then repeatedly merge adjacent siblings until no merge applies;
+  output sorted. Mojo 1.2.0 has **no `List.sort`** (`probe_storage_types`
+  compile error confirmed).
 - Family-tagged `IPAddress` ordering replaces `get_mixed_type_key`.
 
 ## 10. Error propagation design
@@ -449,13 +482,17 @@ errors; where a check cannot fail after earlier validation, it is omitted.
 | `Error` subclassing by user structs | **not allowed**; use `Error("prefix: message")` | `probe_struct_api` compile error |
 | `Span[UInt8, _]` from `List[UInt8]` | works; `Span(StaticTuple)` not supported/awkward | `probe_packing`, `probe_type_overloads` |
 
-## 12. Phase 2 implementation order
+## 12. Phase 2 implementation record
 
-1. `common.mojo` + `parsing.mojo` + `classification.mojo` (pure helpers,
-   independently testable).
-2. `ipv4.mojo`, `ipv6.mojo` with native vector tests from official/RFC-derived
-   vectors and the recorded CPython cases.
+Implemented in the planned dependency order (all 10 modules compile with Mojo
+1.2.0 and are covered by 61 native tests in 9 executables plus 7 Python smoke
+tests):
+
+1. `common.mojo` + `parsing.mojo` + `classification.mojo`.
+2. `ipv4.mojo`, `ipv6.mojo`.
 3. `network.mojo` + cursors, `interface.mojo`.
 4. `address.mojo`, `utilities.mojo`, `__init__.mojo` exports and factories.
-5. Native Mojo test suite under `tests/mojo/`, Python smoke tests under
-   `tests/python/`; full CPython differential suite deferred to Phase 3.
+5. `tests/mojo/` (9 test modules), `tests/python/` (framed CLI + 7 smoke
+   tests), `tests/run_tests.py` runner.
+
+The full CPython differential suite remains Phase 3 work.
