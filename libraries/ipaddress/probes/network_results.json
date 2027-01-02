@@ -1,0 +1,952 @@
+{
+  "cases": [
+    {
+      "args": [
+        "192.168.1.0/24"
+      ],
+      "id": "construct:v4_network",
+      "kwargs": {},
+      "result": {
+        "ok": true,
+        "value": "192.168.1.0/24"
+      }
+    },
+    {
+      "args": [
+        "192.168.1.10/24"
+      ],
+      "id": "construct:v4_host_bits_strict",
+      "kwargs": {},
+      "result": {
+        "error_message": "192.168.1.10/24 has host bits set",
+        "error_type": "ValueError",
+        "ok": false
+      }
+    },
+    {
+      "args": [
+        "192.168.1.10/24"
+      ],
+      "id": "construct:v4_host_bits_nonstrict",
+      "kwargs": {
+        "strict": false
+      },
+      "result": {
+        "ok": true,
+        "value": "192.168.1.0/24"
+      }
+    },
+    {
+      "args": [
+        "192.168.1.1"
+      ],
+      "id": "construct:v4_bare_addr_strict",
+      "kwargs": {},
+      "result": {
+        "ok": true,
+        "value": "192.168.1.1/32"
+      }
+    },
+    {
+      "args": [
+        "192.168.1.0/255.255.255.0"
+      ],
+      "id": "construct:v4_netmask",
+      "kwargs": {},
+      "result": {
+        "ok": true,
+        "value": "192.168.1.0/24"
+      }
+    },
+    {
+      "args": [
+        "192.168.1.0/0.0.0.255"
+      ],
+      "id": "construct:v4_hostmask",
+      "kwargs": {},
+      "result": {
+        "ok": true,
+        "value": "192.168.1.0/24"
+      }
+    },
+    {
+      "args": [
+        "192.168.1.0/255.0.255.0"
+      ],
+      "id": "construct:v4_non_contiguous_mask",
+      "kwargs": {},
+      "result": {
+        "error_message": "'255.0.255.0' is not a valid netmask",
+        "error_type": "NetmaskValueError",
+        "ok": false
+      }
+    },
+    {
+      "args": [
+        "0.0.0.0/0"
+      ],
+      "id": "construct:v4_prefix_0",
+      "kwargs": {},
+      "result": {
+        "ok": true,
+        "value": "0.0.0.0/0"
+      }
+    },
+    {
+      "args": [
+        "192.168.1.1/32"
+      ],
+      "id": "construct:v4_prefix_32",
+      "kwargs": {},
+      "result": {
+        "ok": true,
+        "value": "192.168.1.1/32"
+      }
+    },
+    {
+      "args": [
+        "192.168.1.1/33"
+      ],
+      "id": "construct:v4_prefix_33",
+      "kwargs": {},
+      "result": {
+        "error_message": "'33' is not a valid netmask",
+        "error_type": "NetmaskValueError",
+        "ok": false
+      }
+    },
+    {
+      "args": [
+        "192.168.1.1/-1"
+      ],
+      "id": "construct:v4_prefix_negative",
+      "kwargs": {},
+      "result": {
+        "error_message": "'-1' is not a valid netmask",
+        "error_type": "NetmaskValueError",
+        "ok": false
+      }
+    },
+    {
+      "args": [
+        "192.168.1.0/024"
+      ],
+      "id": "construct:v4_prefix_leading_zero",
+      "kwargs": {},
+      "result": {
+        "ok": true,
+        "value": "192.168.1.0/24"
+      }
+    },
+    {
+      "args": [
+        "192.168.1.0/+24"
+      ],
+      "id": "construct:v4_prefix_plus",
+      "kwargs": {},
+      "result": {
+        "error_message": "'+24' is not a valid netmask",
+        "error_type": "NetmaskValueError",
+        "ok": false
+      }
+    },
+    {
+      "args": [
+        "192.168.1.0/"
+      ],
+      "id": "construct:v4_prefix_empty",
+      "kwargs": {},
+      "result": {
+        "error_message": "'' is not a valid netmask",
+        "error_type": "NetmaskValueError",
+        "ok": false
+      }
+    },
+    {
+      "args": [
+        3232235776
+      ],
+      "id": "construct:v4_int",
+      "kwargs": {},
+      "result": {
+        "ok": true,
+        "value": "192.168.1.0/32"
+      }
+    },
+    {
+      "args": [
+        "(3232235776, 24)"
+      ],
+      "id": "construct:v4_tuple_int",
+      "kwargs": {},
+      "result": {
+        "ok": true,
+        "value": "192.168.1.0/24"
+      }
+    },
+    {
+      "args": [
+        "('192.168.1.0', 24)"
+      ],
+      "id": "construct:v4_tuple_str",
+      "kwargs": {},
+      "result": {
+        "ok": true,
+        "value": "192.168.1.0/24"
+      }
+    },
+    {
+      "args": [
+        "IPv4Address('192.168.1.1')"
+      ],
+      "id": "construct:v4_address_object",
+      "kwargs": {},
+      "result": {
+        "ok": true,
+        "value": "192.168.1.1/32"
+      }
+    },
+    {
+      "args": [
+        "IPv4Network('192.168.1.0/24')"
+      ],
+      "id": "construct:v4_network_object",
+      "kwargs": {},
+      "result": {
+        "ok": true,
+        "value": "192.168.1.0/24"
+      }
+    },
+    {
+      "args": [
+        "192.168.1.0/255.255.0.0"
+      ],
+      "id": "construct:v4_netmask_prefix",
+      "kwargs": {},
+      "result": {
+        "error_message": "192.168.1.0/16 has host bits set",
+        "error_type": "ValueError",
+        "ok": false
+      }
+    },
+    {
+      "args": [
+        6
+      ],
+      "id": "construct:v4_int_6",
+      "kwargs": {},
+      "result": {
+        "ok": true,
+        "value": "0.0.0.6/32"
+      }
+    },
+    {
+      "args": [
+        "2001:db8::/32"
+      ],
+      "id": "construct:v6_network",
+      "kwargs": {},
+      "result": {
+        "ok": true,
+        "value": "2001:db8::/32"
+      }
+    },
+    {
+      "args": [
+        "2001:db8::1/64"
+      ],
+      "id": "construct:v6_host_bits_strict",
+      "kwargs": {},
+      "result": {
+        "error_message": "2001:db8::1/64 has host bits set",
+        "error_type": "ValueError",
+        "ok": false
+      }
+    },
+    {
+      "args": [
+        "2001:db8::1/64"
+      ],
+      "id": "construct:v6_host_bits_nonstrict",
+      "kwargs": {
+        "strict": false
+      },
+      "result": {
+        "ok": true,
+        "value": "2001:db8::/64"
+      }
+    },
+    {
+      "args": [
+        "2001:db8::1"
+      ],
+      "id": "construct:v6_bare_addr_strict",
+      "kwargs": {},
+      "result": {
+        "ok": true,
+        "value": "2001:db8::1/128"
+      }
+    },
+    {
+      "args": [
+        "2001:db8::/129"
+      ],
+      "id": "construct:v6_prefix_129",
+      "kwargs": {},
+      "result": {
+        "error_message": "'129' is not a valid netmask",
+        "error_type": "NetmaskValueError",
+        "ok": false
+      }
+    },
+    {
+      "args": [
+        "2001:db8::/ffff:ffff::"
+      ],
+      "id": "construct:v6_netmask_string",
+      "kwargs": {},
+      "result": {
+        "error_message": "'ffff:ffff::' is not a valid netmask",
+        "error_type": "NetmaskValueError",
+        "ok": false
+      }
+    },
+    {
+      "args": [
+        "fe80::1%eth0/64"
+      ],
+      "id": "construct:v6_scoped_strict",
+      "kwargs": {},
+      "result": {
+        "error_message": "fe80::1%eth0/64 has host bits set",
+        "error_type": "ValueError",
+        "ok": false
+      }
+    },
+    {
+      "args": [
+        "fe80::1%eth0/64"
+      ],
+      "id": "construct:v6_scoped_nonstrict",
+      "kwargs": {
+        "strict": false
+      },
+      "result": {
+        "ok": true,
+        "value": "fe80::/64"
+      }
+    },
+    {
+      "args": [
+        "[1, 2, 3]"
+      ],
+      "id": "construct:v4_wrong_type_list",
+      "kwargs": {},
+      "result": {
+        "error_message": "Expected 4 octets in '[1, 2, 3]'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "args": [
+        "(1, -1)"
+      ],
+      "id": "construct:v4_tuple_negative",
+      "kwargs": {},
+      "result": {
+        "error_message": "-1 is not a valid netmask",
+        "error_type": "NetmaskValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "fields:v4_24",
+      "network": "192.168.1.0/24",
+      "result": {
+        "ok": true,
+        "value": {
+          "broadcast_address": "192.168.1.255",
+          "compressed": "192.168.1.0/24",
+          "exploded": "192.168.1.0/24",
+          "hostmask": "0.0.0.255",
+          "max_prefixlen": 32,
+          "netmask": "255.255.255.0",
+          "network_address": "192.168.1.0",
+          "num_addresses": 256,
+          "prefixlen": 24,
+          "repr": "IPv4Network('192.168.1.0/24')",
+          "reverse_pointer": "0/24.1.168.192.in-addr.arpa",
+          "str": "192.168.1.0/24",
+          "version": 4,
+          "with_hostmask": "192.168.1.0/0.0.0.255",
+          "with_netmask": "192.168.1.0/255.255.255.0",
+          "with_prefixlen": "192.168.1.0/24"
+        }
+      }
+    },
+    {
+      "id": "fields:v4_30",
+      "network": "192.168.1.0/30",
+      "result": {
+        "ok": true,
+        "value": {
+          "broadcast_address": "192.168.1.3",
+          "compressed": "192.168.1.0/30",
+          "exploded": "192.168.1.0/30",
+          "hostmask": "0.0.0.3",
+          "max_prefixlen": 32,
+          "netmask": "255.255.255.252",
+          "network_address": "192.168.1.0",
+          "num_addresses": 4,
+          "prefixlen": 30,
+          "repr": "IPv4Network('192.168.1.0/30')",
+          "reverse_pointer": "0/30.1.168.192.in-addr.arpa",
+          "str": "192.168.1.0/30",
+          "version": 4,
+          "with_hostmask": "192.168.1.0/0.0.0.3",
+          "with_netmask": "192.168.1.0/255.255.255.252",
+          "with_prefixlen": "192.168.1.0/30"
+        }
+      }
+    },
+    {
+      "id": "fields:v6_32",
+      "network": "2001:db8::/32",
+      "result": {
+        "ok": true,
+        "value": {
+          "broadcast_address": "2001:db8:ffff:ffff:ffff:ffff:ffff:ffff",
+          "compressed": "2001:db8::/32",
+          "exploded": "2001:0db8:0000:0000:0000:0000:0000:0000/32",
+          "hostmask": "::ffff:ffff:ffff:ffff:ffff:ffff",
+          "max_prefixlen": 128,
+          "netmask": "ffff:ffff::",
+          "network_address": "2001:db8::",
+          "num_addresses": 79228162514264337593543950336,
+          "prefixlen": 32,
+          "repr": "IPv6Network('2001:db8::/32')",
+          "reverse_pointer": "2.3./.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa",
+          "str": "2001:db8::/32",
+          "version": 6,
+          "with_hostmask": "2001:db8::/::ffff:ffff:ffff:ffff:ffff:ffff",
+          "with_netmask": "2001:db8::/ffff:ffff::",
+          "with_prefixlen": "2001:db8::/32"
+        }
+      }
+    },
+    {
+      "id": "fields:v6_126",
+      "network": "2001:db8::/126",
+      "result": {
+        "ok": true,
+        "value": {
+          "broadcast_address": "2001:db8::3",
+          "compressed": "2001:db8::/126",
+          "exploded": "2001:0db8:0000:0000:0000:0000:0000:0000/126",
+          "hostmask": "::3",
+          "max_prefixlen": 128,
+          "netmask": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:fffc",
+          "network_address": "2001:db8::",
+          "num_addresses": 4,
+          "prefixlen": 126,
+          "repr": "IPv6Network('2001:db8::/126')",
+          "reverse_pointer": "6.2.1./.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa",
+          "str": "2001:db8::/126",
+          "version": 6,
+          "with_hostmask": "2001:db8::/::3",
+          "with_netmask": "2001:db8::/ffff:ffff:ffff:ffff:ffff:ffff:ffff:fffc",
+          "with_prefixlen": "2001:db8::/126"
+        }
+      }
+    },
+    {
+      "id": "hosts:192.168.1.0/30",
+      "network": "192.168.1.0/30",
+      "result": {
+        "ok": true,
+        "value": [
+          "192.168.1.1",
+          "192.168.1.2"
+        ]
+      }
+    },
+    {
+      "id": "hosts:192.168.1.0/31",
+      "network": "192.168.1.0/31",
+      "result": {
+        "ok": true,
+        "value": [
+          "192.168.1.0",
+          "192.168.1.1"
+        ]
+      }
+    },
+    {
+      "id": "hosts:192.168.1.0/32",
+      "network": "192.168.1.0/32",
+      "result": {
+        "ok": true,
+        "value": [
+          "192.168.1.0"
+        ]
+      }
+    },
+    {
+      "id": "hosts:2001:db8::/126",
+      "network": "2001:db8::/126",
+      "result": {
+        "ok": true,
+        "value": [
+          "2001:db8::1",
+          "2001:db8::2",
+          "2001:db8::3"
+        ]
+      }
+    },
+    {
+      "id": "hosts:2001:db8::/127",
+      "network": "2001:db8::/127",
+      "result": {
+        "ok": true,
+        "value": [
+          "2001:db8::",
+          "2001:db8::1"
+        ]
+      }
+    },
+    {
+      "id": "hosts:2001:db8::1/128",
+      "network": "2001:db8::1/128",
+      "result": {
+        "ok": true,
+        "value": [
+          "2001:db8::1"
+        ]
+      }
+    },
+    {
+      "id": "subnets:2001:db8::/32->48",
+      "network": "2001:db8::/32",
+      "new_prefix": 48,
+      "result": {
+        "ok": true,
+        "value": {
+          "count": 65536,
+          "first": [
+            "2001:db8::/48",
+            "2001:db8:1::/48",
+            "2001:db8:2::/48",
+            "2001:db8:3::/48"
+          ],
+          "last": [
+            "2001:db8:fffc::/48",
+            "2001:db8:fffd::/48",
+            "2001:db8:fffe::/48",
+            "2001:db8:ffff::/48"
+          ]
+        }
+      }
+    },
+    {
+      "id": "subnets:192.168.1.0/24->26",
+      "network": "192.168.1.0/24",
+      "new_prefix": 26,
+      "result": {
+        "ok": true,
+        "value": {
+          "count": 4,
+          "networks": [
+            "192.168.1.0/26",
+            "192.168.1.64/26",
+            "192.168.1.128/26",
+            "192.168.1.192/26"
+          ]
+        }
+      }
+    },
+    {
+      "id": "subnets:192.168.1.0/24->None",
+      "network": "192.168.1.0/24",
+      "new_prefix": null,
+      "result": {
+        "ok": true,
+        "value": {
+          "count": 2,
+          "networks": [
+            "192.168.1.0/25",
+            "192.168.1.128/25"
+          ]
+        }
+      }
+    },
+    {
+      "id": "subnets:192.168.1.0/24->24",
+      "network": "192.168.1.0/24",
+      "new_prefix": 24,
+      "result": {
+        "ok": true,
+        "value": {
+          "count": 1,
+          "networks": [
+            "192.168.1.0/24"
+          ]
+        }
+      }
+    },
+    {
+      "id": "subnets:192.168.1.0/24->16",
+      "network": "192.168.1.0/24",
+      "new_prefix": 16,
+      "result": {
+        "error_message": "new prefix must be longer",
+        "error_type": "ValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "subnets:192.168.1.0/24->33",
+      "network": "192.168.1.0/24",
+      "new_prefix": 33,
+      "result": {
+        "error_message": "prefix length diff 33 is invalid for netblock 192.168.1.0/24",
+        "error_type": "ValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "supernet:192.168.1.0/24->None",
+      "network": "192.168.1.0/24",
+      "new_prefix": null,
+      "result": {
+        "ok": true,
+        "value": "192.168.0.0/23"
+      }
+    },
+    {
+      "id": "supernet:192.168.1.0/24->16",
+      "network": "192.168.1.0/24",
+      "new_prefix": 16,
+      "result": {
+        "ok": true,
+        "value": "192.168.0.0/16"
+      }
+    },
+    {
+      "id": "supernet:192.168.1.0/24->0",
+      "network": "192.168.1.0/24",
+      "new_prefix": 0,
+      "result": {
+        "ok": true,
+        "value": "0.0.0.0/0"
+      }
+    },
+    {
+      "id": "supernet:0.0.0.0/0->None",
+      "network": "0.0.0.0/0",
+      "new_prefix": null,
+      "result": {
+        "ok": true,
+        "value": "0.0.0.0/0"
+      }
+    },
+    {
+      "id": "supernet:192.168.1.0/24->25",
+      "network": "192.168.1.0/24",
+      "new_prefix": 25,
+      "result": {
+        "error_message": "new prefix must be shorter",
+        "error_type": "ValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "supernet:2001:db8::/32->16",
+      "network": "2001:db8::/32",
+      "new_prefix": 16,
+      "result": {
+        "ok": true,
+        "value": "2001::/16"
+      }
+    },
+    {
+      "id": "supernet:2001:db8::/32->None",
+      "network": "2001:db8::/32",
+      "new_prefix": null,
+      "result": {
+        "ok": true,
+        "value": "2001:db8::/31"
+      }
+    },
+    {
+      "excluded": "192.168.1.5/32",
+      "id": "address_exclude:192.168.1.0/24 minus 192.168.1.5/32",
+      "network": "192.168.1.0/24",
+      "result": {
+        "ok": true,
+        "value": [
+          "192.168.1.128/25",
+          "192.168.1.64/26",
+          "192.168.1.32/27",
+          "192.168.1.16/28",
+          "192.168.1.8/29",
+          "192.168.1.0/30",
+          "192.168.1.6/31",
+          "192.168.1.4/32"
+        ]
+      }
+    },
+    {
+      "excluded": "192.168.1.128/25",
+      "id": "address_exclude:192.168.1.0/24 minus 192.168.1.128/25",
+      "network": "192.168.1.0/24",
+      "result": {
+        "ok": true,
+        "value": [
+          "192.168.1.0/25"
+        ]
+      }
+    },
+    {
+      "excluded": "10.0.0.0/24",
+      "id": "address_exclude:192.168.1.0/24 minus 10.0.0.0/24",
+      "network": "192.168.1.0/24",
+      "result": {
+        "error_message": "10.0.0.0/24 not contained in 192.168.1.0/24",
+        "error_type": "ValueError",
+        "ok": false
+      }
+    },
+    {
+      "excluded": "192.168.1.0/24",
+      "id": "address_exclude:192.168.1.0/24 minus 192.168.1.0/24",
+      "network": "192.168.1.0/24",
+      "result": {
+        "ok": true,
+        "value": []
+      }
+    },
+    {
+      "excluded": "192.168.2.0/24",
+      "id": "address_exclude:192.168.1.0/24 minus 192.168.2.0/24",
+      "network": "192.168.1.0/24",
+      "result": {
+        "error_message": "192.168.2.0/24 not contained in 192.168.1.0/24",
+        "error_type": "ValueError",
+        "ok": false
+      }
+    },
+    {
+      "excluded": "2001:db8::/33",
+      "id": "address_exclude:2001:db8::/32 minus 2001:db8::/33",
+      "network": "2001:db8::/32",
+      "result": {
+        "ok": true,
+        "value": [
+          "2001:db8:8000::/33"
+        ]
+      }
+    },
+    {
+      "id": "relation:192.168.1.0/24 vs 192.168.0.0/16",
+      "left": "192.168.1.0/24",
+      "result": {
+        "ok": true,
+        "value": {
+          "compare_networks": {
+            "ok": true,
+            "value": 1
+          },
+          "overlaps": true,
+          "subnet_of": {
+            "ok": true,
+            "value": true
+          },
+          "supernet_of": {
+            "ok": true,
+            "value": false
+          }
+        }
+      },
+      "right": "192.168.0.0/16"
+    },
+    {
+      "id": "relation:192.168.0.0/16 vs 192.168.1.0/24",
+      "left": "192.168.0.0/16",
+      "result": {
+        "ok": true,
+        "value": {
+          "compare_networks": {
+            "ok": true,
+            "value": -1
+          },
+          "overlaps": true,
+          "subnet_of": {
+            "ok": true,
+            "value": false
+          },
+          "supernet_of": {
+            "ok": true,
+            "value": true
+          }
+        }
+      },
+      "right": "192.168.1.0/24"
+    },
+    {
+      "id": "relation:192.168.1.0/24 vs 10.0.0.0/8",
+      "left": "192.168.1.0/24",
+      "result": {
+        "ok": true,
+        "value": {
+          "compare_networks": {
+            "ok": true,
+            "value": 1
+          },
+          "overlaps": false,
+          "subnet_of": {
+            "ok": true,
+            "value": false
+          },
+          "supernet_of": {
+            "ok": true,
+            "value": false
+          }
+        }
+      },
+      "right": "10.0.0.0/8"
+    },
+    {
+      "id": "relation:192.168.1.0/24 vs ::/0",
+      "left": "192.168.1.0/24",
+      "result": {
+        "ok": true,
+        "value": {
+          "compare_networks": {
+            "error_message": "192.168.1.0/24 and ::/0 are not of the same type",
+            "error_type": "TypeError",
+            "ok": false
+          },
+          "overlaps": false,
+          "subnet_of": {
+            "error_message": "192.168.1.0/24 and ::/0 are not of the same version",
+            "error_type": "TypeError",
+            "ok": false
+          },
+          "supernet_of": {
+            "error_message": "::/0 and 192.168.1.0/24 are not of the same version",
+            "error_type": "TypeError",
+            "ok": false
+          }
+        }
+      },
+      "right": "::/0"
+    },
+    {
+      "id": "relation:2001:db8::/32 vs 2001:db8::/48",
+      "left": "2001:db8::/32",
+      "result": {
+        "ok": true,
+        "value": {
+          "compare_networks": {
+            "ok": true,
+            "value": -1
+          },
+          "overlaps": true,
+          "subnet_of": {
+            "ok": true,
+            "value": false
+          },
+          "supernet_of": {
+            "ok": true,
+            "value": true
+          }
+        }
+      },
+      "right": "2001:db8::/48"
+    },
+    {
+      "id": "containment:192.168.1.0/24",
+      "network": "192.168.1.0/24",
+      "result": {
+        "ok": true,
+        "value": {
+          "contains_address": true,
+          "contains_int": {
+            "error_message": "'int' object has no attribute '_version'",
+            "error_type": "AttributeError",
+            "ok": false
+          },
+          "contains_network": false,
+          "contains_str": {
+            "error_message": "'str' object has no attribute '_version'",
+            "error_type": "AttributeError",
+            "ok": false
+          }
+        }
+      }
+    },
+    {
+      "id": "containment:2001:db8::/32",
+      "network": "2001:db8::/32",
+      "result": {
+        "ok": true,
+        "value": {
+          "contains_address": true,
+          "contains_int": {
+            "error_message": "'int' object has no attribute '_version'",
+            "error_type": "AttributeError",
+            "ok": false
+          },
+          "contains_network": false,
+          "contains_str": {
+            "error_message": "'str' object has no attribute '_version'",
+            "error_type": "AttributeError",
+            "ok": false
+          }
+        }
+      }
+    },
+    {
+      "id": "compare_networks",
+      "result": {
+        "ok": true,
+        "value": {
+          "a_eq_rebuilt": true,
+          "a_ge_a": true,
+          "a_le_a": true,
+          "a_lt_b": true,
+          "a_lt_c": true,
+          "address_lt": {
+            "error_message": "'<' not supported between instances of 'IPv4Address' and 'IPv4Network'",
+            "error_type": "TypeError",
+            "ok": false
+          },
+          "b_lt_a": false,
+          "eq_address": false,
+          "eq_str": false,
+          "eq_v6": false,
+          "hash_equal": true,
+          "lt_address": {
+            "error_message": "'<' not supported between instances of 'IPv4Network' and 'IPv4Address'",
+            "error_type": "TypeError",
+            "ok": false
+          },
+          "lt_v6": {
+            "error_message": "192.168.1.0/24 and ::/0 are not of the same version",
+            "error_type": "TypeError",
+            "ok": false
+          }
+        }
+      }
+    }
+  ],
+  "oracle": {
+    "executable": "/usr/bin/python3.12",
+    "implementation": "cpython",
+    "module_file": "/usr/lib/python3.12/ipaddress.py",
+    "version": "3.12.3"
+  },
+  "schema_version": 1,
+  "section": "network"
+}

@@ -1,0 +1,378 @@
+{
+  "cases": [
+    {
+      "args": [
+        "192.168.1.10/24"
+      ],
+      "id": "construct:v4_prefix",
+      "result": {
+        "ok": true,
+        "value": "IPv4Interface('192.168.1.10/24')"
+      }
+    },
+    {
+      "args": [
+        "192.168.1.10/255.255.255.0"
+      ],
+      "id": "construct:v4_netmask",
+      "result": {
+        "ok": true,
+        "value": "IPv4Interface('192.168.1.10/24')"
+      }
+    },
+    {
+      "args": [
+        "192.168.1.10/0.0.0.255"
+      ],
+      "id": "construct:v4_hostmask",
+      "result": {
+        "ok": true,
+        "value": "IPv4Interface('192.168.1.10/24')"
+      }
+    },
+    {
+      "args": [
+        "192.168.1.10/255.0.255.0"
+      ],
+      "id": "construct:v4_non_contiguous",
+      "result": {
+        "error_message": "'255.0.255.0' is not a valid netmask",
+        "error_type": "NetmaskValueError",
+        "ok": false
+      }
+    },
+    {
+      "args": [
+        "192.168.1.10"
+      ],
+      "id": "construct:v4_bare",
+      "result": {
+        "ok": true,
+        "value": "IPv4Interface('192.168.1.10/32')"
+      }
+    },
+    {
+      "args": [
+        "192.168.1.10/33"
+      ],
+      "id": "construct:v4_bad_prefix",
+      "result": {
+        "error_message": "'33' is not a valid netmask",
+        "error_type": "NetmaskValueError",
+        "ok": false
+      }
+    },
+    {
+      "args": [
+        ""
+      ],
+      "id": "construct:v4_empty",
+      "result": {
+        "error_message": "Address cannot be empty",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "args": [
+        3232235786
+      ],
+      "id": "construct:v4_int",
+      "result": {
+        "ok": true,
+        "value": "IPv4Interface('192.168.1.10/32')"
+      }
+    },
+    {
+      "args": [
+        "(3232235786, 24)"
+      ],
+      "id": "construct:v4_tuple",
+      "result": {
+        "ok": true,
+        "value": "IPv4Interface('192.168.1.10/24')"
+      }
+    },
+    {
+      "args": [
+        "b'\\xc0\\xa8\\x01\\n'"
+      ],
+      "id": "construct:v4_packed",
+      "result": {
+        "ok": true,
+        "value": "IPv4Interface('192.168.1.10/32')"
+      }
+    },
+    {
+      "args": [
+        "999.1.1.1/24"
+      ],
+      "id": "construct:v4_bad_address",
+      "result": {
+        "error_message": "Octet 999 (> 255) not permitted in '999.1.1.1'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "args": [
+        "2001:db8::1/64"
+      ],
+      "id": "construct:v6_prefix",
+      "result": {
+        "ok": true,
+        "value": "IPv6Interface('2001:db8::1/64')"
+      }
+    },
+    {
+      "args": [
+        "2001:db8::/129"
+      ],
+      "id": "construct:v6_bad_prefix",
+      "result": {
+        "error_message": "'129' is not a valid netmask",
+        "error_type": "NetmaskValueError",
+        "ok": false
+      }
+    },
+    {
+      "args": [
+        "fe80::1%eth0"
+      ],
+      "id": "construct:v6_scoped",
+      "result": {
+        "ok": true,
+        "value": "IPv6Interface('fe80::1%eth0/128')"
+      }
+    },
+    {
+      "args": [
+        "fe80::1%eth0/64"
+      ],
+      "id": "construct:v6_scoped_prefix",
+      "result": {
+        "ok": true,
+        "value": "IPv6Interface('fe80::1%eth0/64')"
+      }
+    },
+    {
+      "id": "fields:192.168.1.10/24",
+      "interface": "192.168.1.10/24",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "192.168.1.10/24",
+          "exploded": "192.168.1.10/24",
+          "hostmask": "0.0.0.255",
+          "int": 3232235786,
+          "ip": "192.168.1.10",
+          "ipv4_mapped": null,
+          "max_prefixlen": 32,
+          "netmask": "255.255.255.0",
+          "network": "192.168.1.0/24",
+          "packed_hex": "c0a8010a",
+          "prefixlen": 24,
+          "repr": "IPv4Interface('192.168.1.10/24')",
+          "reverse_pointer": {
+            "ok": true,
+            "value": "10/24.1.168.192.in-addr.arpa"
+          },
+          "scope_id": null,
+          "str": "192.168.1.10/24",
+          "version": 4,
+          "with_hostmask": "192.168.1.10/0.0.0.255",
+          "with_netmask": "192.168.1.10/255.255.255.0",
+          "with_prefixlen": "192.168.1.10/24"
+        }
+      }
+    },
+    {
+      "id": "fields:192.168.1.10/255.255.255.0",
+      "interface": "192.168.1.10/255.255.255.0",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "192.168.1.10/24",
+          "exploded": "192.168.1.10/24",
+          "hostmask": "0.0.0.255",
+          "int": 3232235786,
+          "ip": "192.168.1.10",
+          "ipv4_mapped": null,
+          "max_prefixlen": 32,
+          "netmask": "255.255.255.0",
+          "network": "192.168.1.0/24",
+          "packed_hex": "c0a8010a",
+          "prefixlen": 24,
+          "repr": "IPv4Interface('192.168.1.10/24')",
+          "reverse_pointer": {
+            "ok": true,
+            "value": "10/24.1.168.192.in-addr.arpa"
+          },
+          "scope_id": null,
+          "str": "192.168.1.10/24",
+          "version": 4,
+          "with_hostmask": "192.168.1.10/0.0.0.255",
+          "with_netmask": "192.168.1.10/255.255.255.0",
+          "with_prefixlen": "192.168.1.10/24"
+        }
+      }
+    },
+    {
+      "id": "fields:192.168.1.10/0.0.0.255",
+      "interface": "192.168.1.10/0.0.0.255",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "192.168.1.10/24",
+          "exploded": "192.168.1.10/24",
+          "hostmask": "0.0.0.255",
+          "int": 3232235786,
+          "ip": "192.168.1.10",
+          "ipv4_mapped": null,
+          "max_prefixlen": 32,
+          "netmask": "255.255.255.0",
+          "network": "192.168.1.0/24",
+          "packed_hex": "c0a8010a",
+          "prefixlen": 24,
+          "repr": "IPv4Interface('192.168.1.10/24')",
+          "reverse_pointer": {
+            "ok": true,
+            "value": "10/24.1.168.192.in-addr.arpa"
+          },
+          "scope_id": null,
+          "str": "192.168.1.10/24",
+          "version": 4,
+          "with_hostmask": "192.168.1.10/0.0.0.255",
+          "with_netmask": "192.168.1.10/255.255.255.0",
+          "with_prefixlen": "192.168.1.10/24"
+        }
+      }
+    },
+    {
+      "id": "fields:192.168.1.10",
+      "interface": "192.168.1.10",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "192.168.1.10/32",
+          "exploded": "192.168.1.10/32",
+          "hostmask": "0.0.0.0",
+          "int": 3232235786,
+          "ip": "192.168.1.10",
+          "ipv4_mapped": null,
+          "max_prefixlen": 32,
+          "netmask": "255.255.255.255",
+          "network": "192.168.1.10/32",
+          "packed_hex": "c0a8010a",
+          "prefixlen": 32,
+          "repr": "IPv4Interface('192.168.1.10/32')",
+          "reverse_pointer": {
+            "ok": true,
+            "value": "10/32.1.168.192.in-addr.arpa"
+          },
+          "scope_id": null,
+          "str": "192.168.1.10/32",
+          "version": 4,
+          "with_hostmask": "192.168.1.10/0.0.0.0",
+          "with_netmask": "192.168.1.10/255.255.255.255",
+          "with_prefixlen": "192.168.1.10/32"
+        }
+      }
+    },
+    {
+      "id": "fields:2001:db8::1/64",
+      "interface": "2001:db8::1/64",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "2001:db8::1/64",
+          "exploded": "2001:0db8:0000:0000:0000:0000:0000:0001/64",
+          "hostmask": "::ffff:ffff:ffff:ffff",
+          "int": 42540766411282592856903984951653826561,
+          "ip": "2001:db8::1",
+          "ipv4_mapped": null,
+          "max_prefixlen": 128,
+          "netmask": "ffff:ffff:ffff:ffff::",
+          "network": "2001:db8::/64",
+          "packed_hex": "20010db8000000000000000000000001",
+          "prefixlen": 64,
+          "repr": "IPv6Interface('2001:db8::1/64')",
+          "reverse_pointer": {
+            "ok": true,
+            "value": "4.6./.1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa"
+          },
+          "scope_id": null,
+          "str": "2001:db8::1/64",
+          "version": 6,
+          "with_hostmask": "2001:db8::1/::ffff:ffff:ffff:ffff",
+          "with_netmask": "2001:db8::1/ffff:ffff:ffff:ffff::",
+          "with_prefixlen": "2001:db8::1/64"
+        }
+      }
+    },
+    {
+      "id": "fields:fe80::1%eth0/64",
+      "interface": "fe80::1%eth0/64",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "fe80::1%eth0/64",
+          "exploded": "fe80:0000:0000:0000:0000:0000:0000:0001/64",
+          "hostmask": "::ffff:ffff:ffff:ffff",
+          "int": 338288524927261089654018896841347694593,
+          "ip": "fe80::1",
+          "ipv4_mapped": null,
+          "max_prefixlen": 128,
+          "netmask": "ffff:ffff:ffff:ffff::",
+          "network": "fe80::/64",
+          "packed_hex": "fe800000000000000000000000000001",
+          "prefixlen": 64,
+          "repr": "IPv6Interface('fe80::1%eth0/64')",
+          "reverse_pointer": {
+            "ok": true,
+            "value": "4.6./.1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.e.f.ip6.arpa"
+          },
+          "scope_id": "eth0",
+          "str": "fe80::1%eth0/64",
+          "version": 6,
+          "with_hostmask": "fe80::1/::ffff:ffff:ffff:ffff",
+          "with_netmask": "fe80::1/ffff:ffff:ffff:ffff::",
+          "with_prefixlen": "fe80::1/64"
+        }
+      }
+    },
+    {
+      "id": "compare:interfaces",
+      "result": {
+        "ok": true,
+        "value": {
+          "eq_bare_address": false,
+          "eq_other_prefix": false,
+          "eq_same": true,
+          "eq_v6": false,
+          "gt_other_prefix": false,
+          "hash_equal": true,
+          "is_global": false,
+          "is_loopback": false,
+          "is_private": true,
+          "isinstance_of_address": true,
+          "lt_bare_address": false,
+          "lt_other_prefix": true,
+          "lt_v6": {
+            "error_message": "192.168.1.10/24 and 2001:db8::1/64 are not of the same version",
+            "error_type": "TypeError",
+            "ok": false
+          }
+        }
+      }
+    }
+  ],
+  "oracle": {
+    "executable": "/usr/bin/python3.12",
+    "implementation": "cpython",
+    "module_file": "/usr/lib/python3.12/ipaddress.py",
+    "version": "3.12.3"
+  },
+  "schema_version": 1,
+  "section": "interface"
+}

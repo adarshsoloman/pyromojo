@@ -1,0 +1,754 @@
+{
+  "cases": [
+    {
+      "category": "invalid_ipv4_address",
+      "error": {
+        "message": "Octet 256 (> 255) not permitted in '256.0.0.1'",
+        "type": "AddressValueError"
+      },
+      "id": "invalid_ipv4_address:octet_overflow",
+      "label": "octet_overflow",
+      "result": {
+        "error_message": "Octet 256 (> 255) not permitted in '256.0.0.1'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_ipv4_address",
+      "error": {
+        "message": "Expected 4 octets in '192.168.1'",
+        "type": "AddressValueError"
+      },
+      "id": "invalid_ipv4_address:too_few_octets",
+      "label": "too_few_octets",
+      "result": {
+        "error_message": "Expected 4 octets in '192.168.1'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_ipv4_address",
+      "error": {
+        "message": "Leading zeros are not permitted in '001' in '192.168.001.010'",
+        "type": "AddressValueError"
+      },
+      "id": "invalid_ipv4_address:leading_zero_octet",
+      "label": "leading_zero_octet",
+      "result": {
+        "error_message": "Leading zeros are not permitted in '001' in '192.168.001.010'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_ipv4_address",
+      "error": {
+        "message": "Address cannot be empty",
+        "type": "AddressValueError"
+      },
+      "id": "invalid_ipv4_address:empty",
+      "label": "empty",
+      "result": {
+        "error_message": "Address cannot be empty",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_ipv4_address",
+      "error": {
+        "message": "Unexpected '/' in '192.168.1.1/24'",
+        "type": "AddressValueError"
+      },
+      "id": "invalid_ipv4_address:slash_in_address",
+      "label": "slash_in_address",
+      "result": {
+        "error_message": "Unexpected '/' in '192.168.1.1/24'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_ipv4_address",
+      "error": {
+        "message": "4294967296 (>= 2**32) is not permitted as an IPv4 address",
+        "type": "AddressValueError"
+      },
+      "id": "invalid_ipv4_address:integer_out_of_range",
+      "label": "integer_out_of_range",
+      "result": {
+        "error_message": "4294967296 (>= 2**32) is not permitted as an IPv4 address",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_ipv4_address",
+      "error": {
+        "message": "-1 (< 0) is not permitted as an IPv4 address",
+        "type": "AddressValueError"
+      },
+      "id": "invalid_ipv4_address:integer_negative",
+      "label": "integer_negative",
+      "result": {
+        "error_message": "-1 (< 0) is not permitted as an IPv4 address",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_ipv4_address",
+      "error": {
+        "message": "b'\\x01\\x02\\x03' (len 3 != 4) is not permitted as an IPv4 address",
+        "type": "AddressValueError"
+      },
+      "id": "invalid_ipv4_address:packed_wrong_length",
+      "label": "packed_wrong_length",
+      "result": {
+        "error_message": "b'\\x01\\x02\\x03' (len 3 != 4) is not permitted as an IPv4 address",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_ipv6_address",
+      "error": {
+        "message": "At most one '::' permitted in '1::2::3'",
+        "type": "AddressValueError"
+      },
+      "id": "invalid_ipv6_address:multiple_compressions",
+      "label": "multiple_compressions",
+      "result": {
+        "error_message": "At most one '::' permitted in '1::2::3'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_ipv6_address",
+      "error": {
+        "message": "Exactly 8 parts expected without '::' in '1:2:3:4:5:6:7:8:9'",
+        "type": "AddressValueError"
+      },
+      "id": "invalid_ipv6_address:too_many_groups",
+      "label": "too_many_groups",
+      "result": {
+        "error_message": "Exactly 8 parts expected without '::' in '1:2:3:4:5:6:7:8:9'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_ipv6_address",
+      "error": {
+        "message": "Leading ':' only permitted as part of '::' in ':1:2:3:4:5:6:7'",
+        "type": "AddressValueError"
+      },
+      "id": "invalid_ipv6_address:leading_single_colon",
+      "label": "leading_single_colon",
+      "result": {
+        "error_message": "Leading ':' only permitted as part of '::' in ':1:2:3:4:5:6:7'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_ipv6_address",
+      "error": {
+        "message": "Only hex digits permitted in 'g' in '2001:db8::g'",
+        "type": "AddressValueError"
+      },
+      "id": "invalid_ipv6_address:invalid_hex",
+      "label": "invalid_hex",
+      "result": {
+        "error_message": "Only hex digits permitted in 'g' in '2001:db8::g'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_ipv6_address",
+      "error": {
+        "message": "Only hex digits permitted in '1 ' in '2001:db8::1 '",
+        "type": "AddressValueError"
+      },
+      "id": "invalid_ipv6_address:trailing_space",
+      "label": "trailing_space",
+      "result": {
+        "error_message": "Only hex digits permitted in '1 ' in '2001:db8::1 '",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_ipv6_address",
+      "error": {
+        "message": "Unexpected '/' in '::1/128'",
+        "type": "AddressValueError"
+      },
+      "id": "invalid_ipv6_address:slash_in_address",
+      "label": "slash_in_address",
+      "result": {
+        "error_message": "Unexpected '/' in '::1/128'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_ipv6_address",
+      "error": {
+        "message": "340282366920938463463374607431768211456 (>= 2**128) is not permitted as an IPv6 address",
+        "type": "AddressValueError"
+      },
+      "id": "invalid_ipv6_address:integer_out_of_range",
+      "label": "integer_out_of_range",
+      "result": {
+        "error_message": "340282366920938463463374607431768211456 (>= 2**128) is not permitted as an IPv6 address",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_ipv6_address",
+      "error": {
+        "message": "-1 (< 0) is not permitted as an IPv6 address",
+        "type": "AddressValueError"
+      },
+      "id": "invalid_ipv6_address:integer_negative",
+      "label": "integer_negative",
+      "result": {
+        "error_message": "-1 (< 0) is not permitted as an IPv6 address",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_ipv6_address",
+      "error": {
+        "message": "b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00' (len 15 != 16) is not permitted as an IPv6 address",
+        "type": "AddressValueError"
+      },
+      "id": "invalid_ipv6_address:packed_wrong_length",
+      "label": "packed_wrong_length",
+      "result": {
+        "error_message": "b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00' (len 15 != 16) is not permitted as an IPv6 address",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_network",
+      "error": {
+        "message": "192.168.1.10/24 has host bits set",
+        "type": "ValueError"
+      },
+      "id": "invalid_network:v4_host_bits_set",
+      "label": "v4_host_bits_set",
+      "result": {
+        "error_message": "192.168.1.10/24 has host bits set",
+        "error_type": "ValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_network",
+      "error": {
+        "message": "2001:db8::1/64 has host bits set",
+        "type": "ValueError"
+      },
+      "id": "invalid_network:v6_host_bits_set",
+      "label": "v6_host_bits_set",
+      "result": {
+        "error_message": "2001:db8::1/64 has host bits set",
+        "error_type": "ValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_network",
+      "error": {
+        "message": "Address cannot be empty",
+        "type": "AddressValueError"
+      },
+      "id": "invalid_network:v4_missing_address",
+      "label": "v4_missing_address",
+      "result": {
+        "error_message": "Address cannot be empty",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_prefix_length",
+      "error": {
+        "message": "'33' is not a valid netmask",
+        "type": "NetmaskValueError"
+      },
+      "id": "invalid_prefix_length:v4_prefix_33",
+      "label": "v4_prefix_33",
+      "result": {
+        "error_message": "'33' is not a valid netmask",
+        "error_type": "NetmaskValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_prefix_length",
+      "error": {
+        "message": "'-1' is not a valid netmask",
+        "type": "NetmaskValueError"
+      },
+      "id": "invalid_prefix_length:v4_prefix_negative",
+      "label": "v4_prefix_negative",
+      "result": {
+        "error_message": "'-1' is not a valid netmask",
+        "error_type": "NetmaskValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_prefix_length",
+      "error": {
+        "message": "'' is not a valid netmask",
+        "type": "NetmaskValueError"
+      },
+      "id": "invalid_prefix_length:v4_prefix_empty",
+      "label": "v4_prefix_empty",
+      "result": {
+        "error_message": "'' is not a valid netmask",
+        "error_type": "NetmaskValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_prefix_length",
+      "error": {
+        "message": "'+24' is not a valid netmask",
+        "type": "NetmaskValueError"
+      },
+      "id": "invalid_prefix_length:v4_prefix_plus_sign",
+      "label": "v4_prefix_plus_sign",
+      "result": {
+        "error_message": "'+24' is not a valid netmask",
+        "error_type": "NetmaskValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_prefix_length",
+      "error": {
+        "message": "'129' is not a valid netmask",
+        "type": "NetmaskValueError"
+      },
+      "id": "invalid_prefix_length:v6_prefix_129",
+      "label": "v6_prefix_129",
+      "result": {
+        "error_message": "'129' is not a valid netmask",
+        "error_type": "NetmaskValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_netmask",
+      "error": {
+        "message": "'255.0.255.0' is not a valid netmask",
+        "type": "NetmaskValueError"
+      },
+      "id": "invalid_netmask:v4_non_contiguous",
+      "label": "v4_non_contiguous",
+      "result": {
+        "error_message": "'255.0.255.0' is not a valid netmask",
+        "error_type": "NetmaskValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_netmask",
+      "error": {
+        "message": "'255.255.255.256' is not a valid netmask",
+        "type": "NetmaskValueError"
+      },
+      "id": "invalid_netmask:v4_octet_overflow",
+      "label": "v4_octet_overflow",
+      "result": {
+        "error_message": "'255.255.255.256' is not a valid netmask",
+        "error_type": "NetmaskValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_netmask",
+      "error": {
+        "message": "'ffff:ffff::' is not a valid netmask",
+        "type": "NetmaskValueError"
+      },
+      "id": "invalid_netmask:v6_netmask_string",
+      "label": "v6_netmask_string",
+      "result": {
+        "error_message": "'ffff:ffff::' is not a valid netmask",
+        "error_type": "NetmaskValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_hostmask",
+      "error": {
+        "message": "'255.255.0.255' is not a valid netmask",
+        "type": "NetmaskValueError"
+      },
+      "id": "invalid_hostmask:v4_non_contiguous",
+      "label": "v4_non_contiguous",
+      "result": {
+        "error_message": "'255.255.0.255' is not a valid netmask",
+        "error_type": "NetmaskValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_interface",
+      "error": {
+        "message": "'33' is not a valid netmask",
+        "type": "NetmaskValueError"
+      },
+      "id": "invalid_interface:v4_bad_prefix",
+      "label": "v4_bad_prefix",
+      "result": {
+        "error_message": "'33' is not a valid netmask",
+        "error_type": "NetmaskValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_interface",
+      "error": {
+        "message": "'129' is not a valid netmask",
+        "type": "NetmaskValueError"
+      },
+      "id": "invalid_interface:v6_bad_prefix",
+      "label": "v6_bad_prefix",
+      "result": {
+        "error_message": "'129' is not a valid netmask",
+        "error_type": "NetmaskValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_interface",
+      "error": {
+        "message": "Address cannot be empty",
+        "type": "AddressValueError"
+      },
+      "id": "invalid_interface:empty",
+      "label": "empty",
+      "result": {
+        "error_message": "Address cannot be empty",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_address_family",
+      "error": {
+        "message": "'1.2.3' does not appear to be an IPv4 or IPv6 address",
+        "type": "ValueError"
+      },
+      "id": "invalid_address_family:ip_address_ambiguous",
+      "label": "ip_address_ambiguous",
+      "result": {
+        "error_message": "'1.2.3' does not appear to be an IPv4 or IPv6 address",
+        "error_type": "ValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_address_family",
+      "error": {
+        "message": "192.168.1.10 and ::1 are not of the same version",
+        "type": "TypeError"
+      },
+      "id": "invalid_address_family:summarize_mixed_families",
+      "label": "summarize_mixed_families",
+      "result": {
+        "error_message": "192.168.1.10 and ::1 are not of the same version",
+        "error_type": "TypeError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_address_family",
+      "error": {
+        "message": "1.2.3.4 and ::1 are not of the same version",
+        "type": "TypeError"
+      },
+      "id": "invalid_address_family:address_lt_v6",
+      "label": "address_lt_v6",
+      "result": {
+        "error_message": "1.2.3.4 and ::1 are not of the same version",
+        "error_type": "TypeError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_address_family",
+      "error": {
+        "message": "1.2.3.0/24 and ::/0 are not of the same version",
+        "type": "TypeError"
+      },
+      "id": "invalid_address_family:network_lt_v6",
+      "label": "network_lt_v6",
+      "result": {
+        "error_message": "1.2.3.0/24 and ::/0 are not of the same version",
+        "error_type": "TypeError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_address_family",
+      "error": {
+        "message": "1.2.3.4/24 and ::1/64 are not of the same version",
+        "type": "TypeError"
+      },
+      "id": "invalid_address_family:interface_lt_v6",
+      "label": "interface_lt_v6",
+      "result": {
+        "error_message": "1.2.3.4/24 and ::1/64 are not of the same version",
+        "error_type": "TypeError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_address_family",
+      "error": {
+        "message": "192.168.1.0/24 and ::/0 are not of the same version",
+        "type": "TypeError"
+      },
+      "id": "invalid_address_family:subnet_of_mixed",
+      "label": "subnet_of_mixed",
+      "result": {
+        "error_message": "192.168.1.0/24 and ::/0 are not of the same version",
+        "error_type": "TypeError",
+        "ok": false
+      }
+    },
+    {
+      "category": "mixed_network_collection",
+      "error": {
+        "message": "2001:db8::/32 and 192.0.2.0/24 are not of the same version",
+        "type": "TypeError"
+      },
+      "id": "mixed_network_collection:collapse_mixed_families",
+      "label": "collapse_mixed_families",
+      "result": {
+        "error_message": "2001:db8::/32 and 192.0.2.0/24 are not of the same version",
+        "error_type": "TypeError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_summarize_range",
+      "error": {
+        "message": "last IP address must be greater than first",
+        "type": "ValueError"
+      },
+      "id": "invalid_summarize_range:reversed",
+      "label": "reversed",
+      "result": {
+        "error_message": "last IP address must be greater than first",
+        "error_type": "ValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_subnet_prefix",
+      "error": {
+        "message": "new prefix must be longer",
+        "type": "ValueError"
+      },
+      "id": "invalid_subnet_prefix:shorter_than_network",
+      "label": "shorter_than_network",
+      "result": {
+        "error_message": "new prefix must be longer",
+        "error_type": "ValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_subnet_prefix",
+      "error": {
+        "message": "prefix length diff 33 is invalid for netblock 192.168.1.0/24",
+        "type": "ValueError"
+      },
+      "id": "invalid_subnet_prefix:longer_than_max",
+      "label": "longer_than_max",
+      "result": {
+        "error_message": "prefix length diff 33 is invalid for netblock 192.168.1.0/24",
+        "error_type": "ValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_supernet_prefix",
+      "error": {
+        "message": "new prefix must be shorter",
+        "type": "ValueError"
+      },
+      "id": "invalid_supernet_prefix:longer_than_network",
+      "label": "longer_than_network",
+      "result": {
+        "error_message": "new prefix must be shorter",
+        "error_type": "ValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_supernet_prefix",
+      "error": {
+        "message": "current prefixlen is 24, cannot have a prefixlen_diff of 25",
+        "type": "ValueError"
+      },
+      "id": "invalid_supernet_prefix:negative",
+      "label": "negative",
+      "result": {
+        "error_message": "current prefixlen is 24, cannot have a prefixlen_diff of 25",
+        "error_type": "ValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_scope_identifier",
+      "error": {
+        "message": "Invalid IPv6 address: \"'fe80::1%'\"",
+        "type": "AddressValueError"
+      },
+      "id": "invalid_scope_identifier:empty_scope",
+      "label": "empty_scope",
+      "result": {
+        "error_message": "Invalid IPv6 address: \"'fe80::1%'\"",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_scope_identifier",
+      "error": {
+        "message": "Invalid IPv6 address: \"'fe80::1%%'\"",
+        "type": "AddressValueError"
+      },
+      "id": "invalid_scope_identifier:double_percent",
+      "label": "double_percent",
+      "result": {
+        "error_message": "Invalid IPv6 address: \"'fe80::1%%'\"",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_scope_identifier",
+      "error": {
+        "message": "Invalid IPv6 address: \"'fe80::1%eth0%1'\"",
+        "type": "AddressValueError"
+      },
+      "id": "invalid_scope_identifier:double_scope",
+      "label": "double_scope",
+      "result": {
+        "error_message": "Invalid IPv6 address: \"'fe80::1%eth0%1'\"",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_scope_identifier",
+      "error": {
+        "message": "Unexpected '/' in 'fe80::1%eth/0'",
+        "type": "AddressValueError"
+      },
+      "id": "invalid_scope_identifier:slash_after_scope",
+      "label": "slash_after_scope",
+      "result": {
+        "error_message": "Unexpected '/' in 'fe80::1%eth/0'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_exclusion",
+      "error": {
+        "message": "10.0.0.0/24 not contained in 192.168.1.0/24",
+        "type": "ValueError"
+      },
+      "id": "invalid_exclusion:outside_network",
+      "label": "outside_network",
+      "result": {
+        "error_message": "10.0.0.0/24 not contained in 192.168.1.0/24",
+        "error_type": "ValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_constructor_input_type",
+      "error": {
+        "message": "None does not appear to be an IPv4 or IPv6 address",
+        "type": "ValueError"
+      },
+      "id": "invalid_constructor_input_type:ip_address_none",
+      "label": "ip_address_none",
+      "result": {
+        "error_message": "None does not appear to be an IPv4 or IPv6 address",
+        "error_type": "ValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_constructor_input_type",
+      "error": {
+        "message": "too many values to unpack (expected 2)",
+        "type": "ValueError"
+      },
+      "id": "invalid_constructor_input_type:network_tuple_too_long",
+      "label": "network_tuple_too_long",
+      "result": {
+        "error_message": "too many values to unpack (expected 2)",
+        "error_type": "ValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_constructor_input_type",
+      "error": {
+        "message": "Expected 4 octets in '[1, 2, 3]'",
+        "type": "AddressValueError"
+      },
+      "id": "invalid_constructor_input_type:network_non_string",
+      "label": "network_non_string",
+      "result": {
+        "error_message": "Expected 4 octets in '[1, 2, 3]'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "category": "invalid_constructor_input_type",
+      "error": {
+        "message": "'str' object has no attribute '_version'",
+        "type": "AttributeError"
+      },
+      "id": "invalid_constructor_input_type:contains_string",
+      "label": "contains_string",
+      "result": {
+        "error_message": "'str' object has no attribute '_version'",
+        "error_type": "AttributeError",
+        "ok": false
+      }
+    }
+  ],
+  "oracle": {
+    "executable": "/usr/bin/python3.12",
+    "implementation": "cpython",
+    "module_file": "/usr/lib/python3.12/ipaddress.py",
+    "version": "3.12.3"
+  },
+  "schema_version": 1,
+  "section": "errors"
+}

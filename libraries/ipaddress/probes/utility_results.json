@@ -1,0 +1,430 @@
+{
+  "cases": [
+    {
+      "first": "192.168.1.5",
+      "id": "summarize:192.168.1.5..192.168.1.5",
+      "last": "192.168.1.5",
+      "result": {
+        "ok": true,
+        "value": [
+          "192.168.1.5/32"
+        ]
+      }
+    },
+    {
+      "first": "192.168.1.0",
+      "id": "summarize:192.168.1.0..192.168.1.255",
+      "last": "192.168.1.255",
+      "result": {
+        "ok": true,
+        "value": [
+          "192.168.1.0/24"
+        ]
+      }
+    },
+    {
+      "first": "192.168.1.5",
+      "id": "summarize:192.168.1.5..192.168.1.10",
+      "last": "192.168.1.10",
+      "result": {
+        "ok": true,
+        "value": [
+          "192.168.1.5/32",
+          "192.168.1.6/31",
+          "192.168.1.8/31",
+          "192.168.1.10/32"
+        ]
+      }
+    },
+    {
+      "first": "0.0.0.0",
+      "id": "summarize:0.0.0.0..255.255.255.255",
+      "last": "255.255.255.255",
+      "result": {
+        "ok": true,
+        "value": [
+          "0.0.0.0/0"
+        ]
+      }
+    },
+    {
+      "first": "192.168.1.10",
+      "id": "summarize:192.168.1.10..192.168.1.5",
+      "last": "192.168.1.5",
+      "result": {
+        "error_message": "last IP address must be greater than first",
+        "error_type": "ValueError",
+        "ok": false
+      }
+    },
+    {
+      "first": "2001:db8::",
+      "id": "summarize:2001:db8::..2001:db8::ff",
+      "last": "2001:db8::ff",
+      "result": {
+        "ok": true,
+        "value": [
+          "2001:db8::/120"
+        ]
+      }
+    },
+    {
+      "first": "::",
+      "id": "summarize:::..::",
+      "last": "::",
+      "result": {
+        "ok": true,
+        "value": [
+          "::/128"
+        ]
+      }
+    },
+    {
+      "first": "192.168.1.10",
+      "id": "summarize:192.168.1.10..::1",
+      "last": "::1",
+      "result": {
+        "error_message": "192.168.1.10 and ::1 are not of the same version",
+        "error_type": "TypeError",
+        "ok": false
+      }
+    },
+    {
+      "id": "collapse:adjacent",
+      "networks": [
+        "192.0.2.0/25",
+        "192.0.2.128/25"
+      ],
+      "result": {
+        "ok": true,
+        "value": [
+          "192.0.2.0/24"
+        ]
+      }
+    },
+    {
+      "id": "collapse:overlap",
+      "networks": [
+        "192.0.2.0/24",
+        "192.0.2.0/25"
+      ],
+      "result": {
+        "ok": true,
+        "value": [
+          "192.0.2.0/24"
+        ]
+      }
+    },
+    {
+      "id": "collapse:duplicates",
+      "networks": [
+        "192.0.2.0/24",
+        "192.0.2.0/24"
+      ],
+      "result": {
+        "ok": true,
+        "value": [
+          "192.0.2.0/24"
+        ]
+      }
+    },
+    {
+      "id": "collapse:unsorted",
+      "networks": [
+        "192.0.2.128/25",
+        "192.0.2.0/25",
+        "10.0.0.0/8"
+      ],
+      "result": {
+        "ok": true,
+        "value": [
+          "10.0.0.0/8",
+          "192.0.2.0/24"
+        ]
+      }
+    },
+    {
+      "id": "collapse:non_contiguous",
+      "networks": [
+        "192.0.2.0/25",
+        "192.0.3.0/25"
+      ],
+      "result": {
+        "ok": true,
+        "value": [
+          "192.0.2.0/25",
+          "192.0.3.0/25"
+        ]
+      }
+    },
+    {
+      "id": "collapse:nested",
+      "networks": [
+        "192.0.2.0/25",
+        "192.0.2.0/24"
+      ],
+      "result": {
+        "ok": true,
+        "value": [
+          "192.0.2.0/24"
+        ]
+      }
+    },
+    {
+      "id": "collapse:v6_adjacent",
+      "networks": [
+        "2001:db8::/33",
+        "2001:db8:8000::/33"
+      ],
+      "result": {
+        "ok": true,
+        "value": [
+          "2001:db8::/32"
+        ]
+      }
+    },
+    {
+      "id": "collapse:v6_nested",
+      "networks": [
+        "2001:db8::/64",
+        "2001:db8::/48"
+      ],
+      "result": {
+        "ok": true,
+        "value": [
+          "2001:db8::/48"
+        ]
+      }
+    },
+    {
+      "id": "collapse:mixed_families",
+      "networks": [
+        "192.0.2.0/24",
+        "2001:db8::/32"
+      ],
+      "result": {
+        "error_message": "2001:db8::/32 and 192.0.2.0/24 are not of the same version",
+        "error_type": "TypeError",
+        "ok": false
+      }
+    },
+    {
+      "id": "collapse:empty",
+      "networks": [],
+      "result": {
+        "ok": true,
+        "value": []
+      }
+    },
+    {
+      "id": "mixed_key:v4_address",
+      "result": {
+        "ok": true,
+        "value": {
+          "key": [
+            "4",
+            "1.2.3.4"
+          ],
+          "label": "v4_address"
+        }
+      }
+    },
+    {
+      "id": "mixed_key:v6_address",
+      "result": {
+        "ok": true,
+        "value": {
+          "key": [
+            "6",
+            "::1"
+          ],
+          "label": "v6_address"
+        }
+      }
+    },
+    {
+      "id": "mixed_key:v4_network",
+      "result": {
+        "ok": true,
+        "value": {
+          "key": [
+            "4",
+            "1.2.3.0",
+            "255.255.255.0"
+          ],
+          "label": "v4_network"
+        }
+      }
+    },
+    {
+      "id": "mixed_key:v6_network",
+      "result": {
+        "ok": true,
+        "value": {
+          "key": [
+            "6",
+            "::",
+            "::"
+          ],
+          "label": "v6_network"
+        }
+      }
+    },
+    {
+      "id": "mixed_key:v4_interface",
+      "result": {
+        "ok": true,
+        "value": {
+          "key": [
+            "4",
+            "1.2.3.4/24"
+          ],
+          "label": "v4_interface"
+        }
+      }
+    },
+    {
+      "id": "mixed_key:v6_interface",
+      "result": {
+        "ok": true,
+        "value": {
+          "key": [
+            "6",
+            "::1/64"
+          ],
+          "label": "v6_interface"
+        }
+      }
+    },
+    {
+      "id": "mixed_sort",
+      "result": {
+        "ok": true,
+        "value": [
+          "1.1.1.1",
+          "9.9.9.9",
+          "::1"
+        ]
+      }
+    },
+    {
+      "id": "v4_int_to_packed:v4_zero",
+      "result": {
+        "ok": true,
+        "value": "00000000"
+      },
+      "value": 0
+    },
+    {
+      "id": "v4_int_to_packed:v4_16909060",
+      "result": {
+        "ok": true,
+        "value": "01020304"
+      },
+      "value": 16909060
+    },
+    {
+      "id": "v4_int_to_packed:v4_max",
+      "result": {
+        "ok": true,
+        "value": "ffffffff"
+      },
+      "value": 4294967295
+    },
+    {
+      "id": "v4_int_to_packed:v4_negative",
+      "result": {
+        "error_message": "Address negative or too large for IPv4",
+        "error_type": "ValueError",
+        "ok": false
+      },
+      "value": -1
+    },
+    {
+      "id": "v4_int_to_packed:v4_overflow",
+      "result": {
+        "error_message": "Address negative or too large for IPv4",
+        "error_type": "ValueError",
+        "ok": false
+      },
+      "value": 4294967296
+    },
+    {
+      "id": "v4_int_to_packed:v4_bytes",
+      "result": {
+        "error_message": "'bytes' object has no attribute 'to_bytes'",
+        "error_type": "AttributeError",
+        "ok": false
+      },
+      "value": {
+        "hex": "01020304"
+      }
+    },
+    {
+      "id": "v6_int_to_packed:v6_zero",
+      "result": {
+        "ok": true,
+        "value": "00000000000000000000000000000000"
+      },
+      "value": 0
+    },
+    {
+      "id": "v6_int_to_packed:v6_one",
+      "result": {
+        "ok": true,
+        "value": "00000000000000000000000000000001"
+      },
+      "value": 1
+    },
+    {
+      "id": "v6_int_to_packed:v6_max",
+      "result": {
+        "ok": true,
+        "value": "ffffffffffffffffffffffffffffffff"
+      },
+      "value": 340282366920938463463374607431768211455
+    },
+    {
+      "id": "v6_int_to_packed:v6_negative",
+      "result": {
+        "error_message": "Address negative or too large for IPv6",
+        "error_type": "ValueError",
+        "ok": false
+      },
+      "value": -1
+    },
+    {
+      "id": "v6_int_to_packed:v6_overflow",
+      "result": {
+        "error_message": "Address negative or too large for IPv6",
+        "error_type": "ValueError",
+        "ok": false
+      },
+      "value": 340282366920938463463374607431768211456
+    },
+    {
+      "id": "constant:v4_length",
+      "result": {
+        "error_message": "module 'ipaddress' has no attribute 'IPVV4LENGTH'",
+        "error_type": "AttributeError",
+        "ok": false
+      }
+    },
+    {
+      "id": "constant:v6_length",
+      "result": {
+        "error_message": "module 'ipaddress' has no attribute 'IPVV6LENGTH'",
+        "error_type": "AttributeError",
+        "ok": false
+      }
+    }
+  ],
+  "oracle": {
+    "executable": "/usr/bin/python3.12",
+    "implementation": "cpython",
+    "module_file": "/usr/lib/python3.12/ipaddress.py",
+    "version": "3.12.3"
+  },
+  "schema_version": 1,
+  "section": "utility"
+}

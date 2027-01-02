@@ -1,0 +1,1449 @@
+{
+  "cases": [
+    {
+      "id": "parse_str:'::'",
+      "input_type": "str",
+      "input_value": "::",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "::",
+          "int": 0,
+          "max_prefixlen": 128,
+          "packed_hex": "00000000000000000000000000000000",
+          "scope_id": null,
+          "text": "::",
+          "version": 6
+        }
+      }
+    },
+    {
+      "id": "parse_str:'::1'",
+      "input_type": "str",
+      "input_value": "::1",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "::1",
+          "int": 1,
+          "max_prefixlen": 128,
+          "packed_hex": "00000000000000000000000000000001",
+          "scope_id": null,
+          "text": "::1",
+          "version": 6
+        }
+      }
+    },
+    {
+      "id": "parse_str:'2001:db8::1'",
+      "input_type": "str",
+      "input_value": "2001:db8::1",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "2001:db8::1",
+          "int": 42540766411282592856903984951653826561,
+          "max_prefixlen": 128,
+          "packed_hex": "20010db8000000000000000000000001",
+          "scope_id": null,
+          "text": "2001:db8::1",
+          "version": 6
+        }
+      }
+    },
+    {
+      "id": "parse_str:'2001:0db8:0000:0000:0000:0000:0000:0001'",
+      "input_type": "str",
+      "input_value": "2001:0db8:0000:0000:0000:0000:0000:0001",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "2001:db8::1",
+          "int": 42540766411282592856903984951653826561,
+          "max_prefixlen": 128,
+          "packed_hex": "20010db8000000000000000000000001",
+          "scope_id": null,
+          "text": "2001:db8::1",
+          "version": 6
+        }
+      }
+    },
+    {
+      "id": "parse_str:'2001:DB8::1'",
+      "input_type": "str",
+      "input_value": "2001:DB8::1",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "2001:db8::1",
+          "int": 42540766411282592856903984951653826561,
+          "max_prefixlen": 128,
+          "packed_hex": "20010db8000000000000000000000001",
+          "scope_id": null,
+          "text": "2001:db8::1",
+          "version": 6
+        }
+      }
+    },
+    {
+      "id": "parse_str:'fe80::1%eth0'",
+      "input_type": "str",
+      "input_value": "fe80::1%eth0",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "fe80::1%eth0",
+          "int": 338288524927261089654018896841347694593,
+          "max_prefixlen": 128,
+          "packed_hex": "fe800000000000000000000000000001",
+          "scope_id": "eth0",
+          "text": "fe80::1%eth0",
+          "version": 6
+        }
+      }
+    },
+    {
+      "id": "parse_str:'fe80::1%2'",
+      "input_type": "str",
+      "input_value": "fe80::1%2",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "fe80::1%2",
+          "int": 338288524927261089654018896841347694593,
+          "max_prefixlen": 128,
+          "packed_hex": "fe800000000000000000000000000001",
+          "scope_id": "2",
+          "text": "fe80::1%2",
+          "version": 6
+        }
+      }
+    },
+    {
+      "id": "parse_str:'fe80::1%'",
+      "input_type": "str",
+      "input_value": "fe80::1%",
+      "result": {
+        "error_message": "Invalid IPv6 address: \"'fe80::1%'\"",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'fe80::1%eth0%1'",
+      "input_type": "str",
+      "input_value": "fe80::1%eth0%1",
+      "result": {
+        "error_message": "Invalid IPv6 address: \"'fe80::1%eth0%1'\"",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'fe80::1%eth 0'",
+      "input_type": "str",
+      "input_value": "fe80::1%eth 0",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "fe80::1%eth 0",
+          "int": 338288524927261089654018896841347694593,
+          "max_prefixlen": 128,
+          "packed_hex": "fe800000000000000000000000000001",
+          "scope_id": "eth 0",
+          "text": "fe80::1%eth 0",
+          "version": 6
+        }
+      }
+    },
+    {
+      "id": "parse_str:'fe80::1%%'",
+      "input_type": "str",
+      "input_value": "fe80::1%%",
+      "result": {
+        "error_message": "Invalid IPv6 address: \"'fe80::1%%'\"",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'::ffff:192.0.2.1'",
+      "input_type": "str",
+      "input_value": "::ffff:192.0.2.1",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "::ffff:c000:201",
+          "int": 281473902969345,
+          "max_prefixlen": 128,
+          "packed_hex": "00000000000000000000ffffc0000201",
+          "scope_id": null,
+          "text": "::ffff:c000:201",
+          "version": 6
+        }
+      }
+    },
+    {
+      "id": "parse_str:'::ffff:0:0'",
+      "input_type": "str",
+      "input_value": "::ffff:0:0",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "::ffff:0:0",
+          "int": 281470681743360,
+          "max_prefixlen": 128,
+          "packed_hex": "00000000000000000000ffff00000000",
+          "scope_id": null,
+          "text": "::ffff:0:0",
+          "version": 6
+        }
+      }
+    },
+    {
+      "id": "parse_str:'::192.0.2.1'",
+      "input_type": "str",
+      "input_value": "::192.0.2.1",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "::c000:201",
+          "int": 3221225985,
+          "max_prefixlen": 128,
+          "packed_hex": "000000000000000000000000c0000201",
+          "scope_id": null,
+          "text": "::c000:201",
+          "version": 6
+        }
+      }
+    },
+    {
+      "id": "parse_str:'2001:db8:0:0:0:0:192.0.2.1'",
+      "input_type": "str",
+      "input_value": "2001:db8:0:0:0:0:192.0.2.1",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "2001:db8::c000:201",
+          "int": 42540766411282592856903984954875052545,
+          "max_prefixlen": 128,
+          "packed_hex": "20010db80000000000000000c0000201",
+          "scope_id": null,
+          "text": "2001:db8::c000:201",
+          "version": 6
+        }
+      }
+    },
+    {
+      "id": "parse_str:'1::2::3'",
+      "input_type": "str",
+      "input_value": "1::2::3",
+      "result": {
+        "error_message": "At most one '::' permitted in '1::2::3'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'1:2:3:4:5:6:7:8:9'",
+      "input_type": "str",
+      "input_value": "1:2:3:4:5:6:7:8:9",
+      "result": {
+        "error_message": "Exactly 8 parts expected without '::' in '1:2:3:4:5:6:7:8:9'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'1:2:3:4:5:6:7'",
+      "input_type": "str",
+      "input_value": "1:2:3:4:5:6:7",
+      "result": {
+        "error_message": "Exactly 8 parts expected without '::' in '1:2:3:4:5:6:7'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'1:2:3:4:5:6:7:8:'",
+      "input_type": "str",
+      "input_value": "1:2:3:4:5:6:7:8:",
+      "result": {
+        "error_message": "Exactly 8 parts expected without '::' in '1:2:3:4:5:6:7:8:'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:':1:2:3:4:5:6:7'",
+      "input_type": "str",
+      "input_value": ":1:2:3:4:5:6:7",
+      "result": {
+        "error_message": "Leading ':' only permitted as part of '::' in ':1:2:3:4:5:6:7'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:':::'",
+      "input_type": "str",
+      "input_value": ":::",
+      "result": {
+        "error_message": "At most one '::' permitted in ':::'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:':'",
+      "input_type": "str",
+      "input_value": ":",
+      "result": {
+        "error_message": "At least 3 parts expected in ':'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:''",
+      "input_type": "str",
+      "input_value": "",
+      "result": {
+        "error_message": "Address cannot be empty",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:' '",
+      "input_type": "str",
+      "input_value": " ",
+      "result": {
+        "error_message": "At least 3 parts expected in ' '",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'2001:db8::1 '",
+      "input_type": "str",
+      "input_value": "2001:db8::1 ",
+      "result": {
+        "error_message": "Only hex digits permitted in '1 ' in '2001:db8::1 '",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'::1/128'",
+      "input_type": "str",
+      "input_value": "::1/128",
+      "result": {
+        "error_message": "Unexpected '/' in '::1/128'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'2001:db8::g'",
+      "input_type": "str",
+      "input_value": "2001:db8::g",
+      "result": {
+        "error_message": "Only hex digits permitted in 'g' in '2001:db8::g'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'2001:db8::1.2.3.4'",
+      "input_type": "str",
+      "input_value": "2001:db8::1.2.3.4",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "2001:db8::102:304",
+          "int": 42540766411282592856903984951670735620,
+          "max_prefixlen": 128,
+          "packed_hex": "20010db8000000000000000001020304",
+          "scope_id": null,
+          "text": "2001:db8::102:304",
+          "version": 6
+        }
+      }
+    },
+    {
+      "id": "parse_str:'1:2:3:4:5:6:192.0.2.1'",
+      "input_type": "str",
+      "input_value": "1:2:3:4:5:6:192.0.2.1",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "1:2:3:4:5:6:c000:201",
+          "int": 5192455318486707404433269654028801,
+          "max_prefixlen": 128,
+          "packed_hex": "000100020003000400050006c0000201",
+          "scope_id": null,
+          "text": "1:2:3:4:5:6:c000:201",
+          "version": 6
+        }
+      }
+    },
+    {
+      "id": "parse_str:'::ffff:999.0.0.1'",
+      "input_type": "str",
+      "input_value": "::ffff:999.0.0.1",
+      "result": {
+        "error_message": "Octet 999 (> 255) not permitted in '999.0.0.1' in '::ffff:999.0.0.1'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'0:0:0:0:0:ffff:192.0.2.1'",
+      "input_type": "str",
+      "input_value": "0:0:0:0:0:ffff:192.0.2.1",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "::ffff:c000:201",
+          "int": 281473902969345,
+          "max_prefixlen": 128,
+          "packed_hex": "00000000000000000000ffffc0000201",
+          "scope_id": null,
+          "text": "::ffff:c000:201",
+          "version": 6
+        }
+      }
+    },
+    {
+      "id": "parse_str:'2001:db8::1%eth0/64'",
+      "input_type": "str",
+      "input_value": "2001:db8::1%eth0/64",
+      "result": {
+        "error_message": "Unexpected '/' in '2001:db8::1%eth0/64'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_input:int_0",
+      "input_type": "int_0",
+      "input_value": 0,
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "::",
+          "int": 0,
+          "max_prefixlen": 128,
+          "packed_hex": "00000000000000000000000000000000",
+          "scope_id": null,
+          "text": "::",
+          "version": 6
+        }
+      }
+    },
+    {
+      "id": "parse_input:int_1",
+      "input_type": "int_1",
+      "input_value": 1,
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "::1",
+          "int": 1,
+          "max_prefixlen": 128,
+          "packed_hex": "00000000000000000000000000000001",
+          "scope_id": null,
+          "text": "::1",
+          "version": 6
+        }
+      }
+    },
+    {
+      "id": "parse_input:int_max",
+      "input_type": "int_max",
+      "input_value": 340282366920938463463374607431768211455,
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+          "int": 340282366920938463463374607431768211455,
+          "max_prefixlen": 128,
+          "packed_hex": "ffffffffffffffffffffffffffffffff",
+          "scope_id": null,
+          "text": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+          "version": 6
+        }
+      }
+    },
+    {
+      "id": "parse_input:int_minus1",
+      "input_type": "int_minus1",
+      "input_value": -1,
+      "result": {
+        "error_message": "-1 (< 0) is not permitted as an IPv6 address",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_input:int_2pow128",
+      "input_type": "int_2pow128",
+      "input_value": 340282366920938463463374607431768211456,
+      "result": {
+        "error_message": "340282366920938463463374607431768211456 (>= 2**128) is not permitted as an IPv6 address",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_input:bytes_16",
+      "input_type": "bytes_16",
+      "input_value": {
+        "hex": "00000000000000000000000000000001",
+        "length": 16
+      },
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "::1",
+          "int": 1,
+          "max_prefixlen": 128,
+          "packed_hex": "00000000000000000000000000000001",
+          "scope_id": null,
+          "text": "::1",
+          "version": 6
+        }
+      }
+    },
+    {
+      "id": "parse_input:bytes_15",
+      "input_type": "bytes_15",
+      "input_value": {
+        "hex": "000000000000000000000000000000",
+        "length": 15
+      },
+      "result": {
+        "error_message": "b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00' (len 15 != 16) is not permitted as an IPv6 address",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_input:bytes_17",
+      "input_type": "bytes_17",
+      "input_value": {
+        "hex": "0000000000000000000000000000000000",
+        "length": 17
+      },
+      "result": {
+        "error_message": "b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00' (len 17 != 16) is not permitted as an IPv6 address",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_input:bool_true",
+      "input_type": "bool_true",
+      "input_value": true,
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "::1",
+          "int": 1,
+          "max_prefixlen": 128,
+          "packed_hex": "00000000000000000000000000000001",
+          "scope_id": null,
+          "text": "::1",
+          "version": 6
+        }
+      }
+    },
+    {
+      "address": "0:0:0:0:0:0:0:0",
+      "id": "format:0:0:0:0:0:0:0:0",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "::",
+          "exploded": "0000:0000:0000:0000:0000:0000:0000:0000"
+        }
+      }
+    },
+    {
+      "address": "0:0:0:0:0:0:0:1",
+      "id": "format:0:0:0:0:0:0:0:1",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "::1",
+          "exploded": "0000:0000:0000:0000:0000:0000:0000:0001"
+        }
+      }
+    },
+    {
+      "address": "1:0:0:0:0:0:0:1",
+      "id": "format:1:0:0:0:0:0:0:1",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "1::1",
+          "exploded": "0001:0000:0000:0000:0000:0000:0000:0001"
+        }
+      }
+    },
+    {
+      "address": "1:0:0:1:0:0:0:1",
+      "id": "format:1:0:0:1:0:0:0:1",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "1:0:0:1::1",
+          "exploded": "0001:0000:0000:0001:0000:0000:0000:0001"
+        }
+      }
+    },
+    {
+      "address": "1:0:0:0:1:0:0:1",
+      "id": "format:1:0:0:0:1:0:0:1",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "1::1:0:0:1",
+          "exploded": "0001:0000:0000:0000:0001:0000:0000:0001"
+        }
+      }
+    },
+    {
+      "address": "1:0:1:0:1:0:1:0",
+      "id": "format:1:0:1:0:1:0:1:0",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "1:0:1:0:1:0:1:0",
+          "exploded": "0001:0000:0001:0000:0001:0000:0001:0000"
+        }
+      }
+    },
+    {
+      "address": "1:0:0:1:0:0:1:0",
+      "id": "format:1:0:0:1:0:0:1:0",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "1::1:0:0:1:0",
+          "exploded": "0001:0000:0000:0001:0000:0000:0001:0000"
+        }
+      }
+    },
+    {
+      "address": "1:0:0:0:0:0:2:3",
+      "id": "format:1:0:0:0:0:0:2:3",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "1::2:3",
+          "exploded": "0001:0000:0000:0000:0000:0000:0002:0003"
+        }
+      }
+    },
+    {
+      "address": "0:0:1:0:0:0:0:1",
+      "id": "format:0:0:1:0:0:0:0:1",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "0:0:1::1",
+          "exploded": "0000:0000:0001:0000:0000:0000:0000:0001"
+        }
+      }
+    },
+    {
+      "address": "1:0:0:0:2:0:0:0",
+      "id": "format:1:0:0:0:2:0:0:0",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "1::2:0:0:0",
+          "exploded": "0001:0000:0000:0000:0002:0000:0000:0000"
+        }
+      }
+    },
+    {
+      "address": "2001:db8:0:0:1:0:0:1",
+      "id": "format:2001:db8:0:0:1:0:0:1",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "2001:db8::1:0:0:1",
+          "exploded": "2001:0db8:0000:0000:0001:0000:0000:0001"
+        }
+      }
+    },
+    {
+      "address": "2001:0:0:1:0:0:0:1",
+      "id": "format:2001:0:0:1:0:0:0:1",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "2001:0:0:1::1",
+          "exploded": "2001:0000:0000:0001:0000:0000:0000:0001"
+        }
+      }
+    },
+    {
+      "address": "fe80:0:0:0:0:0:0:1",
+      "id": "format:fe80:0:0:0:0:0:0:1",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "fe80::1",
+          "exploded": "fe80:0000:0000:0000:0000:0000:0000:0001"
+        }
+      }
+    },
+    {
+      "address": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+      "id": "format:ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+          "exploded": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff"
+        }
+      }
+    },
+    {
+      "address": "1:0:0:0:0:0:0:0",
+      "id": "format:1:0:0:0:0:0:0:0",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "1::",
+          "exploded": "0001:0000:0000:0000:0000:0000:0000:0000"
+        }
+      }
+    },
+    {
+      "address": "0:0:0:0:0:0:0:2",
+      "id": "format:0:0:0:0:0:0:0:2",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "::2",
+          "exploded": "0000:0000:0000:0000:0000:0000:0000:0002"
+        }
+      }
+    },
+    {
+      "address": "::",
+      "id": "classify:::",
+      "result": {
+        "ok": true,
+        "value": {
+          "ipv4_mapped": null,
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": true,
+          "is_site_local": false,
+          "is_unspecified": true,
+          "sixtofour": null,
+          "teredo": null
+        }
+      }
+    },
+    {
+      "address": "::1",
+      "id": "classify:::1",
+      "result": {
+        "ok": true,
+        "value": {
+          "ipv4_mapped": null,
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": true,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": true,
+          "is_site_local": false,
+          "is_unspecified": false,
+          "sixtofour": null,
+          "teredo": null
+        }
+      }
+    },
+    {
+      "address": "fe80::1",
+      "id": "classify:fe80::1",
+      "result": {
+        "ok": true,
+        "value": {
+          "ipv4_mapped": null,
+          "is_global": false,
+          "is_link_local": true,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": false,
+          "is_site_local": false,
+          "is_unspecified": false,
+          "sixtofour": null,
+          "teredo": null
+        }
+      }
+    },
+    {
+      "address": "fc00::1",
+      "id": "classify:fc00::1",
+      "result": {
+        "ok": true,
+        "value": {
+          "ipv4_mapped": null,
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": false,
+          "is_site_local": false,
+          "is_unspecified": false,
+          "sixtofour": null,
+          "teredo": null
+        }
+      }
+    },
+    {
+      "address": "fec0::1",
+      "id": "classify:fec0::1",
+      "result": {
+        "ok": true,
+        "value": {
+          "ipv4_mapped": null,
+          "is_global": true,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": false,
+          "is_reserved": false,
+          "is_site_local": true,
+          "is_unspecified": false,
+          "sixtofour": null,
+          "teredo": null
+        }
+      }
+    },
+    {
+      "address": "ff02::1",
+      "id": "classify:ff02::1",
+      "result": {
+        "ok": true,
+        "value": {
+          "ipv4_mapped": null,
+          "is_global": true,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": true,
+          "is_private": false,
+          "is_reserved": false,
+          "is_site_local": false,
+          "is_unspecified": false,
+          "sixtofour": null,
+          "teredo": null
+        }
+      }
+    },
+    {
+      "address": "2001:db8::1",
+      "id": "classify:2001:db8::1",
+      "result": {
+        "ok": true,
+        "value": {
+          "ipv4_mapped": null,
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": false,
+          "is_site_local": false,
+          "is_unspecified": false,
+          "sixtofour": null,
+          "teredo": null
+        }
+      }
+    },
+    {
+      "address": "2001:4860:4860::8888",
+      "id": "classify:2001:4860:4860::8888",
+      "result": {
+        "ok": true,
+        "value": {
+          "ipv4_mapped": null,
+          "is_global": true,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": false,
+          "is_reserved": false,
+          "is_site_local": false,
+          "is_unspecified": false,
+          "sixtofour": null,
+          "teredo": null
+        }
+      }
+    },
+    {
+      "address": "::ffff:192.0.2.1",
+      "id": "classify:::ffff:192.0.2.1",
+      "result": {
+        "ok": true,
+        "value": {
+          "ipv4_mapped": "192.0.2.1",
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": true,
+          "is_site_local": false,
+          "is_unspecified": false,
+          "sixtofour": null,
+          "teredo": null
+        }
+      }
+    },
+    {
+      "address": "::ffff:10.0.0.1",
+      "id": "classify:::ffff:10.0.0.1",
+      "result": {
+        "ok": true,
+        "value": {
+          "ipv4_mapped": "10.0.0.1",
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": true,
+          "is_site_local": false,
+          "is_unspecified": false,
+          "sixtofour": null,
+          "teredo": null
+        }
+      }
+    },
+    {
+      "address": "2002::1",
+      "id": "classify:2002::1",
+      "result": {
+        "ok": true,
+        "value": {
+          "ipv4_mapped": null,
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": false,
+          "is_site_local": false,
+          "is_unspecified": false,
+          "sixtofour": "0.0.0.0",
+          "teredo": null
+        }
+      }
+    },
+    {
+      "address": "2002:c000:0201::",
+      "id": "classify:2002:c000:0201::",
+      "result": {
+        "ok": true,
+        "value": {
+          "ipv4_mapped": null,
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": false,
+          "is_site_local": false,
+          "is_unspecified": false,
+          "sixtofour": "192.0.2.1",
+          "teredo": null
+        }
+      }
+    },
+    {
+      "address": "100::1",
+      "id": "classify:100::1",
+      "result": {
+        "ok": true,
+        "value": {
+          "ipv4_mapped": null,
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": true,
+          "is_site_local": false,
+          "is_unspecified": false,
+          "sixtofour": null,
+          "teredo": null
+        }
+      }
+    },
+    {
+      "address": "64:ff9b::1",
+      "id": "classify:64:ff9b::1",
+      "result": {
+        "ok": true,
+        "value": {
+          "ipv4_mapped": null,
+          "is_global": true,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": false,
+          "is_reserved": true,
+          "is_site_local": false,
+          "is_unspecified": false,
+          "sixtofour": null,
+          "teredo": null
+        }
+      }
+    },
+    {
+      "address": "64:ff9b:1::1",
+      "id": "classify:64:ff9b:1::1",
+      "result": {
+        "ok": true,
+        "value": {
+          "ipv4_mapped": null,
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": true,
+          "is_site_local": false,
+          "is_unspecified": false,
+          "sixtofour": null,
+          "teredo": null
+        }
+      }
+    },
+    {
+      "address": "2001:1::1",
+      "id": "classify:2001:1::1",
+      "result": {
+        "ok": true,
+        "value": {
+          "ipv4_mapped": null,
+          "is_global": true,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": false,
+          "is_reserved": false,
+          "is_site_local": false,
+          "is_unspecified": false,
+          "sixtofour": null,
+          "teredo": null
+        }
+      }
+    },
+    {
+      "address": "2001:3::1",
+      "id": "classify:2001:3::1",
+      "result": {
+        "ok": true,
+        "value": {
+          "ipv4_mapped": null,
+          "is_global": true,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": false,
+          "is_reserved": false,
+          "is_site_local": false,
+          "is_unspecified": false,
+          "sixtofour": null,
+          "teredo": null
+        }
+      }
+    },
+    {
+      "address": "2001::1",
+      "id": "classify:2001::1",
+      "result": {
+        "ok": true,
+        "value": {
+          "ipv4_mapped": null,
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": false,
+          "is_site_local": false,
+          "is_unspecified": false,
+          "sixtofour": null,
+          "teredo": [
+            "0.0.0.0",
+            "255.255.255.254"
+          ]
+        }
+      }
+    },
+    {
+      "address": "2001:20::1",
+      "id": "classify:2001:20::1",
+      "result": {
+        "ok": true,
+        "value": {
+          "ipv4_mapped": null,
+          "is_global": true,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": false,
+          "is_reserved": false,
+          "is_site_local": false,
+          "is_unspecified": false,
+          "sixtofour": null,
+          "teredo": null
+        }
+      }
+    },
+    {
+      "address": "::",
+      "id": "represent:::",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "::",
+          "exploded": "0000:0000:0000:0000:0000:0000:0000:0000",
+          "ipv4_mapped": null,
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": true,
+          "is_site_local": false,
+          "is_unspecified": true,
+          "max_prefixlen": 128,
+          "packed": "00000000000000000000000000000000",
+          "reverse_pointer": "0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa",
+          "scope_id": null,
+          "sixtofour": null,
+          "teredo": null,
+          "version": 6
+        }
+      }
+    },
+    {
+      "address": "::1",
+      "id": "represent:::1",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "::1",
+          "exploded": "0000:0000:0000:0000:0000:0000:0000:0001",
+          "ipv4_mapped": null,
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": true,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": true,
+          "is_site_local": false,
+          "is_unspecified": false,
+          "max_prefixlen": 128,
+          "packed": "00000000000000000000000000000001",
+          "reverse_pointer": "1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa",
+          "scope_id": null,
+          "sixtofour": null,
+          "teredo": null,
+          "version": 6
+        }
+      }
+    },
+    {
+      "address": "2001:db8::1",
+      "id": "represent:2001:db8::1",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "2001:db8::1",
+          "exploded": "2001:0db8:0000:0000:0000:0000:0000:0001",
+          "ipv4_mapped": null,
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": false,
+          "is_site_local": false,
+          "is_unspecified": false,
+          "max_prefixlen": 128,
+          "packed": "20010db8000000000000000000000001",
+          "reverse_pointer": "1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa",
+          "scope_id": null,
+          "sixtofour": null,
+          "teredo": null,
+          "version": 6
+        }
+      }
+    },
+    {
+      "address": "fe80::1",
+      "id": "represent:fe80::1",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "fe80::1",
+          "exploded": "fe80:0000:0000:0000:0000:0000:0000:0001",
+          "ipv4_mapped": null,
+          "is_global": false,
+          "is_link_local": true,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": false,
+          "is_site_local": false,
+          "is_unspecified": false,
+          "max_prefixlen": 128,
+          "packed": "fe800000000000000000000000000001",
+          "reverse_pointer": "1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.e.f.ip6.arpa",
+          "scope_id": null,
+          "sixtofour": null,
+          "teredo": null,
+          "version": 6
+        }
+      }
+    },
+    {
+      "address": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+      "id": "represent:ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+          "exploded": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+          "ipv4_mapped": null,
+          "is_global": true,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": true,
+          "is_private": false,
+          "is_reserved": false,
+          "is_site_local": false,
+          "is_unspecified": false,
+          "max_prefixlen": 128,
+          "packed": "ffffffffffffffffffffffffffffffff",
+          "reverse_pointer": "f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.ip6.arpa",
+          "scope_id": null,
+          "sixtofour": null,
+          "teredo": null,
+          "version": 6
+        }
+      }
+    },
+    {
+      "id": "scope:comparison",
+      "result": {
+        "ok": true,
+        "value": {
+          "eq_named_numeric": false,
+          "eq_named_unscoped": false,
+          "gt_named_unscoped": true,
+          "hash_named_eq_unscoped": false,
+          "int_eq": true,
+          "lt_named_unscoped": false
+        }
+      }
+    },
+    {
+      "id": "scope:representation",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": {
+            "ok": true,
+            "value": "fe80::1%eth0"
+          },
+          "exploded": {
+            "error_message": "Only hex digits permitted in '1%eth0' in 'fe80::1%eth0'",
+            "error_type": "AddressValueError",
+            "ok": false
+          },
+          "packed_hex": {
+            "ok": true,
+            "value": "fe800000000000000000000000000001"
+          },
+          "reverse_pointer": {
+            "error_message": "Only hex digits permitted in '1%eth0' in 'fe80::1%eth0'",
+            "error_type": "AddressValueError",
+            "ok": false
+          },
+          "scope_id": {
+            "ok": true,
+            "value": "eth0"
+          },
+          "str": {
+            "ok": true,
+            "value": "fe80::1%eth0"
+          }
+        }
+      }
+    },
+    {
+      "id": "reverse_pointer:addresses",
+      "result": {
+        "ok": true,
+        "value": [
+          "0.0.0.0.in-addr.arpa",
+          "4.3.2.1.in-addr.arpa",
+          "255.255.255.255.in-addr.arpa",
+          "10.1.168.192.in-addr.arpa",
+          "0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa",
+          "1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa",
+          "1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa",
+          "1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.e.f.ip6.arpa",
+          "f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.f.ip6.arpa"
+        ]
+      }
+    },
+    {
+      "id": "boundary:/0",
+      "network": "::/0",
+      "result": {
+        "ok": true,
+        "value": {
+          "broadcast_address": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+          "hostmask": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+          "netmask": "::",
+          "network_address": "::",
+          "num_addresses": 340282366920938463463374607431768211456,
+          "prefixlen": 0,
+          "version": 6
+        }
+      }
+    },
+    {
+      "id": "boundary:/32",
+      "network": "2001:db8::/32",
+      "result": {
+        "ok": true,
+        "value": {
+          "broadcast_address": "2001:db8:ffff:ffff:ffff:ffff:ffff:ffff",
+          "hostmask": "::ffff:ffff:ffff:ffff:ffff:ffff",
+          "netmask": "ffff:ffff::",
+          "network_address": "2001:db8::",
+          "num_addresses": 79228162514264337593543950336,
+          "prefixlen": 32,
+          "version": 6
+        }
+      }
+    },
+    {
+      "id": "boundary:/48",
+      "network": "2001:db8::/48",
+      "result": {
+        "ok": true,
+        "value": {
+          "broadcast_address": "2001:db8:0:ffff:ffff:ffff:ffff:ffff",
+          "hostmask": "::ffff:ffff:ffff:ffff:ffff",
+          "netmask": "ffff:ffff:ffff::",
+          "network_address": "2001:db8::",
+          "num_addresses": 1208925819614629174706176,
+          "prefixlen": 48,
+          "version": 6
+        }
+      }
+    },
+    {
+      "id": "boundary:/64",
+      "network": "2001:db8::/64",
+      "result": {
+        "ok": true,
+        "value": {
+          "broadcast_address": "2001:db8::ffff:ffff:ffff:ffff",
+          "hostmask": "::ffff:ffff:ffff:ffff",
+          "netmask": "ffff:ffff:ffff:ffff::",
+          "network_address": "2001:db8::",
+          "num_addresses": 18446744073709551616,
+          "prefixlen": 64,
+          "version": 6
+        }
+      }
+    },
+    {
+      "id": "boundary:/96",
+      "network": "2001:db8::/96",
+      "result": {
+        "ok": true,
+        "value": {
+          "broadcast_address": "2001:db8::ffff:ffff",
+          "hostmask": "::ffff:ffff",
+          "netmask": "ffff:ffff:ffff:ffff:ffff:ffff::",
+          "network_address": "2001:db8::",
+          "num_addresses": 4294967296,
+          "prefixlen": 96,
+          "version": 6
+        }
+      }
+    },
+    {
+      "id": "boundary:/127",
+      "network": "2001:db8::/127",
+      "result": {
+        "ok": true,
+        "value": {
+          "broadcast_address": "2001:db8::1",
+          "hostmask": "::1",
+          "hosts": [
+            "2001:db8::",
+            "2001:db8::1"
+          ],
+          "netmask": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:fffe",
+          "network_address": "2001:db8::",
+          "num_addresses": 2,
+          "prefixlen": 127,
+          "version": 6
+        }
+      }
+    },
+    {
+      "id": "boundary:/128",
+      "network": "2001:db8::1/128",
+      "result": {
+        "ok": true,
+        "value": {
+          "broadcast_address": "2001:db8::1",
+          "hostmask": "::",
+          "hosts": [
+            "2001:db8::1"
+          ],
+          "netmask": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+          "network_address": "2001:db8::1",
+          "num_addresses": 1,
+          "prefixlen": 128,
+          "version": 6
+        }
+      }
+    }
+  ],
+  "oracle": {
+    "executable": "/usr/bin/python3.12",
+    "implementation": "cpython",
+    "module_file": "/usr/lib/python3.12/ipaddress.py",
+    "version": "3.12.3"
+  },
+  "schema_version": 1,
+  "section": "ipv6"
+}

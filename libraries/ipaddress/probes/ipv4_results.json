@@ -1,0 +1,1328 @@
+{
+  "cases": [
+    {
+      "id": "parse_str:'192.168.1.1'",
+      "input_type": "str",
+      "input_value": "192.168.1.1",
+      "result": {
+        "ok": true,
+        "value": {
+          "int": 3232235777,
+          "max_prefixlen": 32,
+          "packed_hex": "c0a80101",
+          "text": "192.168.1.1",
+          "version": 4
+        }
+      }
+    },
+    {
+      "id": "parse_str:'0.0.0.0'",
+      "input_type": "str",
+      "input_value": "0.0.0.0",
+      "result": {
+        "ok": true,
+        "value": {
+          "int": 0,
+          "max_prefixlen": 32,
+          "packed_hex": "00000000",
+          "text": "0.0.0.0",
+          "version": 4
+        }
+      }
+    },
+    {
+      "id": "parse_str:'255.255.255.255'",
+      "input_type": "str",
+      "input_value": "255.255.255.255",
+      "result": {
+        "ok": true,
+        "value": {
+          "int": 4294967295,
+          "max_prefixlen": 32,
+          "packed_hex": "ffffffff",
+          "text": "255.255.255.255",
+          "version": 4
+        }
+      }
+    },
+    {
+      "id": "parse_str:'192.168.001.010'",
+      "input_type": "str",
+      "input_value": "192.168.001.010",
+      "result": {
+        "error_message": "Leading zeros are not permitted in '001' in '192.168.001.010'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'192.168.1'",
+      "input_type": "str",
+      "input_value": "192.168.1",
+      "result": {
+        "error_message": "Expected 4 octets in '192.168.1'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'1.2.3.4.5'",
+      "input_type": "str",
+      "input_value": "1.2.3.4.5",
+      "result": {
+        "error_message": "Expected 4 octets in '1.2.3.4.5'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'1..2.3'",
+      "input_type": "str",
+      "input_value": "1..2.3",
+      "result": {
+        "error_message": "Empty octet not permitted in '1..2.3'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'1.2.3.'",
+      "input_type": "str",
+      "input_value": "1.2.3.",
+      "result": {
+        "error_message": "Empty octet not permitted in '1.2.3.'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'.1.2.3'",
+      "input_type": "str",
+      "input_value": ".1.2.3",
+      "result": {
+        "error_message": "Empty octet not permitted in '.1.2.3'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'01.02.03.004'",
+      "input_type": "str",
+      "input_value": "01.02.03.004",
+      "result": {
+        "error_message": "Leading zeros are not permitted in '01' in '01.02.03.004'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'0'",
+      "input_type": "str",
+      "input_value": "0",
+      "result": {
+        "error_message": "Expected 4 octets in '0'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'1'",
+      "input_type": "str",
+      "input_value": "1",
+      "result": {
+        "error_message": "Expected 4 octets in '1'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'16909060'",
+      "input_type": "str",
+      "input_value": "16909060",
+      "result": {
+        "error_message": "Expected 4 octets in '16909060'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'4294967295'",
+      "input_type": "str",
+      "input_value": "4294967295",
+      "result": {
+        "error_message": "Expected 4 octets in '4294967295'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'4294967296'",
+      "input_type": "str",
+      "input_value": "4294967296",
+      "result": {
+        "error_message": "Expected 4 octets in '4294967296'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'256.0.0.1'",
+      "input_type": "str",
+      "input_value": "256.0.0.1",
+      "result": {
+        "error_message": "Octet 256 (> 255) not permitted in '256.0.0.1'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'1.2.3.256'",
+      "input_type": "str",
+      "input_value": "1.2.3.256",
+      "result": {
+        "error_message": "Octet 256 (> 255) not permitted in '1.2.3.256'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'-1.2.3.4'",
+      "input_type": "str",
+      "input_value": "-1.2.3.4",
+      "result": {
+        "error_message": "Only decimal digits permitted in '-1' in '-1.2.3.4'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'+1.2.3.4'",
+      "input_type": "str",
+      "input_value": "+1.2.3.4",
+      "result": {
+        "error_message": "Only decimal digits permitted in '+1' in '+1.2.3.4'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:' 1.2.3.4'",
+      "input_type": "str",
+      "input_value": " 1.2.3.4",
+      "result": {
+        "error_message": "Only decimal digits permitted in ' 1' in ' 1.2.3.4'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'1.2.3.4 '",
+      "input_type": "str",
+      "input_value": "1.2.3.4 ",
+      "result": {
+        "error_message": "Only decimal digits permitted in '4 ' in '1.2.3.4 '",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'1.2.3.4\\n'",
+      "input_type": "str",
+      "input_value": "1.2.3.4\n",
+      "result": {
+        "error_message": "Only decimal digits permitted in '4\\n' in '1.2.3.4\\n'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'1.2.3.04'",
+      "input_type": "str",
+      "input_value": "1.2.3.04",
+      "result": {
+        "error_message": "Leading zeros are not permitted in '04' in '1.2.3.04'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'1.2.3.0x10'",
+      "input_type": "str",
+      "input_value": "1.2.3.0x10",
+      "result": {
+        "error_message": "Only decimal digits permitted in '0x10' in '1.2.3.0x10'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'0x01020304'",
+      "input_type": "str",
+      "input_value": "0x01020304",
+      "result": {
+        "error_message": "Expected 4 octets in '0x01020304'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'1e2.2.3.4'",
+      "input_type": "str",
+      "input_value": "1e2.2.3.4",
+      "result": {
+        "error_message": "Only decimal digits permitted in '1e2' in '1e2.2.3.4'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'192.168.1.1/24'",
+      "input_type": "str",
+      "input_value": "192.168.1.1/24",
+      "result": {
+        "error_message": "Unexpected '/' in '192.168.1.1/24'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:''",
+      "input_type": "str",
+      "input_value": "",
+      "result": {
+        "error_message": "Address cannot be empty",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'abc'",
+      "input_type": "str",
+      "input_value": "abc",
+      "result": {
+        "error_message": "Expected 4 octets in 'abc'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_str:'255.255.255.256'",
+      "input_type": "str",
+      "input_value": "255.255.255.256",
+      "result": {
+        "error_message": "Octet 256 (> 255) not permitted in '255.255.255.256'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_input:int_16909060",
+      "input_type": "int_16909060",
+      "input_value": 16909060,
+      "result": {
+        "ok": true,
+        "value": {
+          "int": 16909060,
+          "max_prefixlen": 32,
+          "packed_hex": "01020304",
+          "text": "1.2.3.4",
+          "version": 4
+        }
+      }
+    },
+    {
+      "id": "parse_input:int_0",
+      "input_type": "int_0",
+      "input_value": 0,
+      "result": {
+        "ok": true,
+        "value": {
+          "int": 0,
+          "max_prefixlen": 32,
+          "packed_hex": "00000000",
+          "text": "0.0.0.0",
+          "version": 4
+        }
+      }
+    },
+    {
+      "id": "parse_input:int_4294967295",
+      "input_type": "int_4294967295",
+      "input_value": 4294967295,
+      "result": {
+        "ok": true,
+        "value": {
+          "int": 4294967295,
+          "max_prefixlen": 32,
+          "packed_hex": "ffffffff",
+          "text": "255.255.255.255",
+          "version": 4
+        }
+      }
+    },
+    {
+      "id": "parse_input:int_4294967296",
+      "input_type": "int_4294967296",
+      "input_value": 4294967296,
+      "result": {
+        "error_message": "4294967296 (>= 2**32) is not permitted as an IPv4 address",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_input:int_negative",
+      "input_type": "int_negative",
+      "input_value": -1,
+      "result": {
+        "error_message": "-1 (< 0) is not permitted as an IPv4 address",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_input:bool_true",
+      "input_type": "bool_true",
+      "input_value": true,
+      "result": {
+        "ok": true,
+        "value": {
+          "int": 1,
+          "max_prefixlen": 32,
+          "packed_hex": "00000001",
+          "text": "0.0.0.1",
+          "version": 4
+        }
+      }
+    },
+    {
+      "id": "parse_input:bytes_4",
+      "input_type": "bytes_4",
+      "input_value": {
+        "hex": "01020304",
+        "length": 4
+      },
+      "result": {
+        "ok": true,
+        "value": {
+          "int": 16909060,
+          "max_prefixlen": 32,
+          "packed_hex": "01020304",
+          "text": "1.2.3.4",
+          "version": 4
+        }
+      }
+    },
+    {
+      "id": "parse_input:bytes_3",
+      "input_type": "bytes_3",
+      "input_value": {
+        "hex": "010203",
+        "length": 3
+      },
+      "result": {
+        "error_message": "b'\\x01\\x02\\x03' (len 3 != 4) is not permitted as an IPv4 address",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_input:bytes_5",
+      "input_type": "bytes_5",
+      "input_value": {
+        "hex": "0102030405",
+        "length": 5
+      },
+      "result": {
+        "error_message": "b'\\x01\\x02\\x03\\x04\\x05' (len 5 != 4) is not permitted as an IPv4 address",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "id": "parse_input:none",
+      "input_type": "none",
+      "input_value": null,
+      "result": {
+        "error_message": "Expected 4 octets in 'None'",
+        "error_type": "AddressValueError",
+        "ok": false
+      }
+    },
+    {
+      "address": "0.0.0.0",
+      "id": "classify:0.0.0.0",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": false,
+          "is_unspecified": true
+        }
+      }
+    },
+    {
+      "address": "0.0.0.1",
+      "id": "classify:0.0.0.1",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "8.8.8.8",
+      "id": "classify:8.8.8.8",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": true,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": false,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "1.1.1.1",
+      "id": "classify:1.1.1.1",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": true,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": false,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "9.255.255.255",
+      "id": "classify:9.255.255.255",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": true,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": false,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "10.0.0.1",
+      "id": "classify:10.0.0.1",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "10.255.255.255",
+      "id": "classify:10.255.255.255",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "11.0.0.0",
+      "id": "classify:11.0.0.0",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": true,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": false,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "100.64.0.1",
+      "id": "classify:100.64.0.1",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": false,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "100.127.255.255",
+      "id": "classify:100.127.255.255",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": false,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "100.128.0.0",
+      "id": "classify:100.128.0.0",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": true,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": false,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "127.0.0.1",
+      "id": "classify:127.0.0.1",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": true,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "127.255.255.255",
+      "id": "classify:127.255.255.255",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": true,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "128.0.0.0",
+      "id": "classify:128.0.0.0",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": true,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": false,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "169.253.255.255",
+      "id": "classify:169.253.255.255",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": true,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": false,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "169.254.0.1",
+      "id": "classify:169.254.0.1",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": false,
+          "is_link_local": true,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "172.15.255.255",
+      "id": "classify:172.15.255.255",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": true,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": false,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "172.16.0.1",
+      "id": "classify:172.16.0.1",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "172.31.255.255",
+      "id": "classify:172.31.255.255",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "172.32.0.0",
+      "id": "classify:172.32.0.0",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": true,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": false,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "192.0.0.0",
+      "id": "classify:192.0.0.0",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "192.0.0.1",
+      "id": "classify:192.0.0.1",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "192.0.0.9",
+      "id": "classify:192.0.0.9",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": true,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": false,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "192.0.0.10",
+      "id": "classify:192.0.0.10",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": true,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": false,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "192.0.0.170",
+      "id": "classify:192.0.0.170",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "192.0.0.255",
+      "id": "classify:192.0.0.255",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "192.0.2.1",
+      "id": "classify:192.0.2.1",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "192.88.99.1",
+      "id": "classify:192.88.99.1",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": true,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": false,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "192.168.1.1",
+      "id": "classify:192.168.1.1",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "192.169.0.0",
+      "id": "classify:192.169.0.0",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": true,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": false,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "198.18.0.1",
+      "id": "classify:198.18.0.1",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "198.19.255.255",
+      "id": "classify:198.19.255.255",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "198.20.0.0",
+      "id": "classify:198.20.0.0",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": true,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": false,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "198.51.100.1",
+      "id": "classify:198.51.100.1",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "203.0.113.1",
+      "id": "classify:203.0.113.1",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "223.255.255.255",
+      "id": "classify:223.255.255.255",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": true,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": false,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "224.0.0.1",
+      "id": "classify:224.0.0.1",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": true,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": true,
+          "is_private": false,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "239.255.255.255",
+      "id": "classify:239.255.255.255",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": true,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": true,
+          "is_private": false,
+          "is_reserved": false,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "240.0.0.1",
+      "id": "classify:240.0.0.1",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": true,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "255.255.255.255",
+      "id": "classify:255.255.255.255",
+      "result": {
+        "ok": true,
+        "value": {
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": true,
+          "is_unspecified": false
+        }
+      }
+    },
+    {
+      "address": "0.0.0.0",
+      "id": "represent:0.0.0.0",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "0.0.0.0",
+          "exploded": "0.0.0.0",
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": false,
+          "is_unspecified": true,
+          "max_prefixlen": 32,
+          "packed": "00000000",
+          "reverse_pointer": "0.0.0.0.in-addr.arpa",
+          "version": 4
+        }
+      }
+    },
+    {
+      "address": "1.2.3.4",
+      "id": "represent:1.2.3.4",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "1.2.3.4",
+          "exploded": "1.2.3.4",
+          "is_global": true,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": false,
+          "is_reserved": false,
+          "is_unspecified": false,
+          "max_prefixlen": 32,
+          "packed": "01020304",
+          "reverse_pointer": "4.3.2.1.in-addr.arpa",
+          "version": 4
+        }
+      }
+    },
+    {
+      "address": "192.168.1.10",
+      "id": "represent:192.168.1.10",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "192.168.1.10",
+          "exploded": "192.168.1.10",
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": false,
+          "is_unspecified": false,
+          "max_prefixlen": 32,
+          "packed": "c0a8010a",
+          "reverse_pointer": "10.1.168.192.in-addr.arpa",
+          "version": 4
+        }
+      }
+    },
+    {
+      "address": "255.255.255.255",
+      "id": "represent:255.255.255.255",
+      "result": {
+        "ok": true,
+        "value": {
+          "compressed": "255.255.255.255",
+          "exploded": "255.255.255.255",
+          "is_global": false,
+          "is_link_local": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "is_private": true,
+          "is_reserved": true,
+          "is_unspecified": false,
+          "max_prefixlen": 32,
+          "packed": "ffffffff",
+          "reverse_pointer": "255.255.255.255.in-addr.arpa",
+          "version": 4
+        }
+      }
+    },
+    {
+      "id": "boundary:/0",
+      "network": "0.0.0.0/0",
+      "result": {
+        "ok": true,
+        "value": {
+          "broadcast_address": "255.255.255.255",
+          "hostmask": "255.255.255.255",
+          "netmask": "0.0.0.0",
+          "network_address": "0.0.0.0",
+          "num_addresses": 4294967296,
+          "prefixlen": 0,
+          "version": 4
+        }
+      }
+    },
+    {
+      "id": "boundary:/1",
+      "network": "0.0.0.0/1",
+      "result": {
+        "ok": true,
+        "value": {
+          "broadcast_address": "127.255.255.255",
+          "hostmask": "127.255.255.255",
+          "netmask": "128.0.0.0",
+          "network_address": "0.0.0.0",
+          "num_addresses": 2147483648,
+          "prefixlen": 1,
+          "version": 4
+        }
+      }
+    },
+    {
+      "id": "boundary:/8",
+      "network": "192.0.0.0/8",
+      "result": {
+        "ok": true,
+        "value": {
+          "broadcast_address": "192.255.255.255",
+          "hostmask": "0.255.255.255",
+          "netmask": "255.0.0.0",
+          "network_address": "192.0.0.0",
+          "num_addresses": 16777216,
+          "prefixlen": 8,
+          "version": 4
+        }
+      }
+    },
+    {
+      "id": "boundary:/16",
+      "network": "192.168.0.0/16",
+      "result": {
+        "ok": true,
+        "value": {
+          "broadcast_address": "192.168.255.255",
+          "hostmask": "0.0.255.255",
+          "netmask": "255.255.0.0",
+          "network_address": "192.168.0.0",
+          "num_addresses": 65536,
+          "prefixlen": 16,
+          "version": 4
+        }
+      }
+    },
+    {
+      "id": "boundary:/24",
+      "network": "192.168.1.0/24",
+      "result": {
+        "ok": true,
+        "value": {
+          "broadcast_address": "192.168.1.255",
+          "hostmask": "0.0.0.255",
+          "netmask": "255.255.255.0",
+          "network_address": "192.168.1.0",
+          "num_addresses": 256,
+          "prefixlen": 24,
+          "version": 4
+        }
+      }
+    },
+    {
+      "id": "boundary:/30",
+      "network": "192.168.1.0/30",
+      "result": {
+        "ok": true,
+        "value": {
+          "broadcast_address": "192.168.1.3",
+          "hostmask": "0.0.0.3",
+          "hosts": [
+            "192.168.1.1",
+            "192.168.1.2"
+          ],
+          "netmask": "255.255.255.252",
+          "network_address": "192.168.1.0",
+          "num_addresses": 4,
+          "prefixlen": 30,
+          "version": 4
+        }
+      }
+    },
+    {
+      "id": "boundary:/31",
+      "network": "192.168.1.0/31",
+      "result": {
+        "ok": true,
+        "value": {
+          "broadcast_address": "192.168.1.1",
+          "hostmask": "0.0.0.1",
+          "hosts": [
+            "192.168.1.0",
+            "192.168.1.1"
+          ],
+          "netmask": "255.255.255.254",
+          "network_address": "192.168.1.0",
+          "num_addresses": 2,
+          "prefixlen": 31,
+          "version": 4
+        }
+      }
+    },
+    {
+      "id": "boundary:/32",
+      "network": "192.168.1.0/32",
+      "result": {
+        "ok": true,
+        "value": {
+          "broadcast_address": "192.168.1.0",
+          "hostmask": "0.0.0.0",
+          "hosts": [
+            "192.168.1.0"
+          ],
+          "netmask": "255.255.255.255",
+          "network_address": "192.168.1.0",
+          "num_addresses": 1,
+          "prefixlen": 32,
+          "version": 4
+        }
+      }
+    }
+  ],
+  "oracle": {
+    "executable": "/usr/bin/python3.12",
+    "implementation": "cpython",
+    "module_file": "/usr/lib/python3.12/ipaddress.py",
+    "version": "3.12.3"
+  },
+  "schema_version": 1,
+  "section": "ipv4"
+}

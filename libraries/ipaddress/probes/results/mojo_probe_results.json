@@ -1,0 +1,191 @@
+{
+  "notes": "Deterministic feasibility probes only. Outputs are compiler/CPU observations recorded with the pinned Mojo 1.2.0 toolchain; no production mojo_ipaddress code exists in Phase 1. Unguarded UInt128 shifts by >= 128 bits were observed to return non-zero, run-dependent garbage, so probes record a guarded shift helper instead.",
+  "probes": [
+    {
+      "build_exit": 0,
+      "build_output": "",
+      "name": "probe_int_widths",
+      "output_lines": [
+        "u8: 255 u16: 65535 u32: 4294967295 u64: 18446744073709551615",
+        "u128_max: 340282366920938463463374607431768211455 not_u128_eq_zero: False shifted_120: 255",
+        "mask64: 18446744073709551615 high: 18446744073709551615 low: 18446744073709551615 rebuilt_eq: True",
+        "from64: 18446744073709551615 from128_lo: 18446744073709551615 from128_hi: 18446744073709551615 to32: 4294967295 to8: 200",
+        "and_not_seq: True",
+        "or_op: 6442450944",
+        "mask_127: 1",
+        "shift64: 18446744073709551615",
+        "guarded_shift128: 0 guarded_shift127: 1 guarded_shift64: 18446744073709551615",
+        "product: 4294836225",
+        "u128_zero: 0 u128_one: 1",
+        "u256_two_pow_128: 340282366920938463463374607431768211456",
+        "u128_two_pow_96: 79228162514264337593543950336",
+        "parsed_literal: 123456789012345678901234567890"
+      ],
+      "purpose": "UInt8..UInt128 widths, masks, shifts, cross-width conversion",
+      "run_exit": 0,
+      "source": "libraries/ipaddress/probes/probe_int_widths.mojo"
+    },
+    {
+      "build_exit": 0,
+      "build_output": "",
+      "name": "probe_storage_types",
+      "output_lines": [
+        "static_tuple: 192 168 1 10 len: 4",
+        "tuple_copy_independent: 192 10",
+        "static_buffer: 171 205 len: 16",
+        "equal: True less: True",
+        "sorted: 10 20 30",
+        "struct_copy: 64 48 addr_eq: True",
+        "bytes_len: 16 last: 15",
+        "while_total: 6",
+        "zeros: 0 0",
+        "moved_prefix: 48"
+      ],
+      "purpose": "StaticTuple storage and copy isolation, List ordering, struct value semantics",
+      "run_exit": 0,
+      "source": "libraries/ipaddress/probes/probe_storage_types.mojo"
+    },
+    {
+      "build_exit": 0,
+      "build_output": "",
+      "name": "probe_struct_api",
+      "output_lines": [
+        "overloads: 0 4 4 -4",
+        "error_message: value: empty address",
+        "error2_message: String is not convertible to integer with base 10: 'not-a-number'",
+        "built: ABCD len: 4",
+        "format: 42 prefix: 42!",
+        "eq: True lt: True"
+      ],
+      "purpose": "Plain Error prefixes, overloads, defaults, String building/comparison",
+      "run_exit": 0,
+      "source": "libraries/ipaddress/probes/probe_struct_api.mojo"
+    },
+    {
+      "build_exit": 0,
+      "build_output": "",
+      "name": "probe_string_parse_format",
+      "output_lines": [
+        "byte_length: 14",
+        "first_byte: 49 len_bytes: 14",
+        "copied_len: 14",
+        "concat: a=123 len: 5",
+        "ord_A: 65 chr_65: A",
+        "str_int: 255 byte_len: 3",
+        "str_u128: 340282366920938463463374607431768211455",
+        "slice_4_7: 168",
+        "parsed_42: 42",
+        "hex_len: 2",
+        "zero_string_len: 1",
+        "starts_methods: True",
+        "find_dot: 3"
+      ],
+      "purpose": "String byte access, slicing, Int/String conversion, find/startswith",
+      "run_exit": 0,
+      "source": "libraries/ipaddress/probes/probe_string_parse_format.mojo"
+    },
+    {
+      "build_exit": 0,
+      "build_output": "",
+      "name": "probe_packing",
+      "output_lines": [
+        "pack_u32: 192 168 1 10 roundtrip: True",
+        "pack_u128_first: 32 1 roundtrip: True",
+        "parse_v4: 3232235786 format: 192.168.1.10 roundtrip: True",
+        "parse_255: 4294967295 format_zero: 0.0.0.0",
+        "rejected: 2",
+        "hex_format: 0 1 20 ffff",
+        "hex_parse: 3512 65535",
+        "prefix_mask_high64: 18446744073709551615",
+        "groups: 8193 3512 1",
+        "decimal_group: 3512"
+      ],
+      "purpose": "Big-endian packed conversion and dotted-quad/hex parsing feasibility",
+      "run_exit": 0,
+      "source": "libraries/ipaddress/probes/probe_packing.mojo"
+    },
+    {
+      "build_exit": 0,
+      "build_output": "",
+      "name": "probe_type_overloads",
+      "output_lines": [
+        "overloads_equal: True True 10 4 unspecified: True",
+        "empty_error: value: empty",
+        "bad_len_error: length: packed IPv4 address must be 4 bytes"
+      ],
+      "purpose": "Constructor overloads by argument type (String/UInt32/Span) and raises",
+      "run_exit": 0,
+      "source": "libraries/ipaddress/probes/probe_type_overloads.mojo"
+    },
+    {
+      "build_exit": 0,
+      "build_output": "",
+      "name": "probe_string_methods",
+      "output_lines": [
+        "lower: fe80::1",
+        "upper: FE80::1",
+        "starts_fe: True",
+        "ends_1: True",
+        "find_colon: 4",
+        "find_all_colon: 2",
+        "stripped: Fe80::1",
+        "slice0_4: Fe80 len: 4",
+        "eq: True neq: True ordered: True",
+        "split_count: 3",
+        "from_utf8: abc"
+      ],
+      "purpose": "String lower/upper/startswith/endswith/find/count/strip/split",
+      "run_exit": 0,
+      "source": "libraries/ipaddress/probes/probe_string_methods.mojo"
+    },
+    {
+      "build_exit": 0,
+      "build_output": "",
+      "name": "probe_writable_optional",
+      "output_lines": [
+        "plain: Sample(42) scoped: Sample(7%eth0) direct: Sample(7%eth0)",
+        "has_scope: False True scope_len: 4",
+        "variant_first: True",
+        "variant_second: True"
+      ],
+      "purpose": "Writable custom formatting, Optional[String] fields, Variant isa",
+      "run_exit": 0,
+      "source": "libraries/ipaddress/probes/probe_writable_optional.mojo"
+    },
+    {
+      "build_exit": 0,
+      "build_output": "",
+      "name": "probe_hashable_ordering",
+      "output_lines": [
+        "ops: True True False False False True",
+        "set_size: 2",
+        "dict_lookup: 42",
+        "scoped_eq: False scoped_neq_self: True",
+        "scoped_set_size: 2",
+        "implicit_copy_independent: 9 10"
+      ],
+      "purpose": "Comparable operators, Hashable with Set/Dict, ImplicitlyCopyable",
+      "run_exit": 0,
+      "source": "libraries/ipaddress/probes/probe_hashable_ordering.mojo"
+    },
+    {
+      "build_exit": 0,
+      "build_output": "",
+      "name": "probe_iteration_contains",
+      "output_lines": [
+        "for_total: 6",
+        "empty_for_total: 0",
+        "contains_in: True contains_out: False"
+      ],
+      "purpose": "__iter__/__next__/StopIteration for-loop support and __contains__",
+      "run_exit": 0,
+      "source": "libraries/ipaddress/probes/probe_iteration_contains.mojo"
+    }
+  ],
+  "schema_version": 1,
+  "toolchain": {
+    "modular_home": "$PWD/.pixi/envs/default/share/max",
+    "mojo_path": ".pixi/envs/default/bin/mojo",
+    "mojo_version": "Mojo 1.2.0 (2016d0cd)"
+  }
+}
