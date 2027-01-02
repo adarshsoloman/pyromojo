@@ -1,9 +1,10 @@
 # IP address (Mojo port)
 
-**Status:** Phase 2 — native Mojo implementation **complete**. This is an
-independent native Mojo implementation of the approved CPython 3.12.3
-`ipaddress` subset. Phase 3 (full CPython differential validation) has not been
-run yet.
+**Status:** Phase 2 — native Mojo implementation **complete**; Phase 3 —
+CPython 3.12.3 differential validation **complete** (1,950 cases: 1,861 exact
+passes, 89 documented deviations, 0 unexplained failures, 0 harness errors).
+This is an independent native Mojo implementation of the approved CPython
+3.12.3 `ipaddress` subset. See [docs/PHASE_3_REPORT.md](docs/PHASE_3_REPORT.md).
 
 - **Package:** `mojo_ipaddress` under `mojo/mojo_ipaddress/`
 - **Behavioral reference:** CPython 3.12.3 `ipaddress` at `/usr/bin/python3.12`
@@ -117,6 +118,12 @@ Phase 2 native tests and Python smoke tests:
 - 7 Python smoke tests under `libraries/ipaddress/tests/python/` driving a
   private framed CLI built from the native package.
 
+Phase 3 CPython 3.12.3 differential suite (separate from the smoke baseline):
+
+```bash
+.venv/bin/python libraries/ipaddress/scripts/run_differential.py
+```
+
 Phase 1 reconnaissance probes remain reproducible:
 
 ```bash
@@ -142,6 +149,8 @@ Phase 1 reconnaissance probes remain reproducible:
 - [docs/PHASE_1_REPORT.md](docs/PHASE_1_REPORT.md) — reconnaissance and design
   record.
 - [docs/PHASE_2_REPORT.md](docs/PHASE_2_REPORT.md) — implementation record.
+- [docs/PHASE_3_REPORT.md](docs/PHASE_3_REPORT.md) — differential validation
+  record (harness, case totals, seeds, expected deviations).
 
 ## Known limitations
 
@@ -160,6 +169,13 @@ Phase 1 reconnaissance probes remain reproducible:
   inconsistent with `==`.
 - Scoped IPv6 `exploded()` and `reverse_pointer()` return the address form
   instead of raising as CPython 3.12.3 does.
+- Scoped IPv6 networks/interfaces drop the `%scope` suffix in network values
+  (`IPv6Network` strings, `network_address()`, `IPv6Interface.network()`);
+  CPython 3.12.3 retains it only when the input address coincides with the
+  network address. `IPv4Interface.is_unspecified()` delegates to the address
+  value, whereas CPython 3.12.3 returns `False` for every `IPv4Interface`.
+  Both clarifications are recorded in
+  [docs/COMPATIBILITY_MATRIX.md](docs/COMPATIBILITY_MATRIX.md) §4.
 - Classification tables are version-specific to CPython 3.12.3 and are **not**
   a network security policy.
 - The library does not claim complete DoS protection, constant-time behaviour,

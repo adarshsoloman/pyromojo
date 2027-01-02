@@ -174,6 +174,23 @@ teredo `(0.0.0.0, 255.255.254)`.
   scope in `to_string()`, `compressed()`, `with_prefixlen()`, `with_netmask()`,
   `with_hostmask()` and `ip()`, and drops it in `network()`, `exploded()` and
   `reverse_pointer()`; see [`API_SCOPE.md`](API_SCOPE.md) §5.
+- **Clarification (scoped IPv6 network/interface scope):** PyroMojo's
+  `IPv6Network` drops a `%scope` suffix when a network embeds an address, so
+  network strings, `network_address()`, `with_*()`, equality, hashing and
+  `IPv6Interface.network()` never carry a scope. CPython 3.12.3 preserves the
+  scope in `IPv6Network` text/`network_address` only when the input address has
+  no host bits (and in `IPv6Interface.network()` only when the interface address
+  is exactly the network address); otherwise CPython also drops it. This
+  follows the Phase 2 architecture decision that network values do not retain
+  scope and was verified by the Phase 3 differential suite (`scoped_network`
+  and `scoped_interface` groups against unscoped CPython reference results).
+- **Clarification (`IPv4Interface.is_unspecified`):** PyroMojo delegates
+  `IPv4Interface.is_unspecified()` to the address value, so a `0.0.0.0`
+  interface reports unspecified. CPython 3.12.3 returns `False` for every
+  `IPv4Interface` because its implementation compares equality with an
+  `IPv4Address`, and `IPv4Interface.__eq__` is `False` against a plain address.
+  The Phase 3 differential suite records this CPython equality quirk as a
+  documented deviation (`interface_parse`/`factory_interface` flag comparison).
 
 ## 5. Error behaviour comparison
 
@@ -215,5 +232,8 @@ All 53 recorded error cases are in
   126 checks replaying recorded CPython fixture values through the native CLI
   matched 124 exactly; the 2 differences are the documented
   `IPv6Interface.with_netmask`/`with_hostmask` scope-retention deviations.
+- Phase 3 differential validation is recorded separately in
+  [`PHASE_3_REPORT.md`](PHASE_3_REPORT.md) and
+  `../tests/python/differential/results.json`.
 - Full CPython differential validation, randomized testing, and official
   vector suites are Phase 3 work and have not been run or claimed here.
